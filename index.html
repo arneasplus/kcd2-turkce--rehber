@@ -533,8 +533,9 @@ function renderQuestCard(q) {
   const _set = (typeof findQuestSettlement==='function' && HARITA_DATA) ? findQuestSettlement(q) : null;
   const _setName = _set ? (_set.ad_tr||_set.ui_name) : '';
   const _setIcon = (_set && _set.location_icon) ? `<img src="${esc(_set.location_icon)}" alt="" style="width:14px;height:14px;object-fit:contain;vertical-align:-2px;margin:0 3px 0 2px" onerror="this.style.display='none'">` : '';
-  const npcLine = (q.npcs && q.npcs.length) ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Görevi veren / ilgili NPC:</span> ${esc(q.npcs.join(', '))}${q.mekan ? ` <span class="text-[#98a2b3]">· Mekân:</span> ${esc(q.mekan)}` : ''}${_setName ? ` <span class="text-[#7fdca8]">· ${_setIcon}${esc(_setName)}</span>` : ''}</div>` : (q.mekan ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Mekân:</span> ${esc(q.mekan)}${_setName ? ` <span class="text-[#7fdca8]">· ${_setIcon}${esc(_setName)}</span>` : ''}</div>` : (_setName ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Konum:</span> ${_setIcon}${esc(_setName)}</div>` : ''));
-  const giverLine = q.ust ? `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#e0a94f] font-medium">Aktifleştirme:</span> ${esc(q.ust)}</div>` : '';
+  const activator = questActivator(q);
+  const npcLine = activator ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Görevi veren / aktifleştiren:</span> ${esc(activator)}${q.mekan ? ` <span class="text-[#98a2b3]">· Mekân:</span> ${esc(q.mekan)}` : ''}${_setName ? ` <span class="text-[#7fdca8]">· ${_setIcon}${esc(_setName)}</span>` : ''}</div>` : (q.mekan ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Mekân:</span> ${esc(q.mekan)}${_setName ? ` <span class="text-[#7fdca8]">· ${_setIcon}${esc(_setName)}</span>` : ''}</div>` : (_setName ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Konum:</span> ${_setIcon}${esc(_setName)}</div>` : ''));
+  const giverLine = q.ust ? `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#e0a94f] font-medium">Aktifleştirme detayı:</span> ${esc(q.ust)}</div>` : '';
   const gateLine = q.gate ? `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#e0a94f] font-medium">Bölge kapısı / erişim:</span> ${esc(q.gate)}</div>` : '';
 
   return `
@@ -805,6 +806,14 @@ function iconFor(tabId,it){
   return null;
 }
 function normTR(s){ return String(s||'').toLowerCase().replace(/ı/g,'i').replace(/İ/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/[^a-z0-9]+/g,' ').trim(); }
+function questActivator(q){
+  const u = String((q&&q.ust)||'').trim();
+  if(!u) return '';
+  // "Veren: X · ..." or "Tetikleyici: ..."
+  const m = u.match(/^(?:Veren|Tetikleyici|Aktifleştiren)\s*:\s*([^·]+)/i);
+  if(m) return m[1].trim();
+  return u.split('·')[0].trim();
+}
 function findQuestSettlement(q){
   if(!HARITA_DATA) return null;
   const hay = normTR([q.ust,q.mekan,(q.npcs||[]).join(' '),q.b].join(' '));
@@ -914,13 +923,16 @@ function openDetail(tabId, id) {
       const y = (typeof findQuestSettlement==='function') ? findQuestSettlement(it) : null;
       const yIcon = (y && y.location_icon) ? `<img src="${esc(y.location_icon)}" alt="" style="width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:4px">` : '';
       const yBtn = y ? `<button type="button" class="chip !rounded-lg !px-2 !py-0.5 !text-[#7fdca8]" data-mapjump-q="${esc(it.id)}" data-closed="1">📍 Haritada göster: ${yIcon}${esc(y.ad_tr||y.ui_name)}</button>` : (it.haritaId ? `<button type="button" class="chip !rounded-lg !px-2 !py-0.5" data-mapjump-q="${esc(it.id)}" data-closed="1">📍 Haritada göster (${esc(it.b||'bölge')})</button>` : '');
-      const npcRows = (it.npcs||[]).map(n=>`<span class="pill">${esc(n)}</span>`).join(' ');
+      const activator = questActivator(it);
+      const otherNpcs = (it.npcs||[]).filter(n => normTR(n) !== normTR(activator));
+      const npcRows = otherNpcs.map(n=>`<span class="pill">${esc(n)}</span>`).join(' ');
       chunks.push(`<div class="rounded-xl p-3 border border-[#3a455f] bg-[#11151d] space-y-1.5 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2"><div class="font-bold text-[#e0a94f]">Görevi Veren / Nasıl Aktifleşir</div>${yBtn}</div>
-        ${it.npcs&&it.npcs.length?`<div><strong>İlgili NPC:</strong> <span class="inline-flex flex-wrap gap-1 align-middle">${npcRows}</span></div>`:''}
+        ${activator?`<p><strong>Görevi veren / aktifleştiren NPC:</strong> ${esc(activator)}</p>`:''}
         ${it.mekan?`<p><strong>Mekân / Konum:</strong> ${yIcon||icon}${esc(it.mekan)}</p>`:''}
-        ${it.ust?`<p><strong>Aktifleştirme / Veren:</strong> ${esc(it.ust)}</p>`:''}
+        ${it.ust?`<p><strong>Aktifleştirme detayı:</strong> ${esc(it.ust)}</p>`:''}
         ${it.gate?`<p><strong>Bölge kapısı / Erişim:</strong> ${icon}${esc(it.gate)}</p>`:''}
+        ${npcRows?`<div><strong>Diğer ilgili NPC'ler:</strong> <span class="inline-flex flex-wrap gap-1 align-middle">${npcRows}</span></div>`:''}
         <p class="text-[11px] text-[#98a2b3]">Not: NPC'nin kesin iç-mekân koordinatı veri setinde yok; eşleşen yerleşim pini haritada gösterilir.</p>
       </div>`);
     }
@@ -1047,7 +1059,7 @@ document.addEventListener('click', e => {
     const qid = mj.dataset.mapjumpQ;
     const q = (APP_DATA.quests||[]).find(x=>x.id===qid);
     if(!q){ toast('Görev bulunamadı'); return; }
-    closeDetail();
+    document.getElementById('detailWrap').classList.add('hidden');
     state.tab='harita'; state.page=1; window.scrollTo({top:0,behavior:'instant'});
     renderMain();
     const tryFocus = (tries=0) => {
