@@ -273,7 +273,10 @@
         "harita_isaretci_tetikleyicileri": [],
         "basarim_kaynak": "Déjà Vu (Bodyguard, kaçırılabilir)"
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "1.1",
@@ -1762,7 +1765,10 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "1.5",
@@ -4012,7 +4018,10 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "1.10",
@@ -5446,7 +5455,10 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "2.5",
@@ -8058,7 +8070,10 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "2.15",
@@ -9577,7 +9592,10 @@
           "@321"
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "3.1",
@@ -10094,7 +10112,10 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "3.3",
@@ -17543,7 +17564,10 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "3.20",
@@ -23106,7 +23130,10 @@
           "@339"
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "3.34",
@@ -24820,7 +24847,10 @@
           "@26"
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "3.37",
@@ -26111,7 +26141,10 @@
         ],
         "harita_isaretci_tetikleyicileri": []
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "3.40",
@@ -26347,7 +26380,10 @@
         "diyalog_icinden_capraz_tetikleyiciler": [],
         "harita_isaretci_tetikleyicileri": []
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "3.41",
@@ -29045,7 +29081,10 @@
           "@138"
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "3.53",
@@ -40383,7 +40422,10 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "4.35",
@@ -49444,7 +49486,10 @@
         ],
         "harita_isaretci_tetikleyicileri": []
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "5.23",
@@ -49705,7 +49750,10 @@
         ],
         "harita_isaretci_tetikleyicileri": []
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "zamanlama": {
+        "sureli": true
+      }
     },
     {
       "order": "5.24",
@@ -57746,7 +57794,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "tipster (tipster_showmapmarker)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 204,
         "eski_sira": 217,
@@ -57904,7 +57952,7 @@
           ]
         }
       },
-      "gorunen_ad_tr": "marklivingsoulwithantitrespass_monastery (showmapmarker9)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 205,
         "eski_sira": 218,
@@ -58038,7 +58086,7 @@
           ]
         }
       },
-      "gorunen_ad_tr": "marklivingsoul_monastery (showmapmarker9)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 206,
         "eski_sira": 219,
@@ -58172,7 +58220,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "activityavailability (showmapmarker3)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 207,
         "eski_sira": 220,
@@ -58306,7 +58354,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "spaleny_les (showmapmarker1)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 208,
         "eski_sira": 221,
@@ -58440,7 +58488,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "vypalen_opatovice (showmapmarker4)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 209,
         "eski_sira": 222,
@@ -58574,7 +58622,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "zavrazdenyPasacek (showmapmarker2)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 210,
         "eski_sira": 223,
@@ -58708,7 +58756,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "zemnice_s_dezerterem (showmapmarker2)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 211,
         "eski_sira": 224,
@@ -58844,7 +58892,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "zly_alchymista (showmapmarker3)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 212,
         "eski_sira": 225,
@@ -58980,7 +59028,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "barber_settings (showmapmarker19)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 213,
         "eski_sira": 226,
@@ -59114,7 +59162,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "chat (showmapmarker72)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 214,
         "eski_sira": 227,
@@ -59252,7 +59300,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "chat (showmapmarker72_1)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 215,
         "eski_sira": 228,
@@ -59386,7 +59434,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "banditi_vedle_barnabase (showmapmarker1)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 216,
         "eski_sira": 229,
@@ -59520,7 +59568,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "o_divozence (showmapmarker1)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 217,
         "eski_sira": 230,
@@ -59656,7 +59704,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "tip_u_rychtare_o_hrobech (showmapmarker1)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 218,
         "eski_sira": 231,
@@ -59790,7 +59838,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "s_hospodskou (showmapmarker2)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 219,
         "eski_sira": 232,
@@ -59924,7 +59972,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "rizeni_poiky (showmapmarker3)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 220,
         "eski_sira": 233,
@@ -60058,7 +60106,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "podseminsti_drevorubci (showmapmarker1)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 221,
         "eski_sira": 234,
@@ -60192,7 +60240,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "prevraceny_vuz (showmapmarker6)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 222,
         "eski_sira": 235,
@@ -60326,7 +60374,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "vandrak_u_semina (showmapmarker2)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 223,
         "eski_sira": 236,
@@ -60460,7 +60508,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "vodnik (showmapmarker2)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 224,
         "eski_sira": 237,
@@ -60594,7 +60642,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "hibernable (showmapmarker5)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 225,
         "eski_sira": 238,
@@ -60732,7 +60780,7 @@
           ]
         }
       },
-      "gorunen_ad_tr": "QuestProgressExpanded_NonRepeatable (showmapmarker121145168)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 226,
         "eski_sira": 239,
@@ -60866,7 +60914,7 @@
           ]
         }
       },
-      "gorunen_ad_tr": "quest_state (showmapmarker38)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 227,
         "eski_sira": 240,
@@ -61000,7 +61048,7 @@
           ]
         }
       },
-      "gorunen_ad_tr": "marker_na_maliri (showmapmarker57)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 228,
         "eski_sira": 241,
@@ -61134,7 +61182,7 @@
         },
         "gorseller": []
       },
-      "gorunen_ad_tr": "marklivingsoul (showmapmarker9)",
+      "gorunen_ad_tr": null,
       "v31": {
         "yeni_sira": 229,
         "eski_sira": 242,

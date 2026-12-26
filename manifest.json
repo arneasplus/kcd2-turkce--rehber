@@ -7,7 +7,7 @@
   "toplam_dosya": 25,
   "ana_dosya_sayisi": 20,
   "denetim_dosya_sayisi": 4,
-  "toplam_boyut_bayt": 12957593,
+  "toplam_boyut_bayt": 12957962,
   "tek_kaynak_rolleri": {
     "kcd2_gorevler_tr.json": "242 görev: master + index/logic/media + v3.1 sıra + M05/kodsuz rehber + derin port bağları",
     "kcd2_rota_tr.json": "242 satırlık v3.1 rota (tasiinma_nedeni ve kume_bitisikligi düzeltilmiş) + 6 rota katmanı + 7 derin port + M05 rehber",
@@ -68,14 +68,14 @@
     {
       "yol": "kcd2_gorevler_tr.json",
       "rol": "tek kaynak",
-      "bayt": 2013480,
-      "sha256": "98606a54e7c645754d33476a5c38a35b9baf7cea426993f3bfb3f58c5a7a0ca3"
+      "bayt": 2013497,
+      "sha256": "4d8e83bda161437261642ece09eb77bf031566e8799127f0efe6724471a2bb92"
     },
     {
       "yol": "kcd2_rota_tr.json",
       "rol": "tek kaynak",
-      "bayt": 2054605,
-      "sha256": "3f2fa0528e3ebd8d8d98514c266fda721a22d401552d97376b027e6310d3bc6e"
+      "bayt": 2054957,
+      "sha256": "8aa78afd1274b37c512950b9e22aaf6e34997e47d065a4cfbf14a7cb0db8f3b8"
     },
     {
       "yol": "kcd2_baglantilar_tr.json",

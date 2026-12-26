@@ -527,10 +527,13 @@ function renderQuestCard(q) {
     </div>`);
   }
 
+  const mapThumb = q.haritaId ? `maps/${q.haritaId}.webp` : '';
+  const mapThumbHtml = mapThumb ? `<img src="${esc(mapThumb)}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid #283042;flex-shrink:0" onerror="this.style.display='none'">` : '';
   return `
   <article id="card-${esc(q.id)}" class="rounded-xl border ${doBefore.length || overrides.length ? 'border-[#613330]' : 'border-[#283042]'} bg-[#141821] hover:border-[#e0a94f]/60 p-3.5 ${done ? 'row-done' : ''}">
     <div class="flex items-start gap-3">
       <button type="button" class="chk ${done ? 'on' : ''}" data-toggle="${esc(q.id)}">${done ? '✓' : ''}</button>
+      ${mapThumbHtml}
       <div class="min-w-0 flex-1 space-y-1.5">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="pill text-[#e0a94f]">#${q.gp}</span>

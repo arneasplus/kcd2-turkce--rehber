@@ -351,7 +351,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 5,
       "mekan": null,
-      "order": "1.0"
+      "order": "1.0",
+      "sureli": true
     },
     {
       "yeni_sira": 3,
@@ -624,7 +625,8 @@
         "ugrak": "Semine (Çakıl Taşı ortak uğrağı, rehberde)"
       },
       "mekan": "Semine / Kumanlar (Vuytek)",
-      "order": "3.2"
+      "order": "3.2",
+      "sureli": true
     },
     {
       "yeni_sira": 7,
@@ -3132,7 +3134,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 12,
       "mekan": "Trosky kalesi / avcı (Vostatek)",
-      "order": "1.4"
+      "order": "1.4",
+      "sureli": true
     },
     {
       "yeni_sira": 46,
@@ -3710,7 +3713,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 15,
       "mekan": null,
-      "order": "1.9"
+      "order": "1.9",
+      "sureli": true
     },
     {
       "yeni_sira": 56,
@@ -5116,7 +5120,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 19,
       "mekan": null,
-      "order": "2.4"
+      "order": "2.4",
+      "sureli": true
     },
     {
       "yeni_sira": 79,
@@ -5494,7 +5499,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 17,
       "mekan": null,
-      "order": "3.39"
+      "order": "3.39",
+      "sureli": true
     },
     {
       "yeni_sira": 85,
@@ -6400,7 +6406,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 17,
       "mekan": null,
-      "order": "3.36"
+      "order": "3.36",
+      "sureli": true
     },
     {
       "yeni_sira": 102,
@@ -8127,7 +8134,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 20,
       "mekan": null,
-      "order": "3.19"
+      "order": "3.19",
+      "sureli": true
     },
     {
       "yeni_sira": 134,
@@ -8202,7 +8210,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 21,
       "mekan": null,
-      "order": "4.34"
+      "order": "4.34",
+      "sureli": true
     },
     {
       "yeni_sira": 135,
@@ -8889,7 +8898,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 18,
       "mekan": null,
-      "order": "3.40"
+      "order": "3.40",
+      "sureli": true
     },
     {
       "yeni_sira": 147,
@@ -9275,7 +9285,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 20,
       "mekan": null,
-      "order": "3.52"
+      "order": "3.52",
+      "sureli": true
     },
     {
       "yeni_sira": 155,
@@ -9496,7 +9507,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 17,
       "mekan": null,
-      "order": "5.22"
+      "order": "5.22",
+      "sureli": true
     },
     {
       "yeni_sira": 159,
@@ -9565,7 +9577,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 17,
       "mekan": null,
-      "order": "5.23"
+      "order": "5.23",
+      "sureli": true
     },
     {
       "yeni_sira": 160,
@@ -10368,7 +10381,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 20,
       "mekan": null,
-      "order": "3.33"
+      "order": "3.33",
+      "sureli": true
     },
     {
       "yeni_sira": 173,
@@ -10780,7 +10794,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 25,
       "mekan": null,
-      "order": "2.14"
+      "order": "2.14",
+      "sureli": true
     },
     {
       "yeni_sira": 180,
@@ -11207,7 +11222,8 @@
       "sure_yaklasimi_tr": "Süre görevi kabul/başlangıç anında işler; kaçırılabilirlik/kapanış tetikleyicisi değildir, başa çekilmez.",
       "zorluk": 20,
       "mekan": null,
-      "order": "3.0"
+      "order": "3.0",
+      "sureli": true
     },
     {
       "yeni_sira": 187,
