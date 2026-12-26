@@ -179,14 +179,73 @@ const CAT_TR = {
   Armor:'Zırh', MeleeWeapon:'Yakın Dövüş Silahı', Document:'Belge', MiscItem:'Çeşitli',
   Food:'Yiyecek', Hood:'Kapüşon', Helmet:'Miğfer', MissileWeapon:'Yay / Ok', Herb:'Bitki',
   CraftingMaterial:'Üretim Malzemesi', Die:'Zar', DiceBadge:'Zar Rozeti', DiceBag:'Zar Kesi',
-  Ammo:'Mühimmat', Ointment:'Merhem', Poison:'Zehir', NPCTool:'NPC Aracı'
+  Ammo:'Mühimmat', Ointment:'Merhem', Poison:'Zehir', NPCTool:'NPC Aracı',
+  AlchemyBase:'Simya Bazı', ItemAlias:'Eşya Takma Adı', PickableItem:'Alınabilir Eşya',
+  QuickSlotContainer:'Hızlı Slot Kutusu'
 };
+const SMITH_CAT_TR = { ShortSword:'Kısa Kılıç', LongSword:'Uzun Kılıç', Axe:'Balta', Other:'Diğer' };
+const BASE_TR = { Su:'Su', Şarap:'Şarap', Spiritus:'İspirto', Yağ:'Yağ' };
 const STAT_TR = {
   Price:'Fiyat', Weight:'Ağırlık', Defense:'Savunma', MaxStatus:'Maks. Dayanıklılık',
   Visibility:'Görünürlük', Conspicuousness:'Dikkat Çekicilik', Charisma:'Karizma',
   Noise:'Gürültü', Power:'Güç', StrReq:'Gerekli Güç', AgiReq:'Gerekli Çeviklik'
 };
+const EVENT_LABELS = {
+  CombatNPC:'Yolda Çatışma (NPC tetikler)', CombatPlayer:'Yolda Çatışma (Oyuncu tetikler)',
+  Wanderer:'Yolcu', WandererRiddler:'Bilmececi Yolcu', WandererDevil:'Şeytanla Karşılaşan Yolcu',
+  WandererDrunkard:'Sarhoş Yolcu', WandererHenrysBride:"Henry'nin Gelini",
+  WandererLostLetter:'Kayıp Mektup', WandererRobbedMerchant:'Soyulan Tüccar',
+  WandererPrisonerIntro:'Tutsakla Tanışma', WandererPrisonerNoble:'Soylu Tutsak',
+  WandererMeaningOfLife:'Yaşamın Anlamı', WandererDeath:'Ölüm Haberi',
+  WandererNewborn:'Yeni Doğan', WandererUnluckyGuy:'Talihsiz Yolcu',
+  WandererTreasureHunter:'Hazine Avcısı', WandererMistakenNpc:'Yanlış Tanınan Yolcu',
+  WandererTravelingMerchantMan:'Gezgin Tüccar (Erkek)', WandererTravelingMerchantWoman:'Gezgin Tüccar (Kadın)',
+  WandererOldrichSemin:'Oldřich (Semine)', WandererWaldemar:'Waldemar ile Yolcu',
+  WandererNewborn:'Yeni Doğan Yolcu',
+  WandererIndianaJonesVillager:'Maceracı Yolcu: Köylü',
+  WandererIndianaJonesMiller:'Maceracı Yolcu: Değirmenci',
+  WandererIndianaJonesMonk:'Maceracı Yolcu: Keşiş',
+  WandererIndianaJonesMiner:'Maceracı Yolcu: Madenci',
+  WandererRatborSoldier:'Ratbor Askeriyle Yolcu',
+  WandererSeminSurvivor:'Semine Hayatta Kalanıyla Yolcu',
+  WandererNebakovSoldier:'Nebakov Askeriyle Yolcu',
+  S54Vazoun:'S54 · Vazoun', S54Poslicek:'S54 · Poslíček', U07Plesnivec:'U07 · Plesnivec',
+  RaubritterHoldUp:'Haydut Soygunu', DesertersHoldUp:'Kaçak Asker Soygunu',
+  PeasantsHoldUp:'Köylü Soygunu', InquisitorHoldUp:'Engizitör Soygunu',
+  RydloHoldUp:'Rydlo Soygunu', Ambush:'Pusu', AmbushNPC:'Pusu (NPC)',
+  Camp:'Kamp', CrimeScene:'Suç Mahalli', CrimeSceneWolves:'Kurt Saldırısı',
+  CrimeSceneBandit:'Haydut Saldırısı', CrimeSceneBandits:'Haydutlar Saldırısı',
+  LostAndFound:'Bulunan Eşya', Frisk:'Üst Arama', Arrest:'Tutuklama', Selfhelp:'Kendine Yardım',
+  'budovaniLazni_kumani':'Hamam İnşası (Kuman)', 'pastNaJana':"Jan'a Tuzak",
+  'sedmStatecnychDva_matous':'Yedi Cesur İkili (Matouš)', 'tarasMura':'Taras Mura'
+};
+const EVENT_TOKEN_TR = {
+  Event:'Olay', Player:'Oyuncu', NPC:'NPC', Ambush:'Pusu', Wanderer:'Yolcu',
+  Riddler:'Bilmececi', Devil:'Şeytan', Drunkard:'Sarhoş', Robbed:'Soyulan',
+  Merchant:'Tüccar', Prisoner:'Tutsak', Intro:'Tanışma', Noble:'Soylu',
+  Lost:'Kayıp', Letter:'Mektup', Death:'Ölüm', Newborn:'Yeni Doğan',
+  Unlucky:'Talihsiz', Guy:'Kişi', Treasure:'Hazine', Hunter:'Avcı',
+  Soldier:'Asker', Survivor:'Hayatta Kalan', Meaning:'Anlam', Life:'Yaşam',
+  Indiana:'Macera', Jones:'Yolculuk', Villager:'Köylü', Miller:'Değirmenci',
+  Monk:'Keşiş', Miner:'Madenci', Ratbor:'Ratbor', Semin:'Semine',
+  Nebakov:'Nebakov', Vazoun:'Vazoun', Poslicek:'Poslíček', Plesnivec:'Plesnivec',
+  Frisk:'Üst Arama', Arrest:'Tutuklama', Selfhelp:'Kendine Yardım', Camp:'Kamp'
+};
+function eventLabel(code){
+  const c = String(code || '');
+  const suffix = c.match(/_(Event|Player|event|player)$/);
+  const base = suffix ? c.slice(0, -suffix[0].length) : c;
+  let label = EVENT_LABELS[base] || EVENT_LABELS[c];
+  if (!label) {
+    const parts = base.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').split(/\s+/).filter(Boolean);
+    label = parts.map(p => EVENT_TOKEN_TR[p] || p).join(' ');
+  }
+  if (suffix) label += suffix[1].toLowerCase() === 'player' ? ' · Oyuncu' : ' · NPC';
+  return label;
+}
 function trCat(s){ return CAT_TR[String(s||'')] || String(s||''); }
+function trSmithCat(s){ return SMITH_CAT_TR[String(s||'')] || String(s||''); }
+function trBase(s){ return BASE_TR[String(s||'')] || String(s||''); }
 function trStats(s){
   return String(s||'').replace(/\b(Price|Weight|Defense|MaxStatus|Visibility|Conspicuousness|Charisma|Noise|Power|StrReq|AgiReq)\b/g, m => STAT_TR[m] || m);
 }
@@ -419,8 +478,15 @@ function getFilters(tabId) {
       .sort((a,b) => trCat(a).localeCompare(trCat(b), 'tr'));
     return [['all', 'Tümü'], ...cats.map(c => [c, trCat(c)]), ['notr', 'TR adı yok']];
   }
-  if (tabId === 'smithing') return [['all', 'Tümü (61)'], ['dbg', 'Debug / Hizasız']];
-  if (tabId === 'alchemy') return [['all', 'Tümü'], ['Su', 'Su'], ['Şarap', 'Şarap'], ['İspirto', 'İspirto'], ['Yağ', 'Yağ']];
+  if (tabId === 'smithing') {
+    const cats = Array.from(new Set((APP_DATA.smithing || []).map(it => it.cat).filter(Boolean)))
+      .sort((a,b) => trSmithCat(a).localeCompare(trSmithCat(b), 'tr'));
+    return [['all', `Tümü (${APP_DATA.smithing.length})`], ...cats.map(c => [c, trSmithCat(c)]), ['dbg', `Debug / Hizasız (${APP_DATA.smithing.filter(it => it.dbg).length})`]];
+  }
+  if (tabId === 'alchemy') {
+    const bases = Array.from(new Set((APP_DATA.alchemy || []).map(it => it.base).filter(Boolean)));
+    return [['all', `Tümü (${APP_DATA.alchemy.length})`], ...bases.map(b => [b, trBase(b)])];
+  }
   if (tabId === 'books') return [['all', 'Tümü'], ['Beceri Kitabı', 'Beceri Kitabı (77)'], ['XP Ödülü', 'XP Ödülü (16)']];
   if (tabId === 'achievements') return [['all', 'Tümü'], ['open', `Açık (${APP_DATA.stats.achievements - APP_DATA.stats.secretAch})`], ['secret', `Gizli (${APP_DATA.stats.secretAch})`]];
   if (tabId === 'perks') return [['all', `Tümü (${APP_DATA.stats.perks})`], ['hastr', 'TR İsimli'], ['notr', 'TR adı yok'], ['auto', 'Otomatik'], ['dbg', 'Debug']];
@@ -465,8 +531,8 @@ function matchesFilter(tabId, it) {
   if (!f || f === 'all') return true;
   if (tabId === 'timed') return f === 'withdur' ? !!it.tmSure : !it.tmSure;
   else if (tabId === 'items') return f === 'notr' ? !!it.noTr : (it.cat === f || trCat(it.cat) === f);
-  else if (tabId === 'smithing') return f === 'dbg' ? !!it.dbg : true;
-  else if (tabId === 'alchemy') return it.base === f;
+  else if (tabId === 'smithing') return f === 'dbg' ? !!it.dbg : (it.cat === f || trSmithCat(it.cat) === f);
+  else if (tabId === 'alchemy') return it.base === f || trBase(it.base) === f;
   else if (tabId === 'books') return it.kind === f;
   else if (tabId === 'achievements') return f === 'secret' ? !!it.secret : !it.secret;
   else if (tabId === 'perks') {
@@ -806,8 +872,8 @@ function renderCard(tabId, it) {
   }
   if (tabId === 'smithing' || tabId === 'alchemy') {
     const meta = tabId === 'smithing'
-      ? `<span class="pill">${esc(it.cat)}</span><span class="pill">Min Beceri: ${esc(it.skill)}</span>${it.dbg ? '<span class="pill pill-timed">Debug / Hizasız</span>' : ''}`
-      : `<span class="pill">Taban: ${esc(it.base)}</span><span class="pill">${it.steps} adım • ${esc(it.xp)} XP</span>`;
+      ? `<span class="pill" title="Ham tür: ${esc(it.cat)}">${esc(trSmithCat(it.cat))}</span><span class="pill">Min Beceri: ${esc(it.skill)}</span>${it.dbg ? '<span class="pill pill-timed">Debug / Hizasız</span>' : ''}`
+      : `<span class="pill" title="Ham taban: ${esc(it.base)}">Taban: ${esc(trBase(it.base))}</span><span class="pill">${it.steps} adım • ${esc(it.xp)} XP</span>`;
     return `<article class="rounded-xl border border-[#283042] bg-[#141821] p-3.5 ${done ? 'row-done' : ''}">
       <div class="flex items-start gap-2.5">
         <button type="button" class="chk ${done ? 'on' : ''}" data-toggle="${esc(it.id)}">${done ? '✓' : ''}</button>
@@ -880,9 +946,12 @@ function renderCard(tabId, it) {
     return `<article class="rounded-xl border border-[#283042] bg-[#141821] p-3.5 ${done ? 'row-done' : ''}">
       <div class="flex items-start gap-2.5">
         <button type="button" class="chk ${done ? 'on' : ''}" data-toggle="${esc(it.id)}">${done ? '✓' : ''}</button>
-        <div class="min-w-0 flex-1 flex items-baseline justify-between gap-2">
-          <h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3>
-          <button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f]" data-open="${esc(it.id)}" data-otab="events">${it.opts.length} seçenek ▸</button>
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(eventLabel(it.tr))}</h3>
+            <button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f] shrink-0" data-open="${esc(it.id)}" data-otab="events">${it.opts.length} seçenek ▸</button>
+          </div>
+          <div class="text-[10px] text-[#7c879b]">Rehber başlığı (iç koddan türetildi) • <code>${esc(it.tr)}</code></div>
         </div>
       </div>
     </article>`;
@@ -959,7 +1028,7 @@ function renderHaritaView() {
         </div>
         <div class="map-wrap" style="max-height:72vh;overflow:auto">
           <div class="map-inner" id="mapinner-${esc(m.id)}" data-zoom="1" style="position:relative;transform-origin:top left;transform:scale(1);width:100%">
-            <img src="${esc(m.yol)}" alt="${esc(m.id)} haritası" loading="lazy" style="display:block;width:100%;height:auto">${pinHtml}
+            <img src="${esc(m.yol)}" alt="${esc(m.id)} haritası" decoding="async" style="display:block;width:100%;height:auto">${pinHtml}
           </div>
         </div>
         ${pins.length?`<details class="text-xs"><summary class="cursor-pointer text-[#e0a94f] font-medium">Pin listesi (${pins.length})</summary><div class="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 map-legend">${legend}</div></details>`:`<p class="text-[11px] text-[#98a2b3]">Bu harita için yerleşim pin koordinatı üretilmedi (kalibrasyon kapsamı dışı).</p>`}
@@ -1010,7 +1079,8 @@ async function loadIconIndex(){
   if(['items','perks','buffs'].includes(state.tab)) renderMain();
 }
 function iconFor(tabId,it){
-  const name = it && (it.en || it.name || '');
+  // TR adı olmayan kayıtlarda tr alanı ham iç kodu taşır; ikon eşlemesi için kullanılabilir
+  const name = it && (it.en || it.name || (it.noTr ? it.tr : '') || '');
   if(!name) return null;
   if(tabId==='items') return ITEM_ICON_BY_NAME[name]||null;
   if(tabId==='perks') return PERK_ICON_BY_NAME[name]||null;
@@ -1055,7 +1125,7 @@ function questsForSettlement(y){
   });
 }
 function iconImg(path, size=40){
-  if(!path) return '';
+  if(!path) return `<span title="Bu kayıt için pakette ikon yok" style="width:${size}px;height:${size}px;border-radius:8px;border:1px dashed #2b3446;background:#10141c;display:inline-flex;align-items:center;justify-content:center;color:#5b667a;font-size:10px;flex-shrink:0">—</span>`;
   return `<img src="${esc(path)}" alt="" decoding="async" style="width:${size}px;height:${size}px;object-fit:contain;border-radius:8px;flex-shrink:0" onerror="this.style.display='none'">`;
 }
 
@@ -1251,13 +1321,15 @@ function openDetail(tabId, id) {
   } else if (tabId === 'smithing' || tabId === 'alchemy') {
     kicker.textContent = tabId === 'smithing' ? 'Demircilik Tarifi' : 'Simya Tarifi';
     title.textContent = it.tr;
-    sub.textContent = tabId === 'smithing' ? `${it.cat} • Min Beceri: ${it.skill}` : `Taban: ${it.base} • ${it.steps} adım • ${it.xp} XP`;
+    sub.textContent = tabId === 'smithing' ? `${trSmithCat(it.cat)} (${it.cat}) • Min Beceri: ${it.skill}` : `Taban: ${trBase(it.base)} (${it.base}) • ${it.steps} adım • ${it.xp} XP`;
     body.innerHTML = `${it.desc || it.use ? `<p class="text-xs text-[#cbd5e1]">${esc(it.desc || it.use)}</p>` : ''}<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Malzemeler</h3><ul class="text-xs list-disc list-inside space-y-1">${(it.ing || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belirtilmemiş</li>'}</ul></div><div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Ürünler</h3><ul class="text-xs list-disc list-inside space-y-1">${(it.prod || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belirtilmemiş</li>'}</ul></div>${(it.st && it.st.length) ? `<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Üretim Adımları</h3><ol class="text-xs list-decimal list-inside space-y-1">${it.st.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}`;
   } else if (tabId === 'world') {
     kicker.textContent = it.kind; title.textContent = it.tr; sub.textContent = it.meta;
     body.innerHTML = `<ul class="text-xs list-disc list-inside space-y-1">${(it.items || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Kayıt yok</li>'}</ul>`;
   } else if (tabId === 'events') {
-    kicker.textContent = 'Rastgele Olay Seti'; title.textContent = it.tr; sub.textContent = `${it.opts.length} seçenek`;
+    kicker.textContent = 'Rastgele Olay Seti · Rehber başlığı (iç koddan türetildi)';
+    title.textContent = eventLabel(it.tr);
+    sub.textContent = `${it.tr} • ${it.opts.length} seçenek`;
     body.innerHTML = (it.opts || []).map(o => `<div class="rounded-xl border border-[#283042] bg-[#141821] p-3 space-y-1 text-xs"><div class="font-semibold text-[#eef1f6]">${esc(o.tr)}</div>${o.chance ? `<div class="text-[#e0a94f]">Şans: ${esc(o.chance)}</div>` : ''}${(o.msgs || []).map(m => `<div class="text-[#98a2b3]">• ${esc(m)}</div>`).join('')}</div>`).join('') || '<p class="text-xs text-[#98a2b3]">Seçenek detayı bulunmuyor.</p>';
   } else if (tabId === 'items') {
     kicker.textContent = trCat(it.cat) || 'Eşya';
@@ -1360,7 +1432,7 @@ document.addEventListener('click', e => {
               <button type="button" class="chip !rounded-lg !px-2 !py-1" data-inline-map="${esc(q.id)}">Kapat</button>
             </div>
           </div>
-          <div class="map-wrap"><div class="map-inner" id="imapinner-${esc(q.id)}" data-zoom="1" style="position:relative;transform-origin:top left;transform:scale(1);width:100%"><img src="${esc(map.yol)}" alt="${esc(map.id)} haritası" loading="lazy" style="display:block;width:100%;height:auto">${pins}</div></div>
+          <div class="map-wrap"><div class="map-inner" id="imapinner-${esc(q.id)}" data-zoom="1" style="position:relative;transform-origin:top left;transform:scale(1);width:100%"><img src="${esc(map.yol)}" alt="${esc(map.id)} haritası" decoding="async" style="display:block;width:100%;height:auto" onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'Harita görseli yüklenemedi: '+this.getAttribute('src'),style:'padding:16px;color:#ff9e97;font-size:12px'}))">${pins}</div></div>
           <div class="px-3 py-2 text-[11px] text-[#98a2b3]">Konum pini yerleşim bazlıdır (NPC/bina içi kesin koordinat veri setinde yok). Görevi veren/aktifleştiren: <span class="text-[#cbd5e1]">${esc(giver||'-')}</span>${q.mekan?` • Mekân: <span class="text-[#cbd5e1]">${esc(q.mekan)}</span>`:''}</div>
         </div>`;
         box.dataset.loaded='1';
