@@ -432,8 +432,9 @@ let state = {
   spoilerGuard: true,
   done: {},
   stepsDone: {},
-  mapLayers: {yerlesim:true, klaster:true, shop:true, egitmen:true, gorev:true},
+  mapLayers: {yerlesim:true, klaster:false, shop:false, egitmen:false, gorev:true},
   mapFocusPin: null,
+  showEkPins: false,
 };
 
 function loadState() {
@@ -1135,7 +1136,7 @@ function renderHaritaView() {
   if (!HARITA_DATA) return `<div class="rounded-xl border border-[#283042] bg-[#141821] p-8 text-center text-sm text-[#98a2b3]">Harita katmanı yükleniyor…</div>`;
   const D = HARITA_DATA, P = PIN_DATA();
   const maps = D.haritalar || [], yer = D.yerlesimler || [];
-  const L = Object.assign({yerlesim:true, klaster:true, shop:true, egitmen:true, gorev:true}, state.mapLayers || {});
+  const L = Object.assign({yerlesim:true, klaster:false, shop:false, egitmen:false, gorev:true}, state.mapLayers || {});
   const layerDefs = [
     ['yerlesim', `Yerleşim (${yer.length})`],
     ['klaster', `Klášter (${(P.klasterPinleri||[]).length} pin)`],
@@ -1155,19 +1156,24 @@ function renderHaritaView() {
     const total = setPins.length + klaPins.length + shopPins.length + egPins.length + qPins.length;
     const fp = state.mapFocusPin;
     const focusHere = !!(fp && fp.mapId===m.id && fp.xy);
+    const drawn = [];
+    const near = xy => drawn.some(d => Math.hypot(d[0]-xy[0], d[1]-xy[1]) < 0.004);
     const setHtml = (focusHere ? [] : setPins).map(y => {
-      const xy = pinXY({gorsel_px_xy:y.gorsel_px_xy}, m); if(!xy) return '';
+      const xy = pinXY({gorsel_px_xy:y.gorsel_px_xy}, m); if(!xy || near(xy)) return '';
+      drawn.push(xy);
       const name = y.ad_tr || y.ui_name || '';
       const icon = y.location_icon ? `<img src="${esc(y.location_icon)}" alt="" style="width:14px;height:14px;object-fit:contain;vertical-align:-3px;margin-right:3px">` : '';
       const focused = state.mapFocus && (state.mapFocus === y.ui_name || state.mapFocus === y.ad_tr);
       return `<button type="button" class="map-pin settlement${focused?' show':''}" style="${pinPct(xy)}" title="${esc(name)}" data-maploc="${esc(y.ui_name||'')}" data-mapname="${esc(name)}">${gamePinImg(name)}</button><span class="map-label${focused?' show':''}" style="${pinPct(xy)}">${icon}${esc(name)}</span>`;
     }).join('');
     const mini = (list, cls, labelFn) => list.map(x => {
-      const xy = pinXY(x.koordinat || x, m); if(!xy) return '';
+      const xy = pinXY(x.koordinat || x, m); if(!xy || near(xy)) return '';
+      drawn.push(xy);
       return `<span class="map-pin mini ${cls}" style="${pinPct(xy)}" title="${esc(labelFn(x))}"></span>`;
     }).join('');
     const qPinHtml = (focusHere ? [] : qPins).map(r => {
-      const xy = pinXY(r.ana_pin, m); if(!xy) return '';
+      const xy = pinXY(r.ana_pin, m); if(!xy || near(xy)) return '';
+      drawn.push(xy);
       const lab = `${r.gorev_kodu||''} ${r.gorev_adi_tr||''} · ${pinEntityLabel(r.ana_pin)} (${pinTurTr(r.pin_turu)})`;
       return `<button type="button" class="map-pin pin-gorev" style="${pinPct(xy)}" title="${esc(lab)}" data-pin-quest="${esc(r.order)}">${gamePinImg(lab)}</button>`;
     }).join('');
@@ -1207,7 +1213,7 @@ function renderHaritaView() {
   }).join('');
   const note = `<div class="rounded-xl border border-[#283042] bg-[#11151d] p-4 text-[12px] text-[#98a2b3] space-y-1">
     <div class="font-semibold text-[#eef1f6]">Kaynak ve renkler</div>
-    <div>Altın: yerleşim / Klášter entity · <span class="text-[#b78cff]">mor: dükkân (26)</span> · <span class="text-[#7fdca8]">yeşil: eğitmen (28)</span> · <span class="text-[#62bcff]">mavi: görev gerçek entity pini (92 görev / 3.571 bağlı pin)</span>.</div>
+    <div>Kırmızı 3’lü iğne (oyunun Kontrol Noktası simgesi): yerleşim ve görev gerçek entity pini (92 görev / 3.571 bağlı pin) · <span class="text-[#e25f57]">küçük kırmızı nokta: Klášter</span> · <span class="text-[#b78cff]">mor: dükkân (26)</span> · <span class="text-[#7fdca8]">yeşil: eğitmen (28)</span>. Aynı noktaya binen pinler tek iğnede birleştirilir; ek katmanlar yukarıdan açılıp kapatılır.</div>
     <div>Görseller: <code>maps/*.webp</code>, ikonlar: <code>icons/locations/*.png</code>. Veri: <code>kcd2_harita_katmani.json</code>, <code>kcd2_baglantilar_tr.json</code> (<code>level_gorev_pinleri</code>), <code>moduller/kcd2_level_koordinat_tam_filtresiz.json</code> (14.924 resmi level entity).</div>
     <div>Koordinatlar ham CryEngine level XML’inden (world_xyz → norm_xy) doğrulanır; uydurma pin yok. 382 POI ham world koordinatında ama çapraz anahtar olmadığı için görevlere bağlanmadı.</div>
   </div>`;
@@ -1255,7 +1261,9 @@ function renderQuestPinMap(box, q) {
     const focused = y && (p.ui_name===y.ui_name);
     return `<button type="button" class="map-pin settlement${focused?' show':''}" style="${pinPct(xy)}" title="${esc(name)}" data-maploc="${esc(p.ui_name||'')}" data-mapname="${esc(name)}">${gamePinImg(name)}</button><span class="map-label${focused?' show':''}" style="${pinPct(xy)}">${icon}${esc(name)}</span>`;
   }).join('');
-  const ekHtml = pin ? (pin.ek_pinler||[]).slice(0,80).map(p => {
+  const ekCount = pin ? Math.min(80, (pin.ek_pinler||[]).length) : 0;
+  const ekToggle = ekCount ? `<button type="button" class="chip !rounded-lg !px-2 !py-1 ${state.showEkPins?'!text-[#ff9e97]':''}" data-ekpin="${esc(q.id)}">${state.showEkPins?'Gizle':'Bağlı noktalar'} (${ekCount})</button>` : '';
+  const ekHtml = (pin && state.showEkPins) ? (pin.ek_pinler||[]).slice(0,80).map(p => {
     const xy = pinXY(p, map); if(!xy) return '';
     return `<span class="map-pin mini pin-red" style="${pinPct(xy)}" title="${esc(pinEntityLabel(p))}"></span>`;
   }).join('') : '';
@@ -1271,6 +1279,7 @@ function renderQuestPinMap(box, q) {
         <button type="button" class="chip !rounded-lg !px-2 !py-1" data-zoom="reset" data-target="imapinner-${esc(q.id)}">100%</button>
         <button type="button" class="chip !rounded-lg !px-2 !py-1" data-zoom="in" data-target="imapinner-${esc(q.id)}">+</button>
         <span class="text-[11px] text-[#98a2b3]" id="zoomlabel-imapinner-${esc(q.id)}">${targetXY?'220':'100'}%</span>
+        ${ekToggle}
         <button type="button" class="chip !rounded-lg !px-2 !py-1" data-inline-map="${esc(q.id)}">Kapat</button>
       </div>
     </div>
@@ -1673,6 +1682,14 @@ document.addEventListener('click', e => {
   if (mfc) { state.mapFocus=null; state.mapFocusPin=null; renderMain(); return; }
   const pq = e.target.closest('[data-pin-quest]');
   if (pq) { const q=(APP_DATA.quests||[]).find(x=>String(x.o)===String(pq.dataset.pinQuest)); if(q) openDetail('quests', q.id); return; }
+  const ekb = e.target.closest('[data-ekpin]');
+  if (ekb) {
+    state.showEkPins = !state.showEkPins;
+    const q = (APP_DATA.quests||[]).find(x=>x.id===ekb.dataset.ekpin);
+    const box = document.getElementById('inline-map-' + ekb.dataset.ekpin);
+    if(q && box) renderQuestPinMap(box, q);
+    return;
+  }
   const im = e.target.closest('[data-inline-map]');
   if (im) {
     const qid = im.dataset.inlineMap;
