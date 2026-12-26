@@ -1,24 +1,24 @@
-# KCD2 Türkçe Çeviri Rehberi — v2.0.0 (Tek Kaynak Paket)
+# KCD2 Türkçe Çeviri Rehberi — v2.1.1 (Tek Kaynak Paket)
 
 Kingdom Come: Deliverance II için **filtresiz ham kaynak taramasından** üretilmiş Türkçe görev, rota, bağlantı, eşya ve harita verisi + tek dosyalık çevrimdışı arşiv arayüzü.
 
 - **Canlı site:** https://arneasplus.github.io/kcd2-turkce--rehber/
 - **Yol haritası (ayrıntılı pencere tablosu):** [`YOL_HARITASI.md`](YOL_HARITASI.md)
-- **Sürüm:** `2.0.0` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
+- **Sürüm:** `2.1.1` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
 
 ---
 
-## 1. Paket yapısı (25 dosya)
+## 1. Paket yapısı (26 dosya)
 
-`manifest.json` içinde mühürlü **20 ana + 4 `_denetim`** dosyası vardır; ZIP ayrıca `manifest.json` içerir → **25 girdi**, disk kökü ile birebir senkron.
+`manifest.json` içinde mühürlü **21 ana + 4 `_denetim`** dosyası vardır; ZIP ayrıca `manifest.json` içerir → **26 girdi**, disk kökü ile birebir senkron.
 
 | Rol | Dosya | İçerik |
 |---|---|---|
-| Tek kaynak | `kcd2_gorevler_tr.json` | 242 görev (227 kodlu + 15 kodsuz), veren/aktifleştiren, risk, `medya` (76 görsel referansı) |
+| Tek kaynak | `kcd2_gorevler_tr.json` | 242 görev (227 kodlu + 15 kodsuz), veren/aktifleştiren, risk, `medya` (76 görsel referansı), `harita_pin` (215/242 görev, `harita_dosyalari` 4 harita) |
 | Tek kaynak | `kcd2_rota_tr.json` | 242 satır canonik sıra + `order`, `kullanicinin_isaretledigi_duzeltmeler` (16), `mekan_komsulugu` (20 grup), `derin_port_kanitlari` (7), `kodsuz_rehber_adlari` |
-| Tek kaynak | `kcd2_baglantilar_tr.json` | Görev↔harita/NPC/POI/başarım bağları, `sureli_gorevler` (P0 + 15 kanıt), `ek_katmanlar` (`gorev_ici_gorev_diyaloglari_tr` 15, `gorev_ezen_iptal_akisi_tr` 16, `modul_alan_eklemeleri` 10) |
+| Tek kaynak | `kcd2_baglantilar_tr.json` | Görev↔harita/NPC/POI/başarım bağları, `sureli_gorevler` (P0 + 15 kanıt), `ek_katmanlar`, `level_gorev_pinleri` (242 satır, 92 gerçek görev / 3.571 bağlı entity pini) |
 | Adımlar | `kcd2_quest_adimlari_tr.json` | 242 kayıt, **2.170 Türkçe adım**; 205 görevde adım var, **37 görevde ham kaynakta objective yok** |
-| Harita | `kcd2_harita_katmani.json`, `kcd2_harita_kalibrasyon.json` | 4 harita, `level.xml` ile kalibreli 23 yerleşim pini, `ui_map_label.xml` / `ui_local_maps.xml` |
+| Harita | `kcd2_harita_katmani.json`, `kcd2_harita_kalibrasyon.json`, `moduller/kcd2_level_koordinat_tam_filtresiz.json` | 4 harita, 23 kalibreli yerleşim pini, 116 Klášter + 26 dükkân pini, 28 eğitmen koordinatı, **14.924 resmi CryEngine level entity** |
 | Arayüz | `index.html` | Tüm veriyi tek sayfada filtresiz sunar (Tailwind/fonts CDN) |
 | Denetim | `_denetim/*.json` (4) | `kcd2_v31_tam_denetim_tr.json`, `kcd2_5_kategori_resmi_denetim.json`, `moduller/manifest.json`, `moduller/kcd2_audit_meta.json` |
 | Modüller | `moduller/` | Eşya, tarif, NPC, başarım vb. ayrı ham modüller |
@@ -43,16 +43,18 @@ Pencere tablosu ve öneriler için [`YOL_HARITASI.md`](YOL_HARITASI.md) dosyası
 
 ---
 
-## 3. Koordinat sınırı (dürüst not)
+## 3. Koordinatlar ve kaynak teyidi
 
 `Tables.pak` içindeki 1.738 XML taranmıştır: NPC/görev-veren için doğrudan `(x, y, z)` **yoktur**.
 
-- `ui_map_label.xml` (23), `ui_local_maps.xml` (25), `level.xml` (15): yerleşim merkezi/sınır ve harita kalibrasyonu → **23 kalibreli yerleşim pini** üretildi.
-- `skald_location.xml` (382): `skald_position="x;y"` var ama `skald_location_id` başka hiçbir tabloda geçmiyor → **sahte pin üretilmedi**.
+- `ui_map_label.xml` (23), `ui_local_maps.xml` (25), `level.xml` (15): yerleşim merkezi/sınır ve harita kalibrasyonu → **23 kalibreli yerleşim pini**.
+- `skald_location.xml` (382): `skald_position="x;y"` var ama `skald_location_id` başka hiçbir tabloda geçmiyor → **sahte pin üretilmedi**, 382 POI görevlere bağlanmadı.
 - `soul*.xml` (167), `skald_character.xml` (1.162): yalnızca kimlik/rol/fraksiyon.
-- Gerçek NPC sokak/ev konumu CryEngine seviye/katman (entity) dosyalarındadır; bu depoda o dosyalar yoktur.
+- **v2.1.1:** oyunun ham CryEngine seviye katmanları (`trose.7z` 1.406, `kutno.7z` 2.771, `klast.7z` 166 XML) filtresiz taranarak **14.924 resmi entity** çıkarıldı; `world_xyz → norm_xy` kalibrasyonuyla 242 görevin tamamı için `harita_pin` üretildi: **92 görev gerçek level entity** (3.571 bağlı pin), **123 görev yerleşim/bölge yedeği**, **27 görevde harita yok** (Prolog/ara sahne/bölge bağımsız). Ek olarak **116 Klášter**, **26 dükkân** ve **28/78 eğitmen** koordinatı bağlandı.
+- Örnek ham teyit: `S00` → `trose/layers/kovar_4158a7b9-….xml` `<Entity Name="ttro_kovar" Pos="2407.865,2596.311,209.8705" EntityClass="NPC">`; Klášter `BedTrigger9[…]` → `klast/layers/_common_396789ce-….xml` `Pos="1385.994,991.6946,26.70533"`.
+- `klaster_ic.webp` için kaynakta ayrı pin çapası yoktur (**0 pin**); uydurma koordinat eklenmedi.
 
-Bu yüzden harita, görevi verenin bağlı olduğu **yerleşim pini** üzerinden çalışır.
+Arayüzde her görev kartındaki **📍 Konum İğnesi** butonu `harita_pin` koordinatına 220% yakınlaştırarak odaklanır, ana iğneyi (`Gerçek Konum` / `Yerleşim Merkezi`) ve ikincil entity noktalarını gösterir; **Haritalar (Pinli)** sekmesinde katmanlar ayrı ayrı açılıp kapatılabilir.
 
 ---
 
@@ -72,7 +74,7 @@ print('OK:', len(ents), 'mühürlü dosya + manifest, ZIP senkron')
 PY
 ```
 
-Bilinen veri sınırları: 37 görevde ham kaynakta objective/adım yok; 197 görevde açık `questgiver` alias'ı yok (45 alias'lı görevin 13'ü kanıtla düzeltildi, 5 şüpheli kasıtlı bırakıldı); 3 kodsuz ad için uydurma resmî ad üretilmedi (`resmi_ad: false`, `oyuncu_gosteriminde: false`).
+Bilinen veri sınırları: 37 görevde ham kaynakta objective/adım yok; 197 görevde açık `questgiver` alias'ı yok (45 alias'lı görevin 13'ü kanıtla düzeltildi, 5 şüpheli kasıtlı bırakıldı); 3 kodsuz ad için uydurma resmî ad üretilmedi (`resmi_ad: false`, `oyuncu_gosteriminde: false`); 27/242 görevde harita pini yok; 50/78 eğitmen ve 145/171 dükkân için doğrudan entity adı eşleşmedi (NPC/meslek köprüsü kurulmadı); `klaster_ic` 0 pin; 382 `skald_location` POI'si çapraz anahtar olmadığı için bağlanamadı.
 
 ---
 

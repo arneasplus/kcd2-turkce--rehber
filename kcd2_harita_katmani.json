@@ -1,5 +1,5 @@
 {
-  "surum": "1.0.0",
+  "surum": "2.1.0",
   "olusturma_tarihi": "2026-12-24",
   "amac": "Harita <-> Koordinat <-> İkon köprüsü; yalnızca doğrulanmış çapalarla, uydurma bölge/koordinat/yol içermez.",
   "asset_base": "",
@@ -7717,5 +7717,2755 @@
     "kcd2_harita_ve_ikon_paketi.zip",
     "kcd2_esya_perk_buff_ikonlari.zip",
     "kcd2_esya_perk_buff_ikon_index.json"
-  ]
+  ],
+  "level_entity_kalibrasyonu": {
+    "trosecko": {
+      "lx": [
+        1.946651,
+        0.512841,
+        -1539.491949
+      ],
+      "ly": [
+        0.170626,
+        -2.409336,
+        7690.536374
+      ],
+      "rotation_deg": 5.01,
+      "medyan_hata_label_px": 275.9,
+      "medyan_hata_gorsel_px": 107.8,
+      "capa_sayisi": 6
+    },
+    "kutnohorsko": {
+      "lx": [
+        1.467644,
+        -1.505122,
+        6242.087531
+      ],
+      "ly": [
+        -1.392906,
+        -1.560419,
+        10018.896717
+      ],
+      "rotation_deg": -43.5,
+      "medyan_hata_label_px": 160.2,
+      "medyan_hata_gorsel_px": 40.0,
+      "capa_sayisi": 13
+    },
+    "klaster": {
+      "kaynak": "Tables.pak -> Libs/Tables/level.xml (MapWorldOrig: 0,0 / MapWorldSize: 2048,2048)",
+      "gorsel_px": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "klaster_pinleri": [
+    {
+      "class": "BedTrigger",
+      "name": "BedTrigger9[Bed/bed_high13_b85a080a-0d0f-4bad-9a47-cc9b6bd21d8b]",
+      "world_xyz": [
+        1385.99,
+        991.69,
+        26.71
+      ],
+      "gorsel_px_xy": [
+        1385.99,
+        991.69
+      ],
+      "norm_xy": [
+        0.67675,
+        0.48422
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/default/_common",
+      "layer_file": "_common_396789ce-4554-16a4-30c7-034caa654390.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "chairPointIn[Table/table_small_twoSides2:Chair/chair_low2[Table/table_small_twoSides2]_6aee43bf-cf1c-0178-31c5-aaada0ff0829]",
+      "world_xyz": [
+        1389.79,
+        990.94,
+        26.32
+      ],
+      "gorsel_px_xy": [
+        1389.79,
+        990.94
+      ],
+      "norm_xy": [
+        0.67861,
+        0.48386
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/default/_common",
+      "layer_file": "_common_396789ce-4554-16a4-30c7-034caa654390.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "chairPointOut[Table/table_small_twoSides2:Chair/chair_low3[Table/table_small_twoSides2]_f12c6dff-19be-0bb4-1ffc-8a39205f6b4d]",
+      "world_xyz": [
+        1388.75,
+        991.87,
+        26.32
+      ],
+      "gorsel_px_xy": [
+        1388.75,
+        991.87
+      ],
+      "norm_xy": [
+        0.6781,
+        0.48431
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/default/_common",
+      "layer_file": "_common_396789ce-4554-16a4-30c7-034caa654390.xml"
+    },
+    {
+      "class": "BedTrigger",
+      "name": "BedTrigger9[Bed/bed_high15_824a10d3-61ff-418e-9957-e1e7e2fd9da1]",
+      "world_xyz": [
+        1387.87,
+        994.07,
+        26.71
+      ],
+      "gorsel_px_xy": [
+        1387.87,
+        994.07
+      ],
+      "norm_xy": [
+        0.67767,
+        0.48539
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/default/_common",
+      "layer_file": "_common_396789ce-4554-16a4-30c7-034caa654390.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "Stash42",
+      "world_xyz": [
+        1386.76,
+        990.07,
+        27.68
+      ],
+      "gorsel_px_xy": [
+        1386.76,
+        990.07
+      ],
+      "norm_xy": [
+        0.67713,
+        0.48343
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/default/_common",
+      "layer_file": "_common_396789ce-4554-16a4-30c7-034caa654390.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "Stash9",
+      "world_xyz": [
+        1384.77,
+        992.78,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1384.77,
+        992.78
+      ],
+      "norm_xy": [
+        0.67616,
+        0.48476
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/default/_common",
+      "layer_file": "_common_396789ce-4554-16a4-30c7-034caa654390.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "Stash13",
+      "world_xyz": [
+        1386.01,
+        994.32,
+        26.34
+      ],
+      "gorsel_px_xy": [
+        1386.01,
+        994.32
+      ],
+      "norm_xy": [
+        0.67676,
+        0.48551
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/default/_common",
+      "layer_file": "_common_396789ce-4554-16a4-30c7-034caa654390.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "chairPointOut[Table/table_small_twoSides2:Chair/chair_low2[Table/table_small_twoSides2]_6aee43bf-cf1c-0178-31c5-aaada0ff0829]",
+      "world_xyz": [
+        1389.79,
+        990.94,
+        26.32
+      ],
+      "gorsel_px_xy": [
+        1389.79,
+        990.94
+      ],
+      "norm_xy": [
+        0.67861,
+        0.48386
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/default/_common",
+      "layer_file": "_common_396789ce-4554-16a4-30c7-034caa654390.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "chairPointIn[Table/table_small_twoSides2:Chair/chair_low3[Table/table_small_twoSides2]_f12c6dff-19be-0bb4-1ffc-8a39205f6b4d]",
+      "world_xyz": [
+        1388.75,
+        991.87,
+        26.32
+      ],
+      "gorsel_px_xy": [
+        1388.75,
+        991.87
+      ],
+      "norm_xy": [
+        0.6781,
+        0.48431
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/default/_common",
+      "layer_file": "_common_396789ce-4554-16a4-30c7-034caa654390.xml"
+    },
+    {
+      "class": "BedTrigger",
+      "name": "BedTrigger12[Bed/bed_low43_266ade5e-50c8-4a0d-bffe-d67769a4a94c]",
+      "world_xyz": [
+        1421.73,
+        1016.86,
+        26.74
+      ],
+      "gorsel_px_xy": [
+        1421.73,
+        1016.86
+      ],
+      "norm_xy": [
+        0.6942,
+        0.49651
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/5_phase/_common",
+      "layer_file": "_common_4f998a51-862c-17b9-2a01-5e44e31a7611.xml"
+    },
+    {
+      "class": "BedTrigger",
+      "name": "BedTrigger9[Bed/bed_high81_93895f25-2d8e-4959-baa8-448f7407e100]",
+      "world_xyz": [
+        1422.47,
+        1021.08,
+        26.73
+      ],
+      "gorsel_px_xy": [
+        1422.47,
+        1021.08
+      ],
+      "norm_xy": [
+        0.69457,
+        0.49857
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/5_phase/_common",
+      "layer_file": "_common_4f998a51-862c-17b9-2a01-5e44e31a7611.xml"
+    },
+    {
+      "class": "BedTrigger",
+      "name": "BedTrigger9[Bed/bed_high79_6c560c19-5384-4ccc-8b00-128ee2702cd8]",
+      "world_xyz": [
+        1418.62,
+        1017.41,
+        26.73
+      ],
+      "gorsel_px_xy": [
+        1418.62,
+        1017.41
+      ],
+      "norm_xy": [
+        0.69269,
+        0.49678
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/5_phase/_common",
+      "layer_file": "_common_4f998a51-862c-17b9-2a01-5e44e31a7611.xml"
+    },
+    {
+      "class": "BedTrigger",
+      "name": "BedTrigger9[Bed/bed_high77_567d4d87-11fc-46ee-b80c-9522877247ba]",
+      "world_xyz": [
+        1425.84,
+        1017.89,
+        26.73
+      ],
+      "gorsel_px_xy": [
+        1425.84,
+        1017.89
+      ],
+      "norm_xy": [
+        0.69621,
+        0.49702
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/5_phase/_common",
+      "layer_file": "_common_4f998a51-862c-17b9-2a01-5e44e31a7611.xml"
+    },
+    {
+      "class": "BedTrigger",
+      "name": "BedTrigger9[Bed/bed_high68_9d098348-d75e-40c5-be8e-d4deb591a853]",
+      "world_xyz": [
+        1385.99,
+        991.69,
+        26.71
+      ],
+      "gorsel_px_xy": [
+        1385.99,
+        991.69
+      ],
+      "norm_xy": [
+        0.67675,
+        0.48422
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/messy/_common",
+      "layer_file": "_common_738ea7fb-72cf-17c3-2e34-54567dc46d0f.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "Stash16",
+      "world_xyz": [
+        1386.01,
+        994.32,
+        26.34
+      ],
+      "gorsel_px_xy": [
+        1386.01,
+        994.32
+      ],
+      "norm_xy": [
+        0.67676,
+        0.48551
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/messy/_common",
+      "layer_file": "_common_738ea7fb-72cf-17c3-2e34-54567dc46d0f.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "Stash38",
+      "world_xyz": [
+        1386.76,
+        990.07,
+        27.68
+      ],
+      "gorsel_px_xy": [
+        1386.76,
+        990.07
+      ],
+      "norm_xy": [
+        0.67713,
+        0.48343
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/messy/_common",
+      "layer_file": "_common_738ea7fb-72cf-17c3-2e34-54567dc46d0f.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "Stash41",
+      "world_xyz": [
+        1386.76,
+        990.07,
+        27.68
+      ],
+      "gorsel_px_xy": [
+        1386.76,
+        990.07
+      ],
+      "norm_xy": [
+        0.67713,
+        0.48343
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/messy/_common",
+      "layer_file": "_common_738ea7fb-72cf-17c3-2e34-54567dc46d0f.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "Stash15",
+      "world_xyz": [
+        1384.77,
+        992.78,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1384.77,
+        992.78
+      ],
+      "norm_xy": [
+        0.67616,
+        0.48476
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/messy/_common",
+      "layer_file": "_common_738ea7fb-72cf-17c3-2e34-54567dc46d0f.xml"
+    },
+    {
+      "class": "BedTrigger",
+      "name": "BedTrigger9[Bed/bed_high69_033aa3bd-9c1a-4db7-b82c-700ed25b9d4a]",
+      "world_xyz": [
+        1387.87,
+        994.07,
+        26.71
+      ],
+      "gorsel_px_xy": [
+        1387.87,
+        994.07
+      ],
+      "norm_xy": [
+        0.67767,
+        0.48539
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/infirmary/series_albiksRoom/messy/_common",
+      "layer_file": "_common_738ea7fb-72cf-17c3-2e34-54567dc46d0f.xml"
+    },
+    {
+      "class": "BedTrigger",
+      "name": "BedTrigger12[Bed/bed_low27_91cc6c2f-6f8c-41cf-a466-ab375e00cf7f]",
+      "world_xyz": [
+        1398.53,
+        949.91,
+        26.63
+      ],
+      "gorsel_px_xy": [
+        1398.53,
+        949.91
+      ],
+      "norm_xy": [
+        0.68288,
+        0.46382
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/herbalist/Series_herbalist/door_opened/_enviro",
+      "layer_file": "_enviro_24fe3348-5372-1736-1291-f1ba49411e84.xml"
+    },
+    {
+      "class": "BedTrigger",
+      "name": "BedTrigger12[Bed/bed_low28_d6d48429-6379-410d-895b-12bac6c4edd6]",
+      "world_xyz": [
+        1400.53,
+        951.13,
+        26.63
+      ],
+      "gorsel_px_xy": [
+        1400.53,
+        951.13
+      ],
+      "norm_xy": [
+        0.68385,
+        0.46442
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/herbalist/Series_herbalist/door_opened/_enviro",
+      "layer_file": "_enviro_24fe3348-5372-1736-1291-f1ba49411e84.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "Stash4[Stash/sack_generic2_e9413016-ab93-4e41-8cd9-c0e4349c2fc0]",
+      "world_xyz": [
+        1348.0,
+        1045.28,
+        21.21
+      ],
+      "gorsel_px_xy": [
+        1348.0,
+        1045.28
+      ],
+      "norm_xy": [
+        0.6582,
+        0.51039
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/underground/crypt/series_blockedDoor/blocked/_enviro",
+      "layer_file": "_enviro_34a0c118-e12f-43de-b207-ae900ba0963e.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "stash[Chest/chest76_a56f555a-4c3b-4bca-b9db-5c0607ce1b6f]",
+      "world_xyz": [
+        1392.21,
+        988.44,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1392.21,
+        988.44
+      ],
+      "norm_xy": [
+        0.67979,
+        0.48264
+      ],
+      "editor_layer": "Main/_script/playerStash/afterDLC_shared",
+      "layer_file": "afterdlc_shared_e2c3facf-0cd3-4cca-b3f5-fde84909c3c5.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "kkut_albik",
+      "world_xyz": [
+        1391.04,
+        988.84,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1391.04,
+        988.84
+      ],
+      "norm_xy": [
+        0.67922,
+        0.48283
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/albik",
+      "layer_file": "albik_c43049ea-2f66-4531-ae08-137c88782a79.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "artefakt_zachariasMercenary_1",
+      "world_xyz": [
+        1423.55,
+        1004.7,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1423.55,
+        1004.7
+      ],
+      "norm_xy": [
+        0.69509,
+        0.49058
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/zachariasMercenaries/bandit_1",
+      "layer_file": "bandit_1_038e8b44-589e-4a70-9c6c-ada81dca0255.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "artefakt_zachariasMercenary_2",
+      "world_xyz": [
+        1428.46,
+        999.77,
+        26.29
+      ],
+      "gorsel_px_xy": [
+        1428.46,
+        999.77
+      ],
+      "norm_xy": [
+        0.69749,
+        0.48817
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/zachariasMercenaries/bandit_2",
+      "layer_file": "bandit_2_deb7d619-b810-49ae-9980-bd1383882d8e.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "artefakt_zachariasMercenary_3",
+      "world_xyz": [
+        1421.83,
+        1003.82,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1421.83,
+        1003.82
+      ],
+      "norm_xy": [
+        0.69425,
+        0.49015
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/zachariasMercenaries/bandit_3",
+      "layer_file": "bandit_3_8b82b362-bf94-4041-a71b-30b3c17152be.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_blazenasBoss",
+      "world_xyz": [
+        1320.41,
+        1127.69,
+        26.22
+      ],
+      "gorsel_px_xy": [
+        1320.41,
+        1127.69
+      ],
+      "norm_xy": [
+        0.64473,
+        0.55063
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/blazenasBoss",
+      "layer_file": "blazenasboss_af19a05d-1684-4967-9ef5-b196360a0768.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "nalezeniDelnici_torch",
+      "world_xyz": [
+        1237.71,
+        1036.13,
+        25.15
+      ],
+      "gorsel_px_xy": [
+        1237.71,
+        1036.13
+      ],
+      "norm_xy": [
+        0.60435,
+        0.50592
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/burningHouse",
+      "layer_file": "burninghouse_e4b57c3f-ec5d-4554-a472-bb71c5db9550.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "nalezeniDelnici_cloths",
+      "world_xyz": [
+        1231.76,
+        1034.64,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1231.76,
+        1034.64
+      ],
+      "norm_xy": [
+        0.60145,
+        0.5052
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/burningHouse",
+      "layer_file": "burninghouse_e4b57c3f-ec5d-4554-a472-bb71c5db9550.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9010r_monastery__monastery_intro_area",
+      "world_xyz": [
+        1035.33,
+        1472.92,
+        -52.51
+      ],
+      "gorsel_px_xy": [
+        1035.33,
+        1472.92
+      ],
+      "norm_xy": [
+        0.50553,
+        0.7192
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9010r_monastery__monastery_intro",
+      "layer_file": "cin_s9010r_monastery__monastery_intro_8b8b3517-abe3-11ef-af85-2c3358e8d54c.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9020r_monastery__closing_monastery_area1",
+      "world_xyz": [
+        1390.78,
+        969.81,
+        25.55
+      ],
+      "gorsel_px_xy": [
+        1390.78,
+        969.81
+      ],
+      "norm_xy": [
+        0.67909,
+        0.47354
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9020r_monastery__closing_monastery",
+      "layer_file": "cin_s9020r_monastery__closing_monastery_9eea6c8c-abe4-11ef-8efb-2c3358e8d54c.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9025r_monastery__shack_fire_area_1",
+      "world_xyz": [
+        1190.22,
+        1053.08,
+        25.83
+      ],
+      "gorsel_px_xy": [
+        1190.22,
+        1053.08
+      ],
+      "norm_xy": [
+        0.58116,
+        0.5142
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9025r_monastery__shack_fire",
+      "layer_file": "cin_s9025r_monastery__shack_fire_bd67430c-abe4-11ef-849b-2c3358e8d54c.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "schedulerReservedItem_dailyCheck[Fireplace/fireplace_camp3_8af05ea3-f13c-4dc8-aa58-1740fc8eed0b]",
+      "world_xyz": [
+        1399.19,
+        955.82,
+        26.28
+      ],
+      "gorsel_px_xy": [
+        1399.19,
+        955.82
+      ],
+      "norm_xy": [
+        0.6832,
+        0.46671
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9030r_monastery__killing_herbalist",
+      "layer_file": "cin_s9030r_monastery__killing_herbalist_d677f2d4-abe4-11ef-b643-2c3358e8d54c.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9030r_monastery__killing_herbalist_area_1",
+      "world_xyz": [
+        1388.98,
+        978.04,
+        25.28
+      ],
+      "gorsel_px_xy": [
+        1388.98,
+        978.04
+      ],
+      "norm_xy": [
+        0.67821,
+        0.47756
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9030r_monastery__killing_herbalist",
+      "layer_file": "cin_s9030r_monastery__killing_herbalist_d677f2d4-abe4-11ef-b643-2c3358e8d54c.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "schedulerReservedItem_eating[Fireplace/fireplace_camp3_8af05ea3-f13c-4dc8-aa58-1740fc8eed0b]",
+      "world_xyz": [
+        1399.07,
+        955.48,
+        26.28
+      ],
+      "gorsel_px_xy": [
+        1399.07,
+        955.48
+      ],
+      "norm_xy": [
+        0.68314,
+        0.46654
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9030r_monastery__killing_herbalist",
+      "layer_file": "cin_s9030r_monastery__killing_herbalist_d677f2d4-abe4-11ef-b643-2c3358e8d54c.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "schedulerReservedItem_getMash[Fireplace/fireplace_camp3_8af05ea3-f13c-4dc8-aa58-1740fc8eed0b]",
+      "world_xyz": [
+        1399.12,
+        955.63,
+        26.28
+      ],
+      "gorsel_px_xy": [
+        1399.12,
+        955.63
+      ],
+      "norm_xy": [
+        0.68316,
+        0.46662
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9030r_monastery__killing_herbalist",
+      "layer_file": "cin_s9030r_monastery__killing_herbalist_d677f2d4-abe4-11ef-b643-2c3358e8d54c.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9035r_monastery__zachary_confrontation_area_1",
+      "world_xyz": [
+        1418.06,
+        1012.13,
+        25.58
+      ],
+      "gorsel_px_xy": [
+        1418.06,
+        1012.13
+      ],
+      "norm_xy": [
+        0.69241,
+        0.4942
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9035r_monastery__zachary_confrontation",
+      "layer_file": "cin_s9035r_monastery__zachary_confrontation_fa33404c-abe4-11ef-ab01-2c3358e8d54c.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9047r_monastery__henry_defeated_area_1",
+      "world_xyz": [
+        1435.27,
+        1005.53,
+        26.39
+      ],
+      "gorsel_px_xy": [
+        1435.27,
+        1005.53
+      ],
+      "norm_xy": [
+        0.70082,
+        0.49098
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9047r_monastery__henry_defeated",
+      "layer_file": "cin_s9047r_monastery__henry_defeated_b4a9f595-d268-11ef-878e-2c3358e8d54f.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9050r_monastery__zachary_encounter_area1",
+      "world_xyz": [
+        1389.16,
+        1047.65,
+        24.82
+      ],
+      "gorsel_px_xy": [
+        1389.16,
+        1047.65
+      ],
+      "norm_xy": [
+        0.6783,
+        0.51155
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9050r_monastery__zachary_encounter",
+      "layer_file": "cin_s9050r_monastery__zachary_encounter_82d49b08-b707-11ef-ae4f-2c3358e8d54f.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9055r_monastery__abbot_arrival_area1",
+      "world_xyz": [
+        1255.63,
+        1098.42,
+        23.69
+      ],
+      "gorsel_px_xy": [
+        1255.63,
+        1098.42
+      ],
+      "norm_xy": [
+        0.6131,
+        0.53634
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9055r_monastery__abbot_arrival",
+      "layer_file": "cin_s9055r_monastery__abbot_arrival_bec42a30-b707-11ef-a2f5-2c3358e8d54f.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9060r_monastery__zachary_duel_area",
+      "world_xyz": [
+        1371.89,
+        1102.11,
+        -10.82
+      ],
+      "gorsel_px_xy": [
+        1371.89,
+        1102.11
+      ],
+      "norm_xy": [
+        0.66987,
+        0.53814
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9060r_monastery__zachary_duel",
+      "layer_file": "cin_s9060r_monastery__zachary_duel_f6b9e1dd-b707-11ef-b087-2c3358e8d54f.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9065r_monastery__healed_ending_area1",
+      "world_xyz": [
+        1259.05,
+        1232.71,
+        13.34
+      ],
+      "gorsel_px_xy": [
+        1259.05,
+        1232.71
+      ],
+      "norm_xy": [
+        0.61477,
+        0.60191
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9065r_monastery__healed_ending",
+      "layer_file": "cin_s9065r_monastery__healed_ending_2eaa5c49-b708-11ef-9506-2c3358e8d54f.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9025r_monastery__sick_ending_area_1",
+      "world_xyz": [
+        1333.57,
+        996.52,
+        26.24
+      ],
+      "gorsel_px_xy": [
+        1333.57,
+        996.52
+      ],
+      "norm_xy": [
+        0.65116,
+        0.48658
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9070r_monastery__sick_ending",
+      "layer_file": "cin_s9070r_monastery__sick_ending_54f24535-b708-11ef-ba8c-2c3358e8d54f.xml"
+    },
+    {
+      "class": "SequenceArea",
+      "name": "cin_s9025r_monastery__sick_ending_area_2",
+      "world_xyz": [
+        1292.01,
+        1045.01,
+        26.24
+      ],
+      "gorsel_px_xy": [
+        1292.01,
+        1045.01
+      ],
+      "norm_xy": [
+        0.63086,
+        0.51026
+      ],
+      "editor_layer": "cinematics/_sidequests/s90/cin_s9070r_monastery__sick_ending",
+      "layer_file": "cin_s9070r_monastery__sick_ending_54f24535-b708-11ef-ba8c-2c3358e8d54f.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "puvodNemoci_confessor",
+      "world_xyz": [
+        1397.3,
+        1002.75,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1397.3,
+        1002.75
+      ],
+      "norm_xy": [
+        0.68228,
+        0.48962
+      ],
+      "editor_layer": "Main/_quest/side/puvodNemoci/streamed/confessor",
+      "layer_file": "confessor_2315c75c-f9e6-4679-b6a4-629c6aa72424.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monasteryWorker_4",
+      "world_xyz": [
+        1352.32,
+        1055.26,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1352.32,
+        1055.26
+      ],
+      "norm_xy": [
+        0.66031,
+        0.51526
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/constructionWorkerInCathedral_1",
+      "layer_file": "constructionworkerincathedral_1_eedd64fb-8c0e-4440-a4cf-6d420ed7d890.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monasteryWorker_5",
+      "world_xyz": [
+        1351.52,
+        1055.96,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1351.52,
+        1055.96
+      ],
+      "norm_xy": [
+        0.65992,
+        0.51561
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/constructionWorkerInCathedral_2",
+      "layer_file": "constructionworkerincathedral_2_29111c2a-8395-4095-a2b4-90d338598ac7.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monasteryWorker_6",
+      "world_xyz": [
+        1370.69,
+        1089.97,
+        26.12
+      ],
+      "gorsel_px_xy": [
+        1370.69,
+        1089.97
+      ],
+      "norm_xy": [
+        0.66928,
+        0.53221
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/constructionWorkerInInfirmary_1",
+      "layer_file": "constructionworkerininfirmary_1_6f73b1c4-325e-4361-876c-93c08f191a17.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monasteryWorker_3",
+      "world_xyz": [
+        1370.23,
+        1087.48,
+        26.06
+      ],
+      "gorsel_px_xy": [
+        1370.23,
+        1087.48
+      ],
+      "norm_xy": [
+        0.66906,
+        0.531
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/constructionWorkerInInfirmary_2",
+      "layer_file": "constructionworkerininfirmary_2_ad223291-623e-479c-a293-73a162e88288.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "artefakt_zachariasMercenary_4",
+      "world_xyz": [
+        1326.95,
+        1017.09,
+        20.85
+      ],
+      "gorsel_px_xy": [
+        1326.95,
+        1017.09
+      ],
+      "norm_xy": [
+        0.64792,
+        0.49663
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/crypt_deadBandit",
+      "layer_file": "crypt_deadbandit_8fa547ec-de08-4928-b408-e33dba5f0b88.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "nalezeniDelnici_deadbodyInterractor2",
+      "world_xyz": [
+        1277.04,
+        1131.16,
+        25.61
+      ],
+      "gorsel_px_xy": [
+        1277.04,
+        1131.16
+      ],
+      "norm_xy": [
+        0.62355,
+        0.55232
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/deadBodies",
+      "layer_file": "deadbodies_4e4b99cc-06b5-46c3-aea7-f1336f71553a.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "nalezeniDelnici_deadbodyInterractor3",
+      "world_xyz": [
+        1275.16,
+        1132.72,
+        25.61
+      ],
+      "gorsel_px_xy": [
+        1275.16,
+        1132.72
+      ],
+      "norm_xy": [
+        0.62264,
+        0.55309
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/deadBodies",
+      "layer_file": "deadbodies_4e4b99cc-06b5-46c3-aea7-f1336f71553a.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "puvodNemoci_deadMonk",
+      "world_xyz": [
+        1324.13,
+        1015.36,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1324.13,
+        1015.36
+      ],
+      "norm_xy": [
+        0.64655,
+        0.49578
+      ],
+      "editor_layer": "Main/_quest/side/puvodNemoci/streamed/deadMonk",
+      "layer_file": "deadmonk_af42ce59-8fbe-4c7a-9fdf-1c9c12c920a6.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_3[special/deterrentArea1_0c69cfac-1518-41d8-9fec-ba28f114a6ed]",
+      "world_xyz": [
+        1193.01,
+        1132.14,
+        26.15
+      ],
+      "gorsel_px_xy": [
+        1193.01,
+        1132.14
+      ],
+      "norm_xy": [
+        0.58252,
+        0.5528
+      ],
+      "editor_layer": "Main/_quest/poi/arena/streamed/deterrentArea",
+      "layer_file": "deterrentarea_dbf6c1bb-d57c-4975-927a-309562d67cac.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_1[special/deterrentArea1_0c69cfac-1518-41d8-9fec-ba28f114a6ed]",
+      "world_xyz": [
+        1174.87,
+        1114.78,
+        26.21
+      ],
+      "gorsel_px_xy": [
+        1174.87,
+        1114.78
+      ],
+      "norm_xy": [
+        0.57367,
+        0.54433
+      ],
+      "editor_layer": "Main/_quest/poi/arena/streamed/deterrentArea",
+      "layer_file": "deterrentarea_dbf6c1bb-d57c-4975-927a-309562d67cac.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_4[special/deterrentArea1_0c69cfac-1518-41d8-9fec-ba28f114a6ed]",
+      "world_xyz": [
+        1195.43,
+        1131.52,
+        26.1
+      ],
+      "gorsel_px_xy": [
+        1195.43,
+        1131.52
+      ],
+      "norm_xy": [
+        0.58371,
+        0.5525
+      ],
+      "editor_layer": "Main/_quest/poi/arena/streamed/deterrentArea",
+      "layer_file": "deterrentarea_dbf6c1bb-d57c-4975-927a-309562d67cac.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_2[special/deterrentArea1_0c69cfac-1518-41d8-9fec-ba28f114a6ed]",
+      "world_xyz": [
+        1176.4,
+        1116.52,
+        26.21
+      ],
+      "gorsel_px_xy": [
+        1176.4,
+        1116.52
+      ],
+      "norm_xy": [
+        0.57441,
+        0.54518
+      ],
+      "editor_layer": "Main/_quest/poi/arena/streamed/deterrentArea",
+      "layer_file": "deterrentarea_dbf6c1bb-d57c-4975-927a-309562d67cac.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_3[special/deterrentArea1_05b38a58-00cf-4170-a7da-6b891dcfdd31]",
+      "world_xyz": [
+        1342.89,
+        1025.24,
+        26.29
+      ],
+      "gorsel_px_xy": [
+        1342.89,
+        1025.24
+      ],
+      "norm_xy": [
+        0.65571,
+        0.50061
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_1[special/deterrentArea1_05b38a58-00cf-4170-a7da-6b891dcfdd31]",
+      "world_xyz": [
+        1344.03,
+        1015.7,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1344.03,
+        1015.7
+      ],
+      "norm_xy": [
+        0.65626,
+        0.49595
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_2[special/deterrentArea2_b7125dd6-7928-4acf-9533-96b00c38238a]",
+      "world_xyz": [
+        1345.67,
+        1013.38,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1345.67,
+        1013.38
+      ],
+      "norm_xy": [
+        0.65707,
+        0.49481
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_2[special/deterrentArea3_b88c0eaa-0fee-4ee3-9f03-7a3c255484bf]",
+      "world_xyz": [
+        1283.06,
+        1054.17,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1283.06,
+        1054.17
+      ],
+      "norm_xy": [
+        0.62649,
+        0.51473
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_4[special/deterrentArea1_05b38a58-00cf-4170-a7da-6b891dcfdd31]",
+      "world_xyz": [
+        1338.89,
+        1013.3,
+        26.43
+      ],
+      "gorsel_px_xy": [
+        1338.89,
+        1013.3
+      ],
+      "norm_xy": [
+        0.65375,
+        0.49478
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_3[special/deterrentArea3_b88c0eaa-0fee-4ee3-9f03-7a3c255484bf]",
+      "world_xyz": [
+        1304.11,
+        1016.45,
+        26.36
+      ],
+      "gorsel_px_xy": [
+        1304.11,
+        1016.45
+      ],
+      "norm_xy": [
+        0.63677,
+        0.49631
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_3[special/deterrentArea2_b7125dd6-7928-4acf-9533-96b00c38238a]",
+      "world_xyz": [
+        1348.84,
+        1019.5,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1348.84,
+        1019.5
+      ],
+      "norm_xy": [
+        0.65861,
+        0.4978
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_4[special/deterrentArea3_b88c0eaa-0fee-4ee3-9f03-7a3c255484bf]",
+      "world_xyz": [
+        1336.95,
+        1039.33,
+        26.38
+      ],
+      "gorsel_px_xy": [
+        1336.95,
+        1039.33
+      ],
+      "norm_xy": [
+        0.65281,
+        0.50749
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_4[special/deterrentArea2_b7125dd6-7928-4acf-9533-96b00c38238a]",
+      "world_xyz": [
+        1343.05,
+        1020.09,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1343.05,
+        1020.09
+      ],
+      "norm_xy": [
+        0.65579,
+        0.49809
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_1[special/deterrentArea2_b7125dd6-7928-4acf-9533-96b00c38238a]",
+      "world_xyz": [
+        1335.95,
+        1010.13,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1335.95,
+        1010.13
+      ],
+      "norm_xy": [
+        0.65232,
+        0.49323
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_2[special/deterrentArea1_05b38a58-00cf-4170-a7da-6b891dcfdd31]",
+      "world_xyz": [
+        1291.74,
+        1112.12,
+        25.6
+      ],
+      "gorsel_px_xy": [
+        1291.74,
+        1112.12
+      ],
+      "norm_xy": [
+        0.63073,
+        0.54303
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_1[special/deterrentArea3_b88c0eaa-0fee-4ee3-9f03-7a3c255484bf]",
+      "world_xyz": [
+        1287.07,
+        1054.09,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1287.07,
+        1054.09
+      ],
+      "norm_xy": [
+        0.62845,
+        0.51469
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/deterrentAreas",
+      "layer_file": "deterrentareas_e92b2755-96bb-4b7d-ba5c-4b8c1b5d515a.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "nalezeniDelnici_barkspot",
+      "world_xyz": [
+        1282.02,
+        1125.82,
+        25.65
+      ],
+      "gorsel_px_xy": [
+        1282.02,
+        1125.82
+      ],
+      "norm_xy": [
+        0.62599,
+        0.54972
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/dog",
+      "layer_file": "dog_2594e410-bbb3-4831-adbb-a71e527bcdf1.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "stash[Chest/chest73_d0474525-0739-4a78-bff3-462e05c9c4d2]",
+      "world_xyz": [
+        1392.21,
+        988.44,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1392.21,
+        988.44
+      ],
+      "norm_xy": [
+        0.67979,
+        0.48264
+      ],
+      "editor_layer": "Main/_script/playerStash/duringDLC_notShared",
+      "layer_file": "duringdlc_notshared_5de5b16a-547d-4647-bf0e-47853493a98a.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "nalezeniDelnici_flower",
+      "world_xyz": [
+        1245.96,
+        1041.62,
+        25.69
+      ],
+      "gorsel_px_xy": [
+        1245.96,
+        1041.62
+      ],
+      "norm_xy": [
+        0.60838,
+        0.5086
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/enviroTrail",
+      "layer_file": "envirotrail_d9c49582-2919-40c2-a9c0-86cfe43062c5.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "nalezeniDelnici_naselStopy",
+      "world_xyz": [
+        1314.78,
+        982.14,
+        26.34
+      ],
+      "gorsel_px_xy": [
+        1314.78,
+        982.14
+      ],
+      "norm_xy": [
+        0.64198,
+        0.47956
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/enviroTrail",
+      "layer_file": "envirotrail_d9c49582-2919-40c2-a9c0-86cfe43062c5.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "nalezeniDelnici_naselStopy1",
+      "world_xyz": [
+        1326.2,
+        982.94,
+        26.32
+      ],
+      "gorsel_px_xy": [
+        1326.2,
+        982.94
+      ],
+      "norm_xy": [
+        0.64756,
+        0.47995
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/enviroTrail",
+      "layer_file": "envirotrail_d9c49582-2919-40c2-a9c0-86cfe43062c5.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "nalezeniDelnici_brazda",
+      "world_xyz": [
+        1246.82,
+        1035.58,
+        26.33
+      ],
+      "gorsel_px_xy": [
+        1246.82,
+        1035.58
+      ],
+      "norm_xy": [
+        0.6088,
+        0.50565
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/enviroTrail",
+      "layer_file": "envirotrail_d9c49582-2919-40c2-a9c0-86cfe43062c5.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "nalezeniDelnici_NaselStopy2",
+      "world_xyz": [
+        1350.83,
+        965.45,
+        26.32
+      ],
+      "gorsel_px_xy": [
+        1350.83,
+        965.45
+      ],
+      "norm_xy": [
+        0.65958,
+        0.47141
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/enviroTrail",
+      "layer_file": "envirotrail_d9c49582-2919-40c2-a9c0-86cfe43062c5.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "nalezeniDelnici_spatnySmer",
+      "world_xyz": [
+        1326.13,
+        992.72,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1326.13,
+        992.72
+      ],
+      "norm_xy": [
+        0.64752,
+        0.48473
+      ],
+      "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/enviroTrail",
+      "layer_file": "envirotrail_d9c49582-2919-40c2-a9c0-86cfe43062c5.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "artefakt_monasteryKnight_2",
+      "world_xyz": [
+        1350.0,
+        1046.39,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1350.0,
+        1046.39
+      ],
+      "norm_xy": [
+        0.65918,
+        0.51093
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/monasteryKnights",
+      "layer_file": "monasteryknights_5a23cac6-2d78-4f77-b8e5-797c177aec97.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "artefakt_monasteryKnight_1",
+      "world_xyz": [
+        1350.57,
+        1047.19,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1350.57,
+        1047.19
+      ],
+      "norm_xy": [
+        0.65946,
+        0.51132
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/monasteryKnights",
+      "layer_file": "monasteryknights_5a23cac6-2d78-4f77-b8e5-797c177aec97.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "artefakt_monasteryKnight_5",
+      "world_xyz": [
+        1351.43,
+        1049.99,
+        21.35
+      ],
+      "gorsel_px_xy": [
+        1351.43,
+        1049.99
+      ],
+      "norm_xy": [
+        0.65988,
+        0.51269
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/monasteryKnights_guardingCrypt",
+      "layer_file": "monasteryknights_guardingcrypt_17000f87-517a-4eeb-ad35-8c822ed6515c.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "artefakt_monasteryKnight_4",
+      "world_xyz": [
+        1353.12,
+        1054.77,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1353.12,
+        1054.77
+      ],
+      "norm_xy": [
+        0.6607,
+        0.51502
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/monasteryKnights_guardingCrypt",
+      "layer_file": "monasteryknights_guardingcrypt_17000f87-517a-4eeb-ad35-8c822ed6515c.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "artefakt_monasteryKnight_3",
+      "world_xyz": [
+        1361.12,
+        1064.99,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1361.12,
+        1064.99
+      ],
+      "norm_xy": [
+        0.66461,
+        0.52001
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/monasteryKnights_guardingCrypt",
+      "layer_file": "monasteryknights_guardingcrypt_17000f87-517a-4eeb-ad35-8c822ed6515c.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monasteryWorker_2",
+      "world_xyz": [
+        1371.44,
+        1088.66,
+        26.13
+      ],
+      "gorsel_px_xy": [
+        1371.44,
+        1088.66
+      ],
+      "norm_xy": [
+        0.66965,
+        0.53157
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/monasteryWorker_2",
+      "layer_file": "monasteryworker_2_b9d26d93-f79c-43df-9b3a-74dda2a71c7a.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monk_11",
+      "world_xyz": [
+        1329.88,
+        1023.17,
+        33.35
+      ],
+      "gorsel_px_xy": [
+        1329.88,
+        1023.17
+      ],
+      "norm_xy": [
+        0.64936,
+        0.49959
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/monk_11",
+      "layer_file": "monk_11_168805bc-1c5e-4595-97df-56feea9cc78c.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monk_12",
+      "world_xyz": [
+        1328.94,
+        1023.6,
+        33.35
+      ],
+      "gorsel_px_xy": [
+        1328.94,
+        1023.6
+      ],
+      "norm_xy": [
+        0.6489,
+        0.4998
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/monk_12",
+      "layer_file": "monk_12_56cb1e3f-f040-4e74-a0cc-4776100899ea.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monk_16",
+      "world_xyz": [
+        1327.02,
+        1024.17,
+        33.34
+      ],
+      "gorsel_px_xy": [
+        1327.02,
+        1024.17
+      ],
+      "norm_xy": [
+        0.64796,
+        0.50008
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/monk_16",
+      "layer_file": "monk_16_55d79d1a-853f-46f5-991f-564f7c842616.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monk_20",
+      "world_xyz": [
+        1309.57,
+        1008.96,
+        33.35
+      ],
+      "gorsel_px_xy": [
+        1309.57,
+        1008.96
+      ],
+      "norm_xy": [
+        0.63944,
+        0.49266
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/monk_20",
+      "layer_file": "monk_20_10ccda69-3f8b-40a8-87dc-bc34620d9597.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monk_21",
+      "world_xyz": [
+        1308.02,
+        1006.08,
+        33.35
+      ],
+      "gorsel_px_xy": [
+        1308.02,
+        1006.08
+      ],
+      "norm_xy": [
+        0.63868,
+        0.49125
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/monk_21",
+      "layer_file": "monk_21_63ef5f4c-1b81-4ab5-a577-c910c81dca25.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monk_26",
+      "world_xyz": [
+        1274.24,
+        1029.08,
+        31.35
+      ],
+      "gorsel_px_xy": [
+        1274.24,
+        1029.08
+      ],
+      "norm_xy": [
+        0.62219,
+        0.50248
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/monk_26",
+      "layer_file": "monk_26_118767c7-685d-4060-ba6e-09d4e4bb288d.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monkFromScretRoom",
+      "world_xyz": [
+        1320.06,
+        1002.2,
+        22.37
+      ],
+      "gorsel_px_xy": [
+        1320.06,
+        1002.2
+      ],
+      "norm_xy": [
+        0.64456,
+        0.48936
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/monkFromScretRoom",
+      "layer_file": "monkfromscretroom_c565e5fb-57d5-4c49-b712-8ef9189f071f.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monk_22",
+      "world_xyz": [
+        1305.93,
+        1003.23,
+        33.35
+      ],
+      "gorsel_px_xy": [
+        1305.93,
+        1003.23
+      ],
+      "norm_xy": [
+        0.63766,
+        0.48986
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/monkInInfirmary_1",
+      "layer_file": "monkininfirmary_1_2e108a11-ce0f-4f32-b6e5-a32b620d9b0a.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_monk_17",
+      "world_xyz": [
+        1326.27,
+        1021.91,
+        33.34
+      ],
+      "gorsel_px_xy": [
+        1326.27,
+        1021.91
+      ],
+      "norm_xy": [
+        0.64759,
+        0.49898
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/monkInInfirmary_2",
+      "layer_file": "monkininfirmary_2_750dcf9c-aaf4-4f0d-b303-aef78798cb2e.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_oldMonk",
+      "world_xyz": [
+        1308.93,
+        1038.03,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1308.93,
+        1038.03
+      ],
+      "norm_xy": [
+        0.63913,
+        0.50685
+      ],
+      "editor_layer": "Main/_quest/micro/staryMnich/streamed/oldMonk",
+      "layer_file": "oldmonk_951e23ae-9aa7-4b37-b7fc-680f319aee86.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "predaniVChramu_chram_opatoviMuzi1",
+      "world_xyz": [
+        1316.87,
+        1086.08,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1316.87,
+        1086.08
+      ],
+      "norm_xy": [
+        0.643,
+        0.53031
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/opatoviRytiri",
+      "layer_file": "opatovirytiri_c63937c6-e73c-4c03-9768-d5420efe9200.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "predaniVChramu_chram_opatoviMuzi4",
+      "world_xyz": [
+        1315.63,
+        1085.48,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1315.63,
+        1085.48
+      ],
+      "norm_xy": [
+        0.6424,
+        0.53002
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/opatoviRytiri",
+      "layer_file": "opatovirytiri_c63937c6-e73c-4c03-9768-d5420efe9200.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "predaniVChramu_chram_opatoviMuzi2",
+      "world_xyz": [
+        1311.85,
+        1082.63,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1311.85,
+        1082.63
+      ],
+      "norm_xy": [
+        0.64055,
+        0.52863
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/opatoviRytiri_posily",
+      "layer_file": "opatovirytiri_posily_0a1c2f56-98e1-4791-8531-a25f400a23f1.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "predaniVChramu_chram_opatoviMuzi3",
+      "world_xyz": [
+        1314.13,
+        1086.66,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1314.13,
+        1086.66
+      ],
+      "norm_xy": [
+        0.64167,
+        0.5306
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/opatoviRytiri_posily",
+      "layer_file": "opatovirytiri_posily_0a1c2f56-98e1-4791-8531-a25f400a23f1.xml"
+    },
+    {
+      "class": "InteractionTrigger",
+      "name": "InteractionTrigger3[Praying/PlayerPrayingSpot13_9b156a42-aeda-47e7-b783-97e284590838]",
+      "world_xyz": [
+        1374.93,
+        1032.82,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1374.93,
+        1032.82
+      ],
+      "norm_xy": [
+        0.67135,
+        0.50431
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/playerPrayingSpot",
+      "layer_file": "playerprayingspot_0e654bf5-2372-44ed-bc88-6da866c0d319.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "nakaza_prepadak",
+      "world_xyz": [
+        1358.53,
+        1049.19,
+        21.35
+      ],
+      "gorsel_px_xy": [
+        1358.53,
+        1049.19
+      ],
+      "norm_xy": [
+        0.66334,
+        0.5123
+      ],
+      "editor_layer": "Main/_quest/side/nakaza/streamed/prepadak",
+      "layer_file": "prepadak_e7628416-485b-4860-b596-43e4d3f73bd4.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "predaniVChramu_krypta_zachariasuvMuz4",
+      "world_xyz": [
+        1341.12,
+        1063.81,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1341.12,
+        1063.81
+      ],
+      "norm_xy": [
+        0.65484,
+        0.51944
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/protivnici",
+      "layer_file": "protivnici_26c1be90-a0d9-489b-b68d-456c3d1418d3.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "predaniVChramu_krypta_zachariasuvMuz6",
+      "world_xyz": [
+        1338.03,
+        1062.31,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1338.03,
+        1062.31
+      ],
+      "norm_xy": [
+        0.65333,
+        0.51871
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/protivnici",
+      "layer_file": "protivnici_26c1be90-a0d9-489b-b68d-456c3d1418d3.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "predaniVChramu_krypta_zachariasuvMuz3",
+      "world_xyz": [
+        1342.99,
+        1065.95,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1342.99,
+        1065.95
+      ],
+      "norm_xy": [
+        0.65576,
+        0.52048
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/protivnici",
+      "layer_file": "protivnici_26c1be90-a0d9-489b-b68d-456c3d1418d3.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "predaniVChramu_krypta_zachariasuvMuz5",
+      "world_xyz": [
+        1339.79,
+        1061.44,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1339.79,
+        1061.44
+      ],
+      "norm_xy": [
+        0.65419,
+        0.51828
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/protivnici",
+      "layer_file": "protivnici_26c1be90-a0d9-489b-b68d-456c3d1418d3.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "predaniVChramu_krypta_zachariasuvMuz1",
+      "world_xyz": [
+        1343.35,
+        1063.52,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1343.35,
+        1063.52
+      ],
+      "norm_xy": [
+        0.65593,
+        0.5193
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/protivnici_krypta",
+      "layer_file": "protivnici_krypta_8c30eafd-842c-4317-aaab-13bdb3f9bdd8.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "predaniVChramu_krypta_zachariasuvMuz2",
+      "world_xyz": [
+        1341.69,
+        1060.65,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1341.69,
+        1060.65
+      ],
+      "norm_xy": [
+        0.65512,
+        0.5179
+      ],
+      "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/protivnici_krypta",
+      "layer_file": "protivnici_krypta_8c30eafd-842c-4317-aaab-13bdb3f9bdd8.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "Stash18",
+      "world_xyz": [
+        1305.41,
+        1000.49,
+        27.09
+      ],
+      "gorsel_px_xy": [
+        1305.41,
+        1000.49
+      ],
+      "norm_xy": [
+        0.63741,
+        0.48852
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/part_3/scriptorium/Series_s305_librarianResearching/researchDefault",
+      "layer_file": "researchdefault_6b5afd6c-50ae-42bb-b856-1abd9d0465c7.xml"
+    },
+    {
+      "class": "Stash",
+      "name": "Stash19",
+      "world_xyz": [
+        1305.08,
+        1000.24,
+        27.09
+      ],
+      "gorsel_px_xy": [
+        1305.08,
+        1000.24
+      ],
+      "norm_xy": [
+        0.63725,
+        0.4884
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/part_3/scriptorium/Series_s305_librarianResearching/researchInProgress",
+      "layer_file": "researchinprogress_59a8bef9-f6e5-470e-8783-d9df3f8ce244.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_3[artefakt_graveyardTheatre_detterentArea_1fe52760-de80-420b-825f-035326f207dc]",
+      "world_xyz": [
+        1430.27,
+        1022.08,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1430.27,
+        1022.08
+      ],
+      "norm_xy": [
+        0.69837,
+        0.49906
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/skirmish_doorCollisionProxy",
+      "layer_file": "skirmish_doorcollisionproxy_349bf7a7-a9b8-437e-82e6-3c59cda697ba.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_1[artefakt_graveyardTheatre_detterentArea_1fe52760-de80-420b-825f-035326f207dc]",
+      "world_xyz": [
+        1431.27,
+        1023.2,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1431.27,
+        1023.2
+      ],
+      "norm_xy": [
+        0.69886,
+        0.49961
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/skirmish_doorCollisionProxy",
+      "layer_file": "skirmish_doorcollisionproxy_349bf7a7-a9b8-437e-82e6-3c59cda697ba.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_4[artefakt_graveyardTheatre_detterentArea_1fe52760-de80-420b-825f-035326f207dc]",
+      "world_xyz": [
+        1431.42,
+        1020.97,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1431.42,
+        1020.97
+      ],
+      "norm_xy": [
+        0.69894,
+        0.49852
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/skirmish_doorCollisionProxy",
+      "layer_file": "skirmish_doorcollisionproxy_349bf7a7-a9b8-437e-82e6-3c59cda697ba.xml"
+    },
+    {
+      "class": "TagPoint",
+      "name": "deterredSpot_2[artefakt_graveyardTheatre_detterentArea_1fe52760-de80-420b-825f-035326f207dc]",
+      "world_xyz": [
+        1432.48,
+        1022.0,
+        26.3
+      ],
+      "gorsel_px_xy": [
+        1432.48,
+        1022.0
+      ],
+      "norm_xy": [
+        0.69945,
+        0.49902
+      ],
+      "editor_layer": "Main/_quest/side/artefakt/streamed/skirmish_doorCollisionProxy",
+      "layer_file": "skirmish_doorcollisionproxy_349bf7a7-a9b8-437e-82e6-3c59cda697ba.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_deadBody",
+      "world_xyz": [
+        1314.33,
+        1168.53,
+        26.2
+      ],
+      "gorsel_px_xy": [
+        1314.33,
+        1168.53
+      ],
+      "norm_xy": [
+        0.64176,
+        0.57057
+      ],
+      "editor_layer": "Main/_quest/poi/deadBodyNearWall/streamed",
+      "layer_file": "streamed_f6ce7861-3c4f-4bde-b8a2-22e0aa2cef09.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_translator",
+      "world_xyz": [
+        1398.26,
+        1005.44,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1398.26,
+        1005.44
+      ],
+      "norm_xy": [
+        0.68274,
+        0.49094
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/translator",
+      "layer_file": "translator_240eccd9-94cd-4c9b-9553-90816253c735.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_zacharias",
+      "world_xyz": [
+        1383.52,
+        995.9,
+        26.35
+      ],
+      "gorsel_px_xy": [
+        1383.52,
+        995.9
+      ],
+      "norm_xy": [
+        0.67555,
+        0.48628
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/zacharias",
+      "layer_file": "zacharias_254738fa-31e2-4a68-958d-6aeec3440833.xml"
+    },
+    {
+      "class": "NPC",
+      "name": "ssed_man_1",
+      "world_xyz": [
+        1388.61,
+        997.75,
+        26.33
+      ],
+      "gorsel_px_xy": [
+        1388.61,
+        997.75
+      ],
+      "norm_xy": [
+        0.67803,
+        0.48718
+      ],
+      "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/zachariassValet",
+      "layer_file": "zachariassvalet_bf57087a-8589-47c5-8bb6-d54694907d99.xml"
+    }
+  ],
+  "shop_pinleri": [
+    {
+      "level": "trosecko",
+      "name": "Shop[profession/seller/shop_noDesk6_78b827b4-3c37-4ba5-a80d-49c46330c218]",
+      "world_xyz": [
+        1607.14,
+        1533.18,
+        81.53
+      ],
+      "gorsel_px_xy": [
+        927.86,
+        1668.28
+      ],
+      "norm_xy": [
+        0.38661,
+        0.69512
+      ],
+      "editor_layer": "Main/tsem_semin/studFarm/series_fortress/intact/_common",
+      "layer_file": "_common_d90d0e01-918b-486f-8d74-dcda5d429a87.xml"
+    },
+    {
+      "level": "trosecko",
+      "name": "Shop[profession/seller/shop_noDesk1_e0814a60-2be9-49dd-8861-13de7bf7aa7d]",
+      "world_xyz": [
+        1498.51,
+        1994.12,
+        17.13
+      ],
+      "gorsel_px_xy": [
+        937.6,
+        1227.23
+      ],
+      "norm_xy": [
+        0.39067,
+        0.51135
+      ],
+      "editor_layer": "Main/tvez_vezicko/herbalist/_common/pavlenasShop",
+      "layer_file": "pavlenasshop_0cb3f0b3-d7df-4aa6-9830-624843206869.xml"
+    },
+    {
+      "level": "trosecko",
+      "name": "bejkShop",
+      "world_xyz": [
+        1888.0,
+        1221.5,
+        49.2
+      ],
+      "gorsel_px_xy": [
+        1078.99,
+        1980.34
+      ],
+      "norm_xy": [
+        0.44958,
+        0.82514
+      ],
+      "editor_layer": "Main/_quest/main/m11_nebakovObrana/streamed/podvecer_bejkShop",
+      "layer_file": "podvecer_bejkshop_be709f69-f57b-4ac7-a5af-3ca3befcb2fb.xml"
+    },
+    {
+      "level": "trosecko",
+      "name": "Shop[profession/seller/shop_noDesk3_24fe11b8-f928-4700-8322-3e6a7600519f]",
+      "world_xyz": [
+        2444.05,
+        2644.76,
+        205.33
+      ],
+      "gorsel_px_xy": [
+        1786.94,
+        677.91
+      ],
+      "norm_xy": [
+        0.74456,
+        0.28246
+      ],
+      "editor_layer": "Main/ttro_trosky/lowerCastle/courtyard1/_common/shop",
+      "layer_file": "shop_0f4a36fe-906a-4208-a502-0b4d5ce57df6.xml"
+    },
+    {
+      "level": "trosecko",
+      "name": "Shop[profession/seller/shop_noDesk2_288f19aa-6dd8-445e-8616-28d7d1af85ba]",
+      "world_xyz": [
+        2484.1,
+        2662.18,
+        189.87
+      ],
+      "gorsel_px_xy": [
+        1820.88,
+        664.18
+      ],
+      "norm_xy": [
+        0.7587,
+        0.27674
+      ],
+      "editor_layer": "Main/ttro_trosky/lowerCastle/courtyard3/_common/shop",
+      "layer_file": "shop_d9826bbc-8895-4bbe-bcdf-1b9cfb915787.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop4[profession/blacksmith/smithy_workshop2:profession/blacksmith/smithy_workshop_base1[profession/blacksmith/smithy_workshop2]_8ebbdf30-e7ed-00b4-056f-dfe3946d6cd5]",
+      "world_xyz": [
+        806.26,
+        3367.47,
+        141.45
+      ],
+      "gorsel_px_xy": [
+        589.23,
+        910.3
+      ],
+      "norm_xy": [
+        0.19181,
+        0.35558
+      ],
+      "editor_layer": "Main/ksuc_suchdol/fortress/series_courtyardHouses/houseA_intact/_common",
+      "layer_file": "_common_1899bd33-2a07-431a-b95e-a45eb6a615a5.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop4[profession/blacksmith/smithy_workshop7:profession/blacksmith/smithy_workshop_base1[profession/blacksmith/smithy_workshop7]_901a1ca7-ee46-0fc8-2bfd-9edc59523475]",
+      "world_xyz": [
+        662.34,
+        3258.94,
+        145.39
+      ],
+      "gorsel_px_xy": [
+        577.27,
+        1002.75
+      ],
+      "norm_xy": [
+        0.18791,
+        0.3917
+      ],
+      "editor_layer": "Main/ksuc_suchdol/village/series_villageHouses/blacksmithIntact/_common",
+      "layer_file": "_common_41e46d67-9272-4fb4-ab4e-027c36f05549.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop3[profession/seller/shop_outside3:profession/seller/shop_base1[profession/seller/shop_outside3]_5505b527-5a55-057b-359d-37bf996209d9]",
+      "world_xyz": [
+        3192.28,
+        693.96,
+        51.55
+      ],
+      "gorsel_px_xy": [
+        2470.68,
+        1122.37
+      ],
+      "norm_xy": [
+        0.80426,
+        0.43843
+      ],
+      "editor_layer": "Main/kkut_kutnaHora/city/radnicni/tailorsStall/_common",
+      "layer_file": "_common_4786fc09-7782-4714-b4a3-85abc8afe2e2.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop[profession/seller/shop_noDesk3_ed61f766-d603-4c7d-85bf-a4dbbabf1e2a]",
+      "world_xyz": [
+        1679.52,
+        2729.46,
+        186.77
+      ],
+      "gorsel_px_xy": [
+        1149.71,
+        855.1
+      ],
+      "norm_xy": [
+        0.37426,
+        0.33402
+      ],
+      "editor_layer": "Main/kzik_zikmundovo/series_armyCamp/armyCamp/_common",
+      "layer_file": "_common_656682a7-c397-405e-b6ad-9329b00ae9da.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop4[profession/blacksmith/smithy_workshop_small4:profession/blacksmith/smithy_workshop_base1[profession/blacksmith/smithy_workshop_small4]_ee0a3fef-5c28-011c-1944-db0468fce96d]",
+      "world_xyz": [
+        1665.76,
+        2781.97,
+        182.94
+      ],
+      "gorsel_px_xy": [
+        1124.91,
+        839.4
+      ],
+      "norm_xy": [
+        0.36618,
+        0.32789
+      ],
+      "editor_layer": "Main/kzik_zikmundovo/series_armyCamp/armyCamp/_common",
+      "layer_file": "_common_656682a7-c397-405e-b6ad-9329b00ae9da.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "shop[profession/spa/spa1_9b5e8ebe-2a03-461f-8c35-dcbbe4cce5df]",
+      "world_xyz": [
+        1735.53,
+        2798.44,
+        173.69
+      ],
+      "gorsel_px_xy": [
+        1144.31,
+        808.68
+      ],
+      "norm_xy": [
+        0.3725,
+        0.31589
+      ],
+      "editor_layer": "Main/kzik_zikmundovo/series_armyCamp/armyCamp/_common",
+      "layer_file": "_common_656682a7-c397-405e-b6ad-9329b00ae9da.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "tavern_shop[profession/tavern/tavern5_d307d189-b42b-4c5e-8207-325c21917309]",
+      "world_xyz": [
+        1656.25,
+        2814.07,
+        190.51
+      ],
+      "gorsel_px_xy": [
+        1109.34,
+        830.19
+      ],
+      "norm_xy": [
+        0.36111,
+        0.32429
+      ],
+      "editor_layer": "Main/kzik_zikmundovo/series_armyCamp/armyCamp/_common",
+      "layer_file": "_common_656682a7-c397-405e-b6ad-9329b00ae9da.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop[profession/seller/shop_noDesk2_34f30509-cee3-4a1b-b189-a73c0a002ed4]",
+      "world_xyz": [
+        1646.12,
+        2789.75,
+        194.88
+      ],
+      "gorsel_px_xy": [
+        1114.77,
+        843.21
+      ],
+      "norm_xy": [
+        0.36288,
+        0.32938
+      ],
+      "editor_layer": "Main/kzik_zikmundovo/series_armyCamp/armyCamp/_common",
+      "layer_file": "_common_656682a7-c397-405e-b6ad-9329b00ae9da.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop4[profession/blacksmith/smithy_workshop4:profession/blacksmith/smithy_workshop_base1[profession/blacksmith/smithy_workshop4]_24381c22-481a-0c04-34dc-dcdabad4a9cf]",
+      "world_xyz": [
+        1665.43,
+        2835.41,
+        180.37
+      ],
+      "gorsel_px_xy": [
+        1104.68,
+        818.67
+      ],
+      "norm_xy": [
+        0.3596,
+        0.31979
+      ],
+      "editor_layer": "Main/kzik_zikmundovo/series_armyCamp/armyCamp/_common",
+      "layer_file": "_common_656682a7-c397-405e-b6ad-9329b00ae9da.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop[profession/seller/shop_noDeskMoucha_d75c32a4-bb27-4111-b5e1-432174b768db]",
+      "world_xyz": [
+        3184.87,
+        483.15,
+        48.83
+      ],
+      "gorsel_px_xy": [
+        2547.29,
+        1207.19
+      ],
+      "norm_xy": [
+        0.82919,
+        0.47156
+      ],
+      "editor_layer": "Main/kkut_kutnaHora/city/namet/08_smithy_dlc2/yard/armorer/shop/_common",
+      "layer_file": "_common_6d2fb85e-b65a-4fc0-a828-8fda21c2b159.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop[profession/seller/shop_noDeskPusko_bffb06a0-7017-4dbe-9386-e95fa9348290]",
+      "world_xyz": [
+        3193.07,
+        484.36,
+        48.8
+      ],
+      "gorsel_px_xy": [
+        2549.84,
+        1203.86
+      ],
+      "norm_xy": [
+        0.83003,
+        0.47026
+      ],
+      "editor_layer": "Main/kkut_kutnaHora/city/namet/08_smithy_dlc2/yard/smelter/shop/_common",
+      "layer_file": "_common_a5d943b5-5c2b-4997-ba31-7e1d44dc2df9.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop3[profession/seller/shop_outside4:profession/seller/shop_base1[profession/seller/shop_outside4]_1fc39c47-17e0-0bdf-20cf-c0ae7c28b3fe]",
+      "world_xyz": [
+        577.06,
+        3275.52,
+        147.28
+      ],
+      "gorsel_px_xy": [
+        539.74,
+        1025.98
+      ],
+      "norm_xy": [
+        0.1757,
+        0.40077
+      ],
+      "editor_layer": "Main/ksuc_suchdol/village/series_armyCamp/noCamp/_common",
+      "layer_file": "_common_af7ab42f-b7ed-46d0-9ee8-90d2f890905f.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop3[profession/seller/shop_outside5:profession/seller/shop_base1[profession/seller/shop_outside5]_d463c65b-15c6-06bc-3cc0-251d518f7e51]",
+      "world_xyz": [
+        612.3,
+        3285.57,
+        146.02
+      ],
+      "gorsel_px_xy": [
+        548.89,
+        1009.79
+      ],
+      "norm_xy": [
+        0.17867,
+        0.39445
+      ],
+      "editor_layer": "Main/ksuc_suchdol/village/series_armyCamp/noCamp/_common",
+      "layer_file": "_common_af7ab42f-b7ed-46d0-9ee8-90d2f890905f.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "tavern_shop[profession/tavern/tavern2_84997c20-8f96-42d7-bafd-1bf68bf9bb4c]",
+      "world_xyz": [
+        604.01,
+        3277.69,
+        146.74
+      ],
+      "gorsel_px_xy": [
+        548.81,
+        1015.75
+      ],
+      "norm_xy": [
+        0.17865,
+        0.39678
+      ],
+      "editor_layer": "Main/ksuc_suchdol/village/series_armyCamp/noCamp/_PlaceholderCommon",
+      "layer_file": "_placeholdercommon_76a4c93f-435f-4ba8-838a-46e9cfaa1d0d.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "shop[profession/spa/spa1_00939273-5421-4dff-bc14-4b9d101b72ea]",
+      "world_xyz": [
+        3078.73,
+        470.73,
+        36.03
+      ],
+      "gorsel_px_xy": [
+        2513.02,
+        1248.99
+      ],
+      "norm_xy": [
+        0.81804,
+        0.48789
+      ],
+      "editor_layer": "Main/kkut_kutnaHora/city/chmelna/05_betaBathhouse/series_bathhouseReconstruction/reconstructed/default",
+      "layer_file": "default_ed636745-30fe-4344-8b5c-546f70113101.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop[profession/seller/shop_noDesk3_67d83be2-9efa-4433-9d30-3d4d5f249cd6]",
+      "world_xyz": [
+        1292.05,
+        1343.88,
+        137.49
+      ],
+      "gorsel_px_xy": [
+        1528.91,
+        1530.54
+      ],
+      "norm_xy": [
+        0.49769,
+        0.59787
+      ],
+      "editor_layer": "Main/_quest/side/zakopanyZitrek/streamed/mikushShop_noDesk",
+      "layer_file": "mikushshop_nodesk_90d41b03-3d51-4966-b70a-35dc628e4c69.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "prodejceReceptu_shop",
+      "world_xyz": [
+        3205.18,
+        779.24,
+        51.84
+      ],
+      "gorsel_px_xy": [
+        2443.33,
+        1084.61
+      ],
+      "norm_xy": [
+        0.79535,
+        0.42368
+      ],
+      "editor_layer": "Main/_quest/activity/legacyOfTheForge/blacksmithing/streamed/prodejceReceptu_salesman",
+      "layer_file": "prodejcereceptu_salesman_edc98ac3-32c9-46fe-9584-78735e0eab45.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "tavern_shop[profession/tavern/tavern1_7fd39735-fa46-47ae-ab49-6bf456a1aebc]",
+      "world_xyz": [
+        604.1,
+        274.23,
+        110.22
+      ],
+      "gorsel_px_xy": [
+        1678.99,
+        2187.38
+      ],
+      "norm_xy": [
+        0.54654,
+        0.85445
+      ],
+      "editor_layer": "Main/kmal_malesov/village/2_tavern/_common/streamedForBattle",
+      "layer_file": "streamedforbattle_454538c6-be83-46e5-8c48-e56171710886.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop3[profession/seller/Shop1:profession/seller/shop_base2[profession/seller/Shop1]_ed7cdc0b-25ab-0ace-2870-7a242883e69c]",
+      "world_xyz": [
+        567.46,
+        289.39,
+        110.62
+      ],
+      "gorsel_px_xy": [
+        1659.84,
+        2194.23
+      ],
+      "norm_xy": [
+        0.54031,
+        0.85712
+      ],
+      "editor_layer": "Main/kmal_malesov/village/4_trader/_common/streamedForBattle",
+      "layer_file": "streamedforbattle_61286a88-b480-4f7b-9e1f-0b3f6c76e5c0.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "shop[profession/spa/spa1_aec92e20-6c87-43a6-ae5b-1630d0a070f2]",
+      "world_xyz": [
+        566.62,
+        257.25,
+        109.95
+      ],
+      "gorsel_px_xy": [
+        1671.62,
+        2207.06
+      ],
+      "norm_xy": [
+        0.54415,
+        0.86213
+      ],
+      "editor_layer": "Main/kmal_malesov/village/1_bathhouse/_common/streamedForBattle",
+      "layer_file": "streamedforbattle_80196f64-630e-494f-8501-af6bf0c9518d.xml"
+    },
+    {
+      "level": "kutnohorsko",
+      "name": "Shop4[profession/seller/shop_market1_3e702a0a-a8d7-43ae-bd63-7211caf9ee24]",
+      "world_xyz": [
+        3031.25,
+        664.14,
+        50.06
+      ],
+      "gorsel_px_xy": [
+        2422.82,
+        1190.08
+      ],
+      "norm_xy": [
+        0.78868,
+        0.46487
+      ],
+      "editor_layer": "Main/_quest/main/prepadeniVlasskehoDvora/streamed/street",
+      "layer_file": "street_6e82fa4a-f0bb-483e-a6d1-76347f8befe8.xml"
+    }
+  ],
+  "level_koordinat_modulu": "moduller/kcd2_level_koordinat_tam_filtresiz.json",
+  "level_koordinat_ozet": {
+    "toplam_kayit": 14924,
+    "klaster_pin": 116,
+    "shop_pin": 26,
+    "egitmen_eslesen": 28
+  }
 }
