@@ -1028,21 +1028,9 @@ function renderMain() {
         || (Array.isArray(b.kapisi) && b.kapisi.includes(ak));
     };
     const related = (a,b) => blocks(a,b) || blocks(b,a);
-    const inChain = (q) => (Array.isArray(q.ezerList) && q.ezerList.length>0)
-      || (Array.isArray(q.ezilenBy) && q.ezilenBy.length>0)
-      || (Array.isArray(q.kapisi) && q.kapisi.length>0);
-    const bySafeDifficulty = (a,b) => {
-      // Do NOT globally boost timed quests (timer starts when quest starts).
-      // Respect dependency/blocking chains: keep route order for related quests.
-      if (related(a,b)) return byRec(a,b);
-      // For chain-involved quests, avoid pulling them far away from route position:
-      // use route order as primary when both are in any chain, difficulty only as tiebreaker.
-      const ac = inChain(a), bc = inChain(b);
-      if (ac && bc) return byRec(a,b) || byDiff(a,b);
-      // Otherwise sort by difficulty, then keep recommended route.
-      const dd = byDiff(a,b); if (dd !== 0) return dd;
-      return byRec(a,b);
-    };
+    // Not: "Yol Haritası" sıralaması yukarıdaki buildRoadmapOrder ile hesaplanır
+    // (açılış kilidi, 32 ana omurga, bölge kapıları, atomik bloklar ve 163 sert kenar).
+    // Süreli görevler başa çekilmez; süre görev başlangıcından sonra işler.
     const byDiffAscSafe = (a,b) => {
       if (related(a,b)) return byRec(a,b);
       const dd = byDiff(a,b); if (dd !== 0) return dd;
