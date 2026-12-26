@@ -54,7 +54,7 @@
   .map-pin{position:absolute;transform:translate(-50%,-100%);width:18px;height:18px;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer;line-height:0}
   .map-pin img{display:block;width:100%;height:100%;object-fit:contain}
   .map-pin:hover{filter:drop-shadow(0 0 4px rgba(255,210,122,.85));z-index:5}
-  .map-label{position:absolute;transform:translate(-50%,-120%);background:rgba(20,24,33,.94);color:#eef1f6;font-size:10px;padding:2px 6px;border-radius:6px;border:1px solid #3a455f;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
+  .map-label{position:absolute;transform:translate(-50%,-118%);background:transparent;border:0;padding:0;color:#fff;font-size:9px;line-height:1.1;max-width:150px;white-space:normal;overflow-wrap:anywhere;text-shadow:0 1px 3px #000,0 0 6px #000,0 0 2px #000;pointer-events:none;opacity:0;transition:opacity .12s}
   .map-pin:hover + .map-label,.map-label.show{opacity:1;z-index:6}
   .map-pin.mini{width:9px;height:9px;border-radius:50%;opacity:.85}
   .map-pin.mini.pin-red{background:#e25f57;box-shadow:0 0 0 1px #141821}
@@ -62,7 +62,7 @@
   .map-pin.pin-egitmen{width:12px;height:12px;background:#141821;border-radius:50%;box-shadow:0 0 0 1px #7fdca8}
   .map-pin.pin-gorev{width:14px;height:14px}
   .map-pin.pin-focus{width:26px;height:26px;filter:drop-shadow(0 0 5px rgba(226,95,87,.7));z-index:9}
-  .pin-focus-tag{position:absolute;transform:translate(-50%,-112%);background:rgba(14,20,28,.94);border:1px solid #e25f57;color:#eef1f6;font-size:10px;line-height:1.2;padding:2px 5px;border-radius:5px;max-width:210px;white-space:normal;overflow-wrap:anywhere;pointer-events:none;z-index:10}
+  .pin-focus-tag{position:absolute;transform:translate(-50%,-112%);background:transparent;border:0;padding:0;color:#fff;font-size:9px;line-height:1.1;font-weight:600;max-width:150px;white-space:normal;overflow-wrap:anywhere;text-shadow:0 1px 3px #000,0 0 6px #000,0 0 2px #000;pointer-events:none;z-index:10}
   .map-legend img{width:18px;height:18px;object-fit:contain;flex-shrink:0}
 </style>
 </head>
@@ -1110,16 +1110,18 @@ function pinXY(p, map){
 function pinTurTr(t){ return t === 'gercek_level_entity' ? 'Gerçek Konum' : 'Yerleşim Merkezi'; }
 function pinEntityLabel(p){ return p ? ((p.name||'').split('[')[0] || p.name || '') : ''; }
 function pinPct(xy){ return `left:${(xy[0]*100).toFixed(4)}%;top:${(xy[1]*100).toFixed(4)}%`; }
-const GAME_PIN = 'icons/map/quest_main_red_icon.png';
+const GAME_PIN = 'icons/map/checkpoint_icon.png';
 function gamePinImg(alt){ return `<img src="${GAME_PIN}" alt="${esc(alt||'Konum')}">`; }
+function applyMapZoom(inner, z){
+  inner.dataset.zoom = String(z);
+  inner.style.transform = 'none';
+  inner.style.width = (100*z) + '%';
+  const lbl = document.getElementById('zoomlabel-' + inner.id.replace(/^mapinner-/,''));
+  if(lbl) lbl.textContent = Math.round(z*100) + '%';
+}
 function focusZoomOnPin(innerId, xy, zoom){
   const inner = document.getElementById(innerId); if(!inner || !xy) return;
-  const z = zoom || 2.2;
-  inner.dataset.zoom = String(z);
-  inner.style.transform = `scale(${z})`;
-  inner.style.width = (100/z) + '%';
-  const lbl = document.getElementById('zoomlabel-' + innerId);
-  if(lbl) lbl.textContent = Math.round(z*100) + '%';
+  applyMapZoom(inner, zoom || 2.2);
   const wrap = inner.closest('.map-wrap');
   setTimeout(() => {
     if(!wrap) return;
@@ -1169,7 +1171,7 @@ function renderHaritaView() {
       const lab = `${r.gorev_kodu||''} ${r.gorev_adi_tr||''} · ${pinEntityLabel(r.ana_pin)} (${pinTurTr(r.pin_turu)})`;
       return `<button type="button" class="map-pin pin-gorev" style="${pinPct(xy)}" title="${esc(lab)}" data-pin-quest="${esc(r.order)}">${gamePinImg(lab)}</button>`;
     }).join('');
-    const focusPinHtml = focusHere ? `<button type="button" class="map-pin pin-focus" style="${pinPct(fp.xy)}" title="${esc(fp.label||'')}">${gamePinImg(fp.label||'Konum')}</button><span class="pin-focus-tag" style="${pinPct(fp.xy)}">${esc(fp.label||'')} · ${esc(fp.tur||'Gerçek Konum')}</span>` : '';
+    const focusPinHtml = focusHere ? `<button type="button" class="map-pin pin-focus" style="${pinPct(fp.xy)}" title="${esc(fp.label||'')}">${gamePinImg(fp.label||'Konum')}</button><span class="pin-focus-tag" style="${pinPct(fp.xy)}">${esc(fp.label||'')}</span>` : '';
     const legendParts = [
       setPins.length ? setPins.map(y=>`<div class="flex items-center gap-2 text-[11px] text-[#cfd6df]">${y.location_icon?`<img src="${esc(y.location_icon)}" alt="" loading="lazy">`:''}<span>${esc(y.ad_tr||y.ui_name)}</span><span class="text-[#98a2b3]">${esc(y.bolge||'')}</span></div>`).join('') : '',
       klaPins.length ? `<div class="text-[11px] text-[#cfd6df]">Klášter entity pinleri (${klaPins.length}): <span class="text-[#98a2b3]">${esc(klaPins.slice(0,8).map(x=>pinEntityLabel(x)).join(', '))}${klaPins.length>8?` … +${klaPins.length-8}`:''}</span></div>` : '',
@@ -1194,7 +1196,7 @@ function renderHaritaView() {
           <span class="text-[#98a2b3]" id="zoomlabel-${esc(m.id)}">100%</span>
         </div>
         <div class="map-wrap" style="max-height:72vh;overflow:auto">
-          <div class="map-inner" id="mapinner-${esc(m.id)}" data-zoom="1" style="position:relative;transform-origin:top left;transform:scale(1);width:100%">
+          <div class="map-inner" id="mapinner-${esc(m.id)}" data-zoom="1" style="position:relative;width:100%">
             <img src="${esc(m.yol)}" alt="${esc(m.id)} haritası" decoding="async" style="display:block;width:100%;height:auto">${setHtml}${mini(klaPins,'pin-red',x=>pinEntityLabel(x)||'Klášter pin')}${mini(shopPins,'pin-shop',x=>pinEntityLabel(x)||'Dükkân')}${mini(egPins,'pin-egitmen',x=>x.ad||'Eğitmen')}${qPinHtml}${focusPinHtml}
           </div>
         </div>
@@ -1257,7 +1259,7 @@ function renderQuestPinMap(box, q) {
     const xy = pinXY(p, map); if(!xy) return '';
     return `<span class="map-pin mini pin-red" style="${pinPct(xy)}" title="${esc(pinEntityLabel(p))}"></span>`;
   }).join('') : '';
-  const focusHtml = targetXY ? `<button type="button" class="map-pin pin-focus" style="${pinPct(targetXY)}" title="${esc(pinName+' · '+turLabel)}">${gamePinImg(pinName||'Konum')}</button><span class="pin-focus-tag" style="${pinPct(targetXY)}">${esc(pinName||q.tr)} · ${esc(turLabel)}</span>` : '';
+  const focusHtml = targetXY ? `<button type="button" class="map-pin pin-focus" style="${pinPct(targetXY)}" title="${esc(pinName+' · '+turLabel)}">${gamePinImg(pinName||'Konum')}</button><span class="pin-focus-tag" style="${pinPct(targetXY)}">${esc(pinName||q.tr)}</span>` : '';
   const evidence = pin && pin.ana_pin
     ? `<div class="text-[11px] text-[#98a2b3]">Kaynak: <code>${esc(pin.ana_pin.layer_file||'-')}</code>${pin.ana_pin.world_xyz?` • dünya koordinatı: <code>${esc(pin.ana_pin.world_xyz.join(', '))}</code>`:''}${pin.toplam_entity_pin>1?` • ${pin.toplam_entity_pin} bağlı level entity pini (${(pin.ek_pinler||[]).length} küçük nokta gösteriliyor)`:''}</div>`
     : `<div class="text-[11px] text-[#98a2b3]">Bu görev için kesin level entity pini yok; bölge/yerleşim haritası gösteriliyor. Görevi veren/aktifleştiren: <span class="text-[#cbd5e1]">${esc(giver||'-')}</span></div>`;
@@ -1272,7 +1274,7 @@ function renderQuestPinMap(box, q) {
         <button type="button" class="chip !rounded-lg !px-2 !py-1" data-inline-map="${esc(q.id)}">Kapat</button>
       </div>
     </div>
-    <div class="map-wrap"><div class="map-inner" id="imapinner-${esc(q.id)}" data-zoom="${targetXY?'2.2':'1'}" style="position:relative;transform-origin:top left;transform:scale(${targetXY?'2.2':'1'});width:${targetXY?(100/2.2).toFixed(4):'100'}%"><img src="${esc(map.yol)}" alt="${esc(map.id)} haritası" decoding="async" style="display:block;width:100%;height:auto" onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'Harita görseli yüklenemedi: '+this.getAttribute('src'),style:'padding:16px;color:#ff9e97;font-size:12px'}))">${yerHtml}${ekHtml}${focusHtml}</div></div>
+    <div class="map-wrap"><div class="map-inner" id="imapinner-${esc(q.id)}" data-zoom="${targetXY?'2.2':'1'}" style="position:relative;width:${targetXY?'220':'100'}%"><img src="${esc(map.yol)}" alt="${esc(map.id)} haritası" decoding="async" style="display:block;width:100%;height:auto" onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'Harita görseli yüklenemedi: '+this.getAttribute('src'),style:'padding:16px;color:#ff9e97;font-size:12px'}))">${yerHtml}${ekHtml}${focusHtml}</div></div>
     <div class="px-3 py-2 space-y-0.5 text-[11px] text-[#98a2b3]">
       <div><span class="text-[#eef1f6] font-medium">${esc(q.k||q.tr||'')}</span> — ${esc(q.tr||'')}${q.mekan?` • Mekân: <span class="text-[#cbd5e1]">${esc(q.mekan)}</span>`:''}</div>
       ${evidence}
@@ -1761,15 +1763,18 @@ document.addEventListener('click', e => {
   if (zm) {
     const target = document.getElementById(zm.dataset.target);
     if (target) {
+      const wrap = target.closest('.map-wrap');
+      const rx = wrap && target.clientWidth ? (wrap.scrollLeft + wrap.clientWidth/2)/target.clientWidth : 0.5;
+      const ry = wrap && target.clientHeight ? (wrap.scrollTop + wrap.clientHeight/2)/target.clientHeight : 0.5;
       let z = parseFloat(target.dataset.zoom || '1');
       if (zm.dataset.zoom==='in') z = Math.min(4, +(z+0.25).toFixed(2));
       else if (zm.dataset.zoom==='out') z = Math.max(0.5, +(z-0.25).toFixed(2));
       else z = 1;
-      target.dataset.zoom = String(z);
-      target.style.transform = `scale(${z})`;
-      target.style.width = (100/z)+'%';
-      const lbl = document.getElementById('zoomlabel-' + zm.dataset.target.replace('mapinner-','')) || document.getElementById('zoomlabel-' + zm.dataset.target);
-      if (lbl) lbl.textContent = Math.round(z*100)+'%';
+      applyMapZoom(target, z);
+      if (wrap) setTimeout(() => {
+        wrap.scrollLeft = Math.max(0, rx*target.clientWidth - wrap.clientWidth/2);
+        wrap.scrollTop = Math.max(0, ry*target.clientHeight - wrap.clientHeight/2);
+      }, 0);
     }
     return;
   }
