@@ -21175,7 +21175,7 @@
       "gorev_adi_tr": "Kötü Şöhret",
       "gorev_adi_en": "Ill Repute",
       "bolge": "Kuttenberg",
-      "baslatan_npc_tr": "Lesztinli Jan",
+      "baslatan_npc_tr": "Hamamcı Beta",
       "ilgili_npcler_tr": [
         "Lesztinli Jan",
         "Hizmetkâr",
@@ -21185,7 +21185,7 @@
         "Hamam sahibi Betty"
       ],
       "risk_ve_kacirilma_etiketi": "Süreli · Kapanan (Diyalog İçi Tetikleyici)",
-      "gorev_ust_satir": "Veren: Lesztinli Jan · Kuttenberg",
+      "gorev_ust_satir": "Veren: Hamamcı Beta · Kuttenberg",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@264",
@@ -32493,13 +32493,13 @@
       "gorev_adi_tr": "Sihirli at nalları",
       "gorev_adi_en": "Magic horseshoes",
       "bolge": "Trosky",
-      "baslatan_npc_tr": "At tüccarı Mikolai",
+      "baslatan_npc_tr": "Kalfa Janek",
       "ilgili_npcler_tr": [
         "At tüccarı Mikolai",
         "Lonca Üyesi Janek"
       ],
       "risk_ve_kacirilma_etiketi": "Süreli · Kapanan (Diyalog İçi Tetikleyici)",
-      "gorev_ust_satir": "Veren: At tüccarı Mikolai · Trosky",
+      "gorev_ust_satir": "Veren: Kalfa Janek (Semine) · Trosky",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@796",
@@ -37498,7 +37498,7 @@
       "gorev_adi_tr": "Celladın Gururu",
       "gorev_adi_en": "The Executioner's Pride",
       "bolge": "Kuttenberg",
-      "baslatan_npc_tr": "Cellat Heinz",
+      "baslatan_npc_tr": "Cellat Hynek",
       "ilgili_npcler_tr": [
         "Cellat Heinz",
         "Gergin hırsız",
@@ -37508,7 +37508,7 @@
         "Hayalet at"
       ],
       "risk_ve_kacirilma_etiketi": "Süresiz",
-      "gorev_ust_satir": "Veren: Cellat Heinz · Kuttenberg",
+      "gorev_ust_satir": "Veren: Cellat Hynek · Kuttenberg",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@121",
@@ -45322,7 +45322,7 @@
       "gorev_adi_tr": "Şarap, Kadın ve Kan",
       "gorev_adi_en": "Wine, Women and Blood",
       "bolge": "Trosky",
-      "baslatan_npc_tr": "Hancı Lawrence",
+      "baslatan_npc_tr": "Hancı Vavřinec",
       "ilgili_npcler_tr": [
         "Hancı Lawrence",
         "Müzisyen Hannes",
@@ -45332,7 +45332,7 @@
         "Hamam sahibi Dorothy"
       ],
       "risk_ve_kacirilma_etiketi": "Kapanan (Diyalog İçi Tetikleyici)",
-      "gorev_ust_satir": "Veren: Hancı Lawrence · Trosky",
+      "gorev_ust_satir": "Veren: Hancı Vavřinec · Trosky",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@477",
@@ -52669,13 +52669,13 @@
       "gorev_adi_tr": "Usta ile Oyun",
       "gorev_adi_en": "The Master's Game",
       "bolge": "DLC2 (Kuttenberg)",
-      "baslatan_npc_tr": "Chernik",
+      "baslatan_npc_tr": "Zarcı Ludva",
       "ilgili_npcler_tr": [
         "Chernik",
         "Zarcı Ludva"
       ],
       "risk_ve_kacirilma_etiketi": "Süresiz",
-      "gorev_ust_satir": "Veren: Chernik · DLC2 (Kuttenberg)",
+      "gorev_ust_satir": "Veren: Zarcı Ludva · DLC2 (Kuttenberg)",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@797",
