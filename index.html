@@ -373,7 +373,7 @@ function updateUI() {
     ];
     const sorts = [
       ['recommended','Önerilen Sıra (Rota)'],
-      ['safe_difficulty','Güvenli + Zorluk (Kaçırma Öncelikli)'],
+      ['safe_difficulty','Zorluk + Zincir Güvenli (Kolay→Zor, Bağımlılık Korumalı)'],
       ['difficulty_asc','Zorluk (Kolay → Zor)'],
       ['difficulty_desc','Zorluk (Zor → Kolay)'],
       ['name_az','İsim (A→Z)'],
@@ -905,27 +905,45 @@ function renderMain() {
       return da - db;
     };
     const byRegion = (a,b) => String(a.b||'').localeCompare(String(b.b||''), 'tr') || byRec(a,b);
-    const riskScore = (q) => {
-      // higher = should be done earlier
-      let s = 0;
-      const before = Array.from(new Set([...(q.ezilenBy||[]), ...(q.kapisi||[])]));
-      if (before.length) s += 100; // has prerequisites / can be blocked
-      if (q.tm === true) s += 80;  // timed
-      if (q.missable) s += 60;      // missable
-      if (q.ezerList && q.ezerList.length) s += 40; // overrides others (do it before it blocks?) actually it blocks others; still important
-      if (q.zorunlu) s += 20;
-      return s;
+    const codeOf = (q) => String(q.k||q.id||'');
+    const blocks = (a,b) => {
+      // a blocks/overrides b, or b depends on a -> a should stay before b (route order)
+      const bk = codeOf(b);
+      const ak = codeOf(a);
+      return (Array.isArray(a.ezerList) && a.ezerList.includes(bk))
+        || (Array.isArray(b.ezilenBy) && b.ezilenBy.includes(ak))
+        || (Array.isArray(b.kapisi) && b.kapisi.includes(ak));
     };
+    const related = (a,b) => blocks(a,b) || blocks(b,a);
+    const inChain = (q) => (Array.isArray(q.ezerList) && q.ezerList.length>0)
+      || (Array.isArray(q.ezilenBy) && q.ezilenBy.length>0)
+      || (Array.isArray(q.kapisi) && q.kapisi.length>0);
     const bySafeDifficulty = (a,b) => {
-      const ra = riskScore(a), rb = riskScore(b);
-      if (rb !== ra) return rb - ra;          // risky/missable first
-      const dd = byDiff(a,b); if (dd !== 0) return dd; // easier first
-      return byRec(a,b);                        // then recommended route
+      // Do NOT globally boost timed quests (timer starts when quest starts).
+      // Respect dependency/blocking chains: keep route order for related quests.
+      if (related(a,b)) return byRec(a,b);
+      // For chain-involved quests, avoid pulling them far away from route position:
+      // use route order as primary when both are in any chain, difficulty only as tiebreaker.
+      const ac = inChain(a), bc = inChain(b);
+      if (ac && bc) return byRec(a,b) || byDiff(a,b);
+      // Otherwise sort by difficulty, then keep recommended route.
+      const dd = byDiff(a,b); if (dd !== 0) return dd;
+      return byRec(a,b);
+    };
+    const byDiffAscSafe = (a,b) => {
+      if (related(a,b)) return byRec(a,b);
+      const dd = byDiff(a,b); if (dd !== 0) return dd;
+      return byRec(a,b);
+    };
+    const byDiffDescSafe = (a,b) => {
+      if (related(a,b)) return byRec(a,b);
+      const dd = byDiff(b,a); if (dd !== 0) return dd;
+      return byRec(a,b);
     };
     const arr = allRows.slice();
     if (srt === 'safe_difficulty') arr.sort(bySafeDifficulty);
-    else if (srt === 'difficulty_asc') arr.sort((a,b)=>byDiff(a,b) || byRec(a,b));
-    else if (srt === 'difficulty_desc') arr.sort((a,b)=>byDiff(b,a) || byRec(a,b));
+    else if (srt === 'difficulty_asc') arr.sort(byDiffAscSafe);
+    else if (srt === 'difficulty_desc') arr.sort(byDiffDescSafe);
     else if (srt === 'name_az') arr.sort((a,b)=>byName(a,b) || byRec(a,b));
     else if (srt === 'name_za') arr.sort((a,b)=>byName(b,a) || byRec(a,b));
     else if (srt === 'region') arr.sort((a,b)=>byRegion(a,b));
