@@ -373,6 +373,7 @@ function updateUI() {
     ];
     const sorts = [
       ['recommended','Önerilen Sıra (Rota)'],
+      ['safe_difficulty','Güvenli + Zorluk (Kaçırma Öncelikli)'],
       ['difficulty_asc','Zorluk (Kolay → Zor)'],
       ['difficulty_desc','Zorluk (Zor → Kolay)'],
       ['name_az','İsim (A→Z)'],
@@ -904,8 +905,26 @@ function renderMain() {
       return da - db;
     };
     const byRegion = (a,b) => String(a.b||'').localeCompare(String(b.b||''), 'tr') || byRec(a,b);
+    const riskScore = (q) => {
+      // higher = should be done earlier
+      let s = 0;
+      const before = Array.from(new Set([...(q.ezilenBy||[]), ...(q.kapisi||[])]));
+      if (before.length) s += 100; // has prerequisites / can be blocked
+      if (q.tm === true) s += 80;  // timed
+      if (q.missable) s += 60;      // missable
+      if (q.ezerList && q.ezerList.length) s += 40; // overrides others (do it before it blocks?) actually it blocks others; still important
+      if (q.zorunlu) s += 20;
+      return s;
+    };
+    const bySafeDifficulty = (a,b) => {
+      const ra = riskScore(a), rb = riskScore(b);
+      if (rb !== ra) return rb - ra;          // risky/missable first
+      const dd = byDiff(a,b); if (dd !== 0) return dd; // easier first
+      return byRec(a,b);                        // then recommended route
+    };
     const arr = allRows.slice();
-    if (srt === 'difficulty_asc') arr.sort((a,b)=>byDiff(a,b) || byRec(a,b));
+    if (srt === 'safe_difficulty') arr.sort(bySafeDifficulty);
+    else if (srt === 'difficulty_asc') arr.sort((a,b)=>byDiff(a,b) || byRec(a,b));
     else if (srt === 'difficulty_desc') arr.sort((a,b)=>byDiff(b,a) || byRec(a,b));
     else if (srt === 'name_az') arr.sort((a,b)=>byName(a,b) || byRec(a,b));
     else if (srt === 'name_za') arr.sort((a,b)=>byName(b,a) || byRec(a,b));
