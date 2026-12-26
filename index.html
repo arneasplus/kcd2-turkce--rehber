@@ -22,13 +22,13 @@
   .nav-btn { display:flex; align-items:center; justify-content:space-between; width:100%; padding:0.48rem 0.7rem; border-radius:0.6rem; font-size:0.81rem; font-weight:500; color:var(--muted); border:1px solid transparent; transition:all .15s; text-align:left; }
   .nav-btn:hover { color:var(--text); background:rgba(255,255,255,0.04); }
   .nav-btn.active { color:var(--accent); background:var(--accent-soft); border-color:rgba(224,169,79,0.32); }
-  .pill { display:inline-flex; align-items:center; gap:0.25rem; padding:0.15rem 0.45rem; border-radius:0.4rem; font-size:0.69rem; font-weight:600; border:1px solid var(--border); background:var(--panel-2); color:#cbd5e1; white-space:nowrap; }
+  .pill { display:inline-flex; align-items:center; gap:0.25rem; padding:0.15rem 0.45rem; border-radius:0.4rem; font-size:0.69rem; font-weight:600; border:1px solid var(--border); background:var(--panel-2); color:#cbd5e1; max-width:100%; min-width:0; white-space:normal; overflow-wrap:anywhere; }
   .pill-timed { background:rgba(226,95,87,0.16); color:#ff9e97; border-color:rgba(226,95,87,0.45); }
   .pill-warn { background:rgba(224,169,79,0.13); color:#f2c97d; border-color:rgba(224,169,79,0.35); }
   .pill-ok { background:rgba(61,187,134,0.14); color:#7ee3b6; border-color:rgba(61,187,134,0.38); }
   .pill-purple { background:rgba(162,132,255,0.14); color:#cbbaff; border-color:rgba(162,132,255,0.35); }
   .pill-muted { background:rgba(148,163,184,0.10); color:#94a3b8; border-color:rgba(148,163,184,0.28); }
-  .chip { display:inline-flex; align-items:center; gap:0.35rem; padding:0.34rem 0.68rem; border-radius:999px; font-size:0.75rem; font-weight:500; border:1px solid var(--border); background:var(--panel); color:var(--muted); cursor:pointer; transition:all .15s; white-space:nowrap; }
+  .chip { display:inline-flex; align-items:center; gap:0.35rem; padding:0.34rem 0.68rem; border-radius:999px; font-size:0.75rem; font-weight:500; border:1px solid var(--border); background:var(--panel); color:var(--muted); cursor:pointer; transition:all .15s; max-width:100%; min-width:0; white-space:normal; overflow-wrap:anywhere; }
   .chip:hover { color:var(--text); border-color:#42506d; }
   .chip.active { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
   .chk { width:1.2rem; height:1.2rem; border-radius:0.36rem; border:1.5px solid #48546e; background:#0f131a; color:#0c0e12; display:inline-flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:800; flex-shrink:0; cursor:pointer; }
@@ -819,7 +819,7 @@ function renderOverview() {
     ['Haritalar (Pinli)', `4 harita`, `Trosky/Kuttenberg pinleri + yerleşim ikonları`, 'harita'],
     ['Harita, Bölge & POI', `${st.maps}`, `Bölge, POI, lokasyon ve yerel haritalar`, 'maps'],
     ['Suç, İpucu & Sistem', `${st.codex}`, `Suç, beceri, ipucu, itibar, ara sahne + 33 kademe`, 'codex'],
-    ['Ek Katmanlar & Kanıtlar', `16 + 20 + 7 + 33`, `Diyalog, kapanış, port, medya ve rehber katmanları`, 'ek'],
+    ['Ek Katmanlar & Kanıtlar', `107`, `Düzeltme 16 + Komşuluk 20 + Port 7 + Zamanlayıcı 33 + Diyalog/Kapanış/Medya 31`, 'ek'],
   ];
   return `
   <div class="space-y-5">
