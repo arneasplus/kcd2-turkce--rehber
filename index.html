@@ -548,7 +548,7 @@ function renderQuestCard(q) {
       </div>
       <div class="min-w-0 flex-1 space-y-1.5">
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="pill inline-flex items-center">${regionIcon}${esc(q.b || 'Bölge yok')}</span>
+          <button type="button" class="pill inline-flex items-center hover:border-[#e0a94f] cursor-pointer" data-mapjump-q="${esc(q.id)}" title="Haritada göster">${regionIcon}${esc(q.b || 'Bölge yok')}</button>
           <span class="pill">${esc(q.t)}</span>
           ${q.dif !== null && q.dif !== undefined && q.dif !== '' ? `<span class="pill pill-warn">Zorluk: ${esc(q.dif)}</span>` : ''}
           ${badges.join('')}
@@ -1079,10 +1079,12 @@ document.addEventListener('click', e => {
           }
         },120);
       } else {
-        toast((q.b||'Bölge') + ' için haritada yerleşim adı eşleşmedi; ilgili bölge haritası açıldı.');
-        // still open the region map
-        const mapId = q.haritaId;
-        if(mapId){ setTimeout(()=>{ const img = document.querySelector(`img[alt="${CSS.escape(mapId)} haritası"]`); const det = img?img.closest('details'):null; if(det){ det.open=true; det.scrollIntoView({behavior:'smooth',block:'start'}); } },150); }
+        toast((q.b||'Bölge') + ' için bu görevin tam yerleşim pini bulunamadı (veri setinde NPC/konum koordinatı yok). Bölge haritası açıldı.');
+        const mapId = q.haritaId || ((q.b||'').toLowerCase().includes('kutten') ? 'kutnohorsko' : 'trosecko');
+        setTimeout(()=>{
+          const det = document.getElementById('mapinner-'+mapId)?.closest('details');
+          if(det){ det.open=true; det.scrollIntoView({behavior:'smooth',block:'start'}); }
+        },150);
       }
     };
     tryFocus();
