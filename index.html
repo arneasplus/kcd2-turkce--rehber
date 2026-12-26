@@ -189,6 +189,7 @@ let state = {
   qRegion: 'all',
   qType: 'all',
   qFlag: 'all',
+  qSort: 'recommended',
   page: 1,
   hideDone: false,
   spoilerGuard: true,
@@ -370,12 +371,21 @@ function updateUI() {
       ['steps', `Adımlı (${APP_DATA.stats.withSteps})`],
       ['kdz', `Kodsuz (${APP_DATA.stats.kodsuzAll})`],
     ];
+    const sorts = [
+      ['recommended','Önerilen Sıra (Rota)'],
+      ['difficulty_asc','Zorluk (Kolay → Zor)'],
+      ['difficulty_desc','Zorluk (Zor → Kolay)'],
+      ['name_az','İsim (A→Z)'],
+      ['name_za','İsim (Z→A)'],
+      ['region','Bölgeye Göre'],
+    ];
     const selCls = 'bg-[#141821] border border-[#283042] text-[#eef1f6] text-xs rounded-lg px-2.5 py-1.5 outline-none focus:border-[#e0a94f]';
-    const hasActive = state.qRegion !== 'all' || state.qType !== 'all' || state.qFlag !== 'all' || state.search.trim() !== '' || state.hideDone;
+    const hasActive = state.qRegion !== 'all' || state.qType !== 'all' || state.qFlag !== 'all' || state.qSort !== 'recommended' || state.search.trim() !== '' || state.hideDone;
     fb.innerHTML = `
       <select id="selQRegion" class="${selCls}">${regions.map(([v,l]) => `<option value="${v}" ${state.qRegion===v?'selected':''}>${esc(l)}</option>`).join('')}</select>
       <select id="selQType" class="${selCls}">${types.map(([v,l]) => `<option value="${v}" ${state.qType===v?'selected':''}>${esc(l)}</option>`).join('')}</select>
       <select id="selQFlag" class="${selCls}">${flags.map(([v,l]) => `<option value="${v}" ${state.qFlag===v?'selected':''}>${esc(l)}</option>`).join('')}</select>
+      <select id="selQSort" class="${selCls}">${sorts.map(([v,l]) => `<option value="${v}" ${state.qSort===v?'selected':''}>${esc(l)}</option>`).join('')}</select>
       <button type="button" class="chip !rounded-lg ${state.qFlag==='missable'?'active':''}" data-qflag="missable">Kaçırılabilir (${APP_DATA.stats.missable})</button>
       <button type="button" class="chip !rounded-lg ${state.qFlag==='ezilenhedef'?'active':''}" data-qflag="ezilenhedef">Ezilme Riskli (${APP_DATA.stats.ezilenHedef})</button>
       <button type="button" class="chip !rounded-lg ${state.qFlag==='ezen'?'active':''}" data-qflag="ezen">Ezen (${APP_DATA.stats.ezilen})</button>
@@ -883,7 +893,26 @@ function renderMain() {
   if (state.tab === 'harita') { main.innerHTML = renderHaritaView(); loadHaritaData(); return; }
   if (['items','perks','buffs'].includes(state.tab)) { loadIconIndex(); }
 
-  const allRows = getTabRows(state.tab).filter(it => matchesFilter(state.tab, it) && matchesSearch(it, q) && (!state.hideDone || !state.done[it.id]));
+  let allRows = getTabRows(state.tab).filter(it => matchesFilter(state.tab, it) && matchesSearch(it, q) && (!state.hideDone || !state.done[it.id]));
+  if (state.tab === 'quests' || state.tab === 'timed') {
+    const srt = state.qSort || 'recommended';
+    const byRec = (a,b) => (Number(a.gp)||0) - (Number(b.gp)||0);
+    const byName = (a,b) => String(a.tr||'').localeCompare(String(b.tr||''), 'tr');
+    const byDiff = (a,b) => {
+      const da = (a.dif===null||a.dif===undefined||a.dif==='') ? 999 : Number(a.dif);
+      const db = (b.dif===null||b.dif===undefined||b.dif==='') ? 999 : Number(b.dif);
+      return da - db;
+    };
+    const byRegion = (a,b) => String(a.b||'').localeCompare(String(b.b||''), 'tr') || byRec(a,b);
+    const arr = allRows.slice();
+    if (srt === 'difficulty_asc') arr.sort((a,b)=>byDiff(a,b) || byRec(a,b));
+    else if (srt === 'difficulty_desc') arr.sort((a,b)=>byDiff(b,a) || byRec(a,b));
+    else if (srt === 'name_az') arr.sort((a,b)=>byName(a,b) || byRec(a,b));
+    else if (srt === 'name_za') arr.sort((a,b)=>byName(b,a) || byRec(a,b));
+    else if (srt === 'region') arr.sort((a,b)=>byRegion(a,b));
+    else arr.sort(byRec); // recommended
+    allRows = arr;
+  }
   const pages = Math.max(1, Math.ceil(allRows.length / PAGE_SIZE));
   if (state.page > pages) state.page = 1;
   const start = (state.page - 1) * PAGE_SIZE;
@@ -1214,6 +1243,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'selQRegion') { state.qRegion = e.target.value; state.page = 1; renderMain(); }
   else if (e.target.id === 'selQType') { state.qType = e.target.value; state.page = 1; renderMain(); }
   else if (e.target.id === 'selQFlag') { state.qFlag = e.target.value; state.page = 1; renderMain(); }
+  else if (e.target.id === 'selQSort') { state.qSort = e.target.value; state.page = 1; renderMain(); }
 });
 document.getElementById('fileImport').addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
