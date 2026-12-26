@@ -560,12 +560,14 @@ function renderCard(tabId, it) {
   if (tabId === 'quests' || tabId === 'timed') return renderQuestCard(it);
   const done = !!state.done[it.id];
   if (tabId === 'items') {
+    const ic = iconFor('items', it);
     return `<article class="rounded-xl border border-[#283042] bg-[#141821] p-3.5 ${done ? 'row-done' : ''}">
       <div class="flex items-start gap-2.5">
         <button type="button" class="chk ${done ? 'on' : ''}" data-toggle="${esc(it.id)}">${done ? '✓' : ''}</button>
+        ${iconImg(ic,44)}
         <div class="min-w-0 flex-1 space-y-1">
           <div class="flex flex-wrap gap-1.5"><span class="pill">${esc(it.cat)}</span>${it.noTr ? '<span class="pill pill-muted">TR adı yok</span>' : ''}${it.en ? `<span class="pill opacity-70">${esc(it.en)}</span>` : ''}</div>
-          <h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3>
+          <div class="flex items-baseline justify-between gap-2"><h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3><button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f]" data-open="${esc(it.id)}" data-otab="items">Detay ▸</button></div>
           ${it.stats ? `<div class="text-[11px] text-[#e0a94f]/90 font-medium">${esc(it.stats)}</div>` : ''}
           ${it.desc ? `<p class="text-xs text-[#98a2b3] line-clamp-2">${esc(it.desc)}</p>` : ''}
         </div>
@@ -615,12 +617,14 @@ function renderCard(tabId, it) {
     </article>`;
   }
   if (tabId === 'perks' || tabId === 'buffs') {
+    const ic = iconFor(tabId, it);
     return `<article class="rounded-xl border border-[#283042] bg-[#141821] p-3.5 ${done ? 'row-done' : ''}">
       <div class="flex items-start gap-2.5">
         <button type="button" class="chk ${done ? 'on' : ''}" data-toggle="${esc(it.id)}">${done ? '✓' : ''}</button>
+        ${iconImg(ic,40)}
         <div class="min-w-0 flex-1 space-y-1">
           <div class="flex flex-wrap gap-1.5"><span class="pill">${tabId === 'perks' ? 'Perk' : 'Buff'}</span>${it.auto ? '<span class="pill pill-ok">Otomatik</span>' : ''}${it.noTr ? '<span class="pill pill-muted">TR adı yok</span>' : ''}${it.dbg ? '<span class="pill pill-timed">Debug</span>' : ''}${it.en ? `<span class="pill opacity-70">${esc(it.en)}</span>` : ''}</div>
-          <h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3>
+          <div class="flex items-baseline justify-between gap-2"><h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3><button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f]" data-open="${esc(it.id)}" data-otab="${tabId}">Detay ▸</button></div>
           ${it.param ? `<div class="text-[11px] text-[#7ee3b6] font-mono break-all">${esc(it.param)}</div>` : ''}
           ${it.desc ? `<p class="text-xs text-[#aeb8c9]">${esc(it.desc)}</p>` : ''}
         </div>
@@ -723,6 +727,42 @@ function renderHaritaView() {
   return `<div class="space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><h1 class="text-lg font-bold text-[#eef1f6]">Haritalar (Pinli)</h1><p class="text-xs text-[#98a2b3]">4 harita • ${yer.length} yerleşim pini (Trosky/Kuttenberg)</p></div></div>${note}${mapCards}</div>`;
 }
 
+let ICON_INDEX=null, ICON_INDEX_ERR=null;
+const ITEM_ICON_BY_NAME={}, PERK_ICON_BY_NAME={}, BUFF_ICON_BY_NAME={};
+async function loadIconIndex(){
+  if (ICON_INDEX || ICON_INDEX_ERR) return;
+  try {
+    const r=await fetch('kcd2_esya_perk_buff_ikon_index.json',{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    ICON_INDEX=await r.json();
+    const items=(ICON_INDEX.items&&ICON_INDEX.items.eslesti)||[];
+    for(const it of items){ if(it.name && it.yol) ITEM_ICON_BY_NAME[it.name]=it.yol; }
+    const pit=(ICON_INDEX.items&&ICON_INDEX.items.turetilmis_aday)||[];
+    for(const it of pit){ if(it.name && it.aday_yol) ITEM_ICON_BY_NAME[it.name]=it.aday_yol; }
+    const perksE=(ICON_INDEX.perks&&ICON_INDEX.perks.eslesti)||[];
+    for(const it of perksE){ if(it.name && it.yol) PERK_ICON_BY_NAME[it.name]=it.yol; }
+    const perksA=(ICON_INDEX.perks&&ICON_INDEX.perks.turetilmis_aday)||[];
+    for(const it of perksA){ if(it.name && (it.yol||it.aday_yol)) PERK_ICON_BY_NAME[it.name]=it.yol||it.aday_yol; }
+    const buffsE=(ICON_INDEX.buffs&&ICON_INDEX.buffs.eslesti)||[];
+    for(const it of buffsE){ if(it.name && it.yol) BUFF_ICON_BY_NAME[it.name]=it.yol; }
+    const buffsA=(ICON_INDEX.buffs&&ICON_INDEX.buffs.turetilmis_aday)||[];
+    for(const it of buffsA){ if(it.name && (it.yol||it.aday_yol)) BUFF_ICON_BY_NAME[it.name]=it.yol||it.aday_yol; }
+  } catch(e){ ICON_INDEX_ERR=String(e&&e.message||e); }
+  if(['items','perks','buffs'].includes(state.tab)) renderMain();
+}
+function iconFor(tabId,it){
+  const name = it && (it.en || it.name || '');
+  if(!name) return null;
+  if(tabId==='items') return ITEM_ICON_BY_NAME[name]||null;
+  if(tabId==='perks') return PERK_ICON_BY_NAME[name]||null;
+  if(tabId==='buffs') return BUFF_ICON_BY_NAME[name]||null;
+  return null;
+}
+function iconImg(path, size=40){
+  if(!path) return '';
+  return `<img src="${esc(path)}" alt="" loading="lazy" style="width:${size}px;height:${size}px;object-fit:contain;border-radius:8px;background:#0c0e12;border:1px solid #283042;flex-shrink:0" onerror="this.style.display='none'">`;
+}
+
 function renderMain() {
   updateUI();
   const main = document.getElementById('mainArea');
@@ -731,10 +771,12 @@ function renderMain() {
   if (state.scope === 'all' && q) {
     const groups = ['quests', 'items', 'smithing', 'alchemy', 'books', 'achievements', 'perks', 'buffs', 'world', 'npcs', 'events', 'maps', 'codex'];
     let total = 0; let html = '';
+    let needsIcons = false;
     for (const g of groups) {
       const hits = APP_DATA[g].filter(it => matchesSearch(it, q) && (!state.hideDone || !state.done[it.id]));
       if (!hits.length) continue;
       total += hits.length;
+      if (['items','perks','buffs'].includes(g)) needsIcons = true;
       const lbl = (TABS.find(t => t.id === g) || {}).label || g;
       html += `<section class="space-y-2 mb-6"><h2 class="text-sm font-bold text-[#e0a94f]">${esc(lbl)} (${hits.length})</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${hits.slice(0, 60).map(it => renderCard(g, it)).join('')}</div>
@@ -744,12 +786,14 @@ function renderMain() {
     main.innerHTML = total
       ? `<div class="text-xs text-[#98a2b3] mb-3">"${esc(q)}" için toplam <strong class="text-[#eef1f6]">${total}</strong> eşleşme</div>${html}`
       : `<div class="rounded-xl border border-[#283042] bg-[#141821] p-10 text-center text-sm text-[#98a2b3]">"${esc(q)}" için kayıt bulunamadı.</div>`;
+    if (needsIcons) loadIconIndex();
     return;
   }
 
   if (state.tab === 'overview') { main.innerHTML = renderOverview(); return; }
   if (state.tab === 'route') { main.innerHTML = renderRouteView(); return; }
   if (state.tab === 'harita') { main.innerHTML = renderHaritaView(); loadHaritaData(); return; }
+  if (['items','perks','buffs'].includes(state.tab)) { loadIconIndex(); }
 
   const allRows = getTabRows(state.tab).filter(it => matchesFilter(state.tab, it) && matchesSearch(it, q) && (!state.hideDone || !state.done[it.id]));
   const pages = Math.max(1, Math.ceil(allRows.length / PAGE_SIZE));
@@ -852,6 +896,24 @@ function openDetail(tabId, id) {
   } else if (tabId === 'events') {
     kicker.textContent = 'Rastgele Olay Seti'; title.textContent = it.tr; sub.textContent = `${it.opts.length} seçenek`;
     body.innerHTML = (it.opts || []).map(o => `<div class="rounded-xl border border-[#283042] bg-[#141821] p-3 space-y-1 text-xs"><div class="font-semibold text-[#eef1f6]">${esc(o.tr)}</div>${o.chance ? `<div class="text-[#e0a94f]">Şans: ${esc(o.chance)}</div>` : ''}${(o.msgs || []).map(m => `<div class="text-[#98a2b3]">• ${esc(m)}</div>`).join('')}</div>`).join('') || '<p class="text-xs text-[#98a2b3]">Seçenek detayı bulunmuyor.</p>';
+  } else if (tabId === 'items') {
+    kicker.textContent = it.cat || 'Eşya';
+    title.textContent = it.tr;
+    sub.textContent = it.en || it.id;
+    const ic = iconFor('items', it);
+    body.innerHTML = `${ic?`<div class="flex items-center gap-3"><img src="${esc(ic)}" alt="" style="width:72px;height:72px;object-fit:contain;border-radius:10px;background:#0c0e12;border:1px solid #283042" onerror="this.style.display='none'"><div class="text-xs text-[#98a2b3] break-all">${esc(ic)}</div></div>`:''}
+      ${it.stats ? `<div class="text-xs text-[#e0a94f] font-medium">${esc(it.stats)}</div>`:''}
+      ${it.desc ? `<p class="text-xs text-[#cbd5e1] leading-relaxed">${esc(it.desc)}</p>`:'<p class="text-xs text-[#98a2b3]">Açıklama yok.</p>'}
+      <div class="text-[11px] text-[#98a2b3]">İç ad: <code>${esc(it.en||'')}</code> • ID: <code>${esc(it.id)}</code>${it.noTr?' • <span class="text-[#e0a94f]">TR adı yok</span>':''}</div>`;
+  } else if (tabId === 'perks' || tabId === 'buffs') {
+    kicker.textContent = tabId==='perks' ? 'Perk' : 'Buff';
+    title.textContent = it.tr;
+    sub.textContent = it.en || it.id;
+    const ic = iconFor(tabId, it);
+    body.innerHTML = `${ic?`<div class="flex items-center gap-3"><img src="${esc(ic)}" alt="" style="width:72px;height:72px;object-fit:contain;border-radius:10px;background:#0c0e12;border:1px solid #283042" onerror="this.style.display='none'"><div class="text-xs text-[#98a2b3] break-all">${esc(ic)}</div></div>`:`<div class="text-[11px] text-[#98a2b3]">Bu kayıt için paket içinde eşleşen ikon bulunamadı.</div>`}
+      ${it.param ? `<div class="text-xs text-[#7ee3b6] font-mono break-all">${esc(it.param)}</div>`:''}
+      ${it.desc ? `<p class="text-xs text-[#cbd5e1] leading-relaxed">${esc(it.desc)}</p>`:'<p class="text-xs text-[#98a2b3]">Açıklama yok.</p>'}
+      <div class="text-[11px] text-[#98a2b3]">İç ad: <code>${esc(it.en||'')}</code> • ID: <code>${esc(it.id)}</code>${it.noTr?' • <span class="text-[#e0a94f]">TR adı yok</span>':''}${it.auto?' • otomatik':''}${it.dbg?' • debug':''}</div>`;
   }
   document.getElementById('detailWrap').classList.remove('hidden');
 }
@@ -935,6 +997,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.g
 
 loadState();
 renderMain();
+loadIconIndex();
 </script>
 </body>
 </html>
