@@ -276,7 +276,6 @@ function getFilters(tabId) {
 
 function matchesFilter(tabId, it) {
   const f = state.filter;
-  if (!f || f === 'all') return true;
   if (tabId === 'quests') {
     if (state.qRegion === 'trosky' && !(it.b || '').toLowerCase().includes('trosky')) return false;
     if (state.qRegion === 'kuttenberg' && !(it.b || '').toLowerCase().includes('kutten')) return false;
@@ -296,7 +295,9 @@ function matchesFilter(tabId, it) {
     if (qf === 'steps' && !(it.st && it.st.length > 0)) return false;
     if (qf === 'kdz' && !it.kodsuzAll) return false;
     return true;
-  } else if (tabId === 'timed') return f === 'withdur' ? !!it.tmSure : !it.tmSure;
+  }
+  if (!f || f === 'all') return true;
+  if (tabId === 'timed') return f === 'withdur' ? !!it.tmSure : !it.tmSure;
   else if (tabId === 'items') return f === 'notr' ? !!it.noTr : it.cat === f;
   else if (tabId === 'smithing') return f === 'dbg' ? !!it.dbg : true;
   else if (tabId === 'alchemy') return it.base === f;
@@ -528,17 +529,21 @@ function renderQuestCard(q) {
   }
 
   const mapThumb = q.haritaId ? `maps/${q.haritaId}.webp` : '';
-  const mapThumbHtml = mapThumb ? `<img src="${esc(mapThumb)}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid #283042;flex-shrink:0" onerror="this.style.display='none'">` : '';
+  const regionIcon = mapThumb ? `<img src="${esc(mapThumb)}" alt="" loading="lazy" style="width:18px;height:18px;object-fit:cover;border-radius:4px;border:1px solid #283042;vertical-align:-3px;margin-right:4px" onerror="this.style.display='none'">` : '';
+  const giverLine = q.ust ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Veren / Aktifleştirme:</span> ${esc(q.ust)}</div>` : '';
+  const gateLine = q.gate ? `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#e0a94f] font-medium">Bölge kapısı:</span> ${esc(q.gate)}</div>` : '';
+
   return `
   <article id="card-${esc(q.id)}" class="rounded-xl border ${doBefore.length || overrides.length ? 'border-[#613330]' : 'border-[#283042]'} bg-[#141821] hover:border-[#e0a94f]/60 p-3.5 ${done ? 'row-done' : ''}">
     <div class="flex items-start gap-3">
-      <button type="button" class="chk ${done ? 'on' : ''}" data-toggle="${esc(q.id)}">${done ? '✓' : ''}</button>
-      ${mapThumbHtml}
+      <div class="flex flex-col items-center gap-1 shrink-0" style="min-width:44px">
+        <button type="button" class="chk ${done ? 'on' : ''}" data-toggle="${esc(q.id)}">${done ? '✓' : ''}</button>
+        <span class="text-[10px] text-[#e0a94f] font-semibold leading-tight">#${esc(q.o)}</span>
+        ${q.k ? `<span class="text-[10px] text-[#98a2b3] leading-tight">${esc(q.k)}</span>` : `<span class="text-[10px] text-[#98a2b3] leading-tight">—</span>`}
+      </div>
       <div class="min-w-0 flex-1 space-y-1.5">
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="pill text-[#e0a94f]">#${q.gp}</span>
-          ${q.k ? `<span class="pill">${esc(q.k)}</span>` : ''}
-          <span class="pill">${esc(q.b)}</span>
+          <span class="pill inline-flex items-center">${regionIcon}${esc(q.b || 'Bölge yok')}</span>
           <span class="pill">${esc(q.t)}</span>
           ${q.dif !== null && q.dif !== undefined && q.dif !== '' ? `<span class="pill pill-warn">Zorluk: ${esc(q.dif)}</span>` : ''}
           ${badges.join('')}
@@ -550,6 +555,8 @@ function renderQuestCard(q) {
           </div>
           <button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f] shrink-0" data-open="${esc(q.id)}" data-otab="quests">Detay${q.st.length ? ` (${stDone}/${q.st.length})` : ''} ▸</button>
         </div>
+        ${giverLine}
+        ${gateLine}
         ${q.tm === true && q.tmNote ? `<p class="text-xs text-[#ffb0aa]">${esc(q.tmNote)}</p>` : ''}
         ${q.k === 'M03' ? `<div class="rounded-lg border border-[#3dbb86]/35 bg-[#3dbb86]/10 px-2.5 py-1.5 text-[11px] text-[#d1fae5] space-y-0.5"><div><strong>Doğrudan başlar:</strong> M05 (S00 Demirci / S09 Değirmenci dalları) ve S14 İt.</div><div><strong>Açık dünyada erişilebilir olur (otomatik düşmez):</strong> S15, S23, S16, S19, A08/A09, S25.</div></div>` : (q.ny ? `<p class="text-xs text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Ne yapmalıyım:</span> ${esc(q.ny)}</p>` : '')}
         ${q.nk ? `<p class="text-xs text-[#ffb0aa]/90"><span class="font-medium">Ne kaçırırım:</span> ${esc(q.nk)}</p>` : ''}
@@ -695,7 +702,7 @@ function renderHaritaView() {
   const D = HARITA_DATA;
   const maps = D.haritalar || [];
   const yer = D.yerlesimler || [];
-  const mapCards = maps.map(m => {
+  const mapCards = maps.map((m, mi) => {
     const pins = (m.level_id===2 ? yer.filter(y=>y.bolge==='trosecko') : m.level_id===3 ? yer.filter(y=>y.bolge==='kutnohorsko') : []);
     const w = (m.gorsel_px && m.gorsel_px[0]) || 2400;
     const h = (m.gorsel_px && m.gorsel_px[1]) || 2400;
@@ -712,15 +719,18 @@ function renderHaritaView() {
       const icon = y.location_icon ? `<img src="${esc(y.location_icon)}" alt="" loading="lazy">` : `<span style="width:18px;height:18px;display:inline-block"></span>`;
       return `<div class="flex items-center gap-2 text-[11px] text-[#cfd6df]">${icon}<span>${esc(y.ad_tr||y.ui_name)}</span><span class="text-[#98a2b3]">${esc(y.bolge||'')}</span></div>`;
     }).join('');
-    return `<section class="rounded-2xl border border-[#283042] bg-[#141821] p-4 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div><h2 class="text-base font-bold text-[#eef1f6]">${esc(m.id==='trosecko'?'Trosky Bölgesi':m.id==='kutnohorsko'?'Kuttenberg Bölgesi':m.id)}</h2>
-        <p class="text-[11px] text-[#98a2b3]">${esc(m.yol)} • ${w}×${h}px • ${pins.length} pin</p></div>
+    const title = m.id==='trosecko'?'Trosky Bölgesi':m.id==='kutnohorsko'?'Kuttenberg Bölgesi':m.id==='klaster'?'Klášter (Sedlec) Haritası':m.id==='klaster_ic'?'Klášter İç Mekan':'m.id';
+    const open = mi < 2 ? ' open' : '';
+    return `<details class="rounded-2xl border border-[#283042] bg-[#141821] p-4 space-y-3"${open}>
+      <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3"><img src="${esc(m.yol)}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #283042"><div><h2 class="text-base font-bold text-[#eef1f6]">${esc(title)}</h2><p class="text-[11px] text-[#98a2b3]">${esc(m.yol)} • ${w}×${h}px • ${pins.length} pin</p></div></div>
         <span class="pill">${pins.length? 'kalibreli pin':'harita görseli'}</span>
+      </summary>
+      <div class="mt-3 space-y-3">
+        <div class="map-wrap" style="max-height:72vh;overflow:auto"><img src="${esc(m.yol)}" alt="${esc(m.id)} haritası" loading="lazy" style="max-width:100%;height:auto">${pinHtml}</div>
+        ${pins.length?`<details class="text-xs"><summary class="cursor-pointer text-[#e0a94f] font-medium">Pin listesi (${pins.length})</summary><div class="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 map-legend">${legend}</div></details>`:`<p class="text-[11px] text-[#98a2b3]">Bu harita için yerleşim pin koordinatı üretilmedi (kalibrasyon kapsamı dışı).</p>`}
       </div>
-      <div class="map-wrap"><img src="${esc(m.yol)}" alt="${esc(m.id)} haritası" loading="lazy">${pinHtml}</div>
-      ${pins.length?`<details class="text-xs"><summary class="cursor-pointer text-[#e0a94f] font-medium">Pin listesi (${pins.length})</summary><div class="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 map-legend">${legend}</div></details>`:`<p class="text-[11px] text-[#98a2b3]">Bu harita için yerleşim pin koordinatı üretilmedi (kalibrasyon kapsamı dışı).</p>`}
-    </section>`;
+    </details>`;
   }).join('');
   const note = `<div class="rounded-xl border border-[#283042] bg-[#11151d] p-4 text-[12px] text-[#98a2b3] space-y-1">
     <div class="font-semibold text-[#eef1f6]">Kaynak</div>
@@ -836,6 +846,11 @@ function openDetail(tabId, id) {
     const detBefore = Array.from(new Set([...(it.ezilenBy || []), ...(it.kapisi || [])]));
     if (detBefore.length) chunks.push(`<div class="rounded-xl p-3 border border-[#e25f57]/50 bg-[#e25f57]/12 space-y-1.5"><div class="font-bold text-[#ff9e97] text-xs">⚠️ Bu görevlerden ÖNCE bitir (yoksa ezer / kapatır)</div><div class="flex flex-wrap gap-1.5">${detBefore.map(k => `<button type="button" class="pill pill-timed cursor-pointer" data-jump="${esc(k)}" data-closed="1">${esc(k)}</button>`).join('')}</div></div>`);
     if (it.ezerList && it.ezerList.length) chunks.push(`<div class="rounded-xl p-3 border border-[#e0a94f]/50 bg-[#e0a94f]/12 space-y-1.5"><div class="font-bold text-[#f2c97d] text-xs">🔥 Bu görev ilerleyince şunları EZER / KAPATIR</div><div class="flex flex-wrap gap-1.5">${it.ezerList.map(k => `<button type="button" class="pill pill-warn cursor-pointer" data-jump="${esc(k)}" data-closed="1">${esc(k)}</button>`).join('')}</div></div>`);
+    if (it.ust || it.gate) {
+      const mapThumb = it.haritaId ? `maps/${it.haritaId}.webp` : '';
+      const icon = mapThumb ? `<img src="${esc(mapThumb)}" alt="" style="width:20px;height:20px;object-fit:cover;border-radius:4px;border:1px solid #283042;vertical-align:-4px;margin-right:6px">` : '';
+      chunks.push(`<div class="rounded-xl p-3 border border-[#3a455f] bg-[#11151d] space-y-1 text-xs"><div class="font-bold text-[#e0a94f]">Görevi Veren / Nasıl Aktifleşir</div>${it.ust ? `<p><strong>Veren / Kaynak:</strong> ${icon}${esc(it.ust)}</p>` : ''}${it.gate ? `<p><strong>Bölge kapısı / Erişim:</strong> ${esc(it.gate)}</p>` : ''}${it.mekan ? `<p><strong>Mekân:</strong> ${esc(it.mekan)}</p>` : ''}</div>`);
+    }
     if (it.tm === true) chunks.push(`<div class="rounded-xl p-3 border border-[#e25f57]/45 bg-[#e25f57]/10 space-y-1"><div class="font-bold text-[#ff9e97]">Zamanlayıcı / Süre Kanıtı ${it.tmSure ? '(' + esc(it.tmSure) + ')' : ''}</div><p class="text-xs">${esc(it.tmNote || 'Resmi zamanlayıcı etiketi tespit edildi.')}</p></div>`);
     if (it.ny || it.nk || it.risk || it.gate) chunks.push(`<div class="rounded-xl p-3 border border-[#e0a94f]/35 bg-[#e0a94f]/10 space-y-1.5 text-xs"><div class="font-bold text-[#f2c97d]">Resmi Uyarı &amp; Akış Özeti</div>${it.gate ? `<p><strong>Bölge Kapısı:</strong> ${esc(it.gate)}</p>` : ''}${it.ny ? `<p><strong>Ne yapmalıyım:</strong> ${esc(it.ny)}</p>` : ''}${it.nk ? `<p><strong>Ne kaçırırım:</strong> ${esc(it.nk)}</p>` : ''}${it.risk && !it.nk ? `<p>${esc(it.risk)}</p>` : ''}</div>`);
     if (it.k === 'M03') chunks.push(`<div class="rounded-xl p-3 border border-[#3dbb86]/40 bg-[#3dbb86]/10 text-xs space-y-1.5">
