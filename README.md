@@ -54,7 +54,7 @@ Pencere tablosu ve öneriler için [`YOL_HARITASI.md`](YOL_HARITASI.md) dosyası
 - Örnek ham teyit: `S00` → `trose/layers/kovar_4158a7b9-….xml` `<Entity Name="ttro_kovar" Pos="2407.865,2596.311,209.8705" EntityClass="NPC">`; Klášter `BedTrigger9[…]` → `klast/layers/_common_396789ce-….xml` `Pos="1385.994,991.6946,26.70533"`.
 - `klaster_ic.webp` için kaynakta ayrı pin çapası yoktur (**0 pin**); uydurma koordinat eklenmedi.
 
-Arayüzde her görev kartındaki **📍 Konum İğnesi** butonu `harita_pin` koordinatına 220% yakınlaştırarak odaklanır, ana iğneyi (`Gerçek Konum` / `Yerleşim Merkezi`) ve ikincil entity noktalarını gösterir; **Haritalar (Pinli)** sekmesinde katmanlar ayrı ayrı açılıp kapatılabilir.
+Arayüzde her görev kartındaki **📍 Konum İğnesi** butonu `harita_pin` koordinatına 220% yakınlaştırarak odaklanır; iğne olarak oyunun kendi kırmızı görev pini (`icons/map/quest_main_red_icon.png`, 64×64) kullanılır, **tek ana iğne** + küçük kırmızı ikincil entity noktaları gösterilir; **Haritalar (Pinli)** sekmesinde katmanlar ayrı ayrı açılıp kapatılabilir.
 
 ---
 
