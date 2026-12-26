@@ -37,9 +37,10 @@
   .spoiler-blur:hover { filter: blur(0px); }
   .row-done { opacity: 0.56; }
   code { overflow-wrap:anywhere; }
-  .item-title { min-width:0; overflow-wrap:anywhere; }
-  .flex.items-baseline.justify-between > .item-title { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
-  .flex.items-baseline.justify-between > .chip { flex-shrink:0; }
+  .item-title { min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word; }
+  .flex.items-baseline.justify-between { width:100%; min-width:0; }
+  .flex.items-baseline.justify-between > .item-title { flex:1 1 auto; min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word; }
+  .flex.items-baseline.justify-between > .chip { flex:0 0 auto; flex-shrink:0; white-space:nowrap; }
   .row-done .item-title { text-decoration: line-through; text-decoration-color: rgba(152,162,179,0.55); }
   @keyframes pulseHi { 0%, 100% { box-shadow: 0 0 0 0 rgba(224,169,79,0); } 30% { box-shadow: 0 0 0 3px rgba(224,169,79,0.65); } }
   .hi-flash { animation: pulseHi 1.4s ease; }
