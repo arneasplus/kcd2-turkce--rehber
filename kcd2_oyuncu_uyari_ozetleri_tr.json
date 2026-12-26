@@ -1,0 +1,5246 @@
+{
+ "surum": "1.0.6",
+ "olusturma_tarihi": "2026-12-24",
+ "dil": "Türkçe",
+ "amac": "Doğru yönlü haste/ilerleme, süreli görev ve kabul sonrası iptal uyumlu oyuncu risk özetleri.",
+ "kurallar": {
+  "ilk_teklif_hayir_iptal_degil": "NPC ilk kez teklif ettiğinde verdiğin \"Hayır\" kabul öncesi olduğu için görev iptali sayılmaz; iptal yalnızca kabulden sonraki red/iptal kararları, süre aşımı veya çapraz kapanma ile oluşur.",
+  "gercek_zaman_suresi_yazilmaz": true,
+  "kanitsiz_sure_yazilmaz": true,
+  "kanitli_sayisal_oyun_ici_sure": 0,
+  "sure_notu": "Kaynakta sayısal süre veya oyun içi saat/gün birimi doğrulanmadı; gerçek zaman (dk/saat) tahmini yazılmadı.",
+  "teknik_ifade_oyuncu_satirinda_yok": true,
+  "uydurma_yol_koordinat_ikon": false,
+  "mevcut_29_muhurlu_dosya_degismedi": true,
+  "kapatma_yonu_dogrulandi": true,
+  "kapatma_yonu": "X.endQuest, Y betiğinde haste ön koşuluysa X biter → Y açılır/ilerler (X önce, Y sonra). Y, X’i kapatmaz."
+ },
+ "sayimlar": {
+  "benzersiz_risk_kaydi": 157,
+  "kategori_etiket_toplami": 319,
+  "kategori_etiket_toplami_genel": 197,
+  "coklu_etiketli_risk_kaydi": 66,
+  "suresiz_kayit": 85,
+  "toplam_gorev_kaydi": 242,
+  "not": "Bir kayıt birden fazla risk etiketi taşıyabildiğinden kategori etiket toplamı benzersiz risk kaydı sayısından büyüktür; iki sayaç ayrı tutuldu. v1.0.1’de kapatma yönü 146 kenarın tamamında sahip → hedef olarak düzeltildi.",
+  "benzersiz_kayit": 172,
+  "kategori_dagilimi": {
+   "Bu görevi bitirince açılan/ilerleyen görev var": 68,
+   "Süreli görev": 16,
+   "Resmi ön koşul / önce bitirilecek görev var": 121,
+   "Kaçırılabilirlik kuralı var": 32,
+   "Zamanlayıcı etiketi var": 33,
+   "Kabul sonrası kapanış/sonuç portu var": 40,
+   "Haste kapanış riski var": 2,
+   "Kabul sonrası açık iptal var": 6,
+   "Kilitli başlar": 1
+  },
+  "cok_kategorili_kayit": 101
+ },
+ "kategori_rehberi": {
+  "once_yapilmalidir": {
+   "ad": "Önce yapılmalı",
+   "sayi": 73,
+   "kural": "Bu görevi kapatan ileri görevin diyaloğu/ilerlemesi veya kabul sonrası fail/iptal portu varsa, kapanmasını istemiyorsan bu görevi önce bitir.",
+   "uyari": "NPC ilk kez teklif ettiğinde verdiğin \"Hayır\" kabul öncesi olduğu için görev iptali sayılmaz; iptal yalnızca kabulden sonraki red/iptal kararları, süre aşımı veya çapraz kapanma ile oluşur."
+  },
+  "baska_gorevin_diyalogu_kapatir": {
+   "ad": "Başka görevin diyaloğu kapatabilir",
+   "sayi": 58,
+   "kural": "İleri görevin diyaloğu veya ilerlemesi bu görevi kapatır (sahip → hedef); kabul öncesi ilk teklifteki Hayır iptal değildir.",
+   "uyari": "NPC ilk kez teklif ettiğinde verdiğin \"Hayır\" kabul öncesi olduğu için görev iptali sayılmaz; iptal yalnızca kabulden sonraki red/iptal kararları, süre aşımı veya çapraz kapanma ile oluşur."
+  },
+  "kabul_sonrasi_iptal_var": {
+   "ad": "Kabul sonrası iptal var",
+   "sayi": 32,
+   "kural": "Görevi aldıktan sonraki ret/iptal seçenekleri görevi kapatabilir; ilk teklifteki Hayır kapsam dışıdır.",
+   "uyari": "NPC ilk kez teklif ettiğinde verdiğin \"Hayır\" kabul öncesi olduğu için görev iptali sayılmaz; iptal yalnızca kabulden sonraki red/iptal kararları, süre aşımı veya çapraz kapanma ile oluşur."
+  },
+  "zamanlayici_var": {
+   "ad": "Süreli görev",
+   "sayi": 33,
+   "kural": "Zamanlayıcı etiketi doğrulandı; gecikmeden ilerle.",
+   "uyari": "Kaynakta sayısal süre veya oyun içi saat/gün birimi doğrulanmadı; gerçek zaman (dk/saat) tahmini yazılmadı.",
+   "kanitli_sayisal_sure": 0
+  },
+  "kilitli_baslar": {
+   "ad": "Kilitli başlar",
+   "sayi": 1,
+   "kural": "Önceki koşullar sağlanmadan açılmaz.",
+   "uyari": null
+  }
+ },
+ "uyari_kayitlari": [
+  {
+   "sira_no": 1,
+   "order": "1.0",
+   "gorev_kodu": "M01",
+   "gorev_adi_tr": "Sakin Biniciler",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Süreli görev"
+   ],
+   "ne_yapmaliyim": "Sakin Biniciler görevini bitirdiğinde Talih görevi açılır. Sakin Biniciler oyun içi süreli görevdir (2h); süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": "2h",
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 2,
+   "order": "1.1",
+   "gorev_kodu": "M02",
+   "gorev_adi_tr": "Talih",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Talih görevini bitirdiğinde Laboratores görevi açılır. Talih görevi için önce Sakin Biniciler görevini bitir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 3,
+   "order": "1.10",
+   "gorev_kodu": "M12",
+   "gorev_adi_tr": "Hücum et",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Tanrı'nın Parmağı bittiğinde Hücum et görevinin ilgili aşaması haste/ilerleme alır; bu Tanrı'nın Parmağı görevinin Hücum et görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 4,
+   "order": "1.2",
+   "gorev_kodu": "M03",
+   "gorev_adi_tr": "Laboratores",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Laboratores görevini bitirdiğinde Şarap, Kadın ve Kan görevi açılır. Laboratores görevini bitirdiğinde İt görevi açılır. Laboratores görevini bitirdiğinde Husumet görevi açılır. Laboratores görevini bitirdiğinde Kurbağa ve Fare Savaşı görevi açılır. Laboratores görevini bitirdiğinde Miri Fajta görevi açılır. Laboratores görevi için önce Talih görevini bitir. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 6,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 5,
+   "order": "1.3",
+   "gorev_kodu": "M05",
+   "gorev_adi_tr": "Düğünün Davetsiz Misafirleri",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Düğünün Davetsiz Misafirleri görevini bitirdiğinde Çanlar Kimin İçin Çalıyor? görevi açılır. Laboratores bittiğinde Düğünün Davetsiz Misafirleri görevinin ilgili aşaması haste/ilerleme alır; bu Laboratores görevinin Düğünün Davetsiz Misafirleri görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 6,
+   "order": "1.4",
+   "gorev_kodu": "M06",
+   "gorev_adi_tr": "Çanlar Kimin İçin Çalıyor?",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Süreli görev",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Çanlar Kimin İçin Çalıyor? görevini bitirdiğinde Yine At Sırtında görevi açılır. Çanlar Kimin İçin Çalıyor? görevini bitirdiğinde Şüpheli Bir Durum görevi açılır. Çanlar Kimin İçin Çalıyor? görevi için önce Düğünün Davetsiz Misafirleri görevini bitir. Husumet bittiğinde Çanlar Kimin İçin Çalıyor? görevinin ilgili aşaması haste/ilerleme alır; bu Husumet görevinin Çanlar Kimin İçin Çalıyor? görevini açtığı anlamına gelmez. Çanlar Kimin İçin Çalıyor? oyun içi süreli görevdir (12 × 1h); süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir. Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": "12 × 1h",
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 3,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 7,
+   "order": "1.5",
+   "gorev_kodu": "M07",
+   "gorev_adi_tr": "Yine At Sırtında",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Yine At Sırtında görevini bitirdiğinde Gerekli Kötülük görevi açılır. Yine At Sırtında görevi için önce Çanlar Kimin İçin Çalıyor? görevini bitir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 8,
+   "order": "1.6",
+   "gorev_kodu": "M08",
+   "gorev_adi_tr": "Gerekli Kötülük",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Gerekli Kötülük görevini bitirdiğinde Zafer İçin! görevi açılır. Gerekli Kötülük görevi için önce Yine At Sırtında görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 9,
+   "order": "1.7",
+   "gorev_kodu": "M09",
+   "gorev_adi_tr": "Zafer İçin!",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Zafer İçin! görevini bitirdiğinde Tanrı'nın Elçisi görevi açılır. Zafer İçin! görevi için önce Gerekli Kötülük görevini bitir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 10,
+   "order": "1.8",
+   "gorev_kodu": "M10",
+   "gorev_adi_tr": "Tanrı'nın Elçisi",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Tanrı'nın Elçisi görevini bitirdiğinde Tanrı'nın Parmağı görevi açılır. Tanrı'nın Elçisi görevi için önce Zafer İçin! görevini bitir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 11,
+   "order": "1.9",
+   "gorev_kodu": "M11",
+   "gorev_adi_tr": "Tanrı'nın Parmağı",
+   "bolge": "Trosky",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Süreli görev",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Tanrı'nın Parmağı görevi için önce Tanrı'nın Elçisi görevini bitir. Tanrı'nın Parmağı oyun içi süreli görevdir; süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir. Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 12,
+   "order": "2.0",
+   "gorev_kodu": "M31",
+   "gorev_adi_tr": "Kılıç ve Tüy Kalem",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var"
+   ],
+   "ne_yapmaliyim": "Kılıç ve Tüy Kalem görevini bitirdiğinde Kraliyet Hekimi görevi açılır. Kılıç ve Tüy Kalem görevini bitirdiğinde Yıldırımtaşı görevi açılır. Kılıç ve Tüy Kalem görevini bitirdiğinde Kötü Şöhret görevi açılır.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 3,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 13,
+   "order": "2.1",
+   "gorev_kodu": "M32",
+   "gorev_adi_tr": "Şeytan'ı An",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Şeytan'ı An görevini bitirdiğinde Şeytan’ın Çetesi görevi açılır. Şeytan'ı An görevini bitirdiğinde Fakirler için Ziyafet görevi açılır. Şeytan'ı An görevini bitirdiğinde Dövüş Eğitimi II görevi açılır. Kılıç ve Tüy Kalem bittiğinde Şeytan'ı An görevinin ilgili aşaması haste/ilerleme alır; bu Kılıç ve Tüy Kalem görevinin Şeytan'ı An görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 3,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 14,
+   "order": "2.10",
+   "gorev_kodu": "M44b",
+   "gorev_adi_tr": "Şeytanla Dans",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Şeytanla Dans görevini bitirdiğinde Oratores görevi açılır. Şeytanla Dans görevi için önce Aslanın İni görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 15,
+   "order": "2.11",
+   "gorev_kodu": "M45",
+   "gorev_adi_tr": "Oratores",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Oratores görevini bitirdiğinde İtalyan İşi görevi açılır. Oratores görevi için önce Şeytanla Dans görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 16,
+   "order": "2.12",
+   "gorev_kodu": "M46",
+   "gorev_adi_tr": "İtalyan İşi",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "İtalyan İşi görevini bitirdiğinde Civitas Pragensis görevi açılır. İtalyan İşi görevi için önce Oratores görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 17,
+   "order": "2.13",
+   "gorev_kodu": "M47",
+   "gorev_adi_tr": "Civitas Pragensis",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Civitas Pragensis görevi için önce İtalyan İşi görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 18,
+   "order": "2.14",
+   "gorev_kodu": "M48a",
+   "gorev_adi_tr": "İşte başlıyor",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Süreli görev"
+   ],
+   "ne_yapmaliyim": "İşte başlıyor görevini bitirdiğinde Kuşatma Altında görevi açılır. Civitas Pragensis bittiğinde İşte başlıyor görevinin ilgili aşaması haste/ilerleme alır; bu Civitas Pragensis görevinin İşte başlıyor görevini açtığı anlamına gelmez. İşte başlıyor oyun içi süreli görevdir; süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 19,
+   "order": "2.15",
+   "gorev_kodu": "M48b",
+   "gorev_adi_tr": "Kuşatma Altında",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Kuşatma Altında görevini bitirdiğinde Açlık ve Sefalet görevi açılır. Kuşatma Altında görevi için önce İşte başlıyor görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 20,
+   "order": "2.16",
+   "gorev_kodu": "M48c",
+   "gorev_adi_tr": "Açlık ve Sefalet",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Açlık ve Sefalet görevini bitirdiğinde Hesaplaşma görevi açılır. Açlık ve Sefalet görevi için önce Kuşatma Altında görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 21,
+   "order": "2.17",
+   "gorev_kodu": "M49",
+   "gorev_adi_tr": "Hesaplaşma",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Hesaplaşma görevini bitirdiğinde Son Dua görevi açılır. Hesaplaşma görevi için önce Açlık ve Sefalet görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 22,
+   "order": "2.18",
+   "gorev_kodu": "M50",
+   "gorev_adi_tr": "Son Dua",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Son Dua görevini bitirdiğinde Kıyamet Günü görevi açılır. Son Dua görevi için önce Hesaplaşma görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 23,
+   "order": "2.19",
+   "gorev_kodu": "M51",
+   "gorev_adi_tr": "Kıyamet Günü",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Kıyamet Günü görevi için önce Son Dua görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 24,
+   "order": "2.2",
+   "gorev_kodu": "M33",
+   "gorev_adi_tr": "Yeraltı Dünyasına",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Haste kapanış riski var"
+   ],
+   "ne_yapmaliyim": "Yeraltı Dünyasına görevini bitirdiğinde Via Argentum görevi açılır. Yeraltı Dünyasına bitince Beşinci Emir görevinin kapanış adımı haste ile tetiklenebilir; Beşinci Emir’i baştan sona oynamak istiyorsan önce Beşinci Emir görevini bitir.",
+   "ne_kaciririm": "Beşinci Emir’in kapanış haste’ı tetiklenirse o görevin ilerlemesi ve ödülü atlanabilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 1,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 25,
+   "order": "2.3",
+   "gorev_kodu": "M34",
+   "gorev_adi_tr": "Via Argentum",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Via Argentum görevini bitirdiğinde İzinsiz Ayrılmak görevi açılır. Via Argentum görevi için önce Yeraltı Dünyasına görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 26,
+   "order": "2.4",
+   "gorev_kodu": "M35",
+   "gorev_adi_tr": "İzinsiz Ayrılmak",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Süreli görev"
+   ],
+   "ne_yapmaliyim": "İzinsiz Ayrılmak görevini bitirdiğinde Kralın Oyunu görevi açılır. İzinsiz Ayrılmak görevini bitirdiğinde Attila görevi açılır. İzinsiz Ayrılmak görevi için önce Via Argentum görevini bitir. İzinsiz Ayrılmak oyun içi süreli görevdir (3h15m / 4h8m + 4m); süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": "3h15m / 4h8m + 4m",
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 3,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 27,
+   "order": "2.5",
+   "gorev_kodu": "M37a",
+   "gorev_adi_tr": "Kralın Oyunu",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Kralın Oyunu görevini bitirdiğinde Ziyafet görevi açılır. Kralın Oyunu görevi için önce İzinsiz Ayrılmak görevini bitir. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 28,
+   "order": "2.6",
+   "gorev_kodu": "M37b",
+   "gorev_adi_tr": "Ziyafet",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Ziyafet görevini bitirdiğinde Toplu Göç görevi açılır. Ziyafet görevi için önce Kralın Oyunu görevini bitir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 29,
+   "order": "2.7",
+   "gorev_kodu": "M38",
+   "gorev_adi_tr": "Şeytan’ın Çetesi",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kabul sonrası kapanış/sonuç portu var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Şeytan’ın Çetesi görevi için önce Şeytan'ı An görevini bitir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 30,
+   "order": "2.8",
+   "gorev_kodu": "M42",
+   "gorev_adi_tr": "Toplu Göç",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Toplu Göç görevi için önce Ziyafet görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 31,
+   "order": "2.9",
+   "gorev_kodu": "M44a",
+   "gorev_adi_tr": "Aslanın İni",
+   "bolge": "Kuttenberg",
+   "tur": "Ana görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Aslanın İni görevini bitirdiğinde Şeytanla Dans görevi açılır. Toplu Göç bittiğinde Aslanın İni görevinin ilgili aşaması haste/ilerleme alır; bu Toplu Göç görevinin Aslanın İni görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 32,
+   "order": "3.0",
+   "gorev_kodu": "A30",
+   "gorev_adi_tr": "Kuttenberg Turnuvası",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Süreli görev",
+    "Kabul sonrası kapanış/sonuç portu var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Kuttenberg Turnuvası oyun içi süreli görevdir (2m); süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir. Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": "2m",
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 33,
+   "order": "3.1",
+   "gorev_kodu": "S00",
+   "gorev_adi_tr": "Nalbandın Oğlu",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Laboratores bittiğinde Nalbandın Oğlu görevinin ilgili aşaması haste/ilerleme alır; bu Laboratores görevinin Nalbandın Oğlu görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 34,
+   "order": "3.11",
+   "gorev_kodu": "S21",
+   "gorev_adi_tr": "Fareler",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 35,
+   "order": "3.12",
+   "gorev_kodu": "S22",
+   "gorev_adi_tr": "Kurbağalar",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Laboratores bittiğinde Kurbağalar görevinin ilgili aşaması haste/ilerleme alır; bu Laboratores görevinin Kurbağalar görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 36,
+   "order": "3.13",
+   "gorev_kodu": "S23",
+   "gorev_adi_tr": "Kurbağa ve Fare Savaşı",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Kurbağa ve Fare Savaşı görevi için önce Laboratores görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 37,
+   "order": "3.14",
+   "gorev_kodu": "S25",
+   "gorev_adi_tr": "Miri Fajta",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Miri Fajta görevini bitirdiğinde Voyvoda'nın Laneti görevi açılır. Miri Fajta görevi için önce Laboratores görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 38,
+   "order": "3.15",
+   "gorev_kodu": "S26",
+   "gorev_adi_tr": "İstilacılar",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 39,
+   "order": "3.16",
+   "gorev_kodu": "S27",
+   "gorev_adi_tr": "Dövüş Eğitimi I",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Dövüş Eğitimi I görevini bitirdiğinde Dövüş Eğitimi II görevi açılır. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 40,
+   "order": "3.17",
+   "gorev_kodu": "S28",
+   "gorev_adi_tr": "Dövüş Eğitimi II",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Dövüş Eğitimi II görevi için önce Dövüş Eğitimi I görevini bitir. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 41,
+   "order": "3.19",
+   "gorev_kodu": "S31",
+   "gorev_adi_tr": "Savaş Ganimetleri",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Süreli görev"
+   ],
+   "ne_yapmaliyim": "Savaş Ganimetleri oyun içi süreli görevdir (3d); süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": "3d",
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 42,
+   "order": "3.2",
+   "gorev_kodu": "S01",
+   "gorev_adi_tr": "Yolculuk",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Süreli görev"
+   ],
+   "ne_yapmaliyim": "Yolculuk görevini bitirdiğinde Münzevi görevi açılır. Nalbandın Oğlu bittiğinde Yolculuk görevinin ilgili aşaması haste/ilerleme alır; bu Nalbandın Oğlu görevinin Yolculuk görevini açtığı anlamına gelmez. Yolculuk oyun içi süreli görevdir; süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 43,
+   "order": "3.20",
+   "gorev_kodu": "S32",
+   "gorev_adi_tr": "In Vino Veritas",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Zamanlayıcı etiketi var",
+    "Kabul sonrası açık iptal var"
+   ],
+   "ne_yapmaliyim": "Kılıç ve Tüy Kalem bittiğinde In Vino Veritas görevinin ilgili aşaması haste/ilerleme alır; bu Kılıç ve Tüy Kalem görevinin In Vino Veritas görevini açtığı anlamına gelmez. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Kabul ettikten sonra bu görev resmi olarak başarısız olabilir veya iptal edilebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 1,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 44,
+   "order": "3.21",
+   "gorev_kodu": "S33",
+   "gorev_adi_tr": "Savaşçılar",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 45,
+   "order": "3.22",
+   "gorev_kodu": "S34",
+   "gorev_adi_tr": "Yıldırımtaşı",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Yıldırımtaşı görevi için önce Kılıç ve Tüy Kalem görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 46,
+   "order": "3.24",
+   "gorev_kodu": "S36",
+   "gorev_adi_tr": "Beşinci Emir",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Zamanlayıcı etiketi var",
+    "Kabul sonrası kapanış/sonuç portu var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Beşinci Emir’i baştan sona oynamak için önce Beşinci Emir, sonra Yeraltı Dünyasına. Yeraltı Dünyasına bittiğinde Beşinci Emir’in kapanış haste adımı tetiklenebilir; bu Yeraltı Dünyasına’nın Beşinci Emir’i açtığı anlamına gelmez. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Yeraltı Dünyasını önce bitirirsen Beşinci Emir’in kapanış haste adımı tetiklenir ve ilerlemesi ile ödülü atlanabilir; bu, görevin hiç verilemeyeceği anlamına gelmez.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 47,
+   "order": "3.26",
+   "gorev_kodu": "S39",
+   "gorev_adi_tr": "Ars Dimicatoria",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Ars Dimicatoria görevini bitirdiğinde Kardeşliğin İşareti görevi açılır. Ars Dimicatoria görevini bitirdiğinde Vasiyet görevi açılır. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 48,
+   "order": "3.27",
+   "gorev_kodu": "S40",
+   "gorev_adi_tr": "Cehennem Ağzı",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Kılıç ve Tüy Kalem bittiğinde Cehennem Ağzı görevinin ilgili aşaması haste/ilerleme alır; bu Kılıç ve Tüy Kalem görevinin Cehennem Ağzı görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 49,
+   "order": "3.28",
+   "gorev_kodu": "S41",
+   "gorev_adi_tr": "İyi Bir Temizlik",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var"
+   ],
+   "ne_yapmaliyim": "İyi Bir Temizlik görevini bitirdiğinde Kötü Şöhret görevi açılır.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 50,
+   "order": "3.29",
+   "gorev_kodu": "S42",
+   "gorev_adi_tr": "Kötü Şöhret",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Kötü Şöhret görevi için önce Kılıç ve Tüy Kalem görevini bitir. Kötü Şöhret görevi için önce İyi Bir Temizlik görevini bitir. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 51,
+   "order": "3.3",
+   "gorev_kodu": "S02",
+   "gorev_adi_tr": "Münzevi",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kabul sonrası kapanış/sonuç portu var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Münzevi görevi için önce Yolculuk görevini bitir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 52,
+   "order": "3.31",
+   "gorev_kodu": "S48",
+   "gorev_adi_tr": "Sihirli Ok",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Sihirli Ok görevini bitirdiğinde Çürümüş bir şeyler… görevi açılır. Sihirli Ok görevi için önce Karel yolda görevini bitir. Ok Kafalı bittiğinde Sihirli Ok görevinin ilgili aşaması haste/ilerleme alır; bu Ok Kafalı görevinin Sihirli Ok görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 53,
+   "order": "3.32",
+   "gorev_kodu": "S49",
+   "gorev_adi_tr": "Ameleler ve Sıkıntı",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var"
+   ],
+   "ne_yapmaliyim": "Ameleler ve Sıkıntı görevini bitirdiğinde Çizgili Seçkinler görevi açılır.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 54,
+   "order": "3.33",
+   "gorev_kodu": "S50",
+   "gorev_adi_tr": "Çizgili Seçkinler",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Süreli görev"
+   ],
+   "ne_yapmaliyim": "Çizgili Seçkinler görevini bitirdiğinde Hedef Atışı görevi açılır. Çizgili Seçkinler görevi için önce Ameleler ve Sıkıntı görevini bitir. Çizgili Seçkinler oyun içi süreli görevdir (16s / 3h / 45m); süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": "16s / 3h / 45m",
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 55,
+   "order": "3.34",
+   "gorev_kodu": "S51",
+   "gorev_adi_tr": "Fakirler için Ziyafet",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Fakirler için Ziyafet görevini bitirdiğinde Hırsızların Kodu görevi açılır. Fakirler için Ziyafet görevi için önce Şeytan'ı An görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 56,
+   "order": "3.35",
+   "gorev_kodu": "S54",
+   "gorev_adi_tr": "Kıvılcım",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var"
+   ],
+   "ne_yapmaliyim": "Kıvılcım görevini bitirdiğinde Vatandaşlık Görevi görevi açılır.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 57,
+   "order": "3.36",
+   "gorev_kodu": "S55",
+   "gorev_adi_tr": "Yadigâr",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Süreli görev",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Kılıç ve Tüy Kalem bittiğinde Yadigâr görevinin ilgili aşaması haste/ilerleme alır; bu Kılıç ve Tüy Kalem görevinin Yadigâr görevini açtığı anlamına gelmez. Yadigâr oyun içi süreli görevdir (24h); süre dolunca resmi sonuç tetiklenir. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": "24h",
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 58,
+   "order": "3.37",
+   "gorev_kodu": "S56",
+   "gorev_adi_tr": "Fidye",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Şeytan’ın Çetesi bittiğinde Fidye görevinin ilgili aşaması haste/ilerleme alır; bu Şeytan’ın Çetesi görevinin Fidye görevini açtığı anlamına gelmez. Savaşçılar bittiğinde Fidye görevinin ilgili aşaması haste/ilerleme alır; bu Savaşçılar görevinin Fidye görevini açtığı anlamına gelmez. Fakirler için Ziyafet bittiğinde Fidye görevinin ilgili aşaması haste/ilerleme alır; bu Fakirler için Ziyafet görevinin Fidye görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 3,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 59,
+   "order": "3.38",
+   "gorev_kodu": "S57",
+   "gorev_adi_tr": "Kaybedilen şeref",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 60,
+   "order": "3.39",
+   "gorev_kodu": "S58",
+   "gorev_adi_tr": "Kurban olmuş",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Süreli görev"
+   ],
+   "ne_yapmaliyim": "Başı Dertte Olan Kız bittiğinde Kurban olmuş görevinin ilgili aşaması haste/ilerleme alır; bu Başı Dertte Olan Kız görevinin Kurban olmuş görevini açtığı anlamına gelmez. Kurban olmuş oyun içi süreli görevdir; süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 61,
+   "order": "3.4",
+   "gorev_kodu": "S09",
+   "gorev_adi_tr": "Materia Prima",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Materia Prima görevini bitirdiğinde Yasak Meyve görevi açılır. Laboratores bittiğinde Materia Prima görevinin ilgili aşaması haste/ilerleme alır; bu Laboratores görevinin Materia Prima görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 62,
+   "order": "3.40",
+   "gorev_kodu": "S59",
+   "gorev_adi_tr": "Şşş, Sevgilim...",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Süreli görev"
+   ],
+   "ne_yapmaliyim": "Şşş, Sevgilim... oyun içi süreli görevdir (3d); süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": "3d",
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 63,
+   "order": "3.41",
+   "gorev_kodu": "S61",
+   "gorev_adi_tr": "Dövüş Eğitimi II",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Dövüş Eğitimi II görevi için önce Şeytan'ı An görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 64,
+   "order": "3.42",
+   "gorev_kodu": "S101",
+   "gorev_adi_tr": "Şüpheli Bir Durum",
+   "bolge": "DLC1 (Trosky)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Şüpheli Bir Durum görevini bitirdiğinde İlham Kaynağı görevi açılır. Şüpheli Bir Durum görevi için önce Çanlar Kimin İçin Çalıyor? görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 65,
+   "order": "3.43",
+   "gorev_kodu": "S102",
+   "gorev_adi_tr": "İlham Kaynağı",
+   "bolge": "DLC1 (Trosky)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "İlham Kaynağı görevini bitirdiğinde Işık ve Gölge görevi açılır. İlham Kaynağı görevi için önce Şüpheli Bir Durum görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 66,
+   "order": "3.44",
+   "gorev_kodu": "S103",
+   "gorev_adi_tr": "Kanlı Portre",
+   "bolge": "DLC1 (Trosky)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Işık ve Gölge bittiğinde Kanlı Portre görevinin ilgili aşaması haste/ilerleme alır; bu Işık ve Gölge görevinin Kanlı Portre görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 67,
+   "order": "3.45",
+   "gorev_kodu": "S104",
+   "gorev_adi_tr": "Işık ve Gölge",
+   "bolge": "DLC1 (Trosky)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Işık ve Gölge görevi için önce İlham Kaynağı görevini bitir. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 68,
+   "order": "3.46",
+   "gorev_kodu": "S131",
+   "gorev_adi_tr": "Şeytanla Yüzleşme",
+   "bolge": "DLC1 (Kuttenberg)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var"
+   ],
+   "ne_yapmaliyim": "Şeytanla Yüzleşme görevini bitirdiğinde Şeref Lekesi görevi açılır. Şeytanla Yüzleşme görevini bitirdiğinde Murat İnsandan görevi açılır.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 69,
+   "order": "3.47",
+   "gorev_kodu": "S132",
+   "gorev_adi_tr": "Şeref Lekesi",
+   "bolge": "DLC1 (Kuttenberg)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Şeref Lekesi görevi için önce Şeytanla Yüzleşme görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 70,
+   "order": "3.48",
+   "gorev_kodu": "S133",
+   "gorev_adi_tr": "Kötülüğün Kaynağı",
+   "bolge": "DLC1 (Kuttenberg)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Kötülüğün Kaynağı görevini bitirdiğinde Açılış görevi açılır. Şeref Lekesi bittiğinde Kötülüğün Kaynağı görevinin ilgili aşaması haste/ilerleme alır; bu Şeref Lekesi görevinin Kötülüğün Kaynağı görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 71,
+   "order": "3.49",
+   "gorev_kodu": "S138",
+   "gorev_adi_tr": "Açılış",
+   "bolge": "DLC1 (Kuttenberg)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Açılış görevi için önce Kötülüğün Kaynağı görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 72,
+   "order": "3.5",
+   "gorev_kodu": "S10",
+   "gorev_adi_tr": "Yasak Meyve",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Yasak Meyve görevini bitirdiğinde Opus Magnum görevi açılır. Yasak Meyve görevi için önce Materia Prima görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 73,
+   "order": "3.50",
+   "gorev_kodu": "S140",
+   "gorev_adi_tr": "Murat İnsandan",
+   "bolge": "DLC1 (Kuttenberg)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Murat İnsandan görevini bitirdiğinde Takdir Tanrı'dan görevi açılır. Murat İnsandan görevi için önce Şeytanla Yüzleşme görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 74,
+   "order": "3.51",
+   "gorev_kodu": "S141",
+   "gorev_adi_tr": "Takdir Tanrı'dan",
+   "bolge": "DLC1 (Kuttenberg)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Takdir Tanrı'dan görevi için önce Murat İnsandan görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 75,
+   "order": "3.52",
+   "gorev_kodu": "S201",
+   "gorev_adi_tr": "Usta",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Süreli görev"
+   ],
+   "ne_yapmaliyim": "Usta görevini bitirdiğinde Magdalena'nın Baltası görevi açılır. Usta görevini bitirdiğinde Üstat ile Oyun görevi açılır. Usta oyun içi süreli görevdir; süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 76,
+   "order": "3.53",
+   "gorev_kodu": "S301",
+   "gorev_adi_tr": "Kraliyet Hekimi",
+   "bolge": "Kuttenberg",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kilitli başlar"
+   ],
+   "ne_yapmaliyim": "Kraliyet Hekimi görevi için önce Kılıç ve Tüy Kalem görevini bitir. Bu görev kilitli başlar; resmi ön koşul açıldığında erişilebilir olur.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 77,
+   "order": "3.54",
+   "gorev_kodu": "S302",
+   "gorev_adi_tr": "Hastalık Bilgisi",
+   "bolge": "DLC3 (Manastır)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Zamanlayıcı etiketi var",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Hastalık Bilgisi görevini bitirdiğinde Sessiz Tanıklar görevi açılır. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 78,
+   "order": "3.55",
+   "gorev_kodu": "S303",
+   "gorev_adi_tr": "Sessiz Tanıklar",
+   "bolge": "DLC3 (Manastır)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kabul sonrası açık iptal var"
+   ],
+   "ne_yapmaliyim": "Sessiz Tanıklar görevini bitirdiğinde Toza Dönmeyeceksin görevi açılır. Sessiz Tanıklar görevini bitirdiğinde Arayan Belasını da Bulur Mevlasını da görevi açılır. Sessiz Tanıklar görevi için önce Hastalık Bilgisi görevini bitir.",
+   "ne_kaciririm": "Kabul ettikten sonra bu görev resmi olarak başarısız olabilir veya iptal edilebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 3,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 1,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 79,
+   "order": "3.56",
+   "gorev_kodu": "S304",
+   "gorev_adi_tr": "Toza Dönmeyeceksin",
+   "bolge": "DLC3 (Manastır)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Toza Dönmeyeceksin görevi için önce Sessiz Tanıklar görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 80,
+   "order": "3.57",
+   "gorev_kodu": "S305",
+   "gorev_adi_tr": "Arayan Belasını da Bulur Mevlasını da",
+   "bolge": "DLC3 (Manastır)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Arayan Belasını da Bulur Mevlasını da görevi için önce Sessiz Tanıklar görevini bitir. Bu görevi baştan sona oynamak için Kötülük Alametleri’nden önce tamamla; Kötülük Alametleri bitince bu görevin kapanış haste adımı tetiklenir. Toza Dönmeyeceksin bittiğinde ilgili aşaması haste/ilerleme alır; bu görevi açtığı anlamına gelmez.",
+   "ne_kaciririm": "Kötülük Alametleri’ni önce bitirirsen Arayan Belasını da Bulur Mevlasını da görevinin kapanış haste adımı tetiklenir ve ilerlemesi ile ödülü atlanabilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 81,
+   "order": "3.58",
+   "gorev_kodu": "S306",
+   "gorev_adi_tr": "Vakit Geldi",
+   "bolge": "DLC3 (Manastır)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Toza Dönmeyeceksin bittiğinde Vakit Geldi görevinin ilgili aşaması haste/ilerleme alır; bu Toza Dönmeyeceksin görevinin Vakit Geldi görevini açtığı anlamına gelmez. Arayan Belasını da Bulur Mevlasını da bittiğinde Vakit Geldi görevinin ilgili aşaması haste/ilerleme alır; bu Arayan Belasını da Bulur Mevlasını da görevinin Vakit Geldi görevini açtığı anlamına gelmez. Arayan Belasını da Bulur Mevlasını da bittiğinde Vakit Geldi görevinin ilgili aşaması haste/ilerleme alır; bu Arayan Belasını da Bulur Mevlasını da görevinin Vakit Geldi görevini açtığı anlamına gelmez. Arayan Belasını da Bulur Mevlasını da bittiğinde Vakit Geldi görevinin ilgili aşaması haste/ilerleme alır; bu Arayan Belasını da Bulur Mevlasını da görevinin Vakit Geldi görevini açtığı anlamına gelmez. Arayan Belasını da Bulur Mevlasını da bittiğinde Vakit Geldi görevinin ilgili aşaması haste/ilerleme alır; bu Arayan Belasını da Bulur Mevlasını da görevinin Vakit Geldi görevini açtığı anlamına gelmez. Arayan Belasını da Bulur Mevlasını da bittiğinde Vakit Geldi görevinin ilgili aşaması haste/ilerleme alır; bu Arayan Belasını da Bulur Mevlasını da görevinin Vakit Geldi görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 6,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 82,
+   "order": "3.59",
+   "gorev_kodu": "U201",
+   "gorev_adi_tr": "Martin'in Hayali",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 83,
+   "order": "3.6",
+   "gorev_kodu": "S11",
+   "gorev_adi_tr": "Opus Magnum",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Opus Magnum görevi için önce Yasak Meyve görevini bitir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 84,
+   "order": "3.60",
+   "gorev_kodu": "U202",
+   "gorev_adi_tr": "Eski Planlar",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Martin'in Hayali bittiğinde Eski Planlar görevinin ilgili aşaması haste/ilerleme alır; bu Martin'in Hayali görevinin Eski Planlar görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 85,
+   "order": "3.61",
+   "gorev_kodu": "U203",
+   "gorev_adi_tr": "Son Adım",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Son Adım görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Son Adım görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 86,
+   "order": "3.7",
+   "gorev_kodu": "S14",
+   "gorev_adi_tr": "İt",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "İt görevi için önce Laboratores görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 87,
+   "order": "3.8",
+   "gorev_kodu": "S15",
+   "gorev_adi_tr": "Husumet",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Zamanlayıcı etiketi var",
+    "Kabul sonrası açık iptal var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Husumet görevi için önce Laboratores görevini bitir. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Kabul ettikten sonra bu görev resmi olarak başarısız olabilir veya iptal edilebilir. Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 1,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 88,
+   "order": "3.9",
+   "gorev_kodu": "S16",
+   "gorev_adi_tr": "Yardakçı",
+   "bolge": "Trosky",
+   "tur": "Yan görev",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Laboratores bittiğinde Yardakçı görevinin ilgili aşaması haste/ilerleme alır; bu Laboratores görevinin Yardakçı görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 89,
+   "order": "4.0",
+   "gorev_kodu": "S60",
+   "gorev_adi_tr": "Hırsızların Kodu",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Hırsızların Kodu görevi için önce Fakirler için Ziyafet görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 90,
+   "order": "4.1",
+   "gorev_kodu": "U01",
+   "gorev_adi_tr": "Trosky İblisleri",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Zamanlayıcı etiketi var",
+    "Kabul sonrası açık iptal var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Yine At Sırtında bittiğinde Trosky İblisleri görevinin ilgili aşaması haste/ilerleme alır; bu Yine At Sırtında görevinin Trosky İblisleri görevini açtığı anlamına gelmez. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Kabul ettikten sonra bu görev resmi olarak başarısız olabilir veya iptal edilebilir. Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 1,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 91,
+   "order": "4.10",
+   "gorev_kodu": "U07d",
+   "gorev_adi_tr": "Casper",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Yolculuk bittiğinde Casper görevinin ilgili aşaması haste/ilerleme alır; bu Yolculuk görevinin Casper görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 92,
+   "order": "4.11",
+   "gorev_kodu": "U08a",
+   "gorev_adi_tr": "Kurtlar Arasındaki Koyun",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 93,
+   "order": "4.12",
+   "gorev_kodu": "U08b",
+   "gorev_adi_tr": "Kayıp Koyun",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 94,
+   "order": "4.13",
+   "gorev_kodu": "U08c",
+   "gorev_adi_tr": "Ödül ve Ceza",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 95,
+   "order": "4.14",
+   "gorev_kodu": "U08d",
+   "gorev_adi_tr": "Kurt Adam Avı",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 96,
+   "order": "4.17",
+   "gorev_kodu": "U32",
+   "gorev_adi_tr": "Primum Nil Nocere",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Kabul sonrası açık iptal var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Kabul ettikten sonra bu görev resmi olarak başarısız olabilir veya iptal edilebilir. Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 1,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 97,
+   "order": "4.18",
+   "gorev_kodu": "U33",
+   "gorev_adi_tr": "Ok Kafalı",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Ok Kafalı görevi için önce Karel yolda görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 98,
+   "order": "4.19",
+   "gorev_kodu": "U34",
+   "gorev_adi_tr": "Başı Dertte Olan Kız",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var",
+    "Kabul sonrası açık iptal var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Kabul ettikten sonra bu görev resmi olarak başarısız olabilir veya iptal edilebilir. Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 1,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 99,
+   "order": "4.20",
+   "gorev_kodu": "U35",
+   "gorev_adi_tr": "Attila",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Attila görevi için önce İzinsiz Ayrılmak görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 100,
+   "order": "4.21",
+   "gorev_kodu": "U36",
+   "gorev_adi_tr": "Dolaptaki İskelet",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 101,
+   "order": "4.23",
+   "gorev_kodu": "U39",
+   "gorev_adi_tr": "Çekiç ve Kerpeten",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 102,
+   "order": "4.26",
+   "gorev_kodu": "U43",
+   "gorev_adi_tr": "Kardeşliğin İşareti",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Kardeşliğin İşareti görevi için önce Ars Dimicatoria görevini bitir. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 103,
+   "order": "4.29",
+   "gorev_kodu": "U46",
+   "gorev_adi_tr": "Köylülerin isyanı",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Şeytan’ın Çetesi bittiğinde Köylülerin isyanı görevinin ilgili aşaması haste/ilerleme alır; bu Şeytan’ın Çetesi görevinin Köylülerin isyanı görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 104,
+   "order": "4.3",
+   "gorev_kodu": "U03",
+   "gorev_adi_tr": "Atlar ve Parkurlar",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Laboratores bittiğinde Atlar ve Parkurlar görevinin ilgili aşaması haste/ilerleme alır; bu Laboratores görevinin Atlar ve Parkurlar görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 105,
+   "order": "4.30",
+   "gorev_kodu": "U47",
+   "gorev_adi_tr": "Beyaz Erkek Karaca",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Kılıç ve Tüy Kalem bittiğinde Beyaz Erkek Karaca görevinin ilgili aşaması haste/ilerleme alır; bu Kılıç ve Tüy Kalem görevinin Beyaz Erkek Karaca görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 106,
+   "order": "4.31",
+   "gorev_kodu": "U48",
+   "gorev_adi_tr": "Çürümüş bir şeyler…",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Çürümüş bir şeyler… görevi için önce Sihirli Ok görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 107,
+   "order": "4.33",
+   "gorev_kodu": "U50",
+   "gorev_adi_tr": "Danemark'ta Trajedi",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Ameleler ve Sıkıntı bittiğinde Danemark'ta Trajedi görevinin ilgili aşaması haste/ilerleme alır; bu Ameleler ve Sıkıntı görevinin Danemark'ta Trajedi görevini açtığı anlamına gelmez. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 108,
+   "order": "4.34",
+   "gorev_kodu": "U51",
+   "gorev_adi_tr": "Eski Günlerdeki Gibi",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Süreli görev",
+    "Kabul sonrası kapanış/sonuç portu var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Toplu Göç bittiğinde Eski Günlerdeki Gibi görevinin ilgili aşaması haste/ilerleme alır; bu Toplu Göç görevinin Eski Günlerdeki Gibi görevini açtığı anlamına gelmez. Eski Günlerdeki Gibi oyun içi süreli görevdir (6h); süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir. Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": "6h",
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 109,
+   "order": "4.35",
+   "gorev_kodu": "U52",
+   "gorev_adi_tr": "Hedef Atışı",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Hedef Atışı görevi için önce Çizgili Seçkinler görevini bitir. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 110,
+   "order": "4.36",
+   "gorev_kodu": "U53",
+   "gorev_adi_tr": "Rosa’nın Kitabı",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 111,
+   "order": "4.37",
+   "gorev_kodu": "U54",
+   "gorev_adi_tr": "Mezarın Ötesinde",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Mezarın Ötesinde görevini bitirdiğinde Alman'ın Hazinesi görevi açılır. Fakirler için Ziyafet bittiğinde Mezarın Ötesinde görevinin ilgili aşaması haste/ilerleme alır; bu Fakirler için Ziyafet görevinin Mezarın Ötesinde görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 112,
+   "order": "4.38",
+   "gorev_kodu": "U55",
+   "gorev_adi_tr": "Alman'ın Hazinesi",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Alman'ın Hazinesi görevi için önce Mezarın Ötesinde görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 113,
+   "order": "4.39",
+   "gorev_kodu": "U56",
+   "gorev_adi_tr": "Bir Şöhret Anı",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 114,
+   "order": "4.4",
+   "gorev_kodu": "U04",
+   "gorev_adi_tr": "Sihirli at nalları",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Nalbandın Oğlu bittiğinde Sihirli at nalları görevinin ilgili aşaması haste/ilerleme alır; bu Nalbandın Oğlu görevinin Sihirli at nalları görevini açtığı anlamına gelmez. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 115,
+   "order": "4.40",
+   "gorev_kodu": "U61a",
+   "gorev_adi_tr": "Yüksek Ücret",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 116,
+   "order": "4.41",
+   "gorev_kodu": "U63a",
+   "gorev_adi_tr": "Vasiyet",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Vasiyet görevi için önce Ars Dimicatoria görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 117,
+   "order": "4.42",
+   "gorev_kodu": "U64",
+   "gorev_adi_tr": "İz Sürücü",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 118,
+   "order": "4.43",
+   "gorev_kodu": "U65",
+   "gorev_adi_tr": "Vatandaşlık Görevi",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Zamanlayıcı etiketi var",
+    "Kabul sonrası kapanış/sonuç portu var",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Vatandaşlık Görevi görevi için önce Kıvılcım görevini bitir. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 119,
+   "order": "4.44",
+   "gorev_kodu": "U66",
+   "gorev_adi_tr": "Usta Schindel'in oyuncakları",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Yeraltı Dünyasına bittiğinde Usta Schindel'in oyuncakları görevinin ilgili aşaması haste/ilerleme alır; bu Yeraltı Dünyasına görevinin Usta Schindel'in oyuncakları görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 120,
+   "order": "4.45",
+   "gorev_kodu": "U301",
+   "gorev_adi_tr": "Önlem",
+   "bolge": "DLC3 (Manastır)",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Sessiz Tanıklar bittiğinde Önlem görevinin ilgili aşaması haste/ilerleme alır; bu Sessiz Tanıklar görevinin Önlem görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 121,
+   "order": "4.46",
+   "gorev_kodu": "U302",
+   "gorev_adi_tr": "Kötülük Alametleri",
+   "bolge": "DLC3 (Manastır)",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Haste kapanış riski var"
+   ],
+   "ne_yapmaliyim": "Kötülük Alametleri bitince Arayan Belasını da Bulur Mevlasını da görevinin kapanış adımı haste ile tetiklenebilir; o görevi baştan sona oynamak istiyorsan önce Arayan Belasını da Bulur Mevlasını da görevini bitir.",
+   "ne_kaciririm": "Arayan Belasını da Bulur Mevlasını da görevinin kapanış haste’ı tetiklenirse ilerlemesi ve ödülü atlanabilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 1,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 122,
+   "order": "4.49",
+   "gorev_kodu": "U305",
+   "gorev_adi_tr": "Çıldırtıcı Ağrı",
+   "bolge": "DLC3 (Manastır)",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 123,
+   "order": "4.5",
+   "gorev_kodu": "U05",
+   "gorev_adi_tr": "Voyvoda'nın Laneti",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Voyvoda'nın Laneti görevi için önce Miri Fajta görevini bitir. Yolculuk bittiğinde Voyvoda'nın Laneti görevinin ilgili aşaması haste/ilerleme alır; bu Yolculuk görevinin Voyvoda'nın Laneti görevini açtığı anlamına gelmez. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 124,
+   "order": "4.51",
+   "gorev_kodu": "bilinmeyen",
+   "gorev_adi_tr": "Nalbantın mekânında",
+   "bolge": "Kuttenberg",
+   "tur": "Vazife",
+   "risk_kategorileri": [],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 125,
+   "order": "4.52",
+   "gorev_kodu": "bilinmeyen",
+   "gorev_adi_tr": "bilinmeyen görev",
+   "bolge": "DLC3 (Manastır)",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 126,
+   "order": "4.7",
+   "gorev_kodu": "U07a",
+   "gorev_adi_tr": "Canker",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Yolculuk bittiğinde Canker görevinin ilgili aşaması haste/ilerleme alır; bu Yolculuk görevinin Canker görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 127,
+   "order": "4.8",
+   "gorev_kodu": "U07b",
+   "gorev_adi_tr": "Yakışıklı Charlie",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Yolculuk bittiğinde Yakışıklı Charlie görevinin ilgili aşaması haste/ilerleme alır; bu Yolculuk görevinin Yakışıklı Charlie görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 128,
+   "order": "4.9",
+   "gorev_kodu": "U07c",
+   "gorev_adi_tr": "Çene Johnny",
+   "bolge": "Trosky",
+   "tur": "Vazife",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kaçırılabilirlik kuralı var"
+   ],
+   "ne_yapmaliyim": "Yolculuk bittiğinde Çene Johnny görevinin ilgili aşaması haste/ilerleme alır; bu Yolculuk görevinin Çene Johnny görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi kaynakta bu görevin başka bir görev ilerlediğinde kaçırılabileceğine dair kural bulunur.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 1,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 129,
+   "order": "5.0",
+   "gorev_kodu": "A03a",
+   "gorev_adi_tr": "Atlı okçuluk",
+   "bolge": "Trosky",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Laboratores bittiğinde Atlı okçuluk görevinin ilgili aşaması haste/ilerleme alır; bu Laboratores görevinin Atlı okçuluk görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 130,
+   "order": "5.1",
+   "gorev_kodu": "A03b",
+   "gorev_adi_tr": "At yarışları",
+   "bolge": "Trosky",
+   "tur": "Yarış",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Laboratores bittiğinde At yarışları görevinin ilgili aşaması haste/ilerleme alır; bu Laboratores görevinin At yarışları görevini açtığı anlamına gelmez. Laboratores bittiğinde At yarışları görevinin ilgili aşaması haste/ilerleme alır; bu Laboratores görevinin At yarışları görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 2,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 131,
+   "order": "5.10",
+   "gorev_kodu": "A201",
+   "gorev_adi_tr": "Nalbandın Vazifesi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Zamanlayıcı etiketi var",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Magdalena'nın Baltası bittiğinde Nalbandın Vazifesi görevinin ilgili aşaması haste/ilerleme alır; bu Magdalena'nın Baltası görevinin Nalbandın Vazifesi görevini açtığı anlamına gelmez. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 132,
+   "order": "5.11",
+   "gorev_kodu": "A201a",
+   "gorev_adi_tr": "Magdalena'nın Baltası",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Magdalena'nın Baltası görevi için önce Usta görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 133,
+   "order": "5.12",
+   "gorev_kodu": "A201b",
+   "gorev_adi_tr": "Nalbandın Vazifesi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Magdalena'nın Baltası bittiğinde Nalbandın Vazifesi görevinin ilgili aşaması haste/ilerleme alır; bu Magdalena'nın Baltası görevinin Nalbandın Vazifesi görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 134,
+   "order": "5.13",
+   "gorev_kodu": "A201c",
+   "gorev_adi_tr": "Nalbandın Vazifesi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 135,
+   "order": "5.14",
+   "gorev_kodu": "A201d",
+   "gorev_adi_tr": "Nalbandın Vazifesi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 136,
+   "order": "5.15",
+   "gorev_kodu": "A201e",
+   "gorev_adi_tr": "Nalbandın Vazifesi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Magdalena'nın Baltası bittiğinde Nalbandın Vazifesi görevinin ilgili aşaması haste/ilerleme alır; bu Magdalena'nın Baltası görevinin Nalbandın Vazifesi görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 137,
+   "order": "5.16",
+   "gorev_kodu": "A201f",
+   "gorev_adi_tr": "Nalbandın Vazifesi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 138,
+   "order": "5.17",
+   "gorev_kodu": "A201g",
+   "gorev_adi_tr": "Nalbandın Vazifesi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 139,
+   "order": "5.18",
+   "gorev_kodu": "A201h",
+   "gorev_adi_tr": "Nalbandın Vazifesi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 140,
+   "order": "5.19",
+   "gorev_kodu": "A201i",
+   "gorev_adi_tr": "Nalbandın Vazifesi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Magdalena'nın Baltası bittiğinde Nalbandın Vazifesi görevinin ilgili aşaması haste/ilerleme alır; bu Magdalena'nın Baltası görevinin Nalbandın Vazifesi görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 141,
+   "order": "5.20",
+   "gorev_kodu": "A202",
+   "gorev_adi_tr": "Dostça Dövüş",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Dostça Dövüş görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Dostça Dövüş görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 142,
+   "order": "5.21",
+   "gorev_kodu": "A202a",
+   "gorev_adi_tr": "Dostça Dövüş",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Dostça Dövüş görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Dostça Dövüş görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 143,
+   "order": "5.22",
+   "gorev_kodu": "A202b",
+   "gorev_adi_tr": "Dostça Dövüş",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Süreli görev",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Dostça Dövüş görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Dostça Dövüş görevini açtığı anlamına gelmez. Dostça Dövüş oyun içi süreli görevdir; süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 144,
+   "order": "5.23",
+   "gorev_kodu": "A202c",
+   "gorev_adi_tr": "Dostça Dövüş",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Süreli görev",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Dostça Dövüş görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Dostça Dövüş görevini açtığı anlamına gelmez. Dostça Dövüş oyun içi süreli görevdir (2h); süre dolunca resmi sonuç tetiklenir.",
+   "ne_kaciririm": "Süre dolmadan ilgili adımı tamamlamazsan resmi sonuç değişebilir.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": true,
+    "kanitli_sayisal_oyun_ici_sure": "2h",
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 1,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 145,
+   "order": "5.24",
+   "gorev_kodu": "A202d",
+   "gorev_adi_tr": "Dostça Dövüş",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Dostça Dövüş görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Dostça Dövüş görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 146,
+   "order": "5.25",
+   "gorev_kodu": "A203",
+   "gorev_adi_tr": "Loncanın Hizmetinde",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Loncanın Hizmetinde görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Loncanın Hizmetinde görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 147,
+   "order": "5.27",
+   "gorev_kodu": "A203b",
+   "gorev_adi_tr": "Loncanın Hizmetinde",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Loncanın Hizmetinde görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Loncanın Hizmetinde görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 148,
+   "order": "5.28",
+   "gorev_kodu": "A203c",
+   "gorev_adi_tr": "Loncanın hizmetinde",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Loncanın hizmetinde görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Loncanın hizmetinde görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 149,
+   "order": "5.29",
+   "gorev_kodu": "A203d",
+   "gorev_adi_tr": "Loncanın Hizmetinde",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Loncanın Hizmetinde görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Loncanın Hizmetinde görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 150,
+   "order": "5.3",
+   "gorev_kodu": "A08",
+   "gorev_adi_tr": "Değirmende Yakın Dövüş",
+   "bolge": "Trosky",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 151,
+   "order": "5.31",
+   "gorev_kodu": "A204a",
+   "gorev_adi_tr": "Hoş Bir Eğlence",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 152,
+   "order": "5.34",
+   "gorev_kodu": "A204d",
+   "gorev_adi_tr": "Kuttenberg Keskin Nişancıları",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 153,
+   "order": "5.35",
+   "gorev_kodu": "A205",
+   "gorev_adi_tr": "Usta ile Oyun",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Usta ile Oyun görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Usta ile Oyun görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 154,
+   "order": "5.36",
+   "gorev_kodu": "A205a",
+   "gorev_adi_tr": "Üstat ile Oyun",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Üstat ile Oyun görevi için önce Usta görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 155,
+   "order": "5.4",
+   "gorev_kodu": "A09",
+   "gorev_adi_tr": "Şarap, Kadın ve Kan",
+   "bolge": "Trosky",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var"
+   ],
+   "ne_yapmaliyim": "Şarap, Kadın ve Kan görevi için önce Laboratores görevini bitir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 156,
+   "order": "5.44",
+   "gorev_kodu": "A206",
+   "gorev_adi_tr": "Kuttenberg Habercisi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 157,
+   "order": "5.46",
+   "gorev_kodu": "A206c",
+   "gorev_adi_tr": "Demirhane Şövalyesi",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Ars Dimicatoria bittiğinde Demirhane Şövalyesi görevinin ilgili aşaması haste/ilerleme alır; bu Ars Dimicatoria görevinin Demirhane Şövalyesi görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 158,
+   "order": "5.48",
+   "gorev_kodu": "A207a",
+   "gorev_adi_tr": "Hassas Teslimat",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 159,
+   "order": "5.49",
+   "gorev_kodu": "A207b",
+   "gorev_adi_tr": "Sadaka",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 160,
+   "order": "5.5",
+   "gorev_kodu": "A10",
+   "gorev_adi_tr": "En İyisi En Sonda",
+   "bolge": "Trosky",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Değirmende Yakın Dövüş bittiğinde En İyisi En Sonda görevinin ilgili aşaması haste/ilerleme alır; bu Değirmende Yakın Dövüş görevinin En İyisi En Sonda görevini açtığı anlamına gelmez. Şarap, Kadın ve Kan bittiğinde En İyisi En Sonda görevinin ilgili aşaması haste/ilerleme alır; bu Şarap, Kadın ve Kan görevinin En İyisi En Sonda görevini açtığı anlamına gelmez. Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 2,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 161,
+   "order": "5.50",
+   "gorev_kodu": "A207c",
+   "gorev_adi_tr": "Sadaka",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 162,
+   "order": "5.51",
+   "gorev_kodu": "A207d",
+   "gorev_adi_tr": "Sadaka",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 163,
+   "order": "5.52",
+   "gorev_kodu": "A209",
+   "gorev_adi_tr": "Kuttenberg Günahkârları",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Kuttenberg Günahkârları görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Kuttenberg Günahkârları görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 164,
+   "order": "5.53",
+   "gorev_kodu": "A209a",
+   "gorev_adi_tr": "Geleceği Olmayan Heykeltıraş",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Geleceği Olmayan Heykeltıraş görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Geleceği Olmayan Heykeltıraş görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 165,
+   "order": "5.54",
+   "gorev_kodu": "A209b",
+   "gorev_adi_tr": "Kuttenberg Günahkârları",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Kuttenberg Günahkârları görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Kuttenberg Günahkârları görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 166,
+   "order": "5.55",
+   "gorev_kodu": "A209c",
+   "gorev_adi_tr": "Kuttenberg Günahkârları",
+   "bolge": "DLC2 (Kuttenberg)",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Görev içi haste aşaması bağlantısı var (açılış değil)",
+    "Kabul sonrası kapanış/sonuç portu var"
+   ],
+   "ne_yapmaliyim": "Usta bittiğinde Kuttenberg Günahkârları görevinin ilgili aşaması haste/ilerleme alır; bu Usta görevinin Kuttenberg Günahkârları görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 8
+   }
+  },
+  {
+   "sira_no": 167,
+   "order": "5.56",
+   "gorev_kodu": "E31",
+   "gorev_adi_tr": "Karel yolda",
+   "bolge": "Kuttenberg",
+   "tur": "Olay",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Karel yolda görevini bitirdiğinde Sihirli Ok görevi açılır. Karel yolda görevini bitirdiğinde Ok Kafalı görevi açılır. Şeytan'ı An bittiğinde Karel yolda görevinin ilgili aşaması haste/ilerleme alır; bu Şeytan'ı An görevinin Karel yolda görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 2,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 168,
+   "order": "5.6",
+   "gorev_kodu": "A35",
+   "gorev_adi_tr": "Yeter!",
+   "bolge": "Kuttenberg",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 169,
+   "order": "5.64",
+   "gorev_kodu": "bilinmeyen",
+   "gorev_adi_tr": "Şeytan İni atış poligonu (isim yok)",
+   "bolge": "Kuttenberg",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Zamanlayıcı etiketi var"
+   ],
+   "ne_yapmaliyim": "Bu görevde resmi oyun içi zamanlayıcı etiketi bulunur; süre dolmadan ilgili adımı tamamla.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 1,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 170,
+   "order": "5.7",
+   "gorev_kodu": "A36",
+   "gorev_adi_tr": "Kirli Dövüş",
+   "bolge": "Kuttenberg",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [],
+   "ne_yapmaliyim": "Bu görev için ek kapatma/kaçırılma uyarısı yok; dönemi içinde tamamlanabilir.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 0,
+    "gorev_ici_haste_asamasi": 0,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 171,
+   "order": "5.8",
+   "gorev_kodu": "A37",
+   "gorev_adi_tr": "Çantadaki Dişler",
+   "bolge": "Kuttenberg",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Bu görevi bitirince açılan görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Çantadaki Dişler görevini bitirdiğinde Tabuttaki Çivi görevi açılır. Yeter! bittiğinde Çantadaki Dişler görevinin ilgili aşaması haste/ilerleme alır; bu Yeter! görevinin Çantadaki Dişler görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  },
+  {
+   "sira_no": 172,
+   "order": "5.9",
+   "gorev_kodu": "A38",
+   "gorev_adi_tr": "Tabuttaki Çivi",
+   "bolge": "Kuttenberg",
+   "tur": "Faaliyet",
+   "risk_kategorileri": [
+    "Resmi ön koşul / önce bitirilecek görev var",
+    "Görev içi haste aşaması bağlantısı var (açılış değil)"
+   ],
+   "ne_yapmaliyim": "Tabuttaki Çivi görevi için önce Çantadaki Dişler görevini bitir. Kirli Dövüş bittiğinde Tabuttaki Çivi görevinin ilgili aşaması haste/ilerleme alır; bu Kirli Dövüş görevinin Tabuttaki Çivi görevini açtığı anlamına gelmez.",
+   "ne_kaciririm": "Resmi bir kaçırılma/iptal kanıtı bulunmadı.",
+   "sure_bilgisi": {
+    "zamanlayici_etiketi_var": false,
+    "kanitli_sayisal_oyun_ici_sure": null,
+    "gercek_zaman_suresi": null,
+    "not": null
+   },
+   "teknik_kanit_sayilari": {
+    "dogru_yonlu_gorev_acilisi": 1,
+    "gorev_ici_haste_asamasi": 1,
+    "haste_kapanis_adimi": 0,
+    "acik_fail_veya_iptal_portu": 0,
+    "sureli_kayit": 0,
+    "timer_etiketli": 0,
+    "kacirilabilirlik_kurali": 0,
+    "kendi_kapanis_portu": 0
+   }
+  }
+ ],
+ "kanit": {
+  "resmi_arsivler": [
+   "Scripts.7z",
+   "Tables.pak",
+   "Turkish_xml.pak"
+  ],
+  "denetim_katmani": "kcd2_5_kategori_resmi_denetim.json",
+  "ust_kayit": "kcd2_quests_master.json",
+  "siniflandirma": {
+   "A": "resmi betik/oyun verisi kanıtı",
+   "B": "Türkçe sunum metni"
+  },
+  "kanit_satir_yok": true
+ },
+ "tuketici_kurallari": {
+  "birlesim_anahtari": [
+   "order",
+   "gorev_kodu"
+  ],
+  "oyuncuya_gosterilecek": [
+   "gorev_adi_tr",
+   "risk_kategorileri",
+   "ne_yapmaliyim",
+   "ne_kaciririm"
+  ],
+  "gosterilmeyecek": [
+   "teknik_kanit_sayilari",
+   "gorev_kodu",
+   "order"
+  ],
+  "sure_gosterimi": "zamanlayici_etiketi_var doğruysa yalnızca \"süreli görev, kesin süre doğrulanmadı\" şeklinde; sayısal dk/saat/gün gösterilmez.",
+  "isaretci_cozucu": "Bu katmanda @N referansı yoktur; tüm ifadeler çözülmüş düz Türkçedir."
+ },
+ "yon_dogrulamasi": {
+  "duzeltilmis_yon": "X biter → Y açılır/ilerler",
+  "kanit_ornekleri": [
+   "Sakin Biniciler (M01) → Talih (M02)",
+   "Talih (M02) → Laboratores (M03)",
+   "Laboratores (M03) → Düğünün Davetsiz Misafirleri (M05)",
+   "Laboratores (M03) → İt (S14)",
+   "Laboratores (M03) → Nalbandın Oğlu (S00)",
+   "Husumet (S15) → Çanlar Kimin İçin Çalıyor? (M06)"
+  ],
+  "ters_kalip": 0,
+  "gercek_zaman_tahmini": 0,
+  "acilis_kanitli_ornekler": [
+   "Sakin Biniciler → Talih",
+   "Talih → Laboratores",
+   "Laboratores → Düğünün Davetsiz Misafirleri",
+   "Düğünün Davetsiz Misafirleri → Çanlar Kimin İçin Çalıyor?",
+   "Laboratores → İt",
+   "Laboratores → Husumet"
+  ],
+  "acilis_olmayan_ornek": "Husumet → Çanlar Kimin İçin Çalıyor? yalnızca hapisten çıkış aşamasıdır; açılış değildir."
+ },
+ "duzeltme_notu": "v1.0.6: S36 ve S305 kayıtlarındaki güvenli olmayan sıra, kapanış haste yönüne göre düzeltildi (Beşinci Emir önce, Yeraltı Dünyasına sonra; Arayan Belasını da Bulur Mevlasını da önce, Kötülük Alametleri sonra)."
+}

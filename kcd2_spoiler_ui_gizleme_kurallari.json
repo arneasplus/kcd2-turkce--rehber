@@ -1,0 +1,233 @@
+{
+  "surum": "1.0.0",
+  "olusturma_tarihi": "2026-12-24",
+  "dil": "Türkçe",
+  "amac": "P2: spoiler ve teknik gürültüyü UI tarafında gizlemek; veriyi silmeden yalnızca gösterim kuralı tanımlamak.",
+  "kurallar": {
+    "veri_silme": false,
+    "mevcut_29_muhurlu_dosya_degismedi": true,
+    "ilk_teklif_hayir_iptal_degil": "NPC ilk teklifte Hayır = görev iptali değildir; P0 kuralı korunur.",
+    "kanitsiz_uydurma": false
+  },
+  "eksik_gorseller": {
+    "kural": "Eksik küçük görsel için kırık resim gösterme; yer tutucu kullan veya görsel alanını gizle. Dosya kaydını silme.",
+    "sayi": 3,
+    "kayitlar": [
+      {
+        "order": "4.32",
+        "gorev_kodu": "U49",
+        "gorev_adi_tr": "İşte Tam Burası",
+        "eksik_dosyalar": [
+          "kcd2-x-marks-the-spot-guide-640.webp"
+        ]
+      },
+      {
+        "order": "4.36",
+        "gorev_kodu": "U53",
+        "gorev_adi_tr": "Rosa’nın Kitabı",
+        "eksik_dosyalar": [
+          "kcd2-rosas-book-guide-640.webp"
+        ]
+      },
+      {
+        "order": "4.38",
+        "gorev_kodu": "U55",
+        "gorev_adi_tr": "Alman'ın Hazinesi",
+        "eksik_dosyalar": [
+          "kcd2-the-germans-treasure-guide-640.webp"
+        ]
+      }
+    ]
+  },
+  "ad_tr_null_kayitlar": {
+    "kural": "ad_tr null olan perk/buff kayıtlarını oyuncuya görünen normal listede gizle; ham id/ad yalnızca hata ayıklama modunda gösterilebilir.",
+    "perk": {
+      "null_ad_tr": 284,
+      "toplam": 945,
+      "ornek_ad": [
+        "Player Theresa - fader protection",
+        "Player Theresa - companion-horse",
+        "test_dummy_perk",
+        "Hunt attack",
+        "Player Theresa - Jail Recovery",
+        "BS recipe - r_shortSwordStGeorge",
+        "first_aid_I_ability",
+        "tackle - companion"
+      ]
+    },
+    "buff": {
+      "null_ad_tr": 645,
+      "toplam": 929,
+      "ornek_ad": [
+        "hledaniPsa_wolfKiller",
+        "inDialog",
+        "svatba_tournamentBuffForNpc",
+        "item_bridle",
+        "blacksmithing_stamina",
+        "not_so_tough_guy",
+        "test_invisible",
+        "boar_easyKill_permanent"
+      ]
+    }
+  },
+  "test_ve_placeholder_kayitlar": {
+    "kural": "Test/yer tutucu tarif ve perk kayıtlarını normal oyuncu listesinde gizle; veri kaydı korunur.",
+    "basic_sword_tarif": [
+      {
+        "bolum": "demircilik_tarifleri",
+        "id": "basic_sword",
+        "kategori": "ShortSword",
+        "ad_tr": "Şövalye at nalları",
+        "malzeme_sayisi": 2,
+        "urun_sayisi": 2
+      }
+    ],
+    "basic_sword_perk": [
+      {
+        "id": "cd9ff25b-2faa-4f78-aeb3-f108d1d7354b",
+        "ad": "BS recipe - basic_sword",
+        "ad_tr": null
+      }
+    ],
+    "neden": "Tarif adı/kategori/malzeme-ürün tutarsızlığı test kaydına işaret eder; oyuncuya gösterilmemeli."
+  },
+  "ic_suc_bayraklari_ve_gizli_beceri": {
+    "kural": "ad_tr null iç suç bayraklarını ve gizli beceri kayıtlarını oyuncuya açık suç/beceri listesinde gösterme.",
+    "ic_suc_bayragi_sayisi": 9,
+    "ic_suc_bayraklari": [
+      {
+        "ad": "alarm",
+        "ad_tr": null,
+        "siddetli_mi": false,
+        "yayilir_mi": false,
+        "onem": "0"
+      },
+      {
+        "ad": "animal_alarm",
+        "ad_tr": null,
+        "siddetli_mi": false,
+        "yayilir_mi": false,
+        "onem": "1"
+      },
+      {
+        "ad": "animal_howl",
+        "ad_tr": null,
+        "siddetli_mi": false,
+        "yayilir_mi": false,
+        "onem": "1"
+      },
+      {
+        "ad": "corpse",
+        "ad_tr": null,
+        "siddetli_mi": true,
+        "yayilir_mi": true,
+        "onem": "0"
+      },
+      {
+        "ad": "lockpick",
+        "ad_tr": null,
+        "siddetli_mi": false,
+        "yayilir_mi": true,
+        "onem": "70"
+      },
+      {
+        "ad": "missingNpc",
+        "ad_tr": null,
+        "siddetli_mi": false,
+        "yayilir_mi": true,
+        "onem": "3"
+      },
+      {
+        "ad": "motivation",
+        "ad_tr": null,
+        "siddetli_mi": false,
+        "yayilir_mi": false,
+        "onem": "1"
+      },
+      {
+        "ad": "nonAttributedCrime",
+        "ad_tr": null,
+        "siddetli_mi": false,
+        "yayilir_mi": false,
+        "onem": "2"
+      },
+      {
+        "ad": "perkFineReduction",
+        "ad_tr": null,
+        "siddetli_mi": false,
+        "yayilir_mi": true,
+        "onem": "0"
+      }
+    ],
+    "gizli_beceri": [
+      {
+        "skill_id": "33",
+        "ad": "gambling",
+        "ad_tr": null,
+        "gizli": true
+      }
+    ]
+  },
+  "basarim_spoiler_kurali": {
+    "kural": "İlk oynayış modunda gizli başarımların adı/açıklaması spoiler olarak gösterilmez; yalnızca \"gizli başarım\" etiketi ve ilerleme ipucu verilir. %100/ikinci oynayış modunda açık gösterilebilir.",
+    "gizli_basarim": 51,
+    "acik_basarim": 33,
+    "toplam": 84,
+    "gizli_ornek": [
+      {
+        "id": "ach_silenceIsGolden",
+        "ad_tr": "Sükût Altındır",
+        "gizli": true
+      },
+      {
+        "id": "ach_revenge",
+        "ad_tr": "İntikam",
+        "gizli": true
+      },
+      {
+        "id": "ach_changeOfScenery",
+        "ad_tr": "Yeni Ufuklar",
+        "gizli": true
+      },
+      {
+        "id": "ach_duel",
+        "ad_tr": "Kahraman Şerif",
+        "gizli": true
+      },
+      {
+        "id": "ach_overkill",
+        "ad_tr": "Aşırı Güç Kullanma",
+        "gizli": true
+      }
+    ]
+  },
+  "gorev_adimi_gosterim_kurali": {
+    "kural": "Görev adımlarında istege_bagli=true olan adımlar \"isteğe bağlı\" etiketiyle gösterilir; adim_adi_tr null ise ham kod oyuncuya normal modda gösterilmez, \"adım metni henüz eşlenmedi\" notu kullanılır.",
+    "kaynak_dosyalar": [
+      "kcd2_quest_adimlari_ana_yan_tr.json",
+      "kcd2_quest_adimlari_vazife_faaliyet_tr.json",
+      "kcd2_quest_adimlari_ozel_tr.json"
+    ]
+  },
+  "sayimlar": {
+    "eksik_gorsel": 3,
+    "null_ad_tr_perk": 284,
+    "null_ad_tr_buff": 645,
+    "ic_suc_bayragi": 9,
+    "gizli_beceri": 1,
+    "gizli_basarim": 51,
+    "basic_sword_kayit": 2
+  },
+  "kanit": {
+    "kaynak_arsivler": [
+      "Scripts.7z",
+      "Tables.pak",
+      "Turkish_xml.pak"
+    ],
+    "ust_kayitlar": [
+      "kcd2_quests_master.json",
+      "kcd2_rehber_json_paketi.zip",
+      "kcd2_5_kategori_resmi_denetim.json"
+    ]
+  }
+}

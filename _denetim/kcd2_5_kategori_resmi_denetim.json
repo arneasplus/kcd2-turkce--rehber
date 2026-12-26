@@ -1,0 +1,11141 @@
+{
+ "surum": "1.0.0",
+ "olusturma_tarihi": "2026-12-24",
+ "amac": "Proje geneli filtresiz tarama: 13 modül, master 14 kayıt alanı + 1200 havuz, v1.2.0 katmanları ve 5 genişletilmiş modülün tüm alanlarının A/B/C/D/E resmi nitelik sınıflandırması.",
+ "dil": "Türkçe",
+ "kategori_tanimlari": {
+  "A": "Resmi oyun verisi — Tables.pak / Scripts.7z / Turkish_xml.pak kaynaklarından doğrulanan değerler ve betik ifadeleri.",
+  "B": "Türkçe çeviriler (resmi olmayan) — oyuncuya yönelik Türkçe ad/açıklama/etiket üretimleri; ayrıca yapıştırılmış denetim metni/filtre listesi veri değil, aynı kategoride audit meta verisi.",
+  "C": "turetilmis_aday / türetilmiş / uydurma aday — ad benzerliği veya sınıflandırma ile türetilmiş, resmi diye etiketlenmemiş alanlar.",
+  "D": "Teknik provenance / üretim yardımcı alanları — kaynak_sutunlar, denetim, ozet, SHA, asset yolu, kalibrasyon ve eşleşme sayaçları; resmi oyuncuya görünen alan değil.",
+  "E": "Bilinen anomaliler / boş (null) alanlar — kodsuz kayıt, null order, eksik görsel, ad_durumu uyarısı, null koordinat/ikon/pin."
+ },
+ "siniflandirma_onceligi": [
+  "C",
+  "E (anomali/boş)",
+  "D (teknik yol/provenance)",
+  "B (Türkçe/audit meta)",
+  "A (resmi veri)"
+ ],
+ "tarama_kapsami": {
+  "filtresiz": true,
+  "her_yerde_ve_her_dosyada": true,
+  "dosya_satir_filtresi": false,
+  "modul_sayisi": 13,
+  "yeni_katman_json": 6,
+  "genisletilmis_modul": 5,
+  "taranan_json_dosya": 25,
+  "yaprak_alan_ornek_toplami": 270526,
+  "alan_basi_kategori_toplami": {
+   "D": 148414,
+   "A": 82188,
+   "B": 32187,
+   "E": 7397,
+   "C": 340
+  },
+  "farkli_alan_adi": 1745
+ },
+ "master_yapi": {
+  "kok_sayisi": 7,
+  "kok_adlari": [
+   "oyun",
+   "toplam_kayit",
+   "ozet",
+   "denetim",
+   "gorevler",
+   "acik_dunya_ve_yol_poi_tetikleyicileri",
+   "kaynak_havuzu"
+  ],
+  "kayit_alan_sayisi": 14,
+  "kayit_alani_adlari": [
+   "order",
+   "gorev_kodu",
+   "zorluk",
+   "tur",
+   "is_important",
+   "gorev_adi_tr",
+   "gorev_adi_en",
+   "bolge",
+   "baslatan_npc_tr",
+   "ilgili_npcler_tr",
+   "risk_ve_kacirilma_etiketi",
+   "gorev_ust_satir",
+   "tarama_ozeti",
+   "kaynak_sutunlar"
+  ],
+  "kayit_sayisi": 242,
+  "kayit_alani_ornek": 3388,
+  "kaynak_havuzu_girdi": 1200,
+  "kaynak_havuzu_referans": 7357,
+  "anahtar_olosumlari_raw": 17793,
+  "object_pairs_hook_cakisan_anahtar": 0,
+  "not": "S102 baglam iki kez ayrı liste kaydında yazılmıştır; JSON anahtar çakışması değildir. Bu yüzden raw/parsed farkı 0’dır."
+ },
+ "master_14_alan_resmi_durumu": [
+  {
+   "alan": "order",
+   "kategori": "D",
+   "kanit": "PlatformActivity.xml Order (provenance anahtarı; teknik sıra)"
+  },
+  {
+   "alan": "gorev_kodu",
+   "kategori": "A",
+   "kanit": "ProductionCode (Source XML)"
+  },
+  {
+   "alan": "zorluk",
+   "kategori": "A",
+   "kanit": "Difficulty (Source XML)"
+  },
+  {
+   "alan": "tur",
+   "kategori": "A",
+   "kanit": "tur_en + text_ui_menus.xml sınıflandırması"
+  },
+  {
+   "alan": "is_important",
+   "kategori": "A",
+   "kanit": "IsImportant (Source XML)"
+  },
+  {
+   "alan": "gorev_adi_tr",
+   "kategori": "B",
+   "kanit": "Türkçe çeviri (Turkish_xml.pak / üretim)"
+  },
+  {
+   "alan": "gorev_adi_en",
+   "kategori": "A",
+   "kanit": "qname / text_ui_quest.xml"
+  },
+  {
+   "alan": "bolge",
+   "kategori": "A",
+   "kanit": "level.xml / location.xml bölge sınıflandırması"
+  },
+  {
+   "alan": "baslatan_npc_tr",
+   "kategori": "A",
+   "kanit": "betik ve diyalog taramasından NPC adı"
+  },
+  {
+   "alan": "ilgili_npcler_tr",
+   "kategori": "A",
+   "kanit": "betik port/diyalog taramasından NPC adı"
+  },
+  {
+   "alan": "risk_ve_kacirilma_etiketi",
+   "kategori": "A",
+   "kanit": "endQuest / endPreviousQuest / Timer / port ifadeleri"
+  },
+  {
+   "alan": "gorev_ust_satir",
+   "kategori": "B",
+   "kanit": "Türkçe/sunum üst satırı"
+  },
+  {
+   "alan": "tarama_ozeti",
+   "kategori": "D",
+   "kanit": "üretim tarama özeti (yardımcı alan)"
+  },
+  {
+   "alan": "kaynak_sutunlar",
+   "kategori": "D",
+   "kanit": "teknik provenance kolonu (XML/dosya referansları içerir)"
+  }
+ ],
+ "kaynak_havuzu_denetimi": {
+  "girdi": 1200,
+  "referans": 7357,
+  "kirisik_ref": 0,
+  "kendine_ref": 0,
+  "cift_xml": 0,
+  "icice_ref": 0,
+  "kullanilmayan_girdi": 0,
+  "bilesik_deger_dogrulanmis": 164,
+  "bilesik_deger_ayristirici_sayimi": 174,
+  "not": "@N anahtarları tüketici const coz = (s, havuz) => (/^@\\d+$/.test(s) ? havuz[s] : s); ile çözülür."
+ },
+ "dosya_basi_sayimlar": {
+  "genisletilmis:kcd2_items_catalog_tr.json": {
+   "D": 33899,
+   "A": 8354,
+   "B": 8092,
+   "E": 264
+  },
+  "genisletilmis:kcd2_items_recipes_tr.json": {
+   "D": 2196,
+   "A": 1380,
+   "B": 838
+  },
+  "genisletilmis:kcd2_perks_buffs_tr.json": {
+   "D": 3948,
+   "A": 5622,
+   "B": 2820,
+   "E": 1873,
+   "C": 3
+  },
+  "genisletilmis:kcd2_poi_triggers.json": {
+   "D": 31,
+   "A": 78,
+   "E": 52
+  },
+  "genisletilmis:kcd2_world_npcs_shops_tr.json": {
+   "A": 14973,
+   "D": 1456,
+   "B": 2668,
+   "E": 1253,
+   "C": 1
+  },
+  "kcd2_achievements_tr.json": {
+   "D": 1,
+   "A": 588,
+   "B": 168
+  },
+  "kcd2_assets_index.json": {
+   "D": 23900,
+   "B": 5,
+   "A": 8,
+   "E": 4,
+   "C": 107
+  },
+  "kcd2_audit_meta.json": {
+   "D": 5112,
+   "A": 332,
+   "E": 68
+  },
+  "kcd2_capraz_baglar.json": {
+   "D": 3115,
+   "B": 950,
+   "A": 3064,
+   "E": 84,
+   "C": 215
+  },
+  "kcd2_esya_perk_buff_ikon_index.json": {
+   "D": 24993,
+   "C": 10,
+   "A": 4308,
+   "B": 2
+  },
+  "kcd2_harita_kalibrasyon.json": {
+   "D": 1332,
+   "E": 386,
+   "A": 2033,
+   "B": 428
+  },
+  "kcd2_harita_katmani.json": {
+   "D": 1416,
+   "B": 407,
+   "A": 2314,
+   "E": 791,
+   "C": 1
+  },
+  "kcd2_items_catalog_tr.json": {
+   "D": 26058,
+   "A": 8354,
+   "B": 8092,
+   "E": 262
+  },
+  "kcd2_items_recipes_tr.json": {
+   "D": 1757,
+   "A": 1380,
+   "B": 837
+  },
+  "kcd2_maps_reputation_cutscenes_tr.json": {
+   "D": 2383,
+   "A": 1250,
+   "B": 23
+  },
+  "kcd2_modul_alan_eklemeleri.json": {
+   "D": 60,
+   "B": 1,
+   "C": 3
+  },
+  "kcd2_perks_buffs_tr.json": {
+   "D": 2821,
+   "A": 5622,
+   "B": 2819,
+   "E": 929
+  },
+  "kcd2_poi_triggers.json": {
+   "D": 28,
+   "A": 78
+  },
+  "kcd2_quests_index.json": {
+   "D": 154,
+   "A": 2163,
+   "B": 488,
+   "E": 41
+  },
+  "kcd2_quests_logic.json": {
+   "D": 2220,
+   "B": 1,
+   "A": 2152,
+   "E": 15
+  },
+  "kcd2_quests_master.json": {
+   "D": 9097,
+   "B": 495,
+   "A": 2663,
+   "E": 109
+  },
+  "kcd2_quests_media.json": {
+   "D": 78,
+   "A": 75,
+   "E": 1
+  },
+  "kcd2_random_events_tr.json": {
+   "D": 112,
+   "A": 146,
+   "B": 55
+  },
+  "kcd2_tutorials_crime_tr.json": {
+   "D": 908,
+   "A": 410,
+   "B": 330,
+   "E": 25
+  },
+  "kcd2_world_npcs_shops_tr.json": {
+   "A": 14841,
+   "D": 1339,
+   "B": 2668,
+   "E": 1240
+  }
+ },
+ "alan_basi_sayimlar": {
+  "1": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "128x128": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "2048x2048": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "2400x2400": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "3072x2560": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "4": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "512x512": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "64x64": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "@1": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@10": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@100": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1000": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1001": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1002": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1003": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1004": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1005": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1006": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1007": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1008": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1009": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@101": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1010": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1011": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1012": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1013": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1014": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1015": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1016": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1017": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1018": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1019": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@102": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1020": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1021": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1022": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1023": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1024": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1025": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1026": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1027": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1028": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1029": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@103": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1030": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1031": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1032": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1033": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1034": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1035": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1036": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1037": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1038": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1039": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@104": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1040": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1041": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1042": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1043": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1044": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1045": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1046": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1047": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1048": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1049": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@105": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1050": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1051": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1052": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1053": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1054": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1055": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1056": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1057": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1058": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1059": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@106": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1060": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1061": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1062": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1063": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1064": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1065": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1066": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1067": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1068": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1069": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@107": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1070": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1071": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1072": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1073": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1074": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1075": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1076": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1077": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1078": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1079": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@108": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1080": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1081": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1082": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1083": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1084": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1085": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1086": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1087": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1088": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1089": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@109": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1090": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1091": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1092": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1093": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1094": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1095": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1096": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1097": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1098": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1099": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@11": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@110": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1100": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1101": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1102": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1103": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1104": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1105": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1106": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1107": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1108": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1109": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@111": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1110": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1111": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1112": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1113": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1114": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1115": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1116": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1117": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1118": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1119": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@112": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1120": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1121": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1122": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1123": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1124": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1125": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1126": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1127": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1128": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1129": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@113": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1130": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1131": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1132": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1133": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1134": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1135": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1136": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1137": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1138": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1139": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@114": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1140": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1141": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1142": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1143": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1144": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1145": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1146": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1147": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1148": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1149": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@115": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1150": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1151": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1152": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1153": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1154": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1155": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1156": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1157": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1158": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1159": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@116": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1160": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1161": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1162": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1163": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1164": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1165": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1166": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1167": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1168": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1169": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@117": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1170": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1171": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1172": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1173": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1174": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1175": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1176": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1177": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1178": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1179": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@118": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1180": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1181": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1182": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1183": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1184": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1185": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1186": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1187": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1188": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1189": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@119": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1190": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1191": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1192": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1193": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1194": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1195": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1196": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1197": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1198": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1199": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@12": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@120": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@1200": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@121": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@122": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@123": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@124": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@125": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@126": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@127": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@128": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@129": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@13": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@130": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@131": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@132": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@133": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@134": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@135": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@136": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@137": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@138": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@139": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@14": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@140": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@141": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@142": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@143": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@144": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@145": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@146": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@147": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@148": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@149": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@15": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@150": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@151": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@152": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@153": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@154": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@155": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@156": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@157": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@158": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@159": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@16": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@160": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@161": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@162": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@163": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@164": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@165": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@166": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@167": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@168": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@169": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@17": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@170": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@171": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@172": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@173": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@174": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@175": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@176": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@177": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@178": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@179": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@18": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@180": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@181": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@182": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@183": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@184": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@185": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@186": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@187": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@188": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@189": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@19": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@190": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@191": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@192": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@193": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@194": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@195": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@196": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@197": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@198": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@199": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@2": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@20": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@200": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@201": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@202": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@203": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@204": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@205": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@206": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@207": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@208": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@209": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@21": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@210": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@211": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@212": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@213": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@214": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@215": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@216": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@217": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@218": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@219": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@22": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@220": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@221": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@222": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@223": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@224": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@225": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@226": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@227": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@228": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@229": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@23": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@230": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@231": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@232": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@233": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@234": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@235": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@236": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@237": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@238": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@239": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@24": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@240": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@241": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@242": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@243": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@244": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@245": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@246": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@247": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@248": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@249": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@25": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@250": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@251": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@252": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@253": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@254": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@255": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@256": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@257": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@258": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@259": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@26": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@260": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@261": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@262": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@263": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@264": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@265": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@266": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@267": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@268": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@269": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@27": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@270": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@271": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@272": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@273": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@274": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@275": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@276": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@277": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@278": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@279": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@28": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@280": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@281": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@282": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@283": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@284": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@285": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@286": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@287": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@288": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@289": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@29": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@290": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@291": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@292": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@293": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@294": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@295": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@296": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@297": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@298": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@299": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@3": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@30": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@300": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@301": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@302": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@303": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@304": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@305": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@306": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@307": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@308": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@309": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@31": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@310": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@311": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@312": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@313": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@314": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@315": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@316": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@317": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@318": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@319": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@32": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@320": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@321": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@322": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@323": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@324": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@325": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@326": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@327": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@328": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@329": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@33": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@330": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@331": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@332": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@333": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@334": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@335": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@336": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@337": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@338": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@339": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@34": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@340": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@341": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@342": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@343": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@344": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@345": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@346": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@347": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@348": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@349": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@35": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@350": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@351": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@352": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@353": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@354": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@355": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@356": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@357": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@358": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@359": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@36": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@360": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@361": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@362": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@363": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@364": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@365": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@366": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@367": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@368": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@369": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@37": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@370": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@371": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@372": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@373": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@374": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@375": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@376": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@377": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@378": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@379": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@38": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@380": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@381": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@382": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@383": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@384": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@385": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@386": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@387": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@388": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@389": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@39": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@390": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@391": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@392": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@393": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@394": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@395": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@396": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@397": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@398": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@399": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@4": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@40": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@400": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@401": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@402": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@403": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@404": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@405": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@406": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@407": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@408": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@409": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@41": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@410": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@411": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@412": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@413": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@414": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@415": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@416": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@417": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@418": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@419": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@42": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@420": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@421": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@422": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@423": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@424": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@425": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@426": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@427": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@428": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@429": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@43": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@430": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@431": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@432": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@433": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@434": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@435": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@436": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@437": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@438": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@439": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@44": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@440": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@441": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@442": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@443": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@444": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@445": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@446": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@447": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@448": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@449": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@45": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@450": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@451": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@452": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@453": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@454": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@455": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@456": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@457": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@458": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@459": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@46": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@460": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@461": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@462": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@463": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@464": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@465": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@466": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@467": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@468": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@469": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@47": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@470": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@471": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@472": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@473": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@474": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@475": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@476": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@477": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@478": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@479": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@48": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@480": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@481": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@482": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@483": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@484": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@485": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@486": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@487": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@488": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@489": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@49": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@490": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@491": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@492": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@493": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@494": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@495": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@496": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@497": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@498": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@499": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@5": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@50": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@500": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@501": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@502": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@503": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@504": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@505": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@506": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@507": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@508": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@509": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@51": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@510": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@511": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@512": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@513": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@514": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@515": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@516": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@517": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@518": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@519": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@52": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@520": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@521": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@522": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@523": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@524": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@525": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@526": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@527": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@528": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@529": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@53": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@530": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@531": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@532": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@533": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@534": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@535": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@536": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@537": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@538": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@539": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@54": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@540": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@541": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@542": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@543": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@544": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@545": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@546": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@547": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@548": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@549": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@55": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@550": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@551": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@552": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@553": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@554": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@555": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@556": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@557": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@558": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@559": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@56": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@560": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@561": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@562": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@563": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@564": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@565": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@566": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@567": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@568": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@569": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@57": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@570": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@571": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@572": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@573": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@574": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@575": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@576": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@577": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@578": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@579": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@58": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@580": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@581": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@582": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@583": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@584": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@585": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@586": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@587": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@588": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@589": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@59": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@590": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@591": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@592": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@593": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@594": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@595": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@596": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@597": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@598": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@599": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@6": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@60": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@600": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@601": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@602": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@603": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@604": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@605": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@606": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@607": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@608": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@609": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@61": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@610": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@611": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@612": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@613": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@614": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@615": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@616": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@617": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@618": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@619": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@62": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@620": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@621": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@622": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@623": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@624": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@625": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@626": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@627": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@628": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@629": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@63": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@630": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@631": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@632": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@633": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@634": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@635": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@636": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@637": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@638": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@639": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@64": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@640": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@641": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@642": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@643": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@644": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@645": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@646": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@647": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@648": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@649": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@65": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@650": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@651": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@652": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@653": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@654": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@655": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@656": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@657": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@658": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@659": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@66": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@660": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@661": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@662": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@663": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@664": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@665": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@666": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@667": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@668": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@669": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@67": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@670": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@671": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@672": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@673": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@674": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@675": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@676": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@677": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@678": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@679": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@68": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@680": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@681": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@682": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@683": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@684": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@685": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@686": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@687": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@688": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@689": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@69": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@690": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@691": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@692": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@693": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@694": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@695": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@696": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@697": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@698": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@699": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@7": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@70": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@700": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@701": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@702": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@703": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@704": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@705": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@706": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@707": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@708": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@709": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@71": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@710": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@711": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@712": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@713": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@714": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@715": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@716": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@717": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@718": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@719": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@72": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@720": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@721": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@722": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@723": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@724": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@725": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@726": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@727": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@728": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@729": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@73": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@730": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@731": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@732": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@733": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@734": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@735": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@736": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@737": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@738": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@739": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@74": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@740": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@741": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@742": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@743": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@744": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@745": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@746": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@747": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@748": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@749": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@75": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@750": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@751": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@752": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@753": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@754": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@755": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@756": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@757": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@758": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@759": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@76": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@760": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@761": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@762": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@763": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@764": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@765": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@766": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@767": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@768": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@769": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@77": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@770": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@771": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@772": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@773": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@774": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@775": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@776": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@777": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@778": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@779": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@78": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@780": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@781": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@782": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@783": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@784": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@785": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@786": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@787": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@788": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@789": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@79": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@790": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@791": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@792": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@793": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@794": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@795": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@796": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@797": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@798": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@799": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@8": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@80": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@800": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@801": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@802": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@803": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@804": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@805": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@806": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@807": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@808": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@809": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@81": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@810": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@811": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@812": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@813": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@814": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@815": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@816": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@817": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@818": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@819": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@82": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@820": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@821": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@822": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@823": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@824": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@825": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@826": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@827": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@828": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@829": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@83": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@830": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@831": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@832": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@833": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@834": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@835": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@836": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@837": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@838": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@839": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@84": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@840": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@841": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@842": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@843": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@844": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@845": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@846": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@847": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@848": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@849": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@85": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@850": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@851": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@852": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@853": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@854": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@855": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@856": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@857": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@858": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@859": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@86": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@860": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@861": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@862": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@863": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@864": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@865": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@866": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@867": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@868": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@869": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@87": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@870": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@871": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@872": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@873": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@874": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@875": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@876": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@877": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@878": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@879": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@88": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@880": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@881": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@882": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@883": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@884": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@885": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@886": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@887": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@888": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@889": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@89": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@890": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@891": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@892": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@893": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@894": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@895": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@896": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@897": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@898": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@899": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@9": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@90": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@900": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@901": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@902": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@903": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@904": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@905": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@906": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@907": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@908": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@909": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@91": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@910": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@911": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@912": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@913": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@914": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@915": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@916": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@917": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@918": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@919": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@92": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@920": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@921": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@922": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@923": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@924": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@925": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@926": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@927": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@928": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@929": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@93": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@930": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@931": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@932": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@933": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@934": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@935": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@936": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@937": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@938": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@939": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@94": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@940": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@941": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@942": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@943": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@944": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@945": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@946": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@947": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@948": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@949": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@95": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@950": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@951": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@952": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@953": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@954": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@955": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@956": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@957": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@958": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@959": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@96": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@960": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@961": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@962": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@963": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@964": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@965": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@966": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@967": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@968": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@969": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@97": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@970": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@971": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@972": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@973": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@974": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@975": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@976": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@977": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@978": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@979": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@98": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@980": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@981": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@982": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@983": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@984": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@985": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@986": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@987": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@988": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@989": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@99": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@990": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@991": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@992": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@993": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@994": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@995": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@996": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@997": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@998": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "@999": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "AgiReq": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 484
+   }
+  },
+  "AlchemyBase": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Ammo": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Ana görev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Armor": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Attack": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 422
+   }
+  },
+  "Charisma": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5562
+   }
+  },
+  "Condition": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 540
+   }
+  },
+  "Conspicuousness": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5288
+   }
+  },
+  "CraftingMaterial": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "DLC1 (Kuttenberg)": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "DLC1 (Trosky)": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "DLC2 (Kuttenberg)": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "DLC3 (Manastır)": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Defense": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 866
+   }
+  },
+  "DiceBadge": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Die": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Diyalog İçi Çapraz Tetikleyici": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Document": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Faaliyet": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "FeedbackPriority": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 478
+   }
+  },
+  "Food": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Harita İpucu / POI": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Helmet": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Herb": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Hood": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ItemAlias": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Kilitli Başlar": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Kuttenberg": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "MaxStatus": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5164
+   }
+  },
+  "MeleeWeapon": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "MiscItem": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "MissileWeapon": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "NPCTool": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Noise": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4150
+   }
+  },
+  "Ointment": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Olay": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "PickableItem": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Poison": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Power": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 76
+   }
+  },
+  "Preorder (Trosky)": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Price": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8014
+   }
+  },
+  "Prolog": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "QuickSlotContainer": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "StepId": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 540
+   }
+  },
+  "StepType": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 540
+   }
+  },
+  "StrReq": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 488
+   }
+  },
+  "Süreli": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Süresiz": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Trosky": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "UIText": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 326
+   }
+  },
+  "Vazife": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Visibility": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5492
+   }
+  },
+  "Weight": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 7714
+   }
+  },
+  "Yan görev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Yarış": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "a": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "achievement_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 4
+   }
+  },
+  "achievement_xml_dogrulamasi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "acik_bayt": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "aciklama": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "aciklama_tr": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 14726
+   }
+  },
+  "active_area_ellipse": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "active_height": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "active_width": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "active_x": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "active_y": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "ad": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 16520,
+    "D": 270
+   }
+  },
+  "ad_anahtari": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 153
+   }
+  },
+  "ad_benzeri_aday": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ad_durumu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 416,
+    "E": 68
+   }
+  },
+  "ad_tr": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 11823,
+    "E": 4887
+   }
+  },
+  "aday_onek_sonek:_0_icon": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "aday_yol": {
+   "kategori": "C",
+   "dagilim": {
+    "C": 2
+   }
+  },
+  "adet": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 618
+   }
+  },
+  "adim_sayisi": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 62
+   }
+  },
+  "adim_sirasi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "affine": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "aktif_koordinat_alani": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "aktivite_yaris_olay": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "alan_tetikleyici": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 432
+   }
+  },
+  "alis_carpani": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 6160
+   }
+  },
+  "alt_dosya_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 10
+   }
+  },
+  "alt_tablo_ek_satir_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "alt_tablolar_dahil_kontrol": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "amac": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 5
+   }
+  },
+  "ana_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ana_xml": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 484
+   }
+  },
+  "anahtar": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ara_sahne": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "arsiv_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "artilari": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "asset_base": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8
+   }
+  },
+  "b": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "baglam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 18
+   }
+  },
+  "basarim": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 10
+   }
+  },
+  "basarim_kaynak": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 4,
+    "D": 4
+   }
+  },
+  "baslatan_npc_tr": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 484
+   }
+  },
+  "baslik": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 5
+   }
+  },
+  "bayt": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4770
+   }
+  },
+  "beceri": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 443
+   }
+  },
+  "belirsiz": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "benzersiz_gercek_icon_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "benzersiz_tabloda_var_dosya_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "benzersiz_turetilmis_aday": {
+   "kategori": "C",
+   "dagilim": {
+    "C": 6
+   }
+  },
+  "birebir_eslesen": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "birebir_resmi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "birlesim": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "birlesme_kaynagi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "bolge": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 1542,
+    "D": 484
+   }
+  },
+  "bolge_harita_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "bolge_location_icon_png_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "bolge_location_icon_resmi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "buff": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "buff_dogrudan_eslesme": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "buff_ikon_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "buff_ikon_yolu_dogrudan": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "buff_tabloda_var_dosya_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "buffs": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "buffs_temel": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "bulgu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "c": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "capa_sayisi_ui_map_label": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8
+   }
+  },
+  "capasiz_harita": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "capraz_endquest_ifadesi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "capraz_iptal_kuralli_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "change": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 22
+   }
+  },
+  "combat_technique_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 52
+   }
+  },
+  "compass_mark_type": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "d": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "degisim": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 203
+   }
+  },
+  "demircilik_tarif": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "detayli_tarama": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 968
+   }
+  },
+  "diyalog_icinden_capraz_tetikleyici": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "diyalog_icinden_capraz_tetikleyici_toplam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "diyalog_red_iptal_bulunan_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "diyalog_red_iptal_toplam_port": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "diyalog_taranan_xml_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "dlc_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 122
+   }
+  },
+  "dosya": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2548
+   }
+  },
+  "dosya_adi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "dosya_onerisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5
+   }
+  },
+  "dosya_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "dosyada_var_alt_tablolarda_aday_png": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "dosyada_var_alt_tablolarda_eslesen_png": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "dosyada_var_hicbir_tabloda_eslesmeyen_png": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "dosyada_var_tabloda_yok_png_temel": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "dovus_teknigi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "dukkan": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "durum": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4290,
+    "C": 3
+   }
+  },
+  "dusmanlik_degistirebilir": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 203
+   }
+  },
+  "egitmen": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ek_completeQuest_ifadesi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ek_endPreviousQuest_ifadesi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ek_endQuest_rehber": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "ek_rehber_endquest_ifadesi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ek_showmapmarker_test_ifadesi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ek_sinyaller": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "ekran": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 61
+   }
+  },
+  "eksik_kucuk_resim_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ekstra_odul": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "enabled_by_default": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 25
+   }
+  },
+  "enabled_only_when_inside": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 25
+   }
+  },
+  "endquest_ifadesiz_girdi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "envanter_preseti": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 342
+   }
+  },
+  "esleme_anahtari": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 25
+   }
+  },
+  "esleme_durumu": {
+   "kategori": "C",
+   "dagilim": {
+    "C": 99,
+    "D": 25
+   }
+  },
+  "esleme_kaynagi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 98
+   }
+  },
+  "esleme_raporu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4625
+   }
+  },
+  "eslesmeli_dosya": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "eslesti": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "eslesti_satir": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "eslestirme_politikasi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "esya_ikon_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "esya_ikon_yolu_dogrudan": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "etiket": {
+   "kategori": "D",
+   "dagilim": {
+    "A": 258,
+    "D": 270
+   }
+  },
+  "etiket_noktasi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 55
+   }
+  },
+  "etiket_tr": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 319
+   }
+  },
+  "eylem": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 339,
+    "D": 146
+   }
+  },
+  "fark_esigi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 11
+   }
+  },
+  "filtre": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 6160
+   }
+  },
+  "filtre_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 342
+   }
+  },
+  "filtresiz": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "formul": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "gamerscore": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 88
+   }
+  },
+  "gecmis_tr": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 2324
+   }
+  },
+  "genisletilmis_bayt": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5
+   }
+  },
+  "genisletilmis_sha256": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5
+   }
+  },
+  "gercek_gorev_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "gercek_icon_id_satir": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "gizli": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 118
+   }
+  },
+  "gorev_adi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 484
+   }
+  },
+  "gorev_adi_en": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 484,
+    "D": 52
+   }
+  },
+  "gorev_adi_tr": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 726,
+    "D": 52
+   }
+  },
+  "gorev_basarim": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "gorev_basarim_bagi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "gorev_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "gorev_gorev_bagi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "gorev_gorev_benzersiz_cift": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "gorev_harita": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "gorev_kodu": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 1715,
+    "E": 103,
+    "D": 484
+   }
+  },
+  "gorev_npc_bagi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "gorev_poi_bagi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "gorev_toplam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "gorev_ust_satir": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 484
+   }
+  },
+  "gorev_ust_satir_cift_kopya": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "gorsel_benzersiz_ad": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "gorsel_dogrulama": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "gorsel_dosya_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "gorsel_durumu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 25
+   }
+  },
+  "gorsel_kaynak_sayfa": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 152
+   }
+  },
+  "gorsel_px_xy": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 764
+   }
+  },
+  "gorsel_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 76
+   }
+  },
+  "gorsel_sonuc": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 24
+   }
+  },
+  "gorsel_var": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 76
+   }
+  },
+  "gorsel_yolu": {
+   "kategori": "E",
+   "dagilim": {
+    "E": 25
+   }
+  },
+  "gorselli_gorev_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "gorunen_ad_tr": {
+   "kategori": "E",
+   "dagilim": {
+    "E": 120
+   }
+  },
+  "grup": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4748
+   }
+  },
+  "guid_ile_npc_cozulen_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "guven": {
+   "kategori": "D",
+   "dagilim": {
+    "C": 216,
+    "D": 5124
+   }
+  },
+  "ham_xml_notu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "hapis": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 30
+   }
+  },
+  "harita": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "harita_atanan": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "harita_etiketi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "harita_id": {
+   "kategori": "D",
+   "dagilim": {
+    "E": 58,
+    "D": 280
+   }
+  },
+  "harita_ikon": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2,
+    "C": 1
+   }
+  },
+  "harita_ipucu_poi_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "harita_isaretcisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 432
+   }
+  },
+  "harita_kullanimi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "harita_null": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "harita_yolu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 242
+   }
+  },
+  "hedef": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 146,
+    "D": 146
+   }
+  },
+  "hedef_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 203
+   }
+  },
+  "hedef_kod": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 193
+   }
+  },
+  "hedef_order": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 193
+   }
+  },
+  "hedef_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 10
+   }
+  },
+  "hedefli_cekim": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "height": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "html_dogrulamali_gorsel_kayit": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "html_dogrulamali_gorsel_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "html_dosyalari": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "icerik_notu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "icon_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4372
+   }
+  },
+  "icon_id_karsiligi_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 19865
+   }
+  },
+  "ifade": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 454,
+    "D": 261
+   }
+  },
+  "ifade_kaynagi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 522
+   }
+  },
+  "ikon": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 2020
+   }
+  },
+  "ikon_durumu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4950,
+    "C": 2
+   }
+  },
+  "ikon_yolu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4443,
+    "E": 946
+   }
+  },
+  "iliski": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 193
+   }
+  },
+  "indekslenen_belirtec": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "indirildi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "internete_bakma_mumkun": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "iptal_durumu_var": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 432
+   }
+  },
+  "iptal_veya_cakisma_portlu_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "is_important": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 484
+   }
+  },
+  "is_locked_true_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "is_route": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 764
+   }
+  },
+  "isaret_tipi": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 264
+   }
+  },
+  "isaretci_cozucu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "item": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "item_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 1242
+   }
+  },
+  "items": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "items_temel": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "itibar_artis": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 10
+   }
+  },
+  "itibar_dusus": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 10
+   }
+  },
+  "itibar_kurali": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "kacirilabilir_basarim": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "kacirilabilir_kural": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "kalibrasyon_capalari": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "kalibrasyon_durumu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8
+   }
+  },
+  "kalibrasyon_gereksinimi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "kalibre_edilen_harita": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "kalite": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 248
+   }
+  },
+  "kanit": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 879
+   }
+  },
+  "kanit_durumu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "kanit_turu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 242
+   }
+  },
+  "kapsam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "karar": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "kategori": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8506
+   }
+  },
+  "kategori_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 130
+   }
+  },
+  "kayit": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 7
+   }
+  },
+  "kaynak": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5872
+   }
+  },
+  "kaynak_dds_desen": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8
+   }
+  },
+  "kaynak_dds_grid": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "kaynak_kod": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 193
+   }
+  },
+  "kaynak_notu": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 156
+   }
+  },
+  "kaynak_order": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 193
+   }
+  },
+  "kaynak_veri": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "kcd2_quests_index.json": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "kesif_mesafesi": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 264
+   }
+  },
+  "kilitli_baslar": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 432
+   }
+  },
+  "kitap_beceri_kosulu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "kitap_odul": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "klaster": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "klaster_ic": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "kodsuz_kayit": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "kontrol_tarihi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "konum": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 382
+   }
+  },
+  "koord_ref_px": {
+   "kategori": "E",
+   "dagilim": {
+    "E": 10
+   }
+  },
+  "koordinat_referansi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "kritik_bulgu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "kullanim_tr": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 62
+   }
+  },
+  "kural": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4008
+   }
+  },
+  "kutnohorsko": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "level_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 188
+   }
+  },
+  "location": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "location_icon": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 69,
+    "E": 8
+   }
+  },
+  "location_icon_durumu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 54
+   }
+  },
+  "location_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 514
+   }
+  },
+  "location_xml_benzersiz_icon_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "location_xml_ikon_satir": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "maks_uretim": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 248
+   }
+  },
+  "manifest": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "map_icon": {
+   "kategori": "E",
+   "dagilim": {
+    "E": 382
+   }
+  },
+  "mark_type": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 514
+   }
+  },
+  "meslek": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "metin_cozumu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "metin_tr": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 204
+   }
+  },
+  "mikro_gorev_kodlu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "mikro_gorev_kodsuz": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "min_beceri": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 122
+   }
+  },
+  "min_kalite": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 126
+   }
+  },
+  "min_seviye": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 154
+   }
+  },
+  "modul_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "name": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4330
+   }
+  },
+  "neden": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "norm_formul": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "norm_xy": {
+   "kategori": "E",
+   "dagilim": {
+    "E": 790,
+    "D": 1
+   }
+  },
+  "not": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 783
+   }
+  },
+  "npc_ad_tr": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 680
+   }
+  },
+  "npc_bagli_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "null": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "objective": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 7
+   }
+  },
+  "olcek_katsayisi_x": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "olcek_katsayisi_y": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "olusturma_tarihi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "on_kosul": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "onay_durumu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "oncelik": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 209
+   }
+  },
+  "onem": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 30
+   }
+  },
+  "oneri": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "order": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 1742,
+    "D": 484
+   }
+  },
+  "orijin": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "orijinal_bayt": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5
+   }
+  },
+  "orijinal_sha256": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5
+   }
+  },
+  "otomatik_ogrenilir": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1890
+   }
+  },
+  "overlay_ipucu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "oyun": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 7
+   }
+  },
+  "paket": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4765
+   }
+  },
+  "paket_dosyasi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "paket_ikon_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "paket_referans": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "paket_sha256": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "pakette_yerel_harita_gorseli": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "para_cezasi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 30
+   }
+  },
+  "para_kademe": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "parametreler": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 1858
+   }
+  },
+  "perk": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "perk_dogrudan_eslesme": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "perk_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 84
+   }
+  },
+  "perk_ikon_kanit_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "perk_ikon_turetilmis_aday": {
+   "kategori": "C",
+   "dagilim": {
+    "C": 1
+   }
+  },
+  "perk_ikon_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "perk_png_varyantlari": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "perk_tabloda_var_dosya_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "perk_turetilmis_aday": {
+   "kategori": "C",
+   "dagilim": {
+    "C": 1
+   }
+  },
+  "perk_varyantlari": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "perks": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "perks_temel": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "piksel": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "pin_konumu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "planlanan_cikti": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "platform_activity_uyusmazlik": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "png": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "poi_acik_dunya_toplam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "poi_ad": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 90
+   }
+  },
+  "poi_bagli_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "poi_belirsiz_null": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "poi_bolge_atanan": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "poi_dosya_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "poi_eslesen_gorev_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "poi_gorev_ici_toplam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "poi_gosterim_kurali": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "poi_harita_isaretci_tetikleyici_toplam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "poi_map_icon_turetilmis_aday": {
+   "kategori": "C",
+   "dagilim": {
+    "C": 1
+   }
+  },
+  "poi_mark_type": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "poi_nokta": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "poi_tipi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "poi_tipi_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 764
+   }
+  },
+  "poi_trigger_norm_xy": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "poi_trigger_norm_xy_null": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "poi_type": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "poi_type_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 264
+   }
+  },
+  "popup_ipucu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "port": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 856,
+    "D": 856
+   }
+  },
+  "position_x": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "position_y": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "priority": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ps5_puan": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 88
+   }
+  },
+  "qname_karsiligi_olmayan": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "recipe_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 94
+   }
+  },
+  "recipes_icedek_ikon_yolu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "recipes_ust_ikon_yolu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "red_kurali": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "resmi_tablo": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "risk_ve_kacirilma_etiketi": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 484
+   }
+  },
+  "rota_mi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 382
+   }
+  },
+  "sakincasi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "sans_formulu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 55
+   }
+  },
+  "sapma_notu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "sapma_px": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 24
+   }
+  },
+  "satis_carpani": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 6160
+   }
+  },
+  "sayi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 5
+   }
+  },
+  "script": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 32
+   }
+  },
+  "secenek_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "set_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "seviye": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 442
+   }
+  },
+  "sha256": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 15
+   }
+  },
+  "shop_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 342
+   }
+  },
+  "siddetli_mi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 30
+   }
+  },
+  "simya_tarif": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "skald_karakter": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "skald_location": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "skald_location_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 764
+   }
+  },
+  "skald_location_toplam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "skald_poi_type_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 382
+   }
+  },
+  "skald_type_id": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 764
+   }
+  },
+  "skill_check_kademe": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "skill_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 184
+   }
+  },
+  "soul_guid": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 156
+   }
+  },
+  "soul_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2324
+   }
+  },
+  "soul_name": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 156
+   }
+  },
+  "soul_ui_ad": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "spoiler": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "suc_tipi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "sure": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 204
+   }
+  },
+  "sureli_gorev_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "sureli_mi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 484
+   }
+  },
+  "surum": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "taban_sivi": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 62
+   }
+  },
+  "tablo": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "tablo_satir_sayisi_temel": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "tabloda_karsiligi_yok_png": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "tabloda_var_dosya_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "tabloda_var_dosya_yok_satir": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "tam_endquest_ifadesi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "tam_eslesme": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "tam_eslesme_buyuk_kucuk_duyarsiz": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "taranan_dosya": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "taranan_mb": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "tarif_perki": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "tarih": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "tasarim_adi": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 184
+   }
+  },
+  "tekrarlayan_kod": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "tetikleyici_taranan_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "text_ui_quest_eksik_qname": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "tile_height": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "tile_width": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "tip_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 382
+   }
+  },
+  "toplam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "toplam_ana_xml_eslesmeli_objective": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "toplam_esya": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "toplam_itibar_tetikleyici_ilk5": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "toplam_kayit": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "toplam_png": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "toplam_poi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "toplam_tam_kod_ifadesi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "toplam_varlik": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "tr_ad": {
+   "kategori": "B",
+   "dagilim": {
+    "B": 46
+   }
+  },
+  "trophy_group": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 84
+   }
+  },
+  "trosecko": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "tur": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 1496
+   }
+  },
+  "tur_en": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 484
+   }
+  },
+  "turetilmis_aday": {
+   "kategori": "C",
+   "dagilim": {
+    "C": 1
+   }
+  },
+  "turetilmis_aday_satir": {
+   "kategori": "C",
+   "dagilim": {
+    "C": 6
+   }
+  },
+  "turkce_baslik_uyusmazlik": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "ui_desc_key": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 84
+   }
+  },
+  "ui_local_map_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 50
+   }
+  },
+  "ui_local_map_name": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 50
+   }
+  },
+  "ui_local_maps": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "ui_local_maps_satir": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "ui_local_maps_toplam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "ui_map_label": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "ui_map_label_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 46
+   }
+  },
+  "ui_map_label_toplam": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "ui_name": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 69
+   }
+  },
+  "ui_name_key": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 84
+   }
+  },
+  "ui_tipi": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 130
+   }
+  },
+  "uyari": {
+   "kategori": "C",
+   "dagilim": {
+    "C": 1
+   }
+  },
+  "uydurma_yok": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "uygulama": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "varsayilan_acik": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 442
+   }
+  },
+  "varsayilan_aktif": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 156
+   }
+  },
+  "varsayilan_bilinen": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 442
+   }
+  },
+  "width": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 50
+   }
+  },
+  "world_max_x": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8
+   }
+  },
+  "world_max_y": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8
+   }
+  },
+  "world_min_x": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8
+   }
+  },
+  "world_min_y": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8
+   }
+  },
+  "x": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 23
+   }
+  },
+  "x_max": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "x_min": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "xml": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 20
+   }
+  },
+  "xp_kademe": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "xp_kazanci": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 154
+   }
+  },
+  "xp_odul": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 62
+   }
+  },
+  "y": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 23
+   }
+  },
+  "y_max": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "y_min": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "y_ters_mi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 10
+   }
+  },
+  "yan_gorev": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "yayilir_mi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 30
+   }
+  },
+  "yenilenme_gunu": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 342
+   }
+  },
+  "yer_tutucu_veya_bos_icon_id_satir": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "yerel_durum": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "yerel_harita": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "yerel_harita_gorsel_null": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "yerlesim": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "yerlesim_eslesen": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "yerlesim_ikon": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "yerlesim_px_ve_norm_xy": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "yerlesim_resmi_ikon": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "yerlesim_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 4
+   }
+  },
+  "yol": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 8853
+   }
+  },
+  "yol_cozumu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 3
+   }
+  },
+  "yol_sablonu": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "zaman_asimi_gun": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 30
+   }
+  },
+  "zip_png_dosya_sayisi": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 6
+   }
+  },
+  "zorlanan_tek_location_id": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 1
+   }
+  },
+  "zorluk": {
+   "kategori": "A",
+   "dagilim": {
+    "A": 484,
+    "D": 484
+   }
+  },
+  "zorluk_tanimsiz": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "Çapraz Kilit / İptal": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  },
+  "İptal Portu Var": {
+   "kategori": "D",
+   "dagilim": {
+    "D": 2
+   }
+  }
+ },
+ "bilinen_anomaliler": {
+  "kodsuz_kayit": 15,
+  "kodsuz_ornek": [
+   [
+    "4.50",
+    null
+   ],
+   [
+    "4.51",
+    null
+   ],
+   [
+    "4.52",
+    null
+   ],
+   [
+    "4.53",
+    null
+   ],
+   [
+    "5.57",
+    null
+   ],
+   [
+    "5.58",
+    null
+   ],
+   [
+    "5.59",
+    null
+   ],
+   [
+    "5.60",
+    null
+   ],
+   [
+    "5.61",
+    null
+   ],
+   [
+    "5.62",
+    null
+   ],
+   [
+    "5.63",
+    null
+   ],
+   [
+    "5.64",
+    null
+   ],
+   [
+    "5.65",
+    null
+   ],
+   [
+    "5.66",
+    null
+   ],
+   [
+    "5.67",
+    null
+   ]
+  ],
+  "order_null": 0,
+  "eksik_mini_gorsel": 3,
+  "eksik_mini_gorsel_ornek": [
+   {
+    "order": "4.32",
+    "gorev_kodu": "U49",
+    "gorev_adi_tr": "İşte Tam Burası",
+    "eksik_dosyalar": [
+     "kcd2-x-marks-the-spot-guide-640.webp"
+    ]
+   },
+   {
+    "order": "4.36",
+    "gorev_kodu": "U53",
+    "gorev_adi_tr": "Rosa’nın Kitabı",
+    "eksik_dosyalar": [
+     "kcd2-rosas-book-guide-640.webp"
+    ]
+   },
+   {
+    "order": "4.38",
+    "gorev_kodu": "U55",
+    "gorev_adi_tr": "Alman'ın Hazinesi",
+    "eksik_dosyalar": [
+     "kcd2-the-germans-treasure-guide-640.webp"
+    ]
+   }
+  ],
+  "ad_durumu_dagilimi": {
+   "turkish_xml_dogrulandi": 208,
+   "dosyada_qname_yok": 3,
+   "dosyada_qname_yok_uyarlama": 5,
+   "script_poi_tetikleyici": 26
+  },
+  "baglam_analiz_notu_sayisi": 9,
+  "gorunen_ad_tr_kaynak_sutun": 8,
+  "skald_bolge_null": 382,
+  "poi_noktalari_norm_xy_null": 382,
+  "poi_trigger_norm_xy_null": 26,
+  "yerel_harita_gorsel_null": 25,
+  "gorev_tek_location_id_zorlamasi": 0,
+  "perk_dogrudan_ikon": 0,
+  "not": "Bu alanlar veriden silinmedi; E kategorisinde sayıldı. 29 mühürlü dosya değişmedi."
+ },
+ "filtre_listesi": {
+  "kullanici_mesaji": "FİLTRE LİSTESİ OLARAK ELE ALINDI; gerçek oyun verisi değil.",
+  "damitilmis_belirteç_sayisi": 68,
+  "bozuk_denetim_belirteci_sayisi": 66,
+  "veride_literal_eslesme_sayisi": 0,
+  "literal_eslesmeler": {},
+  "not": "Bozuk/self-referential denetim metni veriye karışmadı; listedeki gerçek yapısal belirteçler (turetilmis_aday, kaynak_havuzu, @N) kendi kategorilerinde (C/D) sayıldı."
+ },
+ "kanit_ve_dogrulama": {
+  "resmi_kaynak_arsivler": [
+   "Tables.pak",
+   "Scripts.7z",
+   "Turkish_xml.pak"
+  ],
+  "ana_kanit_tablolari": [
+   "PlatformActivity.xml",
+   "quests/specific_quests.xml",
+   "ui/ui_map_label.xml",
+   "ui/ui_local_maps.xml",
+   "ui/compass_mark_type.xml",
+   "level.xml",
+   "rpg/location.xml",
+   "rpg/poi_type.xml",
+   "rpg/achievement.xml",
+   "rpg/perk.xml",
+   "rpg/buff.xml",
+   "item/item.xml",
+   "minigame/AlchemyRecipe.xml",
+   "skald/skald_location.xml"
+  ],
+  "kural": "A kategorisi yalnızca bu arşiv/tablolardan doğrulanan değerler; B Türkçe çeviri ve denetim metni; C aday/türetilmiş; D üretim yardımcısı; E anomaliler."
+ },
+ "oz_siniflandirma": {
+  "surum": "D",
+  "olusturma_tarihi": "D",
+  "amac": "B",
+  "dil": "D",
+  "kategori_tanimlari": "D",
+  "siniflandirma_onceligi": "D",
+  "tarama_kapsami": "D",
+  "master_yapi": "D",
+  "master_14_alan_resmi_durumu": "D",
+  "kaynak_havuzu_denetimi": "D",
+  "dosya_basi_sayimlar": "D",
+  "alan_basi_sayimlar": "D",
+  "bilinen_anomaliler": "D",
+  "filtre_listesi": "D",
+  "kanit_ve_dogrulama": "D",
+  "oz_siniflandirma": "D",
+  "muhurleme": "D",
+  "tuketici_kurallari": "B",
+  "kategori": "D",
+  "kanit": "D",
+  "alan": "D",
+  "dagilim": "D",
+  "bayt": "D",
+  "sha256": "D",
+  "kaynak": "D"
+ },
+ "muhurleme": {
+  "kural": "Rapor yazılmadan önceki tüm ilgili dosyaların tam 64 hex SHA-256 ve bayt değerleri.",
+  "dosya_sayisi": 29,
+  "degisiklik_yok": true,
+  "dosyalar": {
+   "genisletilmis:kcd2_items_catalog_tr.json": {
+    "kaynak": "kcd2_modul_ikon_genisletme_paketi.zip",
+    "bayt": 1856679,
+    "sha256": "8fdc600da10c76a995e12a959fe288b0e2d9d4eaa7c79c6802b8a6ffccaf4286"
+   },
+   "genisletilmis:kcd2_items_recipes_tr.json": {
+    "kaynak": "kcd2_modul_ikon_genisletme_paketi.zip",
+    "bayt": 166228,
+    "sha256": "4713bebd622c19f13b0a11f9a958cb14331af0bd83dbd309c608ba38859bdf4f"
+   },
+   "genisletilmis:kcd2_perks_buffs_tr.json": {
+    "kaynak": "kcd2_modul_ikon_genisletme_paketi.zip",
+    "bayt": 490670,
+    "sha256": "bab0022a10bb7fdff0e64487c12d2823f7ec7fd849cd0accf99e3e7a9a643460"
+   },
+   "genisletilmis:kcd2_poi_triggers.json": {
+    "kaynak": "kcd2_modul_ikon_genisletme_paketi.zip",
+    "bayt": 4171,
+    "sha256": "dbb6297e2d482b49f3ea6b815215a4618db24cf668d67badca47563876ba9fb7"
+   },
+   "genisletilmis:kcd2_world_npcs_shops_tr.json": {
+    "kaynak": "kcd2_modul_ikon_genisletme_paketi.zip",
+    "bayt": 461056,
+    "sha256": "98adc7478b81fae4f560aef3dd7565df1069b8731dd2b0728290993528f6f595"
+   },
+   "kcd2_achievements_tr.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 21715,
+    "sha256": "b1fcd45399f0fe348c8e96782abf792325cf2ead70ea82cbb5e5a41ca7c91cf6"
+   },
+   "kcd2_assets_index.json": {
+    "kaynak": "proje_koku",
+    "bayt": 1296951,
+    "sha256": "ce4414c3a67771669fad5857eefc20b782b33519d9a38842d67d6f4d1df85961"
+   },
+   "kcd2_audit_meta.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 259863,
+    "sha256": "8850a60fd8baad39579a0d90caeae744ccbf44e8cecea485955c2fb0e93e5fae"
+   },
+   "kcd2_capraz_baglar.json": {
+    "kaynak": "proje_koku",
+    "bayt": 317709,
+    "sha256": "97ef5647785de1661b08c6f69fa2d4cebea1336eeca07d511a2d3c05fa2251b1"
+   },
+   "kcd2_esya_perk_buff_ikon_index.json": {
+    "kaynak": "proje_koku",
+    "bayt": 1438066,
+    "sha256": "9a75d9b199700a870c00bc3506f01e8910c1c8cc5e464ab763f2ddc225d5d39d"
+   },
+   "kcd2_esya_perk_buff_ikonlari.zip": {
+    "kaynak": "proje_koku",
+    "bayt": 30990867,
+    "sha256": "4eb2619a1cefe00fffc49b3a7840bfc6a1425728e38eb541718c435659db5917"
+   },
+   "kcd2_harita_kalibrasyon.json": {
+    "kaynak": "proje_koku",
+    "bayt": 207378,
+    "sha256": "81cbb28295b4006339f186c75b06abc4e211f3b557e1a93b04e0046233865b73"
+   },
+   "kcd2_harita_katmani.json": {
+    "kaynak": "proje_koku",
+    "bayt": 204735,
+    "sha256": "713df7efd27d2b5121d3aebda4ebf75fd66d246cd34abafe08e27c956982a1bc"
+   },
+   "kcd2_harita_ve_ikon_paketi.zip": {
+    "kaynak": "proje_koku",
+    "bayt": 11045662,
+    "sha256": "bedfce1f16959c689c9e71a291f6eef99ff06801733df4b800304483d50c9591"
+   },
+   "kcd2_items_catalog_tr.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 1557076,
+    "sha256": "ba631f108ff6b3cf026d304672896d5cd4f6d149074a31831912a2a53ba56844"
+   },
+   "kcd2_items_recipes_tr.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 143654,
+    "sha256": "221277d771935f5bf7195d73dec25092f45d631ee00efdf5ef3a737d8426b140"
+   },
+   "kcd2_maps_reputation_cutscenes_tr.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 81084,
+    "sha256": "983bad90bbdecaf2e4f397979ce4b89010dce4ae959205746b9c281547f23042"
+   },
+   "kcd2_modul_alan_eklemeleri.json": {
+    "kaynak": "proje_koku",
+    "bayt": 4830,
+    "sha256": "4a55b60dfb05f2c28941b49a95f6773b1f335a39305b629d48ab16b5b64855ae"
+   },
+   "kcd2_modul_ikon_genisletme_paketi.zip": {
+    "kaynak": "proje_koku",
+    "bayt": 646844,
+    "sha256": "e415d8ec49e0b8703a3f3bcdac8c46338034896e9bc1e76e58e75415e7020dc3"
+   },
+   "kcd2_perks_buffs_tr.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 422402,
+    "sha256": "5f7e5ebf12f5d57fef802af06c1a9c127f76434d9cf87af2005e64dc19599219"
+   },
+   "kcd2_poi_triggers.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 3118,
+    "sha256": "c501e397f4848a2035447a9a73c44d6e8d58dec3617ebafc69ccda83fe452da3"
+   },
+   "kcd2_quests_index.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 86679,
+    "sha256": "9e432e621f5f173c0b4ec8c125c258cfc4755c9ce13341fbda663eaee1088d27"
+   },
+   "kcd2_quests_logic.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 332439,
+    "sha256": "816caedfe54ae800f04fe7385d1812b5d71863f739263f1f82e4db1fb8eaa3aa"
+   },
+   "kcd2_quests_master.json": {
+    "kaynak": "proje_koku",
+    "bayt": 1076041,
+    "sha256": "7929a3c4290fc91562e9aea33a6bf0d6f61bafd581491f06a80c43d86b9f6b9f"
+   },
+   "kcd2_quests_media.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 41762,
+    "sha256": "816799106d9c1212c04acd5e44ced43705f758cffac67d1903559fbdd11f9f0f"
+   },
+   "kcd2_random_events_tr.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 15157,
+    "sha256": "0e469d6b3034aefb34b7833cbde1cd839bce81259637b10fb684b337323c59d1"
+   },
+   "kcd2_tutorials_crime_tr.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 89649,
+    "sha256": "e56aa8ffece8f9ebbacaea9a8c3bb672c3cc2748cf5d71893cddc48204cd0a3d"
+   },
+   "kcd2_world_npcs_shops_tr.json": {
+    "kaynak": "kcd2_rehber_json_paketi.zip",
+    "bayt": 454579,
+    "sha256": "fa64048ce5bed9b46107ff3fd1af8699b923856ec3d17a0dc52ba9980e74f591"
+   },
+   "manifest.json": {
+    "kaynak": "proje_koku",
+    "bayt": 16731,
+    "sha256": "c65db158e55863f8790c4a5de6407072628eabb013dad35c97043945298806fa"
+   }
+  }
+ },
+ "tuketici_kurallari": {
+  "guven": "A doğrudan resmi; B Türkçe sunum (resmi değil); C yalnızca aday etiketiyle; D teknik/üretim, oyuncuya gösterilmez; E boş/anomali için görsel veya pin çizilmez.",
+  "isaretci_cozucu": "const coz = (s, havuz) => (/^@\\d+$/.test(s) ? havuz[s] : s);",
+  "ilk_teklif_kurali": "NPC ile görev alınırken ilk diyalogdaki Hayır reddi görev iptali/kaçırılabilirlik değildir."
+ },
+ "tam_tarama_dogrulamasi": {
+  "kural": "JSON üretiminden sonra kaynaklarla filtresiz çapraz doğrulama yapılır; eksik/yanlış çıkarsa düzeltilir.",
+  "bu_duzeltme": [
+   "bilinen_anomaliler.eksik_mini_gorsel 0 -> 3 (U49/U53/U55, kaynak_sutunlar içinde).",
+   "bilinen_anomaliler.ad_durumu_dagilimi null(242) -> gerçek dağılım (kaynak_sutunlar içinde): turkish_xml_dogrulandi 208, script_poi_tetikleyici 26, dosyada_qname_yok_uyarlama 5, dosyada_qname_yok 3.",
+   "baglam_analiz_notu_sayisi 9 (JSON anahtar çakışması 0, ayrı liste kayıtları).",
+   "3 görev adımı dosyasına resmi Türkçe adım metni eklendi: 2170/2170 tam anahtar eşleşmesi (tr_anahtar, adim_metni_tr, adim_metni_en, eslesme_guveni=resmi_anahtar)."
+  ],
+  "script_7z_karsilastirma": {
+   "scripts7z_xml": 25982,
+   "yerel_xml": 25982,
+   "yol_farki": 0
+  },
+  "sure_dogrulamasi": "Filtresiz taramada 291 sayısal timespan AI NotSeenByPlayer bekleme süresi; 33 süreli görevin ana betiğinde sayısal görev süresi 0. P0 gerçek zaman/kanıtsız süre yazmıyor.",
+  "muhur_bozulma": 0
+ }
+}
