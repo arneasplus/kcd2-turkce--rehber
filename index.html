@@ -528,10 +528,14 @@ function renderQuestCard(q) {
     </div>`);
   }
 
-  const mapThumb = q.haritaId ? `maps/${q.haritaId}.webp` : '';
-  const regionIcon = mapThumb ? `<img src="${esc(mapThumb)}" alt="" loading="lazy" style="width:18px;height:18px;object-fit:cover;border-radius:4px;border:1px solid #283042;vertical-align:-3px;margin-right:4px" onerror="this.style.display='none'">` : '';
-  const giverLine = q.ust ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Veren / Aktifleştirme:</span> ${esc(q.ust)}</div>` : '';
-  const gateLine = q.gate ? `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#e0a94f] font-medium">Bölge kapısı:</span> ${esc(q.gate)}</div>` : '';
+  const regionShield = (q.b||'').toLowerCase().includes('kutten') ? 'icons/locations/kutna_hora_icon.png' : (q.b||'').toLowerCase().includes('trosk') ? 'icons/locations/trosky_icon.png' : (q.haritaId ? `maps/${q.haritaId}.webp` : '');
+  const regionIcon = regionShield ? `<img src="${esc(regionShield)}" alt="" loading="lazy" style="width:18px;height:18px;object-fit:contain;border-radius:3px;vertical-align:-3px;margin-right:4px" onerror="this.style.display='none'">` : '';
+  const _set = (typeof findQuestSettlement==='function' && HARITA_DATA) ? findQuestSettlement(q) : null;
+  const _setName = _set ? (_set.ad_tr||_set.ui_name) : '';
+  const _setIcon = (_set && _set.location_icon) ? `<img src="${esc(_set.location_icon)}" alt="" style="width:14px;height:14px;object-fit:contain;vertical-align:-2px;margin:0 3px 0 2px" onerror="this.style.display='none'">` : '';
+  const npcLine = (q.npcs && q.npcs.length) ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Görevi veren / ilgili NPC:</span> ${esc(q.npcs.join(', '))}${q.mekan ? ` <span class="text-[#98a2b3]">· Mekân:</span> ${esc(q.mekan)}` : ''}${_setName ? ` <span class="text-[#7fdca8]">· ${_setIcon}${esc(_setName)}</span>` : ''}</div>` : (q.mekan ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Mekân:</span> ${esc(q.mekan)}${_setName ? ` <span class="text-[#7fdca8]">· ${_setIcon}${esc(_setName)}</span>` : ''}</div>` : (_setName ? `<div class="text-[11px] text-[#cbd5e1]"><span class="text-[#e0a94f] font-medium">Konum:</span> ${_setIcon}${esc(_setName)}</div>` : ''));
+  const giverLine = q.ust ? `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#e0a94f] font-medium">Aktifleştirme:</span> ${esc(q.ust)}</div>` : '';
+  const gateLine = q.gate ? `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#e0a94f] font-medium">Bölge kapısı / erişim:</span> ${esc(q.gate)}</div>` : '';
 
   return `
   <article id="card-${esc(q.id)}" class="rounded-xl border ${doBefore.length || overrides.length ? 'border-[#613330]' : 'border-[#283042]'} bg-[#141821] hover:border-[#e0a94f]/60 p-3.5 ${done ? 'row-done' : ''}">
@@ -553,8 +557,12 @@ function renderQuestCard(q) {
             <h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(q.tr)}</h3>
             ${q.en ? `<div class="text-[11px] text-[#7c879b]">${esc(q.en)}</div>` : ''}
           </div>
-          <button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f] shrink-0" data-open="${esc(q.id)}" data-otab="quests">Detay${q.st.length ? ` (${stDone}/${q.st.length})` : ''} ▸</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${q.haritaId ? `<button type="button" class="chip !rounded-lg !px-2.5 !py-1" data-mapjump-q="${esc(q.id)}" title="Haritada göster">📍</button>` : ''}
+            <button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f]" data-open="${esc(q.id)}" data-otab="quests">Detay${q.st.length ? ` (${stDone}/${q.st.length})` : ''} ▸</button>
+          </div>
         </div>
+        ${npcLine}
         ${giverLine}
         ${gateLine}
         ${q.tm === true && q.tmNote ? `<p class="text-xs text-[#ffb0aa]">${esc(q.tmNote)}</p>` : ''}
@@ -713,7 +721,9 @@ function renderHaritaView() {
       const top  = (gy/h*100).toFixed(4);
       const name = y.ad_tr || y.ui_name || '';
       const icon = y.location_icon ? `<img src="${esc(y.location_icon)}" alt="" style="width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:4px">` : '';
-      return `<button type="button" class="map-pin" style="left:${left}%;top:${top}%" title="${esc(name)}"><span class="pin-dot"></span></button><span class="map-label" style="left:${left}%;top:${top}%">${icon}${esc(name)}</span>`;
+      const focused = state.mapFocus && (state.mapFocus === y.ui_name || state.mapFocus === y.ad_tr);
+      const pinStyle = `left:${left}%;top:${top}%` + (focused?';background:#3dbb86;box-shadow:0 0 0 4px rgba(61,187,134,.25);z-index:7':'');
+      return `<button type="button" class="map-pin${focused?' show':''}" style="${pinStyle}" title="${esc(name)}" data-maploc="${esc(y.ui_name||'')}" data-mapname="${esc(name)}"><span class="pin-dot"></span></button><span class="map-label${focused?' show':''}" style="left:${left}%;top:${top}%">${icon}${esc(name)}</span>`;
     }).join('');
     const legend = pins.map(y=>{
       const icon = y.location_icon ? `<img src="${esc(y.location_icon)}" alt="" loading="lazy">` : `<span style="width:18px;height:18px;display:inline-block"></span>`;
@@ -727,7 +737,18 @@ function renderHaritaView() {
         <span class="pill">${pins.length? 'kalibreli pin':'harita görseli'}</span>
       </summary>
       <div class="mt-3 space-y-3">
-        <div class="map-wrap" style="max-height:72vh;overflow:auto"><img src="${esc(m.yol)}" alt="${esc(m.id)} haritası" loading="lazy" style="max-width:100%;height:auto">${pinHtml}</div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-[#98a2b3]">Yakınlaştır:</span>
+          <button type="button" class="chip !rounded-lg !px-2 !py-1" data-zoom="out" data-target="mapinner-${esc(m.id)}">−</button>
+          <button type="button" class="chip !rounded-lg !px-2 !py-1" data-zoom="reset" data-target="mapinner-${esc(m.id)}">100%</button>
+          <button type="button" class="chip !rounded-lg !px-2 !py-1" data-zoom="in" data-target="mapinner-${esc(m.id)}">+</button>
+          <span class="text-[#98a2b3]" id="zoomlabel-${esc(m.id)}">100%</span>
+        </div>
+        <div class="map-wrap" style="max-height:72vh;overflow:auto">
+          <div class="map-inner" id="mapinner-${esc(m.id)}" data-zoom="1" style="position:relative;transform-origin:top left;transform:scale(1);width:100%">
+            <img src="${esc(m.yol)}" alt="${esc(m.id)} haritası" loading="lazy" style="display:block;width:100%;height:auto">${pinHtml}
+          </div>
+        </div>
         ${pins.length?`<details class="text-xs"><summary class="cursor-pointer text-[#e0a94f] font-medium">Pin listesi (${pins.length})</summary><div class="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 map-legend">${legend}</div></details>`:`<p class="text-[11px] text-[#98a2b3]">Bu harita için yerleşim pin koordinatı üretilmedi (kalibrasyon kapsamı dışı).</p>`}
       </div>
     </details>`;
@@ -737,7 +758,19 @@ function renderHaritaView() {
     <div>Görseller: <code>maps/*.webp</code>, ikonlar: <code>icons/locations/*.png</code>. Veri: <code>kcd2_harita_katmani.json</code> (kalibrasyon: <code>kcd2_harita_kalibrasyon.json</code>).</div>
     <div>Pin konumu: <code>gorsel_px_xy</code> (görsel pikseli). Uydurma koordinat yok; 382 POI ham world koordinatında ama bölge/px dönüşümü belirsiz olduğu için pin olarak basılmadı.</div>
   </div>`;
-  return `<div class="space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><h1 class="text-lg font-bold text-[#eef1f6]">Haritalar (Pinli)</h1><p class="text-xs text-[#98a2b3]">4 harita • ${yer.length} yerleşim pini (Trosky/Kuttenberg)</p></div></div>${note}${mapCards}</div>`;
+  let focusPanel = '';
+  if (state.mapFocus) {
+    const y = (yer||[]).find(x=>x.ui_name===state.mapFocus || x.ad_tr===state.mapFocus);
+    if (y) {
+      const rel = questsForSettlement(y);
+      const icon = y.location_icon ? `<img src="${esc(y.location_icon)}" alt="" style="width:28px;height:28px;object-fit:contain">` : '';
+      focusPanel = `<div class="rounded-xl border border-[#3dbb86]/40 bg-[#111a17] p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2">${icon}<div><div class="font-bold text-[#eef1f6]">${esc(y.ad_tr||y.ui_name)}</div><div class="text-[11px] text-[#98a2b3]">${esc(y.bolge||'')} • ${rel.length} ilişkili görev</div></div></div><button type="button" class="chip !rounded-lg !px-2 !py-1" data-maploc="${esc(y.ui_name||'')}">Kapat</button></div>
+        ${rel.length?`<div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">${rel.slice(0,30).map(q=>`<button type="button" class="text-left rounded-lg border border-[#283042] bg-[#141821] px-2.5 py-2 hover:border-[#e0a94f]/60" data-open="${esc(q.id)}" data-otab="quests"><div class="text-[11px] text-[#e0a94f]">#${esc(q.o)} ${esc(q.k||'')}</div><div class="text-xs text-[#eef1f6]">${esc(q.tr)}</div><div class="text-[10px] text-[#98a2b3]">${esc((q.npcs||[]).join(', ')||q.ust||'')}</div></button>`).join('')}</div>${rel.length>30?`<div class="text-[11px] text-[#98a2b3]">+${rel.length-30} görev daha...</div>`:''}`:`<div class="text-xs text-[#98a2b3]">Bu yerleşimle ad eşleşmesi yapan görev bulunamadı (görev metninde yer adı geçmeyebilir).</div>`}
+      </div>`;
+    }
+  }
+  return `<div class="space-y-4"><div class="flex flex-wrap items-center justify-between gap-2"><div><h1 class="text-lg font-bold text-[#eef1f6]">Haritalar (Pinli)</h1><p class="text-xs text-[#98a2b3]">4 harita • ${yer.length} yerleşim pini (Trosky/Kuttenberg) • pine tıklayınca görev veren/ilgili görevler görünür</p></div></div>${note}${focusPanel}${mapCards}</div>`;
 }
 
 let ICON_INDEX=null, ICON_INDEX_ERR=null;
@@ -770,6 +803,35 @@ function iconFor(tabId,it){
   if(tabId==='perks') return PERK_ICON_BY_NAME[name]||null;
   if(tabId==='buffs') return BUFF_ICON_BY_NAME[name]||null;
   return null;
+}
+function normTR(s){ return String(s||'').toLowerCase().replace(/ı/g,'i').replace(/İ/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/[^a-z0-9]+/g,' ').trim(); }
+function findQuestSettlement(q){
+  if(!HARITA_DATA) return null;
+  const hay = normTR([q.ust,q.mekan,(q.npcs||[]).join(' '),q.b].join(' '));
+  const cands = (HARITA_DATA.yerlesimler||[]).filter(y => {
+    if(q.haritaId && y.bolge !== q.haritaId) return false;
+    return true;
+  });
+  // prefer name match in ust/mekan/npcs
+  let best=null, bestScore=0;
+  for(const y of cands){
+    const names = [y.ad_tr,y.ui_name].filter(Boolean).map(normTR);
+    for(const n of names){
+      if(!n || n.length<3) continue;
+      if(hay.includes(n) && n.length>bestScore){ best=y; bestScore=n.length; }
+    }
+  }
+  if(best) return best;
+  // fallback: region only (no exact settlement) -> null
+  return null;
+}
+function questsForSettlement(y){
+  const yNames=[y.ad_tr,y.ui_name].filter(Boolean).map(normTR);
+  return (APP_DATA.quests||[]).filter(q=>{
+    if(q.haritaId && y.bolge && q.haritaId!==y.bolge) return false;
+    const hay = normTR([q.ust,q.mekan,(q.npcs||[]).join(' ')].join(' '));
+    return yNames.some(n=>n.length>=3 && hay.includes(n));
+  });
 }
 function iconImg(path, size=40){
   if(!path) return '';
@@ -846,10 +908,21 @@ function openDetail(tabId, id) {
     const detBefore = Array.from(new Set([...(it.ezilenBy || []), ...(it.kapisi || [])]));
     if (detBefore.length) chunks.push(`<div class="rounded-xl p-3 border border-[#e25f57]/50 bg-[#e25f57]/12 space-y-1.5"><div class="font-bold text-[#ff9e97] text-xs">⚠️ Bu görevlerden ÖNCE bitir (yoksa ezer / kapatır)</div><div class="flex flex-wrap gap-1.5">${detBefore.map(k => `<button type="button" class="pill pill-timed cursor-pointer" data-jump="${esc(k)}" data-closed="1">${esc(k)}</button>`).join('')}</div></div>`);
     if (it.ezerList && it.ezerList.length) chunks.push(`<div class="rounded-xl p-3 border border-[#e0a94f]/50 bg-[#e0a94f]/12 space-y-1.5"><div class="font-bold text-[#f2c97d] text-xs">🔥 Bu görev ilerleyince şunları EZER / KAPATIR</div><div class="flex flex-wrap gap-1.5">${it.ezerList.map(k => `<button type="button" class="pill pill-warn cursor-pointer" data-jump="${esc(k)}" data-closed="1">${esc(k)}</button>`).join('')}</div></div>`);
-    if (it.ust || it.gate) {
-      const mapThumb = it.haritaId ? `maps/${it.haritaId}.webp` : '';
-      const icon = mapThumb ? `<img src="${esc(mapThumb)}" alt="" style="width:20px;height:20px;object-fit:cover;border-radius:4px;border:1px solid #283042;vertical-align:-4px;margin-right:6px">` : '';
-      chunks.push(`<div class="rounded-xl p-3 border border-[#3a455f] bg-[#11151d] space-y-1 text-xs"><div class="font-bold text-[#e0a94f]">Görevi Veren / Nasıl Aktifleşir</div>${it.ust ? `<p><strong>Veren / Kaynak:</strong> ${icon}${esc(it.ust)}</p>` : ''}${it.gate ? `<p><strong>Bölge kapısı / Erişim:</strong> ${esc(it.gate)}</p>` : ''}${it.mekan ? `<p><strong>Mekân:</strong> ${esc(it.mekan)}</p>` : ''}</div>`);
+    if (it.ust || it.gate || it.mekan || (it.npcs&&it.npcs.length)) {
+      const regionShield = (it.b||'').toLowerCase().includes('kutten') ? 'icons/locations/kutna_hora_icon.png' : (it.b||'').toLowerCase().includes('trosk') ? 'icons/locations/trosky_icon.png' : (it.haritaId ? `maps/${it.haritaId}.webp` : '');
+      const icon = regionShield ? `<img src="${esc(regionShield)}" alt="" style="width:20px;height:20px;object-fit:contain;border-radius:3px;vertical-align:-4px;margin-right:6px" onerror="this.style.display='none'">` : '';
+      const y = (typeof findQuestSettlement==='function') ? findQuestSettlement(it) : null;
+      const yIcon = (y && y.location_icon) ? `<img src="${esc(y.location_icon)}" alt="" style="width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:4px">` : '';
+      const yBtn = y ? `<button type="button" class="chip !rounded-lg !px-2 !py-0.5 !text-[#7fdca8]" data-mapjump-q="${esc(it.id)}" data-closed="1">📍 Haritada göster: ${yIcon}${esc(y.ad_tr||y.ui_name)}</button>` : (it.haritaId ? `<button type="button" class="chip !rounded-lg !px-2 !py-0.5" data-mapjump-q="${esc(it.id)}" data-closed="1">📍 Haritada göster (${esc(it.b||'bölge')})</button>` : '');
+      const npcRows = (it.npcs||[]).map(n=>`<span class="pill">${esc(n)}</span>`).join(' ');
+      chunks.push(`<div class="rounded-xl p-3 border border-[#3a455f] bg-[#11151d] space-y-1.5 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2"><div class="font-bold text-[#e0a94f]">Görevi Veren / Nasıl Aktifleşir</div>${yBtn}</div>
+        ${it.npcs&&it.npcs.length?`<div><strong>İlgili NPC:</strong> <span class="inline-flex flex-wrap gap-1 align-middle">${npcRows}</span></div>`:''}
+        ${it.mekan?`<p><strong>Mekân / Konum:</strong> ${yIcon||icon}${esc(it.mekan)}</p>`:''}
+        ${it.ust?`<p><strong>Aktifleştirme / Veren:</strong> ${esc(it.ust)}</p>`:''}
+        ${it.gate?`<p><strong>Bölge kapısı / Erişim:</strong> ${icon}${esc(it.gate)}</p>`:''}
+        <p class="text-[11px] text-[#98a2b3]">Not: NPC'nin kesin iç-mekân koordinatı veri setinde yok; eşleşen yerleşim pini haritada gösterilir.</p>
+      </div>`);
     }
     if (it.tm === true) chunks.push(`<div class="rounded-xl p-3 border border-[#e25f57]/45 bg-[#e25f57]/10 space-y-1"><div class="font-bold text-[#ff9e97]">Zamanlayıcı / Süre Kanıtı ${it.tmSure ? '(' + esc(it.tmSure) + ')' : ''}</div><p class="text-xs">${esc(it.tmNote || 'Resmi zamanlayıcı etiketi tespit edildi.')}</p></div>`);
     if (it.ny || it.nk || it.risk || it.gate) chunks.push(`<div class="rounded-xl p-3 border border-[#e0a94f]/35 bg-[#e0a94f]/10 space-y-1.5 text-xs"><div class="font-bold text-[#f2c97d]">Resmi Uyarı &amp; Akış Özeti</div>${it.gate ? `<p><strong>Bölge Kapısı:</strong> ${esc(it.gate)}</p>` : ''}${it.ny ? `<p><strong>Ne yapmalıyım:</strong> ${esc(it.ny)}</p>` : ''}${it.nk ? `<p><strong>Ne kaçırırım:</strong> ${esc(it.nk)}</p>` : ''}${it.risk && !it.nk ? `<p>${esc(it.risk)}</p>` : ''}</div>`);
@@ -961,6 +1034,64 @@ function doReset() {
 function toggleSpoiler() { state.spoilerGuard = !state.spoilerGuard; saveState(); renderMain(); toast(state.spoilerGuard ? 'Spoiler koruma açıldı.' : 'Spoiler koruma kapatıldı.'); }
 
 document.addEventListener('click', e => {
+  const mp = e.target.closest('[data-maploc]');
+  if (mp) {
+    const loc = mp.dataset.maploc;
+    state.mapFocus = (state.mapFocus === loc) ? null : loc;
+    // just update the harita view if on harita tab
+    if (state.tab === 'harita') { renderMain(); setTimeout(()=>{ const el=document.querySelector(`[data-maploc="${CSS.escape(loc)}"]`); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
+    return;
+  }
+  const mj = e.target.closest('[data-mapjump-q]');
+  if (mj) {
+    const qid = mj.dataset.mapjumpQ;
+    const q = (APP_DATA.quests||[]).find(x=>x.id===qid);
+    if(!q){ toast('Görev bulunamadı'); return; }
+    closeDetail();
+    state.tab='harita'; state.page=1; window.scrollTo({top:0,behavior:'instant'});
+    renderMain();
+    const tryFocus = (tries=0) => {
+      if(!HARITA_DATA){ if(tries<20) setTimeout(()=>tryFocus(tries+1),200); return; }
+      const y = findQuestSettlement(q);
+      if(y){
+        state.mapFocus = y.ui_name || y.ad_tr;
+        renderMain();
+        setTimeout(()=>{
+          const el = document.querySelector(`[data-maploc="${CSS.escape(y.ui_name||'')}"]`);
+          if(el){
+            const det = el.closest('details'); if(det) det.open = true;
+            el.scrollIntoView({behavior:'smooth',block:'center'});
+            const label = el.nextElementSibling;
+            if(label && label.classList.contains('map-label')) label.classList.add('show');
+            setTimeout(()=>{ if(label) label.classList.remove('show'); },2200);
+          }
+        },120);
+      } else {
+        toast((q.b||'Bölge') + ' için haritada yerleşim adı eşleşmedi; ilgili bölge haritası açıldı.');
+        // still open the region map
+        const mapId = q.haritaId;
+        if(mapId){ setTimeout(()=>{ const img = document.querySelector(`img[alt="${CSS.escape(mapId)} haritası"]`); const det = img?img.closest('details'):null; if(det){ det.open=true; det.scrollIntoView({behavior:'smooth',block:'start'}); } },150); }
+      }
+    };
+    tryFocus();
+    return;
+  }
+  const zm = e.target.closest('[data-zoom]');
+  if (zm) {
+    const target = document.getElementById(zm.dataset.target);
+    if (target) {
+      let z = parseFloat(target.dataset.zoom || '1');
+      if (zm.dataset.zoom==='in') z = Math.min(4, +(z+0.25).toFixed(2));
+      else if (zm.dataset.zoom==='out') z = Math.max(0.5, +(z-0.25).toFixed(2));
+      else z = 1;
+      target.dataset.zoom = String(z);
+      target.style.transform = `scale(${z})`;
+      target.style.width = (100/z)+'%';
+      const lbl = document.getElementById('zoomlabel-' + zm.dataset.target.replace('mapinner-',''));
+      if (lbl) lbl.textContent = Math.round(z*100)+'%';
+    }
+    return;
+  }
   const nav = e.target.closest('[data-nav]');
   if (nav) { state.tab = nav.dataset.nav; state.filter = 'all'; state.scope = 'tab'; state.page = 1; document.getElementById('mobMenuWrap').classList.add('hidden'); window.scrollTo({ top: 0, behavior: 'instant' }); renderMain(); return; }
   const fl = e.target.closest('[data-filter]');
@@ -1016,6 +1147,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.g
 loadState();
 renderMain();
 loadIconIndex();
+loadHaritaIndex().then(()=>{ if(state.tab==='quests') renderMain(); }).catch(()=>{});
 </script>
 </body>
 </html>
