@@ -1,0 +1,20 @@
+# Yerel yedekler, eski paketler ve büyük oyun görselleri (yayına girmez)
+arsiv/
+KCD2_Resimler/
+*.zip
+*.7z
+*.rar
+
+# İşletim sistemi / editör kalıntıları
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.orig
+*~
+
+# Geliştirme / geçici dosyalar
+node_modules/
+.env
+*.log
