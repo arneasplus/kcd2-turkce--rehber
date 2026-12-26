@@ -16635,9 +16635,9 @@
       "gorev_adi_tr": "Ejderha İni",
       "gorev_adi_en": "Dragon's Lair",
       "bolge": "Kuttenberg",
-      "baslatan_npc_tr": "Birlik Komutanı",
+      "baslatan_npc_tr": "Peder Slava",
       "ilgili_npcler_tr": [
-        "Birlik Komutanı",
+        "Peder Slava (Bylany)",
         "Başrahip III. Jan",
         "Gerhart",
         "Keşiş Slava",
@@ -16645,7 +16645,7 @@
         "Fedai"
       ],
       "risk_ve_kacirilma_etiketi": "Süresiz",
-      "gorev_ust_satir": "Veren: Birlik Komutanı · Kuttenberg",
+      "gorev_ust_satir": "Veren: Peder Slava (Bylany) · Kuttenberg",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@7",
@@ -21536,8 +21536,9 @@
       "gorev_adi_tr": "Her iş mübah...",
       "gorev_adi_en": "All's fair...",
       "bolge": "Kuttenberg",
-      "baslatan_npc_tr": "Genç Pivetz",
+      "baslatan_npc_tr": "Pavel",
       "ilgili_npcler_tr": [
+        "Pavel",
         "Genç Pivetz",
         "Genç Vejmola",
         "Ursula",
@@ -21546,7 +21547,7 @@
         "Ursula'nın annesi"
       ],
       "risk_ve_kacirilma_etiketi": "Süresiz",
-      "gorev_ust_satir": "Veren: Genç Pivetz · Kuttenberg",
+      "gorev_ust_satir": "Veren: Pavel · Kuttenberg",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@329",
@@ -26155,9 +26156,9 @@
       "gorev_adi_tr": "Şşş, Sevgilim...",
       "gorev_adi_en": "Hush, My Darling...",
       "bolge": "Kuttenberg",
-      "baslatan_npc_tr": "Kara",
+      "baslatan_npc_tr": "Marta",
       "ilgili_npcler_tr": [
-        "Kara",
+        "Marta",
         "Victoria",
         "Otacı Kadın Vlasta",
         "Nalbantın karısı Martha",
@@ -26165,7 +26166,7 @@
         "Kılıç Zanaatkârı Hans Mannlicher"
       ],
       "risk_ve_kacirilma_etiketi": "Süresiz",
-      "gorev_ust_satir": "Veren: Kara · Kuttenberg",
+      "gorev_ust_satir": "Veren: Marta · Kuttenberg",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@340",
@@ -35152,15 +35153,17 @@
       "gorev_adi_tr": "Adalet Arayışı",
       "gorev_adi_en": "Seeking Justice",
       "bolge": "Kuttenberg",
-      "baslatan_npc_tr": "Kâtip Tietz Vetter",
+      "baslatan_npc_tr": "Suchdol Beyi Frenczl",
       "ilgili_npcler_tr": [
+        "Suchdol Beyi Frenczl",
+        "Pavel",
         "Kâtip Tietz Vetter",
         "Usta Johlin",
         "Kunduracı Linhart",
         "Hancı Köstebek"
       ],
       "risk_ve_kacirilma_etiketi": "Süresiz",
-      "gorev_ust_satir": "Veren: Kâtip Tietz Vetter · Kuttenberg",
+      "gorev_ust_satir": "Veren: Suchdol Beyi Frenczl · Kuttenberg",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@374",
@@ -39004,14 +39007,13 @@
       "gorev_adi_tr": "Beyaz Erkek Karaca",
       "gorev_adi_en": "The White Roebuck",
       "bolge": "Kuttenberg",
-      "baslatan_npc_tr": "Leşçi Wolfram",
+      "baslatan_npc_tr": "Avcı Dobroš",
       "ilgili_npcler_tr": [
-        "Leşçi Wolfram",
-        "Avcı Dobrosh Pecker",
+        "Avcı Dobroš",
         "Kırmızı Mach"
       ],
       "risk_ve_kacirilma_etiketi": "Kapanan (Diyalog İçi Tetikleyici)",
-      "gorev_ust_satir": "Veren: Leşçi Wolfram · Kuttenberg",
+      "gorev_ust_satir": "Veren: Avcı Dobroš · Suchdol (Kuttenberg)",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@162",
@@ -39203,13 +39205,12 @@
       "gorev_adi_tr": "Çürümüş bir şeyler…",
       "gorev_adi_en": "Something rotten...",
       "bolge": "Kuttenberg",
-      "baslatan_npc_tr": "Haydut Yumurtacı",
+      "baslatan_npc_tr": "Hancı Gros",
       "ilgili_npcler_tr": [
-        "Haydut Yumurtacı",
-        "Hancı Grosch"
+        "Hancı Gros (Grunta)"
       ],
       "risk_ve_kacirilma_etiketi": "Kapanan (Diyalog İçi Tetikleyici)",
-      "gorev_ust_satir": "Veren: Haydut Yumurtacı · Kuttenberg",
+      "gorev_ust_satir": "Veren: Hancı Gros (Grunta) · Kuttenberg",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@332",
@@ -39798,12 +39799,13 @@
       "gorev_adi_tr": "Eski Günlerdeki Gibi",
       "gorev_adi_en": "Like Old Times",
       "bolge": "Kuttenberg",
-      "baslatan_npc_tr": "Caballus",
+      "baslatan_npc_tr": "Hans Capon (Ptáček)",
       "ilgili_npcler_tr": [
+        "Hans Capon (Ptáček)",
         "Caballus"
       ],
       "risk_ve_kacirilma_etiketi": "Önce yap (Çapraz Kilit / İptal) · Kapanan (Diyalog İçi Tetikleyici)",
-      "gorev_ust_satir": "Veren: Caballus · Kuttenberg",
+      "gorev_ust_satir": "Veren: Hans Capon (Ptáček) · Kuttenberg",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@63",
@@ -42228,15 +42230,16 @@
       "gorev_adi_tr": "İz Sürücü",
       "gorev_adi_en": "The Stalker",
       "bolge": "Kuttenberg",
-      "baslatan_npc_tr": "Chakan",
+      "baslatan_npc_tr": "Katerina",
       "ilgili_npcler_tr": [
+        "Katerina",
         "Chakan",
         "Katherine",
         "Kuman Jasak",
         "Chertan"
       ],
       "risk_ve_kacirilma_etiketi": "Önce yap (Çapraz Kilit / İptal)",
-      "gorev_ust_satir": "Veren: Chakan · Kuttenberg",
+      "gorev_ust_satir": "Veren: Katerina · Kuttenberg",
       "kaynak_sutunlar": {
         "order": "Ozel kod sirasi (oyun dosyasinda yok)",
         "bolge": "@345",

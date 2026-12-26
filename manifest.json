@@ -4,10 +4,10 @@
   "olusturma_zamani": "2026-12-26T03:05:50",
   "onceki_surum": "v1.3.0 / v3.1-mekân-blok (44 dosya; arsiv/kcd2_proje_tum_jsonlar_v3.1_44dosya.zip)",
   "mohur_notu": "v2.0.0'da eski mühür sözleşmesi kaldırıldı; bütün dosyalar bu manifest'teki SHA-256 ile doğrulanır. Eski v1.3.0 mühürlü zip arsivde korunuyor.",
-  "toplam_dosya": 25,
+  "toplam_dosya": 24,
   "ana_dosya_sayisi": 20,
   "denetim_dosya_sayisi": 4,
-  "toplam_boyut_bayt": 12957962,
+  "toplam_boyut_bayt": 12958051,
   "tek_kaynak_rolleri": {
     "kcd2_gorevler_tr.json": "242 görev: master + index/logic/media + v3.1 sıra + M05/kodsuz rehber + derin port bağları",
     "kcd2_rota_tr.json": "242 satırlık v3.1 rota (tasiinma_nedeni ve kume_bitisikligi düzeltilmiş) + 6 rota katmanı + 7 derin port + M05 rehber",
@@ -68,8 +68,8 @@
     {
       "yol": "kcd2_gorevler_tr.json",
       "rol": "tek kaynak",
-      "bayt": 2013497,
-      "sha256": "4d8e83bda161437261642ece09eb77bf031566e8799127f0efe6724471a2bb92"
+      "bayt": 2013586,
+      "sha256": "a9a3ebd2e77b6bd88162b2a25db3c082c2504fcad1f1c477a2b70974af3b0869"
     },
     {
       "yol": "kcd2_rota_tr.json",
