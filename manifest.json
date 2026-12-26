@@ -1,215 +1,215 @@
 {
- "paket": "KCD2 Türkçe Çeviri Projesi — Tek Kaynak Paket",
- "surum": "2.0.0",
- "olusturma_zamani": "2026-12-26T03:05:50",
- "onceki_surum": "v1.3.0 / v3.1-mekân-blok (44 dosya; arsiv/kcd2_proje_tum_jsonlar_v3.1_44dosya.zip)",
- "mohur_notu": "v2.0.0'da eski mühür sözleşmesi kaldırıldı; bütün dosyalar bu manifest'teki SHA-256 ile doğrulanır. Eski v1.3.0 mühürlü zip arsivde korunuyor.",
- "toplam_dosya": 25,
- "ana_dosya_sayisi": 20,
- "denetim_dosya_sayisi": 4,
- "toplam_boyut_bayt": 12312248,
- "tek_kaynak_rolleri": {
-  "kcd2_gorevler_tr.json": "242 görev: master + index/logic/media + v3.1 sıra + M05/kodsuz rehber + derin port bağları",
-  "kcd2_rota_tr.json": "242 satırlık v3.1 rota (tasiinma_nedeni ve kume_bitisikligi düzeltilmiş) + 6 rota katmanı + 7 derin port + M05 rehber",
-  "kcd2_baglantilar_tr.json": "çapraz bağlar + süreli görev/P0-33 doğrulama + görev içi diyalog + ezen/iptal akışı"
- },
- "yol_haritasi_ve_ui_kurallari": {
-  "amac": "İlk kez oynayan ve hiçbir şey bilmeyen oyuncular için ham veri katmanının üstüne eklenecek sunum/rehber katmanı notları.",
-  "planlanan_yeni_katmanlar": [
-   {
-    "oncelik": 1,
-    "dosya_onerisi": "kcd2_oyuncu_uyari_ozetleri_tr.json",
-    "baslik": "Düz Türkçe 'Ne yapmalıyım / Ne kaçırırım?' özeti",
-    "aciklama": "kcd2_quests_logic.json içindeki teknik endQuest, endPreviousQuest, zamanlayıcı ve port ifadelerini ('@N' çözülmüş hâlde) oyuncunun doğrudan anlayacağı Türkçe uyarı cümlelerine dönüştürmek.",
-    "ornek_kural": "Bu ana göreve geçmeden önce belirtilen yan görevleri bitir yoksa otomatik kapanır; süreli görevlerde net oyun günü/saati uyarısı göster."
-   },
-   {
-    "oncelik": 2,
-    "dosya_onerisi": "kcd2_capraz_baglar.json",
-    "baslik": "Görevler arası ve modüller arası çapraz bağlar",
-    "aciklama": "Görev kartından tek dokunuşla ilgili başarım (kcd2_achievements_tr), bölgedeki eğitmen ve dükkân (kcd2_world_npcs_shops_tr), yararlı simya/demircilik tarifi (kcd2_items_recipes_tr) ve eşya bilgilerine (kcd2_items_catalog_tr) geçiş sağlamak."
-   },
-   {
-    "oncelik": 3,
-    "dosya_onerisi": "arayuz_filtreleri",
-    "baslik": "Teknik gürültü ve test kayıtlarını arayüzde gizleme (veriden silmeden)",
-    "aciklama": "Ham veri bütünlüğü için silmeden UI tarafında varsayılan gizlenecek kayıt grupları.",
-    "varsayilan_gizlenecekler": [
-     "kcd2_items_recipes_tr.json -> demircilik_tarifleri[id='basic_sword'] (test_blacksmith yer tutucusu)",
-     "kcd2_perks_buffs_tr.json -> ad_tr değeri null olan iç sistem perk ve buff kayıtları (284 perk, 645 buff)",
-     "kcd2_tutorials_crime_tr.json -> suclar içindeki ad_tr null olan 9 iç sistem bayrağı ve beceriler içindeki ad_tr null olan 'gambling'",
-     "kcd2_quests_media.json -> bilinen eksik 3 küçük görsel (-640.webp): U49, U53, U55 (yer tutucu ikon veya tam boy görsel fallback)"
-    ]
-   }
+  "paket": "KCD2 Türkçe Çeviri Projesi — Tek Kaynak Paket",
+  "surum": "2.0.0",
+  "olusturma_zamani": "2026-12-26T03:05:50",
+  "onceki_surum": "v1.3.0 / v3.1-mekân-blok (44 dosya; arsiv/kcd2_proje_tum_jsonlar_v3.1_44dosya.zip)",
+  "mohur_notu": "v2.0.0'da eski mühür sözleşmesi kaldırıldı; bütün dosyalar bu manifest'teki SHA-256 ile doğrulanır. Eski v1.3.0 mühürlü zip arsivde korunuyor.",
+  "toplam_dosya": 25,
+  "ana_dosya_sayisi": 20,
+  "denetim_dosya_sayisi": 4,
+  "toplam_boyut_bayt": 12957593,
+  "tek_kaynak_rolleri": {
+    "kcd2_gorevler_tr.json": "242 görev: master + index/logic/media + v3.1 sıra + M05/kodsuz rehber + derin port bağları",
+    "kcd2_rota_tr.json": "242 satırlık v3.1 rota (tasiinma_nedeni ve kume_bitisikligi düzeltilmiş) + 6 rota katmanı + 7 derin port + M05 rehber",
+    "kcd2_baglantilar_tr.json": "çapraz bağlar + süreli görev/P0-33 doğrulama + görev içi diyalog + ezen/iptal akışı"
+  },
+  "yol_haritasi_ve_ui_kurallari": {
+    "amac": "İlk kez oynayan ve hiçbir şey bilmeyen oyuncular için ham veri katmanının üstüne eklenecek sunum/rehber katmanı notları.",
+    "planlanan_yeni_katmanlar": [
+      {
+        "oncelik": 1,
+        "dosya_onerisi": "kcd2_oyuncu_uyari_ozetleri_tr.json",
+        "baslik": "Düz Türkçe 'Ne yapmalıyım / Ne kaçırırım?' özeti",
+        "aciklama": "kcd2_quests_logic.json içindeki teknik endQuest, endPreviousQuest, zamanlayıcı ve port ifadelerini ('@N' çözülmüş hâlde) oyuncunun doğrudan anlayacağı Türkçe uyarı cümlelerine dönüştürmek.",
+        "ornek_kural": "Bu ana göreve geçmeden önce belirtilen yan görevleri bitir yoksa otomatik kapanır; süreli görevlerde net oyun günü/saati uyarısı göster."
+      },
+      {
+        "oncelik": 2,
+        "dosya_onerisi": "kcd2_capraz_baglar.json",
+        "baslik": "Görevler arası ve modüller arası çapraz bağlar",
+        "aciklama": "Görev kartından tek dokunuşla ilgili başarım (kcd2_achievements_tr), bölgedeki eğitmen ve dükkân (kcd2_world_npcs_shops_tr), yararlı simya/demircilik tarifi (kcd2_items_recipes_tr) ve eşya bilgilerine (kcd2_items_catalog_tr) geçiş sağlamak."
+      },
+      {
+        "oncelik": 3,
+        "dosya_onerisi": "arayuz_filtreleri",
+        "baslik": "Teknik gürültü ve test kayıtlarını arayüzde gizleme (veriden silmeden)",
+        "aciklama": "Ham veri bütünlüğü için silmeden UI tarafında varsayılan gizlenecek kayıt grupları.",
+        "varsayilan_gizlenecekler": [
+          "kcd2_items_recipes_tr.json -> demircilik_tarifleri[id='basic_sword'] (test_blacksmith yer tutucusu)",
+          "kcd2_perks_buffs_tr.json -> ad_tr değeri null olan iç sistem perk ve buff kayıtları (284 perk, 645 buff)",
+          "kcd2_tutorials_crime_tr.json -> suclar içindeki ad_tr null olan 9 iç sistem bayrağı ve beceriler içindeki ad_tr null olan 'gambling'",
+          "kcd2_quests_media.json -> bilinen eksik 3 küçük görsel (-640.webp): U49, U53, U55 (yer tutucu ikon veya tam boy görsel fallback)"
+        ]
+      }
+    ],
+    "bilinen_disarida_kalan_ham_kaynaklar": [
+      "Turkish_xml.pak/text_ui_dialog.xml (177.930 replik — yalnızca kritik görev/skill-check anları gerektiğinde hedefli çekilmeli)",
+      "Scripts.7z/Scripts/Quests/Final/Barbora/ (21.664 ham XML — doğrulanmış kcd2_quests_master.json üzerinden bölündü)",
+      "Tables.pak içindeki animasyon, ses, .tbl ikili kopyaları, .xsd şemaları ve test dosyaları"
+    ],
+    "yeni_katman_kurallari": {
+      "asset_base": "Tüm varlık yolları asset_base + varlik.yol ile çözülür; boşsa proje kökü.",
+      "guven": "eslesti / resmi_alan doğrudan; turetilmis_aday yalnızca aday etiketiyle; null alanlar için görsel/pin çizilmez.",
+      "gorsel_dogrulama": "Harita birleştirme ve çapa kontrolü Gemini (kcd2_harita_kalibrasyon.json); JSON/dosya/SHA denetimi asistan."
+    }
+  },
+  "asset_base": "",
+  "sha256_kurali": "Her dosya için tam 64 hex SHA-256 ve bayt sayısı; zip içindeki baytlar üzerinden doğrulanır.",
+  "yukleme_sirasi": [
+    "kcd2_gorevler_tr.json",
+    "kcd2_rota_tr.json",
+    "kcd2_baglantilar_tr.json",
+    "moduller/*",
+    "kcd2_quest_adimlari_tr.json (isteğe bağlı)",
+    "kcd2_harita_katmani.json + kcd2_harita_kalibrasyon.json (isteğe bağlı)",
+    "kcd2_assets_index.json + kcd2_esya_perk_buff_ikon_index.json (isteğe bağlı)"
   ],
-  "bilinen_disarida_kalan_ham_kaynaklar": [
-   "Turkish_xml.pak/text_ui_dialog.xml (177.930 replik — yalnızca kritik görev/skill-check anları gerektiğinde hedefli çekilmeli)",
-   "Scripts.7z/Scripts/Quests/Final/Barbora/ (21.664 ham XML — doğrulanmış kcd2_quests_master.json üzerinden bölündü)",
-   "Tables.pak içindeki animasyon, ses, .tbl ikili kopyaları, .xsd şemaları ve test dosyaları"
+  "ana_dosyalar": [
+    {
+      "yol": "kcd2_gorevler_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 2013480,
+      "sha256": "98606a54e7c645754d33476a5c38a35b9baf7cea426993f3bfb3f58c5a7a0ca3"
+    },
+    {
+      "yol": "kcd2_rota_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 2054605,
+      "sha256": "3f2fa0528e3ebd8d8d98514c266fda721a22d401552d97376b027e6310d3bc6e"
+    },
+    {
+      "yol": "kcd2_baglantilar_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 634789,
+      "sha256": "33fdab312f0b0f6223e982268ae8ceff43f182396dfee6bf3063672a74abcf7b"
+    },
+    {
+      "yol": "moduller/kcd2_items_catalog_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 1856679,
+      "sha256": "8fdc600da10c76a995e12a959fe288b0e2d9d4eaa7c79c6802b8a6ffccaf4286"
+    },
+    {
+      "yol": "moduller/kcd2_items_recipes_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 206874,
+      "sha256": "90d04dcdcd6b9644d72c8690f463c694fd304af5f09d2ff36943a5f07f8aab6d"
+    },
+    {
+      "yol": "moduller/kcd2_perks_buffs_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 490670,
+      "sha256": "bab0022a10bb7fdff0e64487c12d2823f7ec7fd849cd0accf99e3e7a9a643460"
+    },
+    {
+      "yol": "moduller/kcd2_poi_triggers.json",
+      "rol": "tek kaynak",
+      "bayt": 4171,
+      "sha256": "dbb6297e2d482b49f3ea6b815215a4618db24cf668d67badca47563876ba9fb7"
+    },
+    {
+      "yol": "moduller/kcd2_world_npcs_shops_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 461056,
+      "sha256": "98adc7478b81fae4f560aef3dd7565df1069b8731dd2b0728290993528f6f595"
+    },
+    {
+      "yol": "moduller/kcd2_achievements_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 21715,
+      "sha256": "b1fcd45399f0fe348c8e96782abf792325cf2ead70ea82cbb5e5a41ca7c91cf6"
+    },
+    {
+      "yol": "moduller/kcd2_maps_reputation_cutscenes_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 81084,
+      "sha256": "983bad90bbdecaf2e4f397979ce4b89010dce4ae959205746b9c281547f23042"
+    },
+    {
+      "yol": "moduller/kcd2_random_events_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 15157,
+      "sha256": "0e469d6b3034aefb34b7833cbde1cd839bce81259637b10fb684b337323c59d1"
+    },
+    {
+      "yol": "moduller/kcd2_tutorials_crime_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 89649,
+      "sha256": "e56aa8ffece8f9ebbacaea9a8c3bb672c3cc2748cf5d71893cddc48204cd0a3d"
+    },
+    {
+      "yol": "kcd2_quest_adimlari_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 826163,
+      "sha256": "54a290ba76c21fabab54ead6af11feceec735abdc4a6099a0b85d8f59cb05bcf"
+    },
+    {
+      "yol": "kcd2_harita_katmani.json",
+      "rol": "tek kaynak",
+      "bayt": 204735,
+      "sha256": "713df7efd27d2b5121d3aebda4ebf75fd66d246cd34abafe08e27c956982a1bc"
+    },
+    {
+      "yol": "kcd2_harita_kalibrasyon.json",
+      "rol": "tek kaynak",
+      "bayt": 207378,
+      "sha256": "81cbb28295b4006339f186c75b06abc4e211f3b557e1a93b04e0046233865b73"
+    },
+    {
+      "yol": "kcd2_assets_index.json",
+      "rol": "tek kaynak",
+      "bayt": 1296951,
+      "sha256": "ce4414c3a67771669fad5857eefc20b782b33519d9a38842d67d6f4d1df85961"
+    },
+    {
+      "yol": "kcd2_esya_perk_buff_ikon_index.json",
+      "rol": "tek kaynak",
+      "bayt": 1438066,
+      "sha256": "9a75d9b199700a870c00bc3506f01e8910c1c8cc5e464ab763f2ddc225d5d39d"
+    },
+    {
+      "yol": "kcd2_oyuncu_uyari_ozetleri_tr.json",
+      "rol": "tek kaynak",
+      "bayt": 179104,
+      "sha256": "004406fe1ed794e8d82fdeeb198ffca3f7de4e11a700e8ad867f10e5d993355c"
+    },
+    {
+      "yol": "kcd2_spoiler_ui_gizleme_kurallari.json",
+      "rol": "tek kaynak",
+      "bayt": 6349,
+      "sha256": "97d27653413ecd1870ff3c8b2bcd27e3db0f75846a37e72f6e8162c319933268"
+    },
+    {
+      "yol": "kcd2_rota_rehberi_m03_sonrasi_tr.md",
+      "rol": "tek kaynak",
+      "bayt": 11121,
+      "sha256": "01a8146800bb63ecf5e53ed99bb3aff3f32ea30bfc0886a05d599b8560f62add"
+    }
   ],
-  "yeni_katman_kurallari": {
-   "asset_base": "Tüm varlık yolları asset_base + varlik.yol ile çözülür; boşsa proje kökü.",
-   "guven": "eslesti / resmi_alan doğrudan; turetilmis_aday yalnızca aday etiketiyle; null alanlar için görsel/pin çizilmez.",
-   "gorsel_dogrulama": "Harita birleştirme ve çapa kontrolü Gemini (kcd2_harita_kalibrasyon.json); JSON/dosya/SHA denetimi asistan."
-  }
- },
- "asset_base": "",
- "sha256_kurali": "Her dosya için tam 64 hex SHA-256 ve bayt sayısı; zip içindeki baytlar üzerinden doğrulanır.",
- "yukleme_sirasi": [
-  "kcd2_gorevler_tr.json",
-  "kcd2_rota_tr.json",
-  "kcd2_baglantilar_tr.json",
-  "moduller/*",
-  "kcd2_quest_adimlari_tr.json (isteğe bağlı)",
-  "kcd2_harita_katmani.json + kcd2_harita_kalibrasyon.json (isteğe bağlı)",
-  "kcd2_assets_index.json + kcd2_esya_perk_buff_ikon_index.json (isteğe bağlı)"
- ],
- "ana_dosyalar": [
-  {
-   "yol": "kcd2_gorevler_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 1693916,
-   "sha256": "18d66077eca0da00da8b8062649bfe93894eae44e3e9e090ec3b56036492801b"
-  },
-  {
-   "yol": "kcd2_rota_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 1728824,
-   "sha256": "8925ba5569c41dacf79996eaeae1a0df5bc7318f1a380a45a8144b7b6c9b70b3"
-  },
-  {
-   "yol": "kcd2_baglantilar_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 634789,
-   "sha256": "33fdab312f0b0f6223e982268ae8ceff43f182396dfee6bf3063672a74abcf7b"
-  },
-  {
-   "yol": "moduller/kcd2_items_catalog_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 1856679,
-   "sha256": "8fdc600da10c76a995e12a959fe288b0e2d9d4eaa7c79c6802b8a6ffccaf4286"
-  },
-  {
-   "yol": "moduller/kcd2_items_recipes_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 206874,
-   "sha256": "90d04dcdcd6b9644d72c8690f463c694fd304af5f09d2ff36943a5f07f8aab6d"
-  },
-  {
-   "yol": "moduller/kcd2_perks_buffs_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 490670,
-   "sha256": "bab0022a10bb7fdff0e64487c12d2823f7ec7fd849cd0accf99e3e7a9a643460"
-  },
-  {
-   "yol": "moduller/kcd2_poi_triggers.json",
-   "rol": "tek kaynak",
-   "bayt": 4171,
-   "sha256": "dbb6297e2d482b49f3ea6b815215a4618db24cf668d67badca47563876ba9fb7"
-  },
-  {
-   "yol": "moduller/kcd2_world_npcs_shops_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 461056,
-   "sha256": "98adc7478b81fae4f560aef3dd7565df1069b8731dd2b0728290993528f6f595"
-  },
-  {
-   "yol": "moduller/kcd2_achievements_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 21715,
-   "sha256": "b1fcd45399f0fe348c8e96782abf792325cf2ead70ea82cbb5e5a41ca7c91cf6"
-  },
-  {
-   "yol": "moduller/kcd2_maps_reputation_cutscenes_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 81084,
-   "sha256": "983bad90bbdecaf2e4f397979ce4b89010dce4ae959205746b9c281547f23042"
-  },
-  {
-   "yol": "moduller/kcd2_random_events_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 15157,
-   "sha256": "0e469d6b3034aefb34b7833cbde1cd839bce81259637b10fb684b337323c59d1"
-  },
-  {
-   "yol": "moduller/kcd2_tutorials_crime_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 89649,
-   "sha256": "e56aa8ffece8f9ebbacaea9a8c3bb672c3cc2748cf5d71893cddc48204cd0a3d"
-  },
-  {
-   "yol": "kcd2_quest_adimlari_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 826163,
-   "sha256": "54a290ba76c21fabab54ead6af11feceec735abdc4a6099a0b85d8f59cb05bcf"
-  },
-  {
-   "yol": "kcd2_harita_katmani.json",
-   "rol": "tek kaynak",
-   "bayt": 204735,
-   "sha256": "713df7efd27d2b5121d3aebda4ebf75fd66d246cd34abafe08e27c956982a1bc"
-  },
-  {
-   "yol": "kcd2_harita_kalibrasyon.json",
-   "rol": "tek kaynak",
-   "bayt": 207378,
-   "sha256": "81cbb28295b4006339f186c75b06abc4e211f3b557e1a93b04e0046233865b73"
-  },
-  {
-   "yol": "kcd2_assets_index.json",
-   "rol": "tek kaynak",
-   "bayt": 1296951,
-   "sha256": "ce4414c3a67771669fad5857eefc20b782b33519d9a38842d67d6f4d1df85961"
-  },
-  {
-   "yol": "kcd2_esya_perk_buff_ikon_index.json",
-   "rol": "tek kaynak",
-   "bayt": 1438066,
-   "sha256": "9a75d9b199700a870c00bc3506f01e8910c1c8cc5e464ab763f2ddc225d5d39d"
-  },
-  {
-   "yol": "kcd2_oyuncu_uyari_ozetleri_tr.json",
-   "rol": "tek kaynak",
-   "bayt": 179104,
-   "sha256": "004406fe1ed794e8d82fdeeb198ffca3f7de4e11a700e8ad867f10e5d993355c"
-  },
-  {
-   "yol": "kcd2_spoiler_ui_gizleme_kurallari.json",
-   "rol": "tek kaynak",
-   "bayt": 6349,
-   "sha256": "97d27653413ecd1870ff3c8b2bcd27e3db0f75846a37e72f6e8162c319933268"
-  },
-  {
-   "yol": "kcd2_rota_rehberi_m03_sonrasi_tr.md",
-   "rol": "tek kaynak",
-   "bayt": 11121,
-   "sha256": "01a8146800bb63ecf5e53ed99bb3aff3f32ea30bfc0886a05d599b8560f62add"
-  }
- ],
- "denetim_dosyalari": [
-  {
-   "yol": "_denetim/kcd2_5_kategori_resmi_denetim.json",
-   "rol": "geliştirici denetim raporu (site yüklemez)",
-   "bayt": 143288,
-   "sha256": "47d49db075547dd163654a5538c7bfe654f1768788c5150ad71d8af66d663ae2"
-  },
-  {
-   "yol": "_denetim/kcd2_v31_tam_denetim_tr.json",
-   "rol": "geliştirici denetim raporu (site yüklemez)",
-   "bayt": 447711,
-   "sha256": "e1ca1d6c728d5f3784fa3e85dbf2fa23e3b36c565b18e0568be848b51157a60f"
-  },
-  {
-   "yol": "_denetim/moduller/kcd2_audit_meta.json",
-   "rol": "geliştirici denetim raporu (site yüklemez)",
-   "bayt": 259863,
-   "sha256": "8850a60fd8baad39579a0d90caeae744ccbf44e8cecea485955c2fb0e93e5fae"
-  },
-  {
-   "yol": "_denetim/moduller/manifest.json",
-   "rol": "geliştirici denetim raporu (site yüklemez)",
-   "bayt": 6935,
-   "sha256": "43248766201e666cd4017bfaf0e764e11f1394c1fb9df8131c7b30439b343e39"
-  }
- ]
+  "denetim_dosyalari": [
+    {
+      "yol": "_denetim/kcd2_5_kategori_resmi_denetim.json",
+      "rol": "geliştirici denetim raporu (site yüklemez)",
+      "bayt": 143288,
+      "sha256": "47d49db075547dd163654a5538c7bfe654f1768788c5150ad71d8af66d663ae2"
+    },
+    {
+      "yol": "_denetim/kcd2_v31_tam_denetim_tr.json",
+      "rol": "geliştirici denetim raporu (site yüklemez)",
+      "bayt": 447711,
+      "sha256": "e1ca1d6c728d5f3784fa3e85dbf2fa23e3b36c565b18e0568be848b51157a60f"
+    },
+    {
+      "yol": "_denetim/moduller/kcd2_audit_meta.json",
+      "rol": "geliştirici denetim raporu (site yüklemez)",
+      "bayt": 259863,
+      "sha256": "8850a60fd8baad39579a0d90caeae744ccbf44e8cecea485955c2fb0e93e5fae"
+    },
+    {
+      "yol": "_denetim/moduller/manifest.json",
+      "rol": "geliştirici denetim raporu (site yüklemez)",
+      "bayt": 6935,
+      "sha256": "43248766201e666cd4017bfaf0e764e11f1394c1fb9df8131c7b30439b343e39"
+    }
+  ]
 }
