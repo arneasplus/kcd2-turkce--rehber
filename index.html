@@ -39,6 +39,8 @@
   .row-done .item-title { text-decoration: line-through; text-decoration-color: rgba(152,162,179,0.55); }
   @keyframes pulseHi { 0%, 100% { box-shadow: 0 0 0 0 rgba(224,169,79,0); } 30% { box-shadow: 0 0 0 3px rgba(224,169,79,0.65); } }
   .hi-flash { animation: pulseHi 1.4s ease; }
+  .buff-icon{background:linear-gradient(135deg,#eef2f8,#dbe3ef);border:1px solid #465269;padding:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+  .buff-icon img{filter:contrast(1.12) saturate(1.05)}
   .map-wrap{position:relative;display:inline-block;max-width:100%;border:1px solid #283042;border-radius:12px;overflow:hidden;background:#0a0d12}
   .map-wrap img{display:block;max-width:100%;height:auto}
   .inline-map{border:1px solid #283042;border-radius:12px;overflow:hidden;background:#0d1117;margin-top:8px}
@@ -173,8 +175,13 @@ APP_DATA.ekKatmanlar = {"subquest":{"surum":"1.0.0","olusturma_tarihi":"2026-12-
   APP_DATA.stats.kodeks = APP_DATA.kodeks.length;
   // Eğitmen & Dükkan kaynak kayıtlarının tamamı ham ID / Çekçe geliştirici notudur
   const devRe = /\b(ssed_|tzel_|kbyl_|SQ\d+|DLC\d|zapina se|test\b|skirmish)/i;
-  for (const w of (APP_DATA.world || [])) { w.devNot = true; w.noTr = true; }
+  for (const w of (APP_DATA.world || [])) {
+    w.noTr = true;
+    if (/\b(test[_ ]|test soul|debug_|\bdebug\b)/i.test(String(w.tr || ''))) w.devNot = true;
+  }
   for (const n of (APP_DATA.npcs || [])) if (!n.noTr && devRe.test(String(n.tr || ''))) { n.devNot = true; n.noTr = true; }
+  // Açık test/debug perk kayıtları "Debug" filtresine dahil edilir (0 eleme)
+  for (const p of (APP_DATA.perks || [])) if (!p.dbg && /^(test_|debug_)/i.test(String(p.en || (p.noTr ? p.tr : '') || ''))) p.dbg = true;
 })();
 
 const CAT_TR = {
@@ -719,6 +726,14 @@ function renderRouteView() {
   </div>`;
 }
 
+function fmtEvidence(x){
+  const s = String(x == null ? '' : x).trim();
+  if (!/^\{['"]/.test(s)) return s;
+  try { return fmtVal(JSON.parse(s.replace(/'/g, '"'))); } catch(e) {}
+  return s.replace(/^\{|\}$/g, '').split(/,\s*(?=['"][^'"]+['"]\s*:)/)
+    .map(p => p.replace(/^['"]([^'"]+)['"]\s*:/, '$1:').replace(/^['"]|['"]$/g, '').replace(/\[|\]/g, '').replace(/'/g, ''))
+    .join(' • ');
+}
 function fmtVal(v){
   if (v == null || v === '') return '—';
   if (typeof v === 'object') return Array.isArray(v) ? v.map(fmtVal).join(' • ') : Object.entries(v).map(([k,x]) => `${k}: ${fmtVal(x)}`).join(' · ');
@@ -990,10 +1005,11 @@ function renderCard(tabId, it) {
   if (tabId === 'perks' || tabId === 'buffs' || tabId === 'kodeks') {
     const ic = iconFor(tabId, it);
     const lbl = tabId === 'perks' ? 'Perk' : tabId === 'buffs' ? 'Buff' : 'Kodeks';
+    const icHtml = iconImg(ic, 40, tabId === 'buffs');
     return `<article class="rounded-xl border border-[#283042] bg-[#141821] p-3.5 ${done ? 'row-done' : ''}">
       <div class="flex items-start gap-2.5">
         <button type="button" class="chk ${done ? 'on' : ''}" data-toggle="${esc(it.id)}">${done ? '✓' : ''}</button>
-        ${iconImg(ic,40)}
+        ${icHtml}
         <div class="min-w-0 flex-1 space-y-1">
           <div class="flex flex-wrap gap-1.5"><span class="pill">${lbl}</span>${it.auto ? '<span class="pill pill-ok">Otomatik</span>' : ''}${it.noTr ? '<span class="pill pill-muted">TR adı yok</span>' : ''}${it.dbg ? '<span class="pill pill-timed">Debug</span>' : ''}${it.en ? `<span class="pill opacity-70">${esc(it.en)}</span>` : ''}</div>
           <div class="flex items-baseline justify-between gap-2"><h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3><button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f]" data-open="${esc(it.id)}" data-otab="${tabId}">Detay ▸</button></div>
@@ -1203,9 +1219,10 @@ function questsForSettlement(y){
     return yNames.some(n=>n.length>=3 && hay.includes(n));
   });
 }
-function iconImg(path, size=40){
+function iconImg(path, size=40, isBuff=false){
+  const cls = isBuff ? 'buff-icon' : '';
   if(!path) return `<span title="Bu kayıt için pakette ikon yok" style="width:${size}px;height:${size}px;border-radius:8px;border:1px dashed #2b3446;background:#10141c;display:inline-flex;align-items:center;justify-content:center;color:#5b667a;font-size:10px;flex-shrink:0">—</span>`;
-  return `<img src="${esc(path)}" alt="" decoding="async" style="width:${size}px;height:${size}px;object-fit:contain;border-radius:8px;flex-shrink:0" onerror="this.style.display='none'">`;
+  return `<img src="${esc(path)}" alt="" decoding="async" class="${cls}" style="width:${size}px;height:${size}px;object-fit:contain;border-radius:8px;flex-shrink:0" onerror="this.style.display='none'">`;
 }
 
 function renderMain() {
@@ -1299,7 +1316,7 @@ function renderMain() {
     <div>
       <h1 class="text-lg font-bold text-[#eef1f6]">${esc(tabLabel)}</h1>
       <p class="text-xs text-[#98a2b3]">Eşleşen: <strong class="text-[#eef1f6]">${allRows.length}</strong> kayıt${pages > 1 ? ` • Gösterilen: ${start + 1}-${start + rows.length}` : ''}</p>
-      ${state.tab === 'world' ? '<p class="text-[11px] text-[#7c879b] mt-0.5">Kaynakta bu sekmede Türkçe ad yok: 249 kayıt ham iç ID / Çekçe geliştirici notu olarak etiketlenir (0 kayıt elenmez).</p>' : ''}
+      ${state.tab === 'world' ? '<p class="text-[11px] text-[#7c879b] mt-0.5">Kaynakta bu sekmede Türkçe ad yok: 249 kayıt ham iç ID / Çekçe geliştirici notu olarak etiketlenir; bunlardan yalnızca gerçek test/debug satırları ayrıca "Test Kaydı" ile işaretlenir (0 kayıt elenmez).</p>' : ''}
     </div>
   </div>`;
 
@@ -1397,7 +1414,7 @@ function openDetail(tabId, id) {
         </div>`);
       }
     }
-    if (it.ggRel && it.ggRel.length) chunks.push(`<details class="rounded-xl border border-[#283042] bg-[#141821] p-3 text-xs"><summary class="cursor-pointer font-semibold text-[#e0a94f]">Görev–Görev İlişkileri (${it.ggRel.length})</summary><ul class="mt-2 space-y-1 list-disc list-inside text-[#cbd5e1]">${it.ggRel.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`);
+    if (it.ggRel && it.ggRel.length) chunks.push(`<details class="rounded-xl border border-[#283042] bg-[#141821] p-3 text-xs"><summary class="cursor-pointer font-semibold text-[#e0a94f]">Görev–Görev İlişkileri (${it.ggRel.length})</summary><ul class="mt-2 space-y-1 list-disc list-inside text-[#cbd5e1]">${it.ggRel.map(x => `<li>${esc(fmtEvidence(x))}</li>`).join('')}</ul></details>`);
     if (it.ev) {
       const evBlocks = [
         ['Ezilen Görevler (v3.1 Denetim)', it.ev.ezilenler],
@@ -1418,7 +1435,7 @@ function openDetail(tabId, id) {
         ['Harita İşaretçi Tetikleyicileri', it.ev.mapMark],
       ].filter(([, arr]) => arr && arr.length);
       if (evBlocks.length) {
-        chunks.push(`<details class="rounded-xl border border-[#283042] bg-[#141821] p-3 text-xs"><summary class="cursor-pointer font-semibold text-[#e0a94f]">XML / Tetikleyici / Denetim Kanıtları (${evBlocks.reduce((a, [,b]) => a + b.length, 0)} satır)</summary><div class="mt-2 space-y-2.5">${evBlocks.map(([lbl, arr]) => `<div><div class="font-semibold text-[#eef1f6] mb-1">${esc(lbl)} (${arr.length})</div><ul class="space-y-0.5 list-disc list-inside text-[#98a2b3] break-words">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></details>`);
+        chunks.push(`<details class="rounded-xl border border-[#283042] bg-[#141821] p-3 text-xs"><summary class="cursor-pointer font-semibold text-[#e0a94f]">XML / Tetikleyici / Denetim Kanıtları (${evBlocks.reduce((a, [,b]) => a + b.length, 0)} satır)</summary><div class="mt-2 space-y-2.5">${evBlocks.map(([lbl, arr]) => `<div><div class="font-semibold text-[#eef1f6] mb-1">${esc(lbl)} (${arr.length})</div><ul class="space-y-0.5 list-disc list-inside text-[#98a2b3] break-words">${arr.map(x => `<li>${esc(fmtEvidence(x))}</li>`).join('')}</ul></div>`).join('')}</div></details>`);
       }
     }
     if (it.npcs && it.npcs.length) chunks.push(`<div class="text-xs"><span class="text-[#98a2b3]">İlgili NPC'ler (${it.npcs.length}):</span> ${esc(it.npcs.join(', '))}</div>`);
@@ -1457,7 +1474,7 @@ function openDetail(tabId, id) {
     title.textContent = it.tr;
     sub.textContent = it.en || it.id;
     const ic = iconFor(tabId, it);
-    body.innerHTML = `${ic?`<div class="flex items-center gap-3"><img src="${esc(ic)}" alt="" style="width:72px;height:72px;object-fit:contain;border-radius:10px" onerror="this.style.display='none'"><div class="text-xs text-[#98a2b3] break-all">${esc(ic)}</div></div>`:`<div class="text-[11px] text-[#98a2b3]">Bu kayıt için paket içinde eşleşen ikon bulunamadı.</div>`}
+    body.innerHTML = `${ic?`<div class="flex items-center gap-3"><img src="${esc(ic)}" alt="" class="${tabId==='buffs'?'buff-icon':''}" style="width:72px;height:72px;object-fit:contain;border-radius:10px" onerror="this.style.display='none'"><div class="text-xs text-[#98a2b3] break-all">${esc(ic)}</div></div>`:`<div class="text-[11px] text-[#98a2b3]">Bu kayıt için paket içinde eşleşen ikon bulunamadı.</div>`}
       ${it.param ? `<div class="text-xs text-[#7ee3b6] font-mono break-all">${esc(it.param)}</div>`:''}
       ${it.desc ? `<p class="text-xs text-[#cbd5e1] leading-relaxed">${esc(it.desc)}</p>`:'<p class="text-xs text-[#98a2b3]">Açıklama yok.</p>'}
       <div class="text-[11px] text-[#98a2b3]">İç ad: <code>${esc(it.en||'')}</code> • ID: <code>${esc(it.id)}</code>${it.noTr?' • <span class="text-[#e0a94f]">TR adı yok</span>':''}${it.auto?' • otomatik':''}${it.dbg?' • debug':''}</div>`;
