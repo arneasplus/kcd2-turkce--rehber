@@ -1039,7 +1039,7 @@ function renderCard(tabId, it) {
         <div class="min-w-0 flex-1 space-y-1">
           <div class="flex flex-wrap gap-1.5"><span class="pill">${lbl}</span>${it.auto ? '<span class="pill pill-ok">Otomatik</span>' : ''}${it.noTr ? '<span class="pill pill-muted">TR adı yok</span>' : ''}${it.dbg ? '<span class="pill pill-timed">Debug</span>' : ''}${it.en ? `<span class="pill opacity-70">${esc(it.en)}</span>` : ''}</div>
           <div class="flex items-baseline justify-between gap-2"><h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3><button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f]" data-open="${esc(it.id)}" data-otab="${tabId}">Detay ▸</button></div>
-          ${it.parametreler_tr ? `<div class="text-[11px] text-[#7ee3b6] break-all">${esc(it.parametreler_tr)}</div>` : (it.param ? `<div class="text-[11px] text-[#7ee3b6] font-mono break-all">${esc(it.param)}</div>` : '')}
+          ${it.parametreler_tr ? `<div class="text-[11px] text-[#7ee3b6] break-all">${esc(normalizeParamText(it.parametreler_tr))}</div>` : (it.param ? `<div class="text-[11px] text-[#7ee3b6] font-mono break-all">${esc(it.param)}</div>` : '')}
           ${it.desc ? `<p class="text-xs text-[#aeb8c9]">${esc(it.desc)}</p>` : (tabId === 'kodeks' ? '<p class="text-[11px] text-[#98a2b3]">Kaynakta açıklama metni bulunmuyor; yalnızca kodeks başlığı kayıtlı.</p>' : '')}
         </div>
       </div>
@@ -1057,7 +1057,7 @@ function renderCard(tabId, it) {
             <h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3>
             <button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f]" data-open="${esc(it.id)}" data-otab="world">Detay ▸</button>
           </div>
-          ${ders ? `<div class="text-[11px] text-[#7ee3b6]"><span class="text-[#98a2b3]">Dersler:</span> ${esc(ders.join(' • '))}</div>` : ''}
+          ${ders ? `<div class="text-[11px] text-[#7ee3b6]"><span class="text-[#98a2b3]">Dersler:</span> ${esc(ders.map(normalizeLessonText).join(' • '))}</div>` : ''}
           ${ipucu ? `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#e0a94f]">Yerleşim ipucu:</span> ${esc(ipucu)}</div>` : ''}
         </div>
       </div>
@@ -1138,9 +1138,11 @@ function showMapTip(pinEl, opts){
   const ico = opts.icon ? `<img class="mp-ico" src="${esc(opts.icon)}" alt="" onerror="this.style.display='none'">` : '';
   const btn = opts.qid ? `<button type="button" class="mp-btn" data-tip-open-q="${esc(opts.qid)}">Görev kartına git</button>` : (opts.order ? `<button type="button" class="mp-btn" data-pin-quest="${esc(opts.order)}">Görev kartına git</button>` : '');
   tip.innerHTML = `<div class="mp-row">${ico}<div class="min-w-0"><div class="mp-title">${esc(opts.title||'')}</div>${opts.sub?`<div class="mp-sub">${esc(opts.sub)}</div>`:''}${opts.meta?`<div class="mp-sub" style="margin-top:2px">${esc(opts.meta)}</div>`:''}${btn}</div></div>`;
+  const topPct = parseFloat(pinEl.style.top || '50');
+  const placeBelow = topPct < 18;
   tip.style.left = pinEl.style.left;
   tip.style.top = pinEl.style.top;
-  tip.style.transform = 'translate(-50%, calc(-100% - 18px))';
+  tip.style.transform = placeBelow ? 'translate(-50%, 18px)' : 'translate(-50%, calc(-100% - 18px))';
   wrap.appendChild(tip);
   _mapTipEl = tip;
 }
@@ -1364,6 +1366,36 @@ function iconFor(tabId,it){
   return null;
 }
 function normTR(s){ return String(s||'').toLowerCase().replace(/ı/g,'i').replace(/İ/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/[^a-z0-9]+/g,' ').trim(); }
+const _PARAM_TR = [
+  [/\bvision\b/gi,'Görüş'], [/\bhearing\b/gi,'İşitme'],
+  [/\bhlh\b/gi,'Sol Kol Sağlığı'], [/\bslh\b/gi,'Sağ Kol Sağlığı'],
+  [/\bade\b/gi,'Çeviklik XP'], [/\bmst\b/gi,'Maks. Dayanıklılık'],
+  [/\brms\b/gi,'Dayanıklılık Yenilenmesi'], [/\brsb\b/gi,'Dayanıklılık Yenilenmesi (Sprint)'],
+  [/\bdig\b/gi,'Sindirim'], [/\bdru\b/gi,'Sarhoşluk'], [/\bnbi\b/gi,'Gürültü'],
+  [/\bcourage\b/gi,'Cesaret'], [/\bfencing\b/gi,'Kılıç Ustalığı'],
+  [/\bweapon_unarmed\b/gi,'Silahsız Dövüş'], [/\bweapon_sword\b/gi,'Kılıç Kullanımı'],
+  [/\bweapon_axe\b/gi,'Balta Kullanımı'], [/\bweapon_mace\b/gi,'Topuz Kullanımı'],
+  [/\bweapon_bow\b/gi,'Yay Kullanımı'], [/\bweapon_crossbow\b/gi,'Arbalet Kullanımı'],
+  [/\bhorse_riding\b/gi,'Binicilik'], [/\bheavy_weapons\b/gi,'Ağır Silahlar'],
+  [/\blight_weapons\b/gi,'Hafif Silahlar'], [/\bmarksmanship\b/gi,'Nişancılık'],
+  [/\bstealth\b/gi,'Gizlilik'], [/\bsurvival\b/gi,'Hayatta Kalma'],
+  [/\bthievery\b/gi,'Hırsızlık'], [/\balchemy\b/gi,'Simya'],
+  [/\bcraftsmanship\b/gi,'Zanaatkarlık'], [/\bscholarship\b/gi,'Bilginlik'],
+  [/\bdrinking\b/gi,'İçki Dayanımı'], [/\bhoundmaster\b/gi,'Köpek İdareciliği'],
+  [/\bxpm\b/gi,'XP Çarpanı'], [/\bevi\b/gi,'Kanıt'], [/\bcon\b/gi,'Güven'],
+  [/\bstr\b/gi,'Güç'], [/\bagi\b/gi,'Çeviklik'], [/\bvit\b/gi,'Canlılık'],
+  [/\bspc\b/gi,'Konuşma'], [/\bprg\b/gi,'İlerleme'], [/\bbar\b/gi,'Takas']
+];
+function normalizeParamText(s){
+  if(!s) return s;
+  let out = String(s);
+  for (const [re,rep] of _PARAM_TR) out = out.replace(re, rep);
+  return out;
+}
+function normalizeLessonText(s){
+  if(!s) return s;
+  return normalizeParamText(String(s));
+}
 function questShieldIcon(q){
   const t = String((q&&q.t)||'').toLowerCase();
   const k = String((q&&q.k)||'').toUpperCase();
@@ -1651,7 +1683,7 @@ function openDetail(tabId, id) {
     const ders = (it.dersler_tr && it.dersler_tr.length) ? it.dersler_tr : null;
     const ipucu = it.yerlesim_ipucu || '';
     body.innerHTML = `${ipucu ? `<div class="text-xs text-[#7fdca8]"><span class="font-semibold text-[#98a2b3]">Yerleşim ipucu:</span> ${esc(ipucu)}</div>` : ''}
-      ${ders ? `<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Dersler (TR)</h3><ul class="text-xs list-disc list-inside space-y-1">${ders.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${ders ? `<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Dersler (TR)</h3><ul class="text-xs list-disc list-inside space-y-1">${ders.map(x=>`<li>${esc(normalizeLessonText(x))}</li>`).join('')}</ul></div>` : ''}
       <div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Kayıtlar</h3><ul class="text-xs list-disc list-inside space-y-1">${(it.items || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Kayıt yok</li>'}</ul></div>`;
   } else if (tabId === 'events') {
     kicker.textContent = 'Rastgele Olay Seti · Rehber başlığı (iç koddan türetildi)';
@@ -1677,7 +1709,7 @@ function openDetail(tabId, id) {
     sub.textContent = it.en || it.id;
     const ic = iconFor(tabId, it);
     body.innerHTML = `${ic?`<div class="flex items-center gap-3"><img src="${esc(ic)}" alt="" class="${tabId==='buffs'?'buff-icon':''}" style="width:72px;height:72px;object-fit:contain;border-radius:10px" onerror="this.style.display='none'"><div class="text-xs text-[#98a2b3] break-all">${esc(ic)}</div></div>`:`<div class="text-[11px] text-[#98a2b3]">Bu kayıt için paket içinde eşleşen ikon bulunamadı.</div>`}
-      ${it.parametreler_tr ? `<div class="text-xs text-[#7ee3b6]"><span class="font-semibold text-[#98a2b3]">Etkiler:</span> ${esc(it.parametreler_tr)}</div>`:''}
+      ${it.parametreler_tr ? `<div class="text-xs text-[#7ee3b6]"><span class="font-semibold text-[#98a2b3]">Etkiler:</span> ${esc(normalizeParamText(it.parametreler_tr))}</div>`:''}
       ${it.param ? `<div class="text-[11px] text-[#98a2b3] font-mono break-all">${it.parametreler_tr ? '<span class="font-semibold">Ham:</span> ' : ''}${esc(it.param)}</div>`:''}
       ${it.desc ? `<p class="text-xs text-[#cbd5e1] leading-relaxed">${esc(it.desc)}</p>`:'<p class="text-xs text-[#98a2b3]">Açıklama yok.</p>'}
       <div class="text-[11px] text-[#98a2b3]">İç ad: <code>${esc(it.en||'')}</code> • ID: <code>${esc(it.id)}</code>${it.noTr?' • <span class="text-[#e0a94f]">TR adı yok</span>':''}${it.auto?' • otomatik':''}${it.dbg?' • debug':''}</div>`;
@@ -1757,7 +1789,21 @@ document.addEventListener('click', e => {
       box.classList.remove('hidden'); box.dataset.mode='pin';
       box.innerHTML = '<div class="p-3 text-xs text-[#98a2b3]">Konum iğnesi yükleniyor…</div>';
       const q = (APP_DATA.quests||[]).find(x=>x.id===qid);
-      const showPin = () => { if(!q || !HARITA_DATA){ box.innerHTML='<div class="p-3 text-xs text-[#ffb0aa]">Harita verisi yüklenemedi.</div>'; return; } renderQuestPinMap(box, q); };
+      const showPin = () => {
+        if(!q || !HARITA_DATA){ box.innerHTML='<div class="p-3 text-xs text-[#ffb0aa]">Harita verisi yüklenemedi.</div>'; return; }
+        renderQuestPinMap(box, q);
+        const inner = box.querySelector('.map-inner');
+        const pin = pinForQ(q);
+        const doFocus = () => { if(inner && pin && pin.xy) { inner.dataset.zoom = '2.2'; focusZoomOnPin(inner.id, pin.xy, 2.2); } };
+        doFocus();
+        const img = box.querySelector('img.map-base');
+        if (img) {
+          if (img.complete) doFocus();
+          else img.addEventListener('load', doFocus, { once: true });
+        }
+        setTimeout(doFocus, 120);
+        setTimeout(doFocus, 350);
+      };
       if (HARITA_DATA) showPin(); else loadHaritaData().then(showPin).catch(()=>{ box.innerHTML='<div class="p-3 text-xs text-[#ffb0aa]">Harita verisi yüklenemedi.</div>'; });
       return;
     }
