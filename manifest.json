@@ -1,13 +1,13 @@
 {
   "paket": "KCD2 Türkçe Çeviri Projesi — Tek Kaynak Paket",
-  "surum": "2.3.0",
+  "surum": "2.4.0",
   "olusturma_zamani": "2026-12-27T00:00:00Z",
-  "onceki_surum": "2.2.0",
-  "mohur_notu": "v2.3.0: objects_mission0.xml + layers/*.xml tam tarama (64.824 varlık), resmi level.xml CompassOffset 0°/45° kalibrasyonu, 185/242 gerçek görev pini, 67/78 eğitmen koordinatı, 1.156 Klášter + 993 Shop pini. Kanonik kcd2_rota_tr.json ve moduller/kcd2_items_recipes_tr.json korunur.",
+  "onceki_surum": "2.3.0",
+  "mohur_notu": "v2.4.0: TAM filtresiz ham tarama — 4343 XML, 222413 <Entity>, 208894 Pos’lu varlık (0 eleme), 155 sınıf; 689 resmî MapVizLocation görev harita noktası; 4835 NPC, 398 POI varlığı, 5662 hazine/sandık, 9244 han/yatak tetikleyicisi kalibre edildi. Kanonik kcd2_rota_tr.json ve moduller/kcd2_items_recipes_tr.json korunur.",
   "toplam_dosya": 26,
   "ana_dosya_sayisi": 21,
   "denetim_dosya_sayisi": 4,
-  "toplam_boyut_bayt": 30137848,
+  "toplam_boyut_bayt": 69199941,
   "tek_kaynak_rolleri": {
     "kcd2_gorevler_tr.json": "242 görev: master + index/logic/media + v3.1 sıra + M05/kodsuz rehber + derin port bağları",
     "kcd2_rota_tr.json": "242 satırlık v3.1 rota (tasiinma_nedeni ve kume_bitisikligi düzeltilmiş) + 6 rota katmanı + 7 derin port + M05 rehber",
@@ -146,8 +146,8 @@
     {
       "yol": "kcd2_harita_katmani.json",
       "rol": "tek kaynak",
-      "bayt": 1171098,
-      "sha256": "6ca2192a129745b6750edf6c88a6fd6e7f6168efd4aac21f07aadafb167891ab"
+      "bayt": 7793253,
+      "sha256": "017b8d9d3256ec1ac2f3d59ec846dbd048a4ec79369f4332155f60a221bbc963"
     },
     {
       "yol": "kcd2_harita_kalibrasyon.json",
@@ -186,10 +186,10 @@
       "sha256": "01a8146800bb63ecf5e53ed99bb3aff3f32ea30bfc0886a05d599b8560f62add"
     },
     {
-      "sha256": "3aba131a32ab6e1d8b39aa19f465548cf96c35d81a75c7d354b38b7a55db1be7",
+      "sha256": "c948ac278e5e89991c222988ed11de62ae7895c88fd4ab8cc65b2c8d52100460",
       "aciklama": "trose.7z, kutno.7z, klast.7z içinden çıkarılan 14.924 resmi CryEngine entity koordinatı (2D affine px_x, px_y dahil)",
       "yol": "moduller/kcd2_level_koordinat_tam_filtresiz.json",
-      "bayt": 14624506,
+      "bayt": 47064444,
       "rol": "tek kaynak"
     }
   ],

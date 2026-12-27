@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KCD2 Filtresiz Tam Arşiv &amp; Kontrol Merkezi (v2.3.0)</title>
+<title>KCD2 Filtresiz Tam Arşiv &amp; Kontrol Merkezi (v2.4.0)</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,6 +60,11 @@
   .map-pin:hover + .map-label,.map-label.show{opacity:1;z-index:6}
   .map-pin.mini{width:9px;height:9px;border-radius:50%;opacity:.85}
   .map-pin.mini.pin-red{background:#e25f57;box-shadow:0 0 0 1px #141821}
+  .map-pin.mini.pin-npc{background:#7fdca8;box-shadow:0 0 0 1px #141821}
+  .map-pin.mini.pin-poi{background:#e0a94f;box-shadow:0 0 0 1px #141821}
+  .map-pin.mini.pin-hazine{background:#b78cff;box-shadow:0 0 0 1px #141821}
+  .map-pin.mini.pin-han{background:#d9a066;box-shadow:0 0 0 1px #141821}
+  .map-pin.mini.pin-mapviz{background:#5aa9ff;box-shadow:0 0 0 1px #141821}
   .map-pin.pin-shop{width:12px;height:12px;background:#141821;border-radius:50%;box-shadow:0 0 0 1px #b78cff}
   .map-pin.pin-egitmen{width:12px;height:12px;background:#141821;border-radius:50%;box-shadow:0 0 0 1px #7fdca8}
   .map-pin.pin-gorev{width:14px;height:14px}
@@ -83,7 +88,7 @@
         <div class="w-9 h-9 rounded-xl bg-[#e0a94f]/15 border border-[#e0a94f]/40 flex items-center justify-center text-[#e0a94f] font-bold text-sm">K2</div>
         <div class="min-w-0">
           <div class="font-bold text-sm text-[#eef1f6] truncate">KCD2 Tam Arşiv</div>
-          <div class="text-[11px] text-[#98a2b3]">v2.3.0 • Filtresiz Tarama</div>
+          <div class="text-[11px] text-[#98a2b3]">v2.4.0 • Filtresiz Tarama</div>
         </div>
       </div>
       <div class="mt-3">
@@ -849,7 +854,7 @@ function renderOverview() {
   <div class="space-y-5">
     <div class="rounded-2xl border border-[#283042] bg-gradient-to-br from-[#161c28] to-[#11151d] p-5 sm:p-6">
       <div class="flex flex-wrap items-center gap-2 mb-2">
-        <span class="pill pill-warn">v2.3.0 Filtresiz Tam Tarama</span>
+        <span class="pill pill-warn">v2.4.0 Filtresiz Tam Tarama</span>
         <span class="pill pill-ok">${st.grandTotal.toLocaleString('tr-TR')} Toplam Kayıt</span>
         <span class="pill">0 Gizli Eleme</span>
       </div>
@@ -1174,13 +1179,18 @@ function renderHaritaView() {
   if (!HARITA_DATA) return `<div class="rounded-xl border border-[#283042] bg-[#141821] p-8 text-center text-sm text-[#98a2b3]">Harita katmanı yükleniyor…</div>`;
   const D = HARITA_DATA, P = PIN_DATA();
   const maps = D.haritalar || [], yer = D.yerlesimler || [];
-  const L = Object.assign({yerlesim:true, klaster:false, shop:false, egitmen:false, gorev:true}, state.mapLayers || {});
+  const L = Object.assign({yerlesim:true, klaster:false, shop:false, egitmen:false, gorev:true, mapviz:false, npc:false, poi:false, hazine:false, han:false}, state.mapLayers || {});
   const layerDefs = [
     ['yerlesim', `Yerleşim (${yer.length})`],
     ['klaster', `Klášter (${(P.klasterPinleri||[]).length} pin)`],
     ['shop', `Dükkânlar (${(P.shopPinleri||[]).length} pin)`],
     ['egitmen', `Eğitmenler (${(P.egitmenPinleri||[]).length})`],
     ['gorev', `Görev pinleri (185 gerçek / 5003 bağlı)`],
+    ['mapviz', `Resmî Harita Noktaları (${(D.gorev_harita_konumlari||[]).length})`],
+    ['npc', `NPC Varlıkları (${(D.npc_pinleri||[]).length})`],
+    ['poi', `İlgi Çekici Varlıklar (${(D.poi_varliklari||[]).length})`],
+    ['hazine', `Hazine / Sandık (${(D.hazine_ve_sandik_pinleri||[]).length})`],
+    ['han', `Han / Yatak (${(D.han_ve_yatak_pinleri||[]).length})`],
   ];
   const layerBar = `<div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] text-[#98a2b3]">Katmanlar:</span>${layerDefs.map(([k,lab])=>`<button type="button" class="chip !rounded-lg !px-2 !py-1 ${L[k]?'!text-[#7fdca8] !border-[#3dbb86]/60':''}" data-layer="${k}">${L[k]?'✓ ':''}${esc(lab)}</button>`).join('')}</div>`;
   const mapCards = maps.map((m, mi) => {
@@ -1191,7 +1201,13 @@ function renderHaritaView() {
     const shopPins = L.shop ? (P.shopPinleri||[]).filter(x=>x.level===m.id) : [];
     const egPins = L.egitmen ? (P.egitmenPinleri||[]).filter(x=>x.koordinat && x.koordinat.level===m.id) : [];
     const qPins = L.gorev ? Object.values(P.byOrder||{}).filter(x=>x.harita_id===m.id && x.pin_turu==='gercek_level_entity' && x.ana_pin) : [];
-    const total = setPins.length + klaPins.length + shopPins.length + egPins.length + qPins.length;
+    const CAP = 1500;
+    const mapvizPins = L.mapviz ? (D.gorev_harita_konumlari||[]).filter(x=>x.map===m.id).slice(0,CAP) : [];
+    const npcPins = L.npc ? (D.npc_pinleri||[]).filter(x=>x.level===m.id).slice(0,CAP) : [];
+    const poiPins = L.poi ? (D.poi_varliklari||[]).filter(x=>x.level===m.id).slice(0,CAP) : [];
+    const hazinePins = L.hazine ? (D.hazine_ve_sandik_pinleri||[]).filter(x=>x.level===m.id).slice(0,CAP) : [];
+    const hanPins = L.han ? (D.han_ve_yatak_pinleri||[]).filter(x=>x.level===m.id).slice(0,CAP) : [];
+    const total = setPins.length + klaPins.length + shopPins.length + egPins.length + qPins.length + mapvizPins.length + npcPins.length + poiPins.length + hazinePins.length + hanPins.length;
     const fp = state.mapFocusPin;
     const focusHere = !!(fp && fp.mapId===m.id && fp.xy);
     const drawn = [];
@@ -1215,6 +1231,13 @@ function renderHaritaView() {
       const lab = `${r.gorev_kodu||''} ${r.gorev_adi_tr||''} · ${pinEntityLabel(r.ana_pin)} (${pinTurTr(r.pin_turu)})`;
       return `<button type="button" class="map-pin pin-gorev" style="${pinPct(xy)}" title="${esc(lab)}" data-pin-quest="${esc(r.order)}">${gamePinImg(lab)}</button>`;
     }).join('');
+    const extraPinHtml = [
+      mini(mapvizPins, 'pin-mapviz', x=>`Resmî harita noktası · ${x.dosya} (${x.world_xy.join(', ')})`),
+      mini(npcPins, 'pin-npc', x=>`NPC · ${x.name} · ${x.editor_layer} (${x.layer_file})`),
+      mini(poiPins, 'pin-poi', x=>`İlgi çekici · ${x.name} · ${x.editor_layer} (${x.layer_file})`),
+      mini(hazinePins, 'pin-hazine', x=>`Hazine / sandık · ${x.name} · ${x.editor_layer} (${x.layer_file})`),
+      mini(hanPins, 'pin-han', x=>`Han / yatak · ${x.name} · ${x.editor_layer} (${x.layer_file})`),
+    ].join('');
     const focusPinHtml = focusHere ? `<button type="button" class="map-pin pin-focus" style="${pinPct(fp.xy)}" title="${esc(fp.label||'')}">${gamePinImg(fp.label||'Konum')}</button><span class="pin-focus-tag" style="${pinPct(fp.xy)}">${esc(fp.label||'')}</span>` : '';
     const legendParts = [
       setPins.length ? setPins.map(y=>`<div class="flex items-center gap-2 text-[11px] text-[#cfd6df]">${y.location_icon?`<img src="${esc(y.location_icon)}" alt="" loading="lazy">`:''}<span>${esc(y.ad_tr||y.ui_name)}</span><span class="text-[#98a2b3]">${esc(y.bolge||'')}</span></div>`).join('') : '',
@@ -1222,6 +1245,7 @@ function renderHaritaView() {
       shopPins.length ? `<div class="text-[11px] text-[#cfd6df]">Dükkân pinleri (${shopPins.length}): <span class="text-[#98a2b3]">${esc(shopPins.slice(0,6).map(x=>pinEntityLabel(x)).join(', '))}${shopPins.length>6?` … +${shopPins.length-6}`:''}</span></div>` : '',
       egPins.length ? `<div class="text-[11px] text-[#cfd6df]">Eğitmen pinleri (${egPins.length}): <span class="text-[#98a2b3]">${esc(egPins.map(x=>x.ad).join(', '))}</span></div>` : '',
       qPins.length ? `<div class="text-[11px] text-[#cfd6df]">Görev gerçek entity pinleri (${qPins.length}): <span class="text-[#98a2b3]">${esc(qPins.slice(0,10).map(x=>`${x.gorev_kodu||''}:${pinEntityLabel(x.ana_pin)}`).join(', '))}${qPins.length>10?` … +${qPins.length-10}`:''}</span></div>` : '',
+      (mapvizPins.length||npcPins.length||poiPins.length||hazinePins.length||hanPins.length) ? `<div class="text-[11px] text-[#cfd6df]">Tam filtresiz katmanlar (harita başına en fazla ${CAP} nokta): <span class="text-[#98a2b3]">Resmî harita ${mapvizPins.length} · NPC ${npcPins.length} · POI ${poiPins.length} · Hazine/sandık ${hazinePins.length} · Han/yatak ${hanPins.length}</span></div>` : '',
     ].filter(Boolean).join('');
     const title = m.id==='trosecko'?'Trosky Bölgesi':m.id==='kutnohorsko'?'Kuttenberg Bölgesi':m.id==='klaster'?'Klášter (Sedlec) Haritası':m.id==='klaster_ic'?'Klášter İç Mekan':m.id;
     const open = (mi < 2 || (fp && fp.mapId===m.id)) ? ' open' : '';
@@ -1241,7 +1265,7 @@ function renderHaritaView() {
         </div>
         <div class="map-wrap" style="max-height:72vh;overflow:auto">
           <div class="map-inner" id="mapinner-${esc(m.id)}" data-zoom="1" style="position:relative;width:100%">
-            <img src="${esc(m.yol)}" alt="${esc(m.id)} haritası" decoding="async" style="display:block;width:100%;height:auto">${setHtml}${mini(klaPins,'pin-red',x=>pinEntityLabel(x)||'Klášter pin')}${mini(shopPins,'pin-shop',x=>pinEntityLabel(x)||'Dükkân')}${mini(egPins,'pin-egitmen',x=>x.ad||'Eğitmen')}${qPinHtml}${focusPinHtml}
+            <img src="${esc(m.yol)}" alt="${esc(m.id)} haritası" decoding="async" style="display:block;width:100%;height:auto">${setHtml}${mini(klaPins,'pin-red',x=>pinEntityLabel(x)||'Klášter pin')}${mini(shopPins,'pin-shop',x=>pinEntityLabel(x)||'Dükkân')}${mini(egPins,'pin-egitmen',x=>x.ad||'Eğitmen')}${qPinHtml}${extraPinHtml}${focusPinHtml}
           </div>
         </div>
         ${legendParts?`<details class="text-xs"><summary class="cursor-pointer text-[#e0a94f] font-medium">Pin listesi (${total})</summary><div class="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 map-legend">${legendParts}</div></details>`:''}
@@ -1252,7 +1276,7 @@ function renderHaritaView() {
   const note = `<div class="rounded-xl border border-[#283042] bg-[#11151d] p-4 text-[12px] text-[#98a2b3] space-y-1">
     <div class="font-semibold text-[#eef1f6]">Kaynak ve renkler</div>
     <div>Kırmızı 3’lü iğne (oyunun Kontrol Noktası simgesi): yerleşim ve görev gerçek entity pini (185 görev / 5003 bağlı pin) · <span class="text-[#e25f57]">küçük kırmızı nokta: Klášter</span> · <span class="text-[#b78cff]">mor: dükkân (26)</span> · <span class="text-[#7fdca8]">yeşil: eğitmen (28)</span>. Aynı noktaya binen pinler tek iğnede birleştirilir; ek katmanlar yukarıdan açılıp kapatılır.</div>
-    <div>Görseller: <code>maps/*.webp</code>, ikonlar: <code>icons/locations/*.png</code>. Veri: <code>kcd2_harita_katmani.json</code>, <code>kcd2_baglantilar_tr.json</code> (<code>level_gorev_pinleri</code>), <code>moduller/kcd2_level_koordinat_tam_filtresiz.json</code> (64824 resmi level entity).</div>
+    <div>Görseller: <code>maps/*.webp</code>, ikonlar: <code>icons/locations/*.png</code>. Veri: <code>kcd2_harita_katmani.json</code>, <code>kcd2_baglantilar_tr.json</code> (<code>level_gorev_pinleri</code>), <code>moduller/kcd2_level_koordinat_tam_filtresiz.json</code> (208894 filtresiz level entity + 689 resmî görev harita noktası).</div>
     <div>Koordinatlar ham CryEngine level XML’inden (world_xyz → norm_xy) doğrulanır; uydurma pin yok. 382 POI ham world koordinatında ama çapraz anahtar olmadığı için görevlere bağlanmadı.</div>
   </div>`;
   let focusPanel = '';

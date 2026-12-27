@@ -1,10 +1,10 @@
-# KCD2 Türkçe Çeviri Rehberi — v2.3.0 (Tek Kaynak Paket)
+# KCD2 Türkçe Çeviri Rehberi — v2.4.0 (Tek Kaynak Paket)
 
 Kingdom Come: Deliverance II için **filtresiz ham kaynak taramasından** üretilmiş Türkçe görev, rota, bağlantı, eşya ve harita verisi + tek dosyalık çevrimdışı arşiv arayüzü.
 
 - **Canlı site:** https://arneasplus.github.io/kcd2-turkce--rehber/
 - **Yol haritası (ayrıntılı pencere tablosu):** [`YOL_HARITASI.md`](YOL_HARITASI.md)
-- **Sürüm:** `2.3.0` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
+- **Sürüm:** `2.4.0` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
 
 ---
 
@@ -50,6 +50,7 @@ Pencere tablosu ve öneriler için [`YOL_HARITASI.md`](YOL_HARITASI.md) dosyası
 - `ui_map_label.xml` (23), `ui_local_maps.xml` (25), `level.xml` (15): yerleşim merkezi/sınır ve harita kalibrasyonu → **23 kalibreli yerleşim pini**.
 - `skald_location.xml` (382): `skald_position="x;y"` var ama `skald_location_id` başka hiçbir tabloda geçmiyor → **sahte pin üretilmedi**, 382 POI görevlere bağlanmadı.
 - `soul*.xml` (167), `skald_character.xml` (1.162): yalnızca kimlik/rol/fraksiyon.
+- **v2.4.0 (tam filtresiz ham tarama):** 3 orijinal 7z arşivindeki **4.343 XML** dosyasının tamamı taranarak **222.413 `<Entity>`** bulundu; **208.894’ü `Pos` koordinatlı** ve **hiçbir sınıf/ad/katman elenmeden** `moduller/kcd2_level_koordinat_tam_filtresiz.json` içine alındı (155 sınıf; v2.3.0 yalnızca 64.824’ünü içeriyordu). Ayrıca `Scripts/` içindeki **689 resmî `MapVizLocation`** (`MapName` + `PositionX/Y`, oyunun kendi görev harita işaretleri) ve **264.698 `PositionX/Y`** etiketi ham envanter olarak tarandı. Resmi `level.xml` kalibrasyonuyla **4.835 NPC**, **398 POI varlığı**, **5.662 hazine/sandık**, **9.244 han/yatak tetikleyicisi** ve **689 resmî harita noktası** ek katman olarak yayınlandı; `ShowMapMarker` (207) göreli ofset olduğu için mutlak pine çevrilmedi. Kanonik `kcd2_rota_tr.json` ve `moduller/kcd2_items_recipes_tr.json` korunur.
 - **v2.3.0:** `objects_mission0.xml` (statik asıl dünya dosyaları) + `layers/*.xml` + `tables/ai/scheduler.xml` birlikte filtresiz taranarak **64.824 resmi CryEngine level entity** çıkarıldı; resmi `Tables.pak → Libs/Tables/level.xml` `CompassOffset` açılarıyla (`trosecko 0°`, `kutnohorsko 45°`, `klaster 45°`) yeniden kalibre edildi (23/23 yerleşim çapası, 0 px sapma). Görev pinleri bölge + görev veren önceliğiyle eşleştirildi: **185/242 gerçek level entity pini**, **56 yerleşim/bölge yedeği**, **1 haritasız** (Prolog); `S21/S22/S23`, `S27/S28`, `M05`, `M09`, `M47` gibi önceki hatalı/eksik pinler düzeltildi. Ek olarak **1.156 Klášter**, **993 dükkân** ve **67/78 eğitmen** gerçek koordinatı bağlandı. Kanonik `kcd2_rota_tr.json` ve `moduller/kcd2_items_recipes_tr.json` korundu.
 - **v2.1.1:** oyunun ham CryEngine seviye katmanları (`trose.7z` 1.406, `kutno.7z` 2.771, `klast.7z` 166 XML) filtresiz taranarak **14.924 resmi entity** çıkarıldı; `world_xyz → norm_xy` kalibrasyonuyla 242 görevin tamamı için `harita_pin` üretildi: **92 görev gerçek level entity** (3.571 bağlı pin), **123 görev yerleşim/bölge yedeği**, **27 görevde harita yok** (Prolog/ara sahne/bölge bağımsız). Ek olarak **116 Klášter**, **26 dükkân** ve **28/78 eğitmen** koordinatı bağlandı.
 - Örnek ham teyit: `S00` → `trose/layers/kovar_4158a7b9-….xml` `<Entity Name="ttro_kovar" Pos="2407.865,2596.311,209.8705" EntityClass="NPC">`; Klášter `BedTrigger9[…]` → `klast/layers/_common_396789ce-….xml` `Pos="1385.994,991.6946,26.70533"`.
