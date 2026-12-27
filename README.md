@@ -1,10 +1,10 @@
-# KCD2 Türkçe Çeviri Rehberi — v2.6.1 (Tek Kaynak Paket)
+# KCD2 Türkçe Çeviri Rehberi — v2.6.2 (Tek Kaynak Paket)
 
 Kingdom Come: Deliverance II için **filtresiz ham kaynak taramasından** üretilmiş Türkçe görev, rota, bağlantı, eşya ve harita verisi + tek dosyalık çevrimdışı arşiv arayüzü.
 
 - **Canlı site:** https://arneasplus.github.io/kcd2-turkce--rehber/
 - **Yol haritası (ayrıntılı pencere tablosu):** [`YOL_HARITASI.md`](YOL_HARITASI.md)
-- **Sürüm:** `2.6.1` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
+- **Sürüm:** `2.6.2` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
 
 ---
 
@@ -50,6 +50,7 @@ Pencere tablosu ve öneriler için [`YOL_HARITASI.md`](YOL_HARITASI.md) dosyası
 - `ui_map_label.xml` (23), `ui_local_maps.xml` (25), `level.xml` (15): yerleşim merkezi/sınır ve harita kalibrasyonu → **23 kalibreli yerleşim pini**.
 - `skald_location.xml` (382): `skald_position="x;y"` var ama `skald_location_id` başka hiçbir tabloda geçmiyor → **sahte pin üretilmedi**, 382 POI görevlere bağlanmadı.
 - `soul*.xml` (167), `skald_character.xml` (1.162): yalnızca kimlik/rol/fraksiyon.
+- **v2.6.2 (canlı denetim pürüzleri):** Skill Check Kademe’nin 11 kademesi başlık ve açıklamada tam Türkçeleştirildi (`Aşırı kolay` … `Aşırı zor`, `Otomatik başarı/başarısızlık`); Ek Katmanlar kart başlığındaki `#1 once_yapilmalidir` → `#1 Önce yapılmalı`; Demircilik «Şövalye at nalları» malzeme/ürün listesinde aynı adlı «Şüpheli bir çanta» satırları tek satıra indirildi (çelişkili ×5/×2 adetleri yanıltıcı biçimde gösterilmez); oyunun kendi `replaceme_icon.png` yer tutucusu arayüzde bastırıldı (435 resmî `icon_id` eşleşmesinin 168’i yer tutucu → **267 gerçek ikon**; tüm kanıtlar indekste korunur). 26 mühürlü veri dosyasının içeriği değişmedi; **0 gizli eleme**.
 - **v2.6.1 (arayüz cila + resmî buff ikon zinciri):** `Tables/Libs/Tables/rpg/buff*.xml` içindeki resmî `icon_id` alanı `icons/buffs/<icon_id>_icon.png` ile birebir doğrulandı (mevcut 87 eşleşmenin tamamıyla %100 uyum); **435/929 buff** resmî ikonla bağlandı, türetilmiş aday eklenmedi (`kcd2_esya_perk_buff_ikon_index.json`, `moduller/kcd2_perks_buffs_tr.json`). Buff çerçevesi koyu temaya uyarlanarak beyaz kare giderildi; Ek Katmanlar, Rota, Rastgele Olaylar ve Suç/İpucu & Sistem sekmelerindeki ham anahtar etiketleri Türkçeleştirildi, boş `Seçim Dalı Detayı ()` ve Demircilik test kaydındaki yinelenen malzeme satırı temizlendi. Kanonik `kcd2_rota_tr.json` ve `moduller/kcd2_items_recipes_tr.json` korunur; **0 gizli eleme**.
 - **v2.6.0 (kanıtsız kalanların filtresiz orijinal taraması):** 3 orijinal 7z, `Tables.pak`, `Scripts` ve `Turkish_xml` üzerinde kanıtsız kalanlar tek tek taranarak `ShowMapMarker` bloğundaki `<Asset Alias>` → `<SoulAsset SharedSoulGuids>` → `Tables/rpg/soul__*.xml` → level `NPC`/`AnimChar`/`Horse` zinciri çözüldü:
   - **107 `ShowMapMarker` bloğundan 31’i** kesin harita işaretçisi NPC koordinatıyla çözüldü (`moduller/kcd2_konum_rehberi_tam.json → showmapmarker_cozumleri`); göreli `PositionX/Y` ofsetleri mutlak pine çevrilmedi.

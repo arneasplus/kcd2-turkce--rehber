@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KCD2 Filtresiz Tam Arşiv &amp; Kontrol Merkezi (v2.6.1)</title>
+<title>KCD2 Filtresiz Tam Arşiv &amp; Kontrol Merkezi (v2.6.2)</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,7 +90,7 @@
         <div class="w-9 h-9 rounded-xl bg-[#e0a94f]/15 border border-[#e0a94f]/40 flex items-center justify-center text-[#e0a94f] font-bold text-sm">K2</div>
         <div class="min-w-0">
           <div class="font-bold text-sm text-[#eef1f6] truncate">KCD2 Tam Arşiv</div>
-          <div class="text-[11px] text-[#98a2b3]">v2.6.1 • Arayüz Cila &amp; Resmî İkonlar</div>
+          <div class="text-[11px] text-[#98a2b3]">v2.6.2 • Arayüz Cila &amp; Resmî İkonlar</div>
         </div>
       </div>
       <div class="mt-3">
@@ -764,6 +764,10 @@ const RAW_KEY_TR = {
   odemceni_openworldu:'Açık dünya açılışı', endQuest:'Görevi bitir', endPreviousQuest:'Önceki görevi bitir',
   CombatNPC:'Yolda Çatışma (NPC tetikler)', CombatPlayer:'Yolda Çatışma (Oyuncu tetikler)',
   SureThing:'Kesin', Flee:'Kaçış', Evade:'Sakınma',
+  AutoSuccess:'Otomatik başarı', RidiculouslyEasy:'Aşırı kolay', ExtremelyEasy:'Çok kolay',
+  VeryEasy:'Oldukça kolay', Easy:'Kolay', Medium:'Orta', Hard:'Zor',
+  VeryHard:'Oldukça zor', ExtremelyHard:'Çok zor', RidiculouslyHard:'Aşırı zor',
+  AutoFail:'Otomatik başarısızlık',
   ana_gorev_ezilme_kanit:'Ana görev ezilme kanıtı', ham_xml_iptal_akisi:'Ham XML iptal akışı',
   resmi_45_kural:'Resmî 45 kural', TimeOfDay_olusu:'Günün saati oluşumu',
   duration:'Süre', time_type:'Süre türü', timer:'Zamanlayıcı', timerlar:'Zamanlayıcılar',
@@ -852,6 +856,10 @@ function codexTitle(it){
   return keyTR(s);
 }
 function isRawKey(s){ return /^[A-Za-z][A-Za-z0-9_.-]*$/.test(String(s||'')) && /[A-Z_]/.test(String(s||'')); }
+function fmtCodexDesc(s){
+  return String(s||'').replace(/\bid:\s*(\d+),?\s*ad:\s*([A-Za-z0-9_]+),?\s*fark_esigi:\s*(-?\d+)/g,
+    (_,id,ad,th)=>`Kademe ${id} • ${keyTR(ad)} • Fark eşiği: ${th}`);
+}
 
 function fmtEvidence(x){
   const s = String(x == null ? '' : x).trim();
@@ -871,7 +879,8 @@ function objList(arr, max=400){
   const rows = arr.slice(0, max).map((o, i) => {
     if (typeof o !== 'object' || o === null) return `<div class="p-2 rounded-lg bg-[#0f131a] border border-[#283042]">• ${esc(String(o))}</div>`;
     const entries = Object.entries(o).filter(([,v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length));
-    return `<div class="p-2 rounded-lg bg-[#0f131a] border border-[#283042]"><div class="font-semibold text-[#eef1f6] mb-1">#${i+1} ${esc(fmtVal(entries[0] ? entries[0][1] : ''))}</div>${entries.map(([k,v]) => `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#cbd5e1]">${esc(keyTR(k))}:</span> ${esc(k === 'anahtar' ? keyTR(v) : fmtVal(v))}</div>`).join('')}</div>`;
+    const head = entries[0] ? (entries[0][0] === 'anahtar' ? keyTR(entries[0][1]) : fmtVal(entries[0][1])) : '';
+    return `<div class="p-2 rounded-lg bg-[#0f131a] border border-[#283042]"><div class="font-semibold text-[#eef1f6] mb-1">#${i+1} ${esc(head)}</div>${entries.map(([k,v]) => `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#cbd5e1]">${esc(keyTR(k))}:</span> ${esc(k === 'anahtar' ? keyTR(v) : fmtVal(v))}</div>`).join('')}</div>`;
   });
   return `<div class="space-y-1.5">${rows.join('')}${arr.length > max ? `<div class="text-[11px] text-[#7c879b]">+${arr.length - max} kayıt daha (tamamı JSON arşivinde)</div>` : ''}</div>`;
 }
@@ -952,7 +961,7 @@ function renderOverview() {
   <div class="space-y-5">
     <div class="rounded-2xl border border-[#283042] bg-gradient-to-br from-[#161c28] to-[#11151d] p-5 sm:p-6">
       <div class="flex flex-wrap items-center gap-2 mb-2">
-        <span class="pill pill-warn">v2.6.1 Arayüz Cila &amp; Resmî İkonlar</span>
+        <span class="pill pill-warn">v2.6.2 Arayüz Cila &amp; Resmî İkonlar</span>
         <span class="pill pill-ok">${st.grandTotal.toLocaleString('tr-TR')} Toplam Kayıt</span>
         <span class="pill">0 Gizli Eleme</span>
       </div>
@@ -1073,6 +1082,17 @@ function renderQuestCard(q) {
   </article>`;
 }
 
+function dedupeIng(arr){
+  const m = new Map();
+  for (const x of (arr || [])) {
+    const s = String(x), qty = s.match(/\s*×\s*(\d+(?:[.,]\d+)?)\s*$/);
+    const base = qty ? s.slice(0, qty.index).trim() : s.trim();
+    const q = qty ? qty[1] : null;
+    if (!m.has(base)) m.set(base, { q, conflict: false });
+    else if (m.get(base).q !== q) { m.get(base).q = null; m.get(base).conflict = true; }
+  }
+  return [...m.entries()].map(([base, v]) => (v.q && !v.conflict) ? `${base} ×${v.q}` : base);
+}
 function renderCard(tabId, it) {
   if (tabId === 'quests' || tabId === 'timed') return renderQuestCard(it);
   const done = !!state.done[it.id];
@@ -1104,7 +1124,7 @@ function renderCard(tabId, it) {
             <h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3>
             <button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f]" data-open="${esc(it.id)}" data-otab="${tabId}">Tarif ▸</button>
           </div>
-          ${it.ing.length ? `<div class="text-xs text-[#98a2b3] truncate">Malzeme: ${esc([...new Set(it.ing)].join(', '))}</div>` : ''}
+          ${it.ing.length ? `<div class="text-xs text-[#98a2b3] truncate">Malzeme: ${esc(dedupeIng(it.ing).join(', '))}</div>` : ''}
         </div>
       </div>
     </article>`;
@@ -1182,11 +1202,11 @@ function renderCard(tabId, it) {
       </div>
     </article>`;
   }
-  const rawTitle = isRawKey(it.tr);
+  const rawTitle = isRawKey(it.tr) && !RAW_KEY_TR[it.tr] && !EVENT_LABELS[it.tr];
   return `<article class="rounded-xl border border-[#283042] bg-[#141821] p-3.5">
     <div class="flex flex-wrap gap-1.5 mb-1"><span class="pill">${esc(it.kind)}</span>${rawTitle ? '<span class="pill pill-muted">İç koddan türetildi</span>' : ''}${it.noTr ? '<span class="pill pill-muted">TR adı yok</span>' : ''}${it.flag ? `<span class="pill pill-warn">${esc(it.flag)}</span>` : ''}${it.en && !rawTitle ? `<span class="pill opacity-70">${esc(it.en)}</span>` : ''}</div>
     <h3 class="font-semibold text-sm text-[#eef1f6]">${esc(codexTitle(it))}</h3>
-    ${it.desc ? `<p class="text-xs text-[#98a2b3] mt-1">${esc(it.desc)}</p>` : ''}
+    ${it.desc ? `<p class="text-xs text-[#98a2b3] mt-1">${esc(fmtCodexDesc(it.desc))}</p>` : ''}
   </article>`;
 }
 
@@ -1495,13 +1515,15 @@ async function loadIconIndex(){
   } catch(e){ ICON_INDEX_ERR=String(e&&e.message||e); }
   if(['items','perks','buffs'].includes(state.tab)) renderMain();
 }
+const PLACEHOLDER_ICON_RE=/(?:^|\/)(?:replaceme|placeholder|test_)[^/]*$/i;
+function realIcon(p){ return p && !PLACEHOLDER_ICON_RE.test(p) ? p : null; }
 function iconFor(tabId,it){
   // TR adı olmayan kayıtlarda tr alanı ham iç kodu taşır; ikon eşlemesi için kullanılabilir
   const name = it && (it.en || it.name || (it.noTr ? it.tr : '') || '');
   if(!name) return null;
-  if(tabId==='items') return ITEM_ICON_BY_NAME[name]||null;
-  if(tabId==='perks') return PERK_ICON_BY_NAME[name]||null;
-  if(tabId==='buffs') return BUFF_ICON_BY_ID[String(it.id||'').replace(/^BF_/,'')] || BUFF_ICON_BY_NAME[name] || null;
+  if(tabId==='items') return realIcon(ITEM_ICON_BY_NAME[name]);
+  if(tabId==='perks') return realIcon(PERK_ICON_BY_NAME[name]);
+  if(tabId==='buffs') return realIcon(BUFF_ICON_BY_ID[String(it.id||'').replace(/^BF_/,'')] || BUFF_ICON_BY_NAME[name]);
   return null;
 }
 function normTR(s){ return String(s||'').toLowerCase().replace(/ı/g,'i').replace(/İ/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/[^a-z0-9]+/g,' ').trim(); }
@@ -1688,6 +1710,7 @@ function renderMain() {
       <h1 class="text-lg font-bold text-[#eef1f6]">${esc(tabLabel)}</h1>
       <p class="text-xs text-[#98a2b3]">Eşleşen: <strong class="text-[#eef1f6]">${allRows.length}</strong> kayıt${pages > 1 ? ` • Gösterilen: ${start + 1}-${start + rows.length}` : ''}</p>
       ${state.tab === 'world' ? '<p class="text-[11px] text-[#7c879b] mt-0.5">Kaynakta bu sekmede Türkçe ad yok: 249 kayıt ham iç ID / Çekçe geliştirici notu olarak etiketlenir; bunlardan yalnızca gerçek test/debug satırları ayrıca "Test Kaydı" ile işaretlenir (0 kayıt elenmez).</p>' : ''}
+      ${state.tab === 'buffs' ? '<p class="text-[11px] text-[#7c879b] mt-0.5">Resmî icon_id eşleşmesi: 435 kayıt; oyunun kendi "replaceme" yer tutucusu (168) arayüzde gösterilmez → 267 gerçek ikon. TR adı olmayan kayıtlar ham iç koduyla etiketlenir (0 kayıt elenmez).</p>' : ''}
     </div>
   </div>`;
 
@@ -1818,7 +1841,7 @@ function openDetail(tabId, id) {
     kicker.textContent = tabId === 'smithing' ? 'Demircilik Tarifi' : 'Simya Tarifi';
     title.textContent = it.tr;
     sub.textContent = tabId === 'smithing' ? `${trSmithCat(it.cat)} • Min Beceri: ${it.skill}` : `Taban: ${trBase(it.base)} • ${it.steps} adım • ${it.xp} XP`;
-    body.innerHTML = `${it.desc || it.use ? `<p class="text-xs text-[#cbd5e1]">${esc(it.desc || it.use)}</p>` : ''}<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Malzemeler</h3><ul class="text-xs list-disc list-inside space-y-1">${[...new Set(it.ing || [])].map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belirtilmemiş</li>'}</ul></div><div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Ürünler</h3><ul class="text-xs list-disc list-inside space-y-1">${(it.prod || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belirtilmemiş</li>'}</ul></div>${(it.st && it.st.length) ? `<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Üretim Adımları</h3><ol class="text-xs list-decimal list-inside space-y-1">${it.st.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}`;
+    body.innerHTML = `${it.desc || it.use ? `<p class="text-xs text-[#cbd5e1]">${esc(it.desc || it.use)}</p>` : ''}<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Malzemeler</h3><ul class="text-xs list-disc list-inside space-y-1">${dedupeIng(it.ing).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belirtilmemiş</li>'}</ul></div><div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Ürünler</h3><ul class="text-xs list-disc list-inside space-y-1">${dedupeIng(it.prod).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belirtilmemiş</li>'}</ul></div>${(it.st && it.st.length) ? `<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Üretim Adımları</h3><ol class="text-xs list-decimal list-inside space-y-1">${it.st.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}`;
   } else if (tabId === 'world') {
     kicker.textContent = it.kind; title.textContent = it.tr; sub.textContent = it.meta;
     const ders = (it.dersler_tr && it.dersler_tr.length) ? it.dersler_tr : null;
