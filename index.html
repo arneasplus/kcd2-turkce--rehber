@@ -1382,6 +1382,7 @@ const _PARAM_TR = [
   [/\bthievery\b/gi,'Hırsızlık'], [/\balchemy\b/gi,'Simya'],
   [/\bcraftsmanship\b/gi,'Zanaatkarlık'], [/\bscholarship\b/gi,'Bilginlik'],
   [/\bdrinking\b/gi,'İçki Dayanımı'], [/\bhoundmaster\b/gi,'Köpek İdareciliği'],
+  [/\bhde\b/gi,'Pazarlık Reddi'],
   [/\bxpm\b/gi,'XP Çarpanı'], [/\bevi\b/gi,'Kanıt'], [/\bcon\b/gi,'Güven'],
   [/\bstr\b/gi,'Güç'], [/\bagi\b/gi,'Çeviklik'], [/\bvit\b/gi,'Canlılık'],
   [/\bspc\b/gi,'Konuşma'], [/\bprg\b/gi,'İlerleme'], [/\bbar\b/gi,'Takas']
@@ -1390,6 +1391,7 @@ function normalizeParamText(s){
   if(!s) return s;
   let out = String(s);
   for (const [re,rep] of _PARAM_TR) out = out.replace(re, rep);
+  out = out.replace(/([A-Za-zÇĞİÖŞÜçğıöşü])%(\d)/g, '$1 %$2');
   return out;
 }
 function normalizeLessonText(s){
