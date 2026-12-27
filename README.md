@@ -1,16 +1,16 @@
-# KCD2 Türkçe Çeviri Rehberi — v2.7.2 (Tek Kaynak Paket)
+# KCD2 Türkçe Çeviri Rehberi — v2.8.2 (Tek Kaynak Paket)
 
 Kingdom Come: Deliverance II için **filtresiz ham kaynak taramasından** üretilmiş Türkçe görev, rota, bağlantı, eşya ve harita verisi + tek dosyalık çevrimdışı arşiv arayüzü.
 
 - **Canlı site:** https://arneasplus.github.io/kcd2-turkce--rehber/
 - **Yol haritası (ayrıntılı pencere tablosu):** [`YOL_HARITASI.md`](YOL_HARITASI.md)
-- **Sürüm:** `2.7.2` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
+- **Sürüm:** `2.8.2` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
 
 ---
 
 ## 1. Paket yapısı (26 dosya)
 
-`manifest.json` içinde mühürlü **21 ana + 4 `_denetim`** dosyası vardır; ZIP ayrıca `manifest.json` içerir → **26 girdi**, disk kökü ile birebir senkron.
+`manifest.json` içinde mühürlü **22 ana + 4 `_denetim`** dosyası vardır; ZIP ayrıca `manifest.json` içerir → **26 girdi**, disk kökü ile birebir senkron.
 
 | Rol | Dosya | İçerik |
 |---|---|---|
@@ -22,7 +22,7 @@ Kingdom Come: Deliverance II için **filtresiz ham kaynak taramasından** üreti
 | Arayüz | `index.html` | Tüm veriyi tek sayfada filtresiz sunar (Tailwind/fonts CDN) |
 | Denetim | `_denetim/*.json` (4) | `kcd2_v31_tam_denetim_tr.json`, `kcd2_5_kategori_resmi_denetim.json`, `moduller/manifest.json`, `moduller/kcd2_audit_meta.json` |
 | Modüller | `moduller/` | Eşya, tarif, NPC, başarım vb. ayrı ham modüller |
-| Görseller | `maps/`, `icons/` | Harita katmanları ve ikonlar (`KCD2_Resimler/` 1.271 görsel repoya yüklenmez) |
+| Görseller | `maps/`, `icons/` | 4 harita katmanı + **4.744 orijinal PNG** (eşya 3.574, perk 898, buff 150, harita 98, yerleşim 24); **6.027 doğrulanmış birebir resmî eşleşme**, 0 uydurma/türetilmiş aday (`KCD2_Resimler/` repoya yüklenmez) |
 
 Eski mühürlü `v1.3.0` / `v3.1` paketleri ve gereksiz kalıntılar `arsiv/` altında tutulur, yayına girmez.
 
@@ -50,6 +50,7 @@ Pencere tablosu ve öneriler için [`YOL_HARITASI.md`](YOL_HARITASI.md) dosyası
 - `ui_map_label.xml` (23), `ui_local_maps.xml` (25), `level.xml` (15): yerleşim merkezi/sınır ve harita kalibrasyonu → **23 kalibreli yerleşim pini**.
 - `skald_location.xml` (382): `skald_position="x;y"` var ama `skald_location_id` başka hiçbir tabloda geçmiyor → **sahte pin üretilmedi**, 382 POI görevlere bağlanmadı.
 - `soul*.xml` (167), `skald_character.xml` (1.162): yalnızca kimlik/rol/fraksiyon.
+- **v2.8.2 (tam orijinal ikon taraması):** `Tables.pak` + `harita_ve_diger.7z` üzerinde **4.744 orijinal PNG** ve **6.027 doğrulanmış birebir resmî `icon_id` eşleşmesi** (`0 uydurma / 0 türetilmiş aday`) `kcd2_esya_perk_buff_ikon_index.json` ile birleştirildi: 10 `item*.xml` tablosunda **5.329 eşleşme** (5.314 gerçek + 15 `replaceme`), **324 gerçek Perk ikonu**, **435 buff eşleşmesi** (267 gerçek + 168 `replaceme`), 98 harita + 24 yerleşim ikonu. 324 Perk ikonu `moduller/kcd2_perks_buffs_tr.json` ve arayüz `APP_DATA.perks` içine işlendi; v2.7.0’ın **149 ad / 155 açıklama** resmî buff TR kanıtları birebir korundu. Eşya kataloğu ve `APP_DATA.items` kendi **4.177 `item.xml`** kaydıyla senkron kalır (**3.917 gerçek ikon**); alt tablolardaki 1.412 eşleşme ve **15 item `replaceme`** + **168 buff `replaceme`** kanıtta korunur, arayüzde bastırılır. Kanonik `kcd2_rota_tr.json` + `moduller/kcd2_items_recipes_tr.json` ve v2.7.2 pin ayrımı değişmedi.
 - **v2.7.2 (tam filtresiz veren/tetikleyici denetimi — ilk 4 ana görev + S23):** Ham Skald betikleri (`prepadeni.xml`, `zachrana.xml`, `socky.xml`, `svatba.xml`, `konecZabomysichValek.xml`), resmî Türkçe günlük metinleri (`Turkish_xml/text_ui_quest.xml`) ve 208.894 kayıtlı tam level taraması üzerinde **0 `zadavatel` / `acceptQuest` / `quest_prijat`** doğrulandı:
   - **M01 Sakin Biniciler**, **M03 Laboratores**, **M05 Düğünün Davetsiz Misafirleri** önceki görev/anlatı sahnesiyle **otomatik açılır**, görev veren NPC’leri yoktur. M03 için v2.7.1’de yanlış atanan **Vali Thrush** (`ttkc_drozd`; yalnızca Troskowitz dırakı/özür alt olayı) ve M05 için **Sör Jan Semine** (`tsem_seminsr`; düğün ev sahibi) görev vereni değildir; M01’in `prepadeni_teleportToBankPlayer` pusu/teleport TagPoint’i de `ana_pin`’den çıkarıldı. Üçü de artık `bolge_haritasi_yedek` + ham betik kanıtıyla «Otomatik başlayan ana görev» açıklaması taşır; tüm gerçek TagPoint/entity koordinatları `ek_pinler` içinde korunur (**0 koordinat kaybı, 0 uyfurmaca**).
   - **M02 Talih** de otomatik açılır, fakat ilk hedefleri (`ukaz_se_bozene`) Bozhena’dan gelir ve resmî harita noktası da onu gösterdiğinden `tvez_bozena` **anlatısal veren iğnesi** olarak korundu.
