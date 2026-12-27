@@ -1,10 +1,10 @@
-# KCD2 Türkçe Çeviri Rehberi — v2.5.0 (Tek Kaynak Paket)
+# KCD2 Türkçe Çeviri Rehberi — v2.6.0 (Tek Kaynak Paket)
 
 Kingdom Come: Deliverance II için **filtresiz ham kaynak taramasından** üretilmiş Türkçe görev, rota, bağlantı, eşya ve harita verisi + tek dosyalık çevrimdışı arşiv arayüzü.
 
 - **Canlı site:** https://arneasplus.github.io/kcd2-turkce--rehber/
 - **Yol haritası (ayrıntılı pencere tablosu):** [`YOL_HARITASI.md`](YOL_HARITASI.md)
-- **Sürüm:** `2.5.0` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
+- **Sürüm:** `2.6.0` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
 
 ---
 
@@ -50,6 +50,11 @@ Pencere tablosu ve öneriler için [`YOL_HARITASI.md`](YOL_HARITASI.md) dosyası
 - `ui_map_label.xml` (23), `ui_local_maps.xml` (25), `level.xml` (15): yerleşim merkezi/sınır ve harita kalibrasyonu → **23 kalibreli yerleşim pini**.
 - `skald_location.xml` (382): `skald_position="x;y"` var ama `skald_location_id` başka hiçbir tabloda geçmiyor → **sahte pin üretilmedi**, 382 POI görevlere bağlanmadı.
 - `soul*.xml` (167), `skald_character.xml` (1.162): yalnızca kimlik/rol/fraksiyon.
+- **v2.6.0 (kanıtsız kalanların filtresiz orijinal taraması):** 3 orijinal 7z, `Tables.pak`, `Scripts` ve `Turkish_xml` üzerinde kanıtsız kalanlar tek tek taranarak `ShowMapMarker` bloğundaki `<Asset Alias>` → `<SoulAsset SharedSoulGuids>` → `Tables/rpg/soul__*.xml` → level `NPC`/`AnimChar`/`Horse` zinciri çözüldü:
+  - **107 `ShowMapMarker` bloğundan 31’i** kesin harita işaretçisi NPC koordinatıyla çözüldü (`moduller/kcd2_konum_rehberi_tam.json → showmapmarker_cozumleri`); göreli `PositionX/Y` ofsetleri mutlak pine çevrilmedi.
+  - **55 resmî açık dünya POI’den 47’si konumlu:** 41’i `Main/_quest/poi/<ad>` level varlığı, **6’sı resmî `PoiTipster` ipucu veren NPC’si** (`banditi_vedle_barnabase`, `podseminsti_drevorubci`, `spaleny_les`, `vypalen_opatovice`, `zemnice_s_dezerterem`, `zly_alchymista`); kalan 8’inde ne level varlığı ne statik GUID bağı bulundu (`null`).
+  - **26 POI tetikleyicisinden 17’si**, **90 görev-POI bağından 30’u** tipster NPC koordinatıyla; **2 eksik görev vereni** (Boudica `hladAZmar_boadiceaHorse`, Caballus `kmal_horseCaponKutnohorsko`, `EntityClass="Horse"`) tamamlanarak **188/188 görev / 192 görev veren kaydı** koordinatlı hâle geldi.
+  - **Dürüstlük düzeltmesi:** 382 `skald_location` noktasından 47’si artık kesin eşleşme değil **≤30 UI birim mesafe adayı** (`guven: mesafe_adayi_30_ui_birim`); 98’ine 500 UI birim içindeki en yakın yerleşim **bölge ipucu** (kesin koordinat değil) olarak eklendi. Kanonik `kcd2_rota_tr.json` ve `moduller/kcd2_items_recipes_tr.json` korunur.
 - **v2.5.0 (tam semantik konum birleşimi):** Yeni `moduller/kcd2_konum_rehberi_tam.json` tek kaynak olarak tüm konum veren bilgileri birleştirir:
   - **Görev veren / tetikleyen:** `Turkish_xml/text_ui_soul.xml` → `Tables/rpg/soul__*.xml` → 208.894 level varlığındaki `NPC`/`AnimChar` eşleşmesiyle **188 görevden 186’sının** görev veren NPC’si kesin koordinatlı (toplam **190 görev kaydı**); **87 görev** kendi resmî `MapVizLocation` betik noktasıyla; **185 görev** gerçek level entity piniyle eşleşti.
   - **Bölge / belde / kasaba:** 23 `ui_map_label` yerleşim (23/23 resmî `location_icon`), 25 `ui_local_maps` yerel harita, 65 `rpg/location` bölgesi (22’si yerleşim çapasıyla koordinatlı).
