@@ -1,13 +1,13 @@
 {
   "paket": "KCD2 Türkçe Çeviri Projesi — Tek Kaynak Paket",
-  "surum": "2.4.0",
+  "surum": "2.5.0",
   "olusturma_zamani": "2026-12-27T00:00:00Z",
-  "onceki_surum": "2.3.0",
-  "mohur_notu": "v2.4.0: TAM filtresiz ham tarama — 4343 XML, 222413 <Entity>, 208894 Pos’lu varlık (0 eleme), 155 sınıf; 689 resmî MapVizLocation görev harita noktası; 4835 NPC, 398 POI varlığı, 5662 hazine/sandık, 9244 han/yatak tetikleyicisi kalibre edildi. Kanonik kcd2_rota_tr.json ve moduller/kcd2_items_recipes_tr.json korunur.",
+  "onceki_surum": "2.4.0",
+  "mohur_notu": "v2.5.0: Tam semantik konum birleşimi — 190/188 görev veren NPC koordinatı (text_ui_soul.xml→soul.xml→level NPC), 87 görev resmî MapVizLocation, 55 resmî açık dünya POI (41 koordinatlı), 23 yerleşim + 25 yerel harita + 65 bölge, 47 kanıtlı skald_location, 4 hazine haritası bağlantısı, 98 harita + 24 yerleşim ikonu. MapVizLocation v2.4.0 affine hatası CryEngine CompassOffset ile düzeltildi; kcd2_baglantilar_tr.json.level_gorev_pinleri güncellendi. Kanonik kcd2_rota_tr.json ve moduller/kcd2_items_recipes_tr.json korunur.",
   "toplam_dosya": 26,
-  "ana_dosya_sayisi": 21,
+  "ana_dosya_sayisi": 22,
   "denetim_dosya_sayisi": 4,
-  "toplam_boyut_bayt": 69199941,
+  "toplam_boyut_bayt": 69508947,
   "tek_kaynak_rolleri": {
     "kcd2_gorevler_tr.json": "242 görev: master + index/logic/media + v3.1 sıra + M05/kodsuz rehber + derin port bağları",
     "kcd2_rota_tr.json": "242 satırlık v3.1 rota (tasiinma_nedeni ve kume_bitisikligi düzeltilmiş) + 6 rota katmanı + 7 derin port + M05 rehber",
@@ -80,8 +80,8 @@
     {
       "yol": "kcd2_baglantilar_tr.json",
       "rol": "tek kaynak",
-      "bayt": 1019960,
-      "sha256": "86157b603b0b283ca2f07cfff9782e973cbe47ed71ac8c3980dc3895077c8c3e"
+      "bayt": 635082,
+      "sha256": "9d5448586114bca45603894f97823bba34586cbd1fb4f3784ff4d78de4e7adaa"
     },
     {
       "yol": "moduller/kcd2_items_catalog_tr.json",
@@ -104,8 +104,8 @@
     {
       "yol": "moduller/kcd2_poi_triggers.json",
       "rol": "tek kaynak",
-      "bayt": 4171,
-      "sha256": "dbb6297e2d482b49f3ea6b815215a4618db24cf668d67badca47563876ba9fb7"
+      "bayt": 7279,
+      "sha256": "4d8b30e6a2876e7cc7bb0078292001250a0b99e7d577cab7b0876b918d40db5e"
     },
     {
       "yol": "moduller/kcd2_world_npcs_shops_tr.json",
@@ -146,8 +146,8 @@
     {
       "yol": "kcd2_harita_katmani.json",
       "rol": "tek kaynak",
-      "bayt": 7793253,
-      "sha256": "017b8d9d3256ec1ac2f3d59ec846dbd048a4ec79369f4332155f60a221bbc963"
+      "bayt": 7943715,
+      "sha256": "98ffa40c6f24650ab4d6c98a2fa7518f8dc44aeee81f69c5fd3848a888493cea"
     },
     {
       "yol": "kcd2_harita_kalibrasyon.json",
@@ -191,6 +191,12 @@
       "yol": "moduller/kcd2_level_koordinat_tam_filtresiz.json",
       "bayt": 47064444,
       "rol": "tek kaynak"
+    },
+    {
+      "yol": "moduller/kcd2_konum_rehberi_tam.json",
+      "rol": "semantik konum ve ikon birleşimi (görev veren/tetikleyen, bölge/kasaba, keşfedilen POI, hazine, ikon envanteri)",
+      "bayt": 540314,
+      "sha256": "8e5a0f816851b4ec883e9eaba217880816374ce36098a53a3e6ff4e59e27fb73"
     }
   ],
   "denetim_dosyalari": [
