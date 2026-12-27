@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KCD2 Filtresiz Tam Arşiv &amp; Kontrol Merkezi (v2.6.0)</title>
+<title>KCD2 Filtresiz Tam Arşiv &amp; Kontrol Merkezi (v2.6.1)</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,8 +46,8 @@
   .row-done .item-title { text-decoration: line-through; text-decoration-color: rgba(152,162,179,0.55); }
   @keyframes pulseHi { 0%, 100% { box-shadow: 0 0 0 0 rgba(224,169,79,0); } 30% { box-shadow: 0 0 0 3px rgba(224,169,79,0.65); } }
   .hi-flash { animation: pulseHi 1.4s ease; }
-  .buff-icon{background:linear-gradient(135deg,#eef2f8,#dbe3ef);border:1px solid #465269;padding:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
-  .buff-icon img{filter:contrast(1.12) saturate(1.05)}
+  .buff-icon{background:linear-gradient(135deg,#242c3b,#1a202c);border:1px solid #465269;padding:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);filter:brightness(1.12) contrast(1.06)}
+  .buff-icon-ada{background:#2a2438;border-color:#7e5fa8}
   .map-wrap{position:relative;display:inline-block;max-width:100%;border:1px solid #283042;border-radius:12px;overflow:hidden;background:#0a0d12}
   .map-wrap img{display:block;max-width:100%;height:auto}
   .inline-map{border:1px solid #283042;border-radius:12px;overflow:hidden;background:#0d1117;margin-top:8px}
@@ -90,7 +90,7 @@
         <div class="w-9 h-9 rounded-xl bg-[#e0a94f]/15 border border-[#e0a94f]/40 flex items-center justify-center text-[#e0a94f] font-bold text-sm">K2</div>
         <div class="min-w-0">
           <div class="font-bold text-sm text-[#eef1f6] truncate">KCD2 Tam Arşiv</div>
-          <div class="text-[11px] text-[#98a2b3]">v2.6.0 • Kanıtlı Konum Tarama</div>
+          <div class="text-[11px] text-[#98a2b3]">v2.6.1 • Arayüz Cila &amp; Resmî İkonlar</div>
         </div>
       </div>
       <div class="mt-3">
@@ -527,7 +527,7 @@ function getFilters(tabId) {
   if (tabId === 'smithing') {
     const cats = Array.from(new Set(rows.map(it => it.cat).filter(Boolean)))
       .sort((a,b) => trSmithCat(a).localeCompare(trSmithCat(b), 'tr'));
-    return [['all', `Tümü (${rows.length})`], ...cats.map(c => B(c, trSmithCat(c), it => it.cat === c)), B('dbg', 'Debug / Hizasız', it => it.dbg)];
+    return [['all', `Tümü (${rows.length})`], ...cats.map(c => B(c, trSmithCat(c), it => it.cat === c)), B('dbg', 'Test Kaydı (resmî olmayan)', it => it.dbg)];
   }
   if (tabId === 'alchemy') {
     const bases = Array.from(new Set(rows.map(it => it.base).filter(Boolean)));
@@ -706,7 +706,7 @@ function renderRouteView() {
     <div class="rounded-xl border border-[#e0a94f]/40 bg-[#141821] p-4 space-y-2 text-xs">
       <h2 class="font-bold text-sm text-[#e0a94f]">Oyunun Kendi Kilidi: İlk 4 Ana Görev → Açık Dünya</h2>
       <ol class="list-decimal list-inside space-y-1 text-[#cbd5e1]">
-        <li><strong>M30 Son Dua</strong> — oyun açılışı (<code>start_hry</code>); seçim yapılamaz.</li>
+        <li><strong>M30 Son Dua</strong> — oyun açılışı tetikleyicisiyle başlar; seçim yapılamaz.</li>
         <li><strong>M01 Sakin Biniciler</strong> → <strong>M02 Talih</strong> — Talih, içindeki alt basamaklarla tamamlanır.</li>
         <li><strong>M02 Talih</strong> → <strong>M03 Laboratores</strong> — önceki görev bitince başlar.</li>
         <li><strong>M03 bitince açık dünya</strong> — <code>odemceni_openworldu</code> tetiklenir; aynı port demirci, değirmen, it, kurbağa/fare, açık dünya yarışı ve yaralı avcı gibi ilk yan görevleri de açar.</li>
@@ -732,10 +732,10 @@ function renderRouteView() {
               <span class="text-[#ff9e97] font-bold">ezer →</span>
               <button type="button" class="pill pill-timed cursor-pointer" data-jump="${esc(e.dst)}">${esc(e.dst)}</button>
             </div>
-            <span class="text-[10px] text-[#7c879b]">${esc((e.kanallar || []).join(', '))}</span>
+            <span class="text-[10px] text-[#7c879b]">${esc((e.kanallar || []).map(keyTR).join(', '))}</span>
           </div>`).join('')}
         </div>
-        ${fpOvs.length ? `<div class="pt-2"><div class="font-semibold text-[#94a3b8] mb-1">Denetimde "Yanlış Pozitif" İşaretli (${fpOvs.length})</div><div class="space-y-1">${fpOvs.map(e => `<div class="text-[11px] text-[#7c879b]">• ${esc(e.src)} → ${esc(e.dst)} (${esc((e.kanallar || []).join(', '))})</div>`).join('')}</div></div>` : ''}
+        ${fpOvs.length ? `<div class="pt-2"><div class="font-semibold text-[#94a3b8] mb-1">Denetimde "Yanlış Pozitif" İşaretli (${fpOvs.length})</div><div class="space-y-1">${fpOvs.map(e => `<div class="text-[11px] text-[#7c879b]">• ${esc(e.src)} → ${esc(e.dst)} (${esc((e.kanallar || []).map(keyTR).join(', '))})</div>`).join('')}</div></div>` : ''}
       </div>
 
       <div class="space-y-3">
@@ -757,6 +757,102 @@ function renderRouteView() {
   </div>`;
 }
 
+
+// v2.6.1: oyuncuya görünen ham JSON / iç anahtar etiketlerinin Türkçesi (veri katmanı değişmez)
+const RAW_KEY_TR = {
+  once_yapilmalidir:'Önce yapılmalı', start_hry:'Oyun açılışı tetikleyicisi',
+  odemceni_openworldu:'Açık dünya açılışı', endQuest:'Görevi bitir', endPreviousQuest:'Önceki görevi bitir',
+  CombatNPC:'Yolda Çatışma (NPC tetikler)', CombatPlayer:'Yolda Çatışma (Oyuncu tetikler)',
+  SureThing:'Kesin', Flee:'Kaçış', Evade:'Sakınma',
+  ana_gorev_ezilme_kanit:'Ana görev ezilme kanıtı', ham_xml_iptal_akisi:'Ham XML iptal akışı',
+  resmi_45_kural:'Resmî 45 kural', TimeOfDay_olusu:'Günün saati oluşumu',
+  duration:'Süre', time_type:'Süre türü', timer:'Zamanlayıcı', timerlar:'Zamanlayıcılar',
+  timer_sayisi:'Zamanlayıcı sayısı', sayisal_duration:'Sayısal süre',
+  fail_kenari:'Başarısızlık kenarı', dogrudan_fail_kenari:'Doğrudan başarısızlık kenarı',
+  fail_bagli:'Başarısızlığa bağlı', sert_sira_kenari:'Sert sıra kenarı',
+  kapatAN_order:'Kapatan görev sırası', kapatAN_gorev_kodu:'Kapatan görev kodu',
+  kapatAN_gorev_adi_tr:'Kapatan görev adı', kapatAN_bolge:'Kapatan bölge',
+  kapanAN_order:'Kapanan görev sırası', kapanAN_gorev_kodu:'Kapanan görev kodu',
+  kapanAN_gorev_adi_tr:'Kapanan görev adı', kapanAN_bolge:'Kapanan bölge',
+  order:'Sıra no', port:'Port', port_adi:'Port adı', eylem:'Eylem', sinif:'Sınıf', alt_sinif:'Alt sınıf',
+  tur:'Tür', tetik:'Tetik', hedef_port:'Hedef port', kanit:'Kanıt', kanitlar:'Kanıtlar',
+  kanit_ifadesi:'Kanıt ifadesi', kanit_dosyasi:'Kanıt dosyası', kanit_dosyalari:'Kanıt dosyaları',
+  kanit_ifade_kaynagi:'Kanıt ifade kaynağı', ham_kanit:'Ham kanıt', ana_betik:'Ana betik', ana_xml:'Ana XML',
+  kaynak_sinifi:'Kaynak sınıfı', haste_sinifi:'Haste sınıfı', haste_tetikleyicileri:'Haste tetikleyicileri',
+  dogru_sinif:'Doğrulanmış sınıf', ayni_bolge_mi:'Aynı bölge mi', dogrulanan_kaynaklar:'Doğrulanan kaynaklar',
+  yorum_tr:'Yorum (TR)', onceki_order:'Önceki sıra', sonraki_order:'Sonraki sıra',
+  onceki_kodu:'Önceki görev kodu', sonraki_kodu:'Sonraki görev kodu', anahtar:'Anahtar',
+  hde:'Pazarlık reddi', animal_alarm:'Hayvan alarmı', animal_howl:'Hayvan uluması',
+  missingNpc:'Eksik NPC', nonAttributedCrime:'Atfedilmemiş suç', perkFineReduction:'Perk ceza indirimi',
+  AimWithoutStats:'Beceri olmadan nişan alma', BlacksmithingTutorialHelp:'Nalbandlık eğitim yardımı',
+  DrawWithoutStatsTutorialText:'Beceri olmadan yay çekme eğitimi',
+  DrawBowWithoutArrowsTutorialText:'Oksuz yay çekme eğitimi',
+  DrawBowWithoutStatsTutorialText:'Beceri olmadan yay çekme eğitimi'
+};
+const KEY_TOKEN_TR = {
+  crime:'Suç', auto:'Otomatik', bandit:'Haydut', faction:'Grup', witness:'Tanık',
+  render:'Görüntüle', part:'Bölüm', combo:'Kombo', quest:'Görev', hit:'Vuruş',
+  pillory:'Kangal', theft:'Hırsızlık', decrease:'Azalma', murder:'Cinayet',
+  assault:'Saldırı', fail:'Başarısızlık', reward:'Ödül', main:'Ana', menu:'Menü',
+  trespass:'İzinsiz girme', corpse:'Ceset', var:'Değişken', test:'Test', new:'Yeni',
+  reported:'Bildirilen', success:'Başarı', melee:'Yakın dövüş', run:'Koşu',
+  cutscene:'Ara sahne', tutorial:'Eğitim', lockpick:'Kilit açma', first:'İlk',
+  small:'Küçük', ending:'Bitiş', clip:'Klip', game:'Oyun', pickpocket:'Yankesicilik',
+  sneak:'Gizlenme', frisk:'Arama', change:'Değişim', arrest:'Tutuklama',
+  monastery:'Manastır', weapon:'Silah', item:'Eşya', battle:'Savaş', without:'Olmadan',
+  marker:'İşaretçi', pebble:'Taş', food:'Yemek', public:'Halka açık', normal:'Normal',
+  notable:'Önemli', hostility:'Düşmanlık', stealth:'Gizlilik', dialog:'Diyalog',
+  violation:'İhlal', disturbance:'Karışıklık', drawn:'Çekili', forbidden:'Yasaklı',
+  equipment:'Ekipman', refusal:'Reddetme', aggression:'Saldırganlık', poaching:'Av yasağı',
+  break:'Kırma', poisoning:'Zehirleme', debug:'Hata ayıklama', execution:'İdam',
+  dream:'Rüya', data:'Veri', stats:'İstatistik', cut:'Kesik', throw:'Fırlatma',
+  player:'Oyuncu', general:'Genel', return:'Dönüş', draw:'Çekme', text:'Metin',
+  start:'Başlangıç', open:'Açma', combat:'Dövüş', dice:'Zar', end:'Bitiş',
+  enemy:'Düşman', minor:'Küçük', extraordinary:'Olağanüstü', max:'Maksimum',
+  judgement:'Yargı', unattributed:'Atfedilmemiş', grave:'Mezar', robbing:'Soygun',
+  resisting:'Direnme', denial:'İnkâr', intro:'Giriş', finale:'Final', army:'Ordu',
+  sick:'Hasta', easy:'Kolay', hard:'Zor', npc:'NPC', perk:'Perk', knock:'Vurma',
+  left:'Sol', lower:'Alt', bed:'Yatak', surrender:'Teslim olma', icon:'İkon',
+  chest:'Sandık', bow:'Yay', talk:'Konuşma', follow:'Takip', chat:'Sohbet', mount:'Binme',
+  horse:'At', dog:'Köpek', animal:'Hayvan', ancestor:'Ata', altar:'Sunaq',
+  corpse:'Ceset', motivation:'Motivasyon', gambling:'Kumar', alarm:'Alarm', fox:'Tilki',
+  mining:'Madencilik', defense:'Savunma', shield:'Kalkan', tailor:'Terzi',
+  markerhc:'Zor mod işaretçisi', marker_:'İşaretçi', crouch:'Eğilme', sprint:'Koşma',
+  jump:'Zıplama', climb:'Tırmanma', holster:'Kılıfına koyma', equip:'Kuşanma',
+  feed:'Besleme', call:'Çağırma', ride:'Binme', shoot:'Atış', attack:'Saldırı',
+  defend:'Savunma', block:'Blok', dodge:'Sıçrama', parry:'Parya', stamina:'Dayanıklılık',
+  health:'Sağlık', hunger:'Açlık', bleeding:'Kanama', thirst:'Susuzluk', sleep:'Uyku',
+  money:'Para', reputation:'İtibar', honour:'Onur', crime_:'Suç', ob:'Nesne', na:'Na'
+};
+function keyTR(k){
+  const raw = String(k == null ? '' : k);
+  if (RAW_KEY_TR[raw]) return RAW_KEY_TR[raw];
+  // already readable Turkish snake_case -> split underscores, capitalize first letter
+  if (/^[a-zçğıöşü0-9]+(?:_[a-zçğıöşü0-9]+)*$/i.test(raw) && !/[A-Z]/.test(raw)) {
+    const t = raw.replace(/_/g,' ').trim();
+    return t.charAt(0).toLocaleUpperCase('tr-TR') + t.slice(1);
+  }
+  const parts = raw.replace(/_/g,' ').replace(/([a-zçğıöşü])([A-Z])/g,'$1 $2')
+    .split(/\s+/).filter(Boolean);
+  return parts.map(p => {
+    const low = p.toLowerCase();
+    if (KEY_TOKEN_TR[low]) return KEY_TOKEN_TR[low];
+    if (/^\d+$/.test(low)) return low;
+    return p.charAt(0).toLocaleUpperCase('tr-TR') + p.slice(1);
+  }).join(' ');
+}
+const CHANCE_TR = { SureThing:'Kesin', Flee:'Kaçış', Evade:'Sakınma' };
+function codexTitle(it){
+  const s = String(it.tr || '');
+  if (!/^[A-Za-z][A-Za-z0-9_.-]*$/.test(s)) return s;
+  const exact = EVENT_LABELS[s] || RAW_KEY_TR[s];
+  if (exact) return exact;
+  const m = s.match(/^([A-Z]\d{2})_T(\d{2})_(.+)$/i);
+  if (m) return `${m[1].toUpperCase()} · Eğitim/İpucu ${m[2]} · ${keyTR(m[3])}`;
+  return keyTR(s);
+}
+function isRawKey(s){ return /^[A-Za-z][A-Za-z0-9_.-]*$/.test(String(s||'')) && /[A-Z_]/.test(String(s||'')); }
+
 function fmtEvidence(x){
   const s = String(x == null ? '' : x).trim();
   if (!/^\{['"]/.test(s)) return s;
@@ -767,7 +863,7 @@ function fmtEvidence(x){
 }
 function fmtVal(v){
   if (v == null || v === '') return '—';
-  if (typeof v === 'object') return Array.isArray(v) ? v.map(fmtVal).join(' • ') : Object.entries(v).map(([k,x]) => `${k}: ${fmtVal(x)}`).join(' · ');
+  if (typeof v === 'object') return Array.isArray(v) ? v.map(fmtVal).join(' • ') : Object.entries(v).map(([k,x]) => `${keyTR(k)}: ${fmtVal(x)}`).join(' · ');
   return String(v);
 }
 function objList(arr, max=400){
@@ -775,7 +871,7 @@ function objList(arr, max=400){
   const rows = arr.slice(0, max).map((o, i) => {
     if (typeof o !== 'object' || o === null) return `<div class="p-2 rounded-lg bg-[#0f131a] border border-[#283042]">• ${esc(String(o))}</div>`;
     const entries = Object.entries(o).filter(([,v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length));
-    return `<div class="p-2 rounded-lg bg-[#0f131a] border border-[#283042]"><div class="font-semibold text-[#eef1f6] mb-1">#${i+1} ${esc(fmtVal(entries[0] ? entries[0][1] : ''))}</div>${entries.map(([k,v]) => `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#cbd5e1]">${esc(k)}:</span> ${esc(fmtVal(v))}</div>`).join('')}</div>`;
+    return `<div class="p-2 rounded-lg bg-[#0f131a] border border-[#283042]"><div class="font-semibold text-[#eef1f6] mb-1">#${i+1} ${esc(fmtVal(entries[0] ? entries[0][1] : ''))}</div>${entries.map(([k,v]) => `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#cbd5e1]">${esc(keyTR(k))}:</span> ${esc(k === 'anahtar' ? keyTR(v) : fmtVal(v))}</div>`).join('')}</div>`;
   });
   return `<div class="space-y-1.5">${rows.join('')}${arr.length > max ? `<div class="text-[11px] text-[#7c879b]">+${arr.length - max} kayıt daha (tamamı JSON arşivinde)</div>` : ''}</div>`;
 }
@@ -805,7 +901,7 @@ function renderEkView() {
     ${det('Mekân Komşuluğu Grupları', Object.keys(E.gruplar || {}).length, objList(Object.entries(E.gruplar || {}).map(([kod, ad]) => ({ gorev_kodu:kod, grup:ad }))), true)}
     ${det('Derin Port Kanıtları', (E.portlar || []).length, objList(E.portlar), false)}
     ${det('Süreli Görevler · 33 Zamanlayıcı Doğrulama + Kanıt Tablosu', (E.sureliP0 || []).length, `
-      ${sk.sayimlar ? `<div class="p-3 rounded-lg bg-[#0f131a] border border-[#283042]"><div class="font-semibold text-[#eef1f6] mb-1">Kanıt sayımları</div>${Object.entries(sk.sayimlar).map(([k,v]) => `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#cbd5e1]">${esc(k)}:</span> ${esc(fmtVal(v))}</div>`).join('')}</div>` : ''}
+      ${sk.sayimlar ? `<div class="p-3 rounded-lg bg-[#0f131a] border border-[#283042]"><div class="font-semibold text-[#eef1f6] mb-1">Kanıt sayımları</div>${Object.entries(sk.sayimlar).map(([k,v]) => `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#cbd5e1]">${esc(keyTR(k))}:</span> ${esc(fmtVal(v))}</div>`).join('')}</div>` : ''}
       ${sub('33 zamanlayıcı etiketli görev doğrulaması', E.sureliP0, 40)}
       ${sub('Bağlı sayısal süreli / fail portlu görevler', sk.fail_bagli, 60)}
       ${sub('Tüm süreli görevler', sk.tum, 60)}`, false)}
@@ -822,7 +918,7 @@ function renderEkView() {
       ${sub('Kaçırılabilirlik kuralları kanıtları', ex.kacirilabilir_kurallar_kanitlari)}
       ${sub('Hariç tutulan kabul/reddi port türleri', ex.hariç_tutulan_kabul_reddi_port_turleri, 80)}`, false)}
     ${det('Modül Alan Eklemeleri', (mo.eklenen_moduller || []).length, `
-      ${mo.ekleme_sayaclari ? `<div class="p-3 rounded-lg bg-[#0f131a] border border-[#283042]"><div class="font-semibold text-[#eef1f6] mb-1">Eklenme sayaçları</div>${Object.entries(mo.ekleme_sayaclari).map(([k,v]) => `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#cbd5e1]">${esc(k)}:</span> ${esc(fmtVal(v))}</div>`).join('')}</div>` : ''}
+      ${mo.ekleme_sayaclari ? `<div class="p-3 rounded-lg bg-[#0f131a] border border-[#283042]"><div class="font-semibold text-[#eef1f6] mb-1">Eklenme sayaçları</div>${Object.entries(mo.ekleme_sayaclari).map(([k,v]) => `<div class="text-[11px] text-[#98a2b3]"><span class="text-[#cbd5e1]">${esc(keyTR(k))}:</span> ${esc(fmtVal(v))}</div>`).join('')}</div>` : ''}
       ${sub('Eklenen modüller', mo.eklenen_moduller)}`, false)}
     ${det('Medya Envanteri', medAll.length, `
       <p class="text-[11px] text-[#98a2b3]">${medEntries.length} görev için ${medAll.length} görsel dosyası kayıtlı. Görseller yerel <code>KCD2_Resimler/images/</code> arşivinde bulunur; GitHub Pages paketine yüklenmediği için kırık görsel yerine dosya adları listelenir.</p>
@@ -856,7 +952,7 @@ function renderOverview() {
   <div class="space-y-5">
     <div class="rounded-2xl border border-[#283042] bg-gradient-to-br from-[#161c28] to-[#11151d] p-5 sm:p-6">
       <div class="flex flex-wrap items-center gap-2 mb-2">
-        <span class="pill pill-warn">v2.6.0 Kanıtlı Konum Tarama</span>
+        <span class="pill pill-warn">v2.6.1 Arayüz Cila &amp; Resmî İkonlar</span>
         <span class="pill pill-ok">${st.grandTotal.toLocaleString('tr-TR')} Toplam Kayıt</span>
         <span class="pill">0 Gizli Eleme</span>
       </div>
@@ -997,7 +1093,7 @@ function renderCard(tabId, it) {
   }
   if (tabId === 'smithing' || tabId === 'alchemy') {
     const meta = tabId === 'smithing'
-      ? `<span class="pill" title="Ham tür: ${esc(it.cat)}">${esc(trSmithCat(it.cat))}</span><span class="pill">Min Beceri: ${esc(it.skill)}</span>${it.dbg ? '<span class="pill pill-timed">Debug / Hizasız</span>' : ''}`
+      ? `<span class="pill" title="Ham tür: ${esc(it.cat)}">${esc(trSmithCat(it.cat))}</span><span class="pill">Min Beceri: ${esc(it.skill)}</span>${it.dbg ? '<span class="pill pill-timed">Test Kaydı</span>' : ''}`
       : `<span class="pill" title="Ham taban: ${esc(it.base)}">Taban: ${esc(trBase(it.base))}</span><span class="pill">${it.steps} adım • ${esc(it.xp)} XP</span>`;
     return `<article class="rounded-xl border border-[#283042] bg-[#141821] p-3.5 ${done ? 'row-done' : ''}">
       <div class="flex items-start gap-2.5">
@@ -1008,7 +1104,7 @@ function renderCard(tabId, it) {
             <h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3>
             <button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f]" data-open="${esc(it.id)}" data-otab="${tabId}">Tarif ▸</button>
           </div>
-          ${it.ing.length ? `<div class="text-xs text-[#98a2b3] truncate">Malzeme: ${esc(it.ing.join(', '))}</div>` : ''}
+          ${it.ing.length ? `<div class="text-xs text-[#98a2b3] truncate">Malzeme: ${esc([...new Set(it.ing)].join(', '))}</div>` : ''}
         </div>
       </div>
     </article>`;
@@ -1081,14 +1177,15 @@ function renderCard(tabId, it) {
             <h3 class="item-title font-semibold text-sm text-[#eef1f6]">${esc(eventLabel(it.tr))}</h3>
             <button type="button" class="chip !rounded-lg !px-2.5 !py-1 !text-[#e0a94f] shrink-0" data-open="${esc(it.id)}" data-otab="events">${it.opts.length} seçenek ▸</button>
           </div>
-          <div class="text-[10px] text-[#7c879b]">Rehber başlığı (iç koddan türetildi) • <code>${esc(it.tr)}</code></div>
+          <div class="text-[10px] text-[#7c879b]">Rehber başlığı (iç koddan türetildi)</div>
         </div>
       </div>
     </article>`;
   }
+  const rawTitle = isRawKey(it.tr);
   return `<article class="rounded-xl border border-[#283042] bg-[#141821] p-3.5">
-    <div class="flex flex-wrap gap-1.5 mb-1"><span class="pill">${esc(it.kind)}</span>${it.noTr ? '<span class="pill pill-muted">TR adı yok</span>' : ''}${it.flag ? `<span class="pill pill-warn">${esc(it.flag)}</span>` : ''}${it.en ? `<span class="pill opacity-70">${esc(it.en)}</span>` : ''}</div>
-    <h3 class="font-semibold text-sm text-[#eef1f6]">${esc(it.tr)}</h3>
+    <div class="flex flex-wrap gap-1.5 mb-1"><span class="pill">${esc(it.kind)}</span>${rawTitle ? '<span class="pill pill-muted">İç koddan türetildi</span>' : ''}${it.noTr ? '<span class="pill pill-muted">TR adı yok</span>' : ''}${it.flag ? `<span class="pill pill-warn">${esc(it.flag)}</span>` : ''}${it.en && !rawTitle ? `<span class="pill opacity-70">${esc(it.en)}</span>` : ''}</div>
+    <h3 class="font-semibold text-sm text-[#eef1f6]">${esc(codexTitle(it))}</h3>
     ${it.desc ? `<p class="text-xs text-[#98a2b3] mt-1">${esc(it.desc)}</p>` : ''}
   </article>`;
 }
@@ -1656,8 +1753,8 @@ function openDetail(tabId, id) {
     if (it.mekan) metaPills.push(`<div><span class="text-[#98a2b3]">Mekan:</span> ${esc(it.mekan)}</div>`);
     if (it.kume) metaPills.push(`<div><span class="text-[#98a2b3]">Konu Kümesi:</span> ${esc(it.kume)}</div>`);
     if (it.dal) metaPills.push(`<div><span class="text-[#98a2b3]">Seçim Dalı:</span> ${typeof it.dal === 'object'
-      ? `<strong class="text-[#f2c97d]">${esc(it.dal.dal || '')}</strong> ${esc(it.dal.ad || '')}${it.dal.sonraki ? ` <span class="text-[10px] text-[#7c879b]">(sonraki: ${esc(it.dal.sonraki)})</span>` : ''}`
-      : esc(it.dal)}</div>`);
+      ? `<strong class="text-[#f2c97d]">${esc(keyTR(it.dal.dal || ''))}</strong> ${esc(it.dal.ad || '')}${it.dal.sonraki ? ` <span class="text-[10px] text-[#7c879b]">(sonraki: ${esc(keyTR(it.dal.sonraki))})</span>` : ''}`
+      : esc(keyTR(it.dal))}</div>`);
     if (it.blok != null) metaPills.push(`<div><span class="text-[#98a2b3]">Bağımlı Blok:</span> #${esc(it.blok)}</div>`);
     if (it.repUp || it.repDn) metaPills.push(`<div><span class="text-[#98a2b3]">İtibar:</span> +${it.repUp} / -${it.repDn}</div>`);
     if (it.tasinma) metaPills.push(`<div><span class="text-[#98a2b3]">Sıra Gerekçesi:</span> ${esc(it.tasinma)}</div>`);
@@ -1665,7 +1762,7 @@ function openDetail(tabId, id) {
     if (it.dal && typeof it.dal === 'object') {
       const d = it.dal;
       const dRows = [['Açılış portu', d.acilis], ['Devir portu', d.devir], ['Sert sıra kenarı', d.sert_kenar], ['M05 varyantı', d.m05_varis], ['M05 hedefi', d.m05_hedefi], ['Uğrak', d.ugrak], ['Not', d.not]].filter(([,v]) => v);
-      if (dRows.length) chunks.push(`<details class="rounded-xl border border-[#283042] bg-[#141821] p-3 text-xs"><summary class="cursor-pointer font-semibold text-[#e0a94f]">Seçim Dalı Detayı (${esc(d.dal || '')})</summary><div class="mt-2 space-y-1">${dRows.map(([l,v]) => `<div><span class="text-[#98a2b3]">${esc(l)}:</span> ${esc(v)}</div>`).join('')}</div></details>`);
+      if (dRows.length) chunks.push(`<details class="rounded-xl border border-[#283042] bg-[#141821] p-3 text-xs"><summary class="cursor-pointer font-semibold text-[#e0a94f]">Seçim Dalı Detayı${d.dal ? ` (${esc(keyTR(d.dal))})` : ''}</summary><div class="mt-2 space-y-1">${dRows.map(([l,v]) => `<div><span class="text-[#98a2b3]">${esc(l)}:</span> ${esc(v)}</div>`).join('')}</div></details>`);
     }
     {
       const ek = APP_DATA.ekKatmanlar || {};
@@ -1720,8 +1817,8 @@ function openDetail(tabId, id) {
   } else if (tabId === 'smithing' || tabId === 'alchemy') {
     kicker.textContent = tabId === 'smithing' ? 'Demircilik Tarifi' : 'Simya Tarifi';
     title.textContent = it.tr;
-    sub.textContent = tabId === 'smithing' ? `${trSmithCat(it.cat)} (${it.cat}) • Min Beceri: ${it.skill}` : `Taban: ${trBase(it.base)} (${it.base}) • ${it.steps} adım • ${it.xp} XP`;
-    body.innerHTML = `${it.desc || it.use ? `<p class="text-xs text-[#cbd5e1]">${esc(it.desc || it.use)}</p>` : ''}<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Malzemeler</h3><ul class="text-xs list-disc list-inside space-y-1">${(it.ing || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belirtilmemiş</li>'}</ul></div><div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Ürünler</h3><ul class="text-xs list-disc list-inside space-y-1">${(it.prod || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belirtilmemiş</li>'}</ul></div>${(it.st && it.st.length) ? `<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Üretim Adımları</h3><ol class="text-xs list-decimal list-inside space-y-1">${it.st.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}`;
+    sub.textContent = tabId === 'smithing' ? `${trSmithCat(it.cat)} • Min Beceri: ${it.skill}` : `Taban: ${trBase(it.base)} • ${it.steps} adım • ${it.xp} XP`;
+    body.innerHTML = `${it.desc || it.use ? `<p class="text-xs text-[#cbd5e1]">${esc(it.desc || it.use)}</p>` : ''}<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Malzemeler</h3><ul class="text-xs list-disc list-inside space-y-1">${[...new Set(it.ing || [])].map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belirtilmemiş</li>'}</ul></div><div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Ürünler</h3><ul class="text-xs list-disc list-inside space-y-1">${(it.prod || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belirtilmemiş</li>'}</ul></div>${(it.st && it.st.length) ? `<div><h3 class="font-bold text-xs text-[#e0a94f] mb-1">Üretim Adımları</h3><ol class="text-xs list-decimal list-inside space-y-1">${it.st.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}`;
   } else if (tabId === 'world') {
     kicker.textContent = it.kind; title.textContent = it.tr; sub.textContent = it.meta;
     const ders = (it.dersler_tr && it.dersler_tr.length) ? it.dersler_tr : null;
@@ -1732,8 +1829,8 @@ function openDetail(tabId, id) {
   } else if (tabId === 'events') {
     kicker.textContent = 'Rastgele Olay Seti · Rehber başlığı (iç koddan türetildi)';
     title.textContent = eventLabel(it.tr);
-    sub.textContent = `${it.tr} • ${it.opts.length} seçenek`;
-    body.innerHTML = (it.opts || []).map(o => `<div class="rounded-xl border border-[#283042] bg-[#141821] p-3 space-y-1 text-xs"><div class="font-semibold text-[#eef1f6]">${esc(o.tr)}</div>${o.chance ? `<div class="text-[#e0a94f]">Şans: ${esc(o.chance)}</div>` : ''}${(o.msgs || []).map(m => `<div class="text-[#98a2b3]">• ${esc(m)}</div>`).join('')}</div>`).join('') || '<p class="text-xs text-[#98a2b3]">Seçenek detayı bulunmuyor.</p>';
+    sub.textContent = `${eventLabel(it.tr)} • ${it.opts.length} seçenek`;
+    body.innerHTML = (it.opts || []).map(o => `<div class="rounded-xl border border-[#283042] bg-[#141821] p-3 space-y-1 text-xs"><div class="font-semibold text-[#eef1f6]">${esc(o.tr)}</div>${o.chance ? `<div class="text-[#e0a94f]">Sonuç olasılığı: ${esc(CHANCE_TR[o.chance] || keyTR(o.chance))}</div>` : ''}${(o.msgs || []).map(m => `<div class="text-[#98a2b3]">• ${esc(m)}</div>`).join('')}</div>`).join('') || '<p class="text-xs text-[#98a2b3]">Seçenek detayı bulunmuyor.</p>';
   } else if (tabId === 'items') {
     kicker.textContent = trCat(it.cat) || 'Eşya';
     title.textContent = it.tr;
@@ -1752,7 +1849,7 @@ function openDetail(tabId, id) {
     title.textContent = it.tr;
     sub.textContent = it.en || it.id;
     const ic = iconFor(tabId, it);
-    body.innerHTML = `${ic?`<div class="flex items-center gap-3"><img src="${esc(ic)}" alt="" class="${tabId==='buffs'?'buff-icon':''}" style="width:72px;height:72px;object-fit:contain;border-radius:10px" onerror="this.style.display='none'"><div class="text-xs text-[#98a2b3] break-all">${esc(ic)}</div></div>`:`<div class="text-[11px] text-[#98a2b3]">Bu kayıt için paket içinde eşleşen ikon bulunamadı.</div>`}
+    body.innerHTML = `<div class="flex items-center gap-3">${iconImg(ic, 72, tabId==='buffs')}${ic?`<div class="text-xs text-[#98a2b3] break-all">${esc(ic)}</div>`:'<div class="text-[11px] text-[#98a2b3]">Bu kayıt için paket içinde resmî eşleşen ikon bulunamadı.</div>'}</div>
       ${it.parametreler_tr ? `<div class="text-xs text-[#7ee3b6]"><span class="font-semibold text-[#98a2b3]">Etkiler:</span> ${esc(normalizeParamText(it.parametreler_tr))}</div>`:''}
       ${it.param ? `<div class="text-[11px] text-[#98a2b3] font-mono break-all">${it.parametreler_tr ? '<span class="font-semibold">Ham:</span> ' : ''}${esc(it.param)}</div>`:''}
       ${it.desc ? `<p class="text-xs text-[#cbd5e1] leading-relaxed">${esc(it.desc)}</p>`:'<p class="text-xs text-[#98a2b3]">Açıklama yok.</p>'}
