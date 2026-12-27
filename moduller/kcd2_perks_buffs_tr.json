@@ -11002,11 +11002,13 @@
     {
       "id": "1b999b3f-f0b3-4287-a227-c305baf1a947",
       "ad": "perk_glissade",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Yağ Gibi",
+      "aciklama_tr": "Zırhın ve kalkanların dövüş sırasında %20 daha az yıpranır.",
       "parametreler": "edm*0.8",
       "kaynak": "buff.xml",
-      "parametreler_tr": "edm ×0.8 (%80)"
+      "parametreler_tr": "edm ×0.8 (%80)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_glissade_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_glissade_desc"
     },
     {
       "id": "1c13fe26-3766-4f50-829f-080bb9d543b8",
@@ -11051,11 +11053,12 @@
       "id": "2140972b-095a-40a8-909e-c1b46e261504",
       "ad": "branding",
       "ad_tr": "Yeni Damgalanmış",
-      "aciklama_tr": null,
+      "aciklama_tr": "&lt;p&gt;Suçların yüzünden damgalandın. Damgan iyileşene ve insanların hafızası solana kadar toplumdan dışlanacaksın.&lt;/p&gt;&lt;p&gt;Damganın en kötü etkileri zamanla veya sen bir tövbe haccına gittikten sonra geçer.&lt;/p&gt;&lt;br/&gt;&lt;p&gt;İtibar kazancın geçici olarak %50 düşer.&lt;/p&gt;&lt;p&gt;Başka bir ciddi suç işlersen idam edilebilirsin!&lt;/p&gt;",
       "parametreler": "brn+0.5;brn+0.5",
       "kaynak": "buff.xml",
       "parametreler_tr": "brn+0.5;brn+0.5",
-      "ad_tr_kaynak": "Turkish_xml.pak"
+      "ad_tr_kaynak": "Turkish_xml.pak",
+      "aciklama_tr_kanit": "text_ui_soul.xml: buff_branding_desc"
     },
     {
       "id": "21be065a-31f3-44bb-85c3-96ce42445fd0",
@@ -13775,11 +13778,13 @@
     {
       "id": "c052039b-da71-4890-a4be-8e62e374cfb0",
       "ad": "perk_master_thief",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Usta Hırsız",
+      "aciklama_tr": "Basit kilitleri neredeyse anında, mini-oyunun etkinleşmesine gerek olmadan veya suç işlemeden açabilirsin. Yine de bu şekilde kilidi açılmış bir sandığı yağmalamak hâlâ bir suç olduğundan dikkatli ol.",
       "parametreler": "lio=0.4",
       "kaynak": "buff.xml",
-      "parametreler_tr": "lio = 0.4"
+      "parametreler_tr": "lio = 0.4",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_master_thief_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_master_thief_desc"
     },
     {
       "id": "c1db1812-e3cf-4faa-a337-b34495f3b817",
@@ -14871,10 +14876,12 @@
     {
       "id": "fc4f748f-2057-4919-b327-db1893356c39",
       "ad": "perk_discoverer",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kaşif",
+      "aciklama_tr": "Tüm harita, tüm yerleşim yerlerini, hızlı seyahat noktalarını, avlanma yerlerini, mağaraları ve diğer ilginç yerleri göstererek açılır.",
       "parametreler": null,
-      "kaynak": "buff.xml"
+      "kaynak": "buff.xml",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_discoverer_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_discoverer_desc"
     },
     {
       "id": "fc781bef-900d-40d8-9d8d-edb58abc930c",
@@ -16396,13 +16403,15 @@
     {
       "id": "0026238d-f360-4c93-a8a2-304fad73f039",
       "ad": "perk_art_of_preservation",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Muhafaza Etme Sanatı",
+      "aciklama_tr": "Envanterindeki çiğ yemek ve şifalı bitkiler %50 daha yavaş bozulacak.",
       "parametreler": "itd*0.5",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "itd ×0.5 (%50)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_art_of_preservation_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_art_of_preservation_desc"
     },
     {
       "id": "00fefffd-2958-4210-8034-f593855419a8",
@@ -16427,33 +16436,39 @@
     {
       "id": "016e8bc4-d537-47e8-b8e4-fbb914e7ed10",
       "ad": "perk_shieldbreaker",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kalkan Kıran",
+      "aciklama_tr": "Ağır silahla yaptığın saldırıları rakiplerin kalkanla karşılaması daha zor olur. Ek olarak, darbelerinle bir rakipin kalkanını tamamen yok etmen daha az zaman alır.",
       "parametreler": "ewd*0.85,dew*2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ewd ×0.85 (%85) · dew ×2 (+%100)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_shieldbreaker_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_shieldbreaker_desc"
     },
     {
       "id": "03e5f869-3ff6-4640-b955-5a25e508b95b",
       "ad": "perk_totally_legit",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Tamamen Yasal",
+      "aciklama_tr": "Envanterindeki çalıntı silahlar, zırh ve kıyafetin çalıntı durumu %20 daha hızlı geçecek.",
       "parametreler": "ifc*0.8",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ifc ×0.8 (%80)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_totally_legit_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_totally_legit_desc"
     },
     {
       "id": "041bdeeb-cc02-428d-93bb-58dab72010b5",
       "ad": "perk_contemplative",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Dalgın",
+      "aciklama_tr": "Kıpırdamadan durduğun sürece Enerji ve Tokluk değerlerin çok daha yavaş azalır.",
       "parametreler": "dig%0.25,exh%0.25",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "dig%0.25 · exh%0.25"
+      "parametreler_tr": "dig%0.25 · exh%0.25",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_contemplative_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_contemplative_desc"
     },
     {
       "id": "06b5b5b3-3af9-4f98-ba08-a7aca471dc09",
@@ -16469,22 +16484,25 @@
     {
       "id": "08529368-09b4-462b-b9cc-58deec4c2573",
       "ad": "perk_thorough_maintenance",
-      "ad_tr": null,
+      "ad_tr": "Ayrıntılı Bakım",
       "aciklama_tr": "Ekipmanının kondisyonu %10 daha yavaş bozulur.",
       "parametreler": "wud*0.9,edm*0.9",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "wud ×0.9 (%90) · edm ×0.9 (%90)"
+      "parametreler_tr": "wud ×0.9 (%90) · edm ×0.9 (%90)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_thorough_maintenance_name"
     },
     {
       "id": "08c4739a-4085-4899-94ca-879b0f1e144f",
       "ad": "perk_trafficker",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kaçakçı",
+      "aciklama_tr": "Envanterindeki çalıntı eşyalar, çalıntı durumlarını dörtte bir daha hızlı yitirirler.",
       "parametreler": "ifc*0.75",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ifc ×0.75 (%75)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_trafficker_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_trafficker_desc"
     },
     {
       "id": "0a886758-b222-42f1-a5c5-c5f3d840e913",
@@ -16510,77 +16528,91 @@
     {
       "id": "0bde0b28-5b60-484a-be3d-9fa11aa5acd0",
       "ad": "perk_gentle_touch",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Çevik Parmaklar",
+      "aciklama_tr": "Yankesicilik mini oyununun zaman kazanma aşamasında %10 daha hızlı zaman kazanırsın.",
       "parametreler": "pct*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "pct ×1.1 (+%10)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_gentle_touch_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_gentle_touch_desc"
     },
     {
       "id": "0be587cd-51c2-44f8-b32e-d1b89d0cfb63",
       "ad": "perk_lab_dweller",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Laboratuvar Sakini",
+      "aciklama_tr": "İksirlerin ve alkolün etkisi daha uzun sürer, akşamdan kalmalığın da biraz daha kısa sürer.",
       "parametreler": "aam*1.1,hod*0.8,nhp*0.75",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "aam ×1.1 (+%10) · hod ×0.8 (%80) · nhp ×0.75 (%75)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_lab_dweller_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_lab_dweller_desc"
     },
     {
       "id": "0bed40e2-51d1-480f-a8fe-e84d58cb0777",
       "ad": "perk_sympatak",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Etkileyici Adam",
+      "aciklama_tr": "İtibar kazanırsan artış %10 daha fazla olur.",
       "parametreler": "grm*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "grm ×1.1 (+%10)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_sympatak_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_sympatak_desc"
     },
     {
       "id": "0bf17e64-96c9-44b9-9174-4d7783323faf",
       "ad": "perk_into_the_fray",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kavgaya Dal",
+      "aciklama_tr": "Eyerden yapılan tamamen enerji yüklenmiş saldırılar %10 daha güçlü olacak.",
       "parametreler": "acm+0.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "acm +0.1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_into_the_fray_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_into_the_fray_desc"
     },
     {
       "id": "0cc86b00-3c4f-418f-9ac7-f6d1ef51e6d2",
       "ad": "perk_resistance",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Direnç",
+      "aciklama_tr": "Canlılığın kalıcı olarak 2 arttı.",
       "parametreler": "vitality+2",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "Dayanıklılık +2"
+      "parametreler_tr": "Dayanıklılık +2",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_resistance_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_resistance_desc"
     },
     {
       "id": "0ceba04e-f435-4962-9229-52d3b9afd0a7",
       "ad": "perk_sundering_blow",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Bölücü Darbe",
+      "aciklama_tr": "Rakibi bir Ağır silahla vurursan onun zırh değeri 10 daha düşükmüş gibi sayılacak.",
       "parametreler": "ode-10",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ode -10",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_sundering_blow_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_sundering_blow_desc"
     },
     {
       "id": "0d2126c1-5b05-4047-8717-8560cb591c8a",
       "ad": "perk_the_hammer_and_the_anvil",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kaba Kuvvet Travması",
+      "aciklama_tr": "Bir ağır yakın dövüş silahıyla saldırına tamamen enerji yüklediğinde o saldırı %10 daha güçlü olacak.",
       "parametreler": "acm+0.075",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "acm +0.075",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_the_hammer_and_the_anvil_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_the_hammer_and_the_anvil_desc"
     },
     {
       "id": "0d7d7f98-f840-4c38-a7cf-48cc3ecef08c",
@@ -16607,13 +16639,15 @@
     {
       "id": "0f73d553-c72c-42f3-b9ec-6804d7d3456b",
       "ad": "perk_tight_grip",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sıkı Denetim",
+      "aciklama_tr": "Güç becerin ne kadar yüksekse birisini bayıltman veya gizlice öldürmen o kadar kolaylaşır.",
       "parametreler": "sse=0.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "sse = 0.1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_tight_grip_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_tight_grip_desc"
     },
     {
       "id": "11fab81d-5cbc-41d1-ae2b-a9ff0bc67b57",
@@ -16630,20 +16664,23 @@
       "id": "11fd0a23-9871-48e1-8eeb-e5dfac149f9c",
       "ad": "perk_experimental_powder",
       "ad_tr": "Kendin Yap Tozu",
-      "aciklama_tr": null,
+      "aciklama_tr": "Kendi yaptığın cephaneyi ve tozu kullanırken, ateşli silahların verimliliği %20 artar ve silah, ateş ettiğin için daha az hasar görür.",
       "parametreler": "ssa*1.2,wud*0.8",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ssa ×1.2 (+%20) · wud ×0.8 (%80)",
-      "ad_tr_kaynak": "Turkish_xml.pak"
+      "ad_tr_kaynak": "Turkish_xml.pak",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_experimental_powder_desc"
     },
     {
       "id": "12bf14fd-9cf5-431f-a0e0-ee8cc2255630",
       "ad": "perk_no_rest_for_the_wicked",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Son Esneme",
+      "aciklama_tr": "Atının dayanıklılığı neredeyse tükendiğinde biraz dayanıklılık kazanmak için onu $horse_perk_no_rest_for_the_wicked; ile mahmuzlayabilirsin. Avantajın yeniden kullanılmadan önce 120 saniyelik bekleme süresi olur.",
       "parametreler": "nrw+0.3",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "nrw +0.3"
+      "parametreler_tr": "nrw +0.3",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_no_rest_for_the_wicked_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_no_rest_for_the_wicked_desc"
     },
     {
       "id": "13915c8c-4ba9-4d02-bfb8-d80967d9217e",
@@ -16656,11 +16693,13 @@
     {
       "id": "13fa7806-a0a0-421a-b5f6-0d43f7b0ac8c",
       "ad": "perk_plizivej_prizrak_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sürünen Hayalet II",
+      "aciklama_tr": "Sessiz dolaşırken (çömelerek) hareketin %35 hızlanır.",
       "parametreler": "rms*1.2",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "rms ×1.2 (+%20)"
+      "parametreler_tr": "rms ×1.2 (+%20)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_plizivej_prizrak_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_plizivej_prizrak_ii_desc"
     },
     {
       "id": "14d3c14d-f03a-435b-bb71-b25a7bcb1191",
@@ -16685,55 +16724,65 @@
     {
       "id": "179a51df-f3d8-4cb1-b6c4-4e78058734e7",
       "ad": "perk_grand_slam",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Ezici Zafer",
+      "aciklama_tr": "Tüm yakın dövüş silahlarının küt hasarı %5 artar.",
       "parametreler": "ssa*1.05",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ssa ×1.05 (+%5)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_grand_slam_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_grand_slam_desc"
     },
     {
       "id": "17aac6ab-2857-4b9a-8d1b-62b4d71a2587",
       "ad": "perk_heracles",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Herkül",
+      "aciklama_tr": "Her 5 Güç seviyesi için Karizman 1 artar.",
       "parametreler": "cse+0.2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "cse +0.2",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_heracles_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_heracles_desc"
     },
     {
       "id": "18efd084-f853-404e-b7cd-02d2d8ed31da",
       "ad": "perk_frejir",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "İyi Giyinimli",
+      "aciklama_tr": "Kıyafetlerin ve vücudun %20 daha yavaş kirlenir. Ayrıca, küvette yıkanarak vücudundaki tüm kirden arınabilirsin fakat kıyafetlerin için bir hamama veya gölete gitmen gerekir.",
       "parametreler": "cds*0.8",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "cds ×0.8 (%80)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_frejir_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_frejir_desc"
     },
     {
       "id": "18fe33c4-b60c-4a60-8f33-c6b0479cf6e8",
       "ad": "perk_quick_escape",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Seri Kaçış",
+      "aciklama_tr": "Hırsızlık mini-oyununda kapı eşiğinden geri dönmekte başarısız olursan bir şey çalmış olmazsın ama kurbanın da seni fark etmez. Avantajı kullandıktan sonra etkinin tekrar kullanılması için 3 dakikalık bekleme süresi vardır.",
       "parametreler": "pqe+1",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "pqe +1"
+      "parametreler_tr": "pqe +1",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_quick_escape_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_quick_escape_desc"
     },
     {
       "id": "1a2cff66-ee87-42e5-a6b6-59ded328d2b8",
       "ad": "perk_infantryman",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Piyade",
+      "aciklama_tr": "Mızraklı silahlar kullanırken düşmanların mükemmel blok, karşı saldırı veya usta vuruşları yapma ihtimali çok daha düşük olacağından, komboları çok daha kolay yapmanı sağlar.",
       "parametreler": "weapon_large +5,opd-10",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "weapon_large +5 · opd -10",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_infantryman_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_infantryman_desc"
     },
     {
       "id": "1a8c954e-eead-4de2-b585-26e6c11d43d7",
@@ -16749,11 +16798,13 @@
     {
       "id": "1cae56df-89a6-476e-aea8-ff1abc8a9451",
       "ad": "perk_smelinar",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Düzenbaz",
+      "aciklama_tr": "Çalıntı malları satmak senin için kolaylaşır. Başarılı olursan biraz Gizlilik ve Hırsızlık deneyimi kazanırsın.",
       "parametreler": "sks+0.2,sss+0.001,sst+0.001",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "sks +0.2 · sss +0.001 · sst +0.001"
+      "parametreler_tr": "sks +0.2 · sss +0.001 · sst +0.001",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_smelinar_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_smelinar_desc"
     },
     {
       "id": "1cfa46f5-c457-4c7c-a2a0-b47c2739e8db",
@@ -16769,24 +16820,28 @@
     {
       "id": "1f4b4700-8aed-4b4d-8f74-a51c8f246a58",
       "ad": "perk_basic_medicine_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Tıp II",
+      "aciklama_tr": "İyileştirme iksirlerinin etkisi %20 daha güçlü olur.",
       "parametreler": "phv*1.2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "phv ×1.2 (+%20)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_basic_medicine_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_basic_medicine_ii_desc"
     },
     {
       "id": "20cc046f-17a4-4f93-a565-8f6e48b21455",
       "ad": "perk_thunderous_blast",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sağır Edici Patlama",
+      "aciklama_tr": "Dövüşte ateşli silahla ilk atışın, yakındaki rakiplerin senin için daha az tehdit edici olmasını sağlayarak geçici bir dövüş becerisi ve moral cezası almasına neden olur.",
       "parametreler": "tba+1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "tba +1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_thunderous_blast_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_thunderous_blast_desc"
     },
     {
       "id": "23414b41-fb30-487b-9ec1-1dffb2ac38d0",
@@ -16802,12 +16857,14 @@
     {
       "id": "2364a338-7feb-41ee-b22e-d8f9cb28a75c",
       "ad": "perk_creative_soul",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Yaratıcı Ruh",
+      "aciklama_tr": "Simya, Bileyleme, Nalbantlık veya Zar oynama esnasında Enerjin yavaşça yenilenir.",
       "parametreler": null,
       "kaynak": "buff__perk.xml",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_creative_soul_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_creative_soul_desc"
     },
     {
       "id": "2402fe25-e948-4117-9575-87e52d0e2606",
@@ -16823,13 +16880,15 @@
     {
       "id": "242442a9-d104-4d4b-928c-e46586e9f12f",
       "ad": "perk_strong_arm",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Güçlü Kol",
+      "aciklama_tr": "Tamamen enerji yüklenmiş saldırıyı sürdürürsen dayanıklılığın yavaşça yenilenir.",
       "parametreler": "csc+2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "csc +2",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_strong_arm_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_strong_arm_desc"
     },
     {
       "id": "25d19bb6-866e-4977-98fa-0ba396d5dfa6",
@@ -16864,35 +16923,41 @@
     {
       "id": "2659feb3-7b19-45ac-acbf-0caf268e1337",
       "ad": "perk_ironclad",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Zırhla Donanmış",
+      "aciklama_tr": "Giydiğin zırhın ağırlığı, hareket hızını ve depar atarken ne kadar dayanıklılık harcandığını etkiler. Bu avantajı kullandığında zırhın 20 birim daha hafif olacak ve bu yüzden dayanıklılığın üzerinde daha az etkisi olacaktır. Ne zırhın asıl ağırlığı ne de senin taşıma kapasiten değişmeyecektir.",
       "parametreler": "eqw-20",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "eqw -20",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_ironclad_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_ironclad_desc"
     },
     {
       "id": "2728e90f-af6b-426a-bdcb-934d7608c1bf",
       "ad": "perk_sagittarius",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Yay Burcu",
+      "aciklama_tr": "Eyer üstündeysen, menzilli bir silahla nişan alırken tükenen Dayanıklılık yarı yarıya azalır.",
       "parametreler": "ard*0.5",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ard ×0.5 (%50)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_sagittarius_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_sagittarius_desc"
     },
     {
       "id": "27bbe210-274b-47c1-86c2-4d183df1f48d",
       "ad": "perk_red_herring",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kırmızı Ringa",
+      "aciklama_tr": "Ringanın istatistikleri önemli ölçüde arttı.",
       "parametreler": "strength+20,agility+15,vitality+20,courage+15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Güç +20 · Çeviklik +15 · Dayanıklılık +20 · courage +15",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_red_herring_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_red_herring_desc"
     },
     {
       "id": "290b0780-fb93-4522-9b8e-558b39afe056",
@@ -16906,35 +16971,41 @@
     {
       "id": "29ede409-f87e-4d72-bdbc-d2f181e69f2a",
       "ad": "perk_showtime",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Gösteri Zamanı",
+      "aciklama_tr": "Kılıç kombosu veya ustalık darbesi gerçekleştirdikten sonra dayanıklılığının bir kısmını anında geri kazanırsın ve tekrar saldırabilirsin!",
       "parametreler": "srr+0.15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "srr +0.15",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_showtime_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_showtime_desc"
     },
     {
       "id": "2b54e25a-6116-4544-a30c-31f13e35bba3",
       "ad": "perk_oportunista",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Fırsatçı",
+      "aciklama_tr": "İtibar kaybedersen, düşüş %10 daha az olur.",
       "parametreler": "brm-0.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "brm -0.1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_oportunista_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_oportunista_desc"
     },
     {
       "id": "2cec75cb-6556-441b-a53d-04737e9f1e8d",
       "ad": "perk_weaponmaster_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Silah Ustası II",
+      "aciklama_tr": "Seninle aynı tür silaha sahip bir rakiple karşılaşırsan, bu silah becerisine +3 bonus kazanırsın. Rakibin kılıç ve kalkan kullanıyorsa ve sende de bir uzun veya kısa kılıç varsa bu avantaj işe yaramaz.",
       "parametreler": "weapon_sword+3,heavy_weapons+3,weapon_shield+3,weapon_dagger+3,weapon_large+3,weapon_unarmed+3,",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "weapon_sword +3 · heavy_weapons +3 · weapon_shield +3 · weapon_dagger +3 · weapon_large +3 · weapon_unarmed +3",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_weaponmaster_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_weaponmaster_ii_desc"
     },
     {
       "id": "2d88c285-6927-4394-b1b3-687ac724d4d9",
@@ -16972,13 +17043,15 @@
     {
       "id": "2edea01e-937a-48d8-ab51-e8d010ffdd77",
       "ad": "perk_nimble_stance",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Çevik Duruş",
+      "aciklama_tr": "Kaçınmalar %40 daha az dayanıklılığa mal olur.",
       "parametreler": "dsc*0.6",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "dsc ×0.6 (%60)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_nimble_stance_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_nimble_stance_desc"
     },
     {
       "id": "2f77cca2-345e-4cc3-92a1-929318836bb9",
@@ -16994,13 +17067,15 @@
     {
       "id": "2f8acda9-2d7a-4c06-baef-19403a5d3767",
       "ad": "perk_adept_of_mystic_arts",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Mistik Sanatlar Üstadı",
+      "aciklama_tr": "İksirler, bitkiler, kitaplar ve simya ile ilgili eşyaları %10 daha iyi fiyattan alıp satıyorsun.",
       "parametreler": "sma-0.1,bma+0.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "sma -0.1 · bma +0.1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_adept_of_mystic_arts_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_adept_of_mystic_arts_desc"
     },
     {
       "id": "2face638-f944-4901-b066-8adc9cdf67d4",
@@ -17014,13 +17089,15 @@
     {
       "id": "2fefcc87-60fc-43cf-9a58-52ecb2e54f64",
       "ad": "perk_opening_strike_II",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Açılış Darbesi II",
+      "aciklama_tr": "Başarılı bir açılış darbesinin etkisi büyük oranda artar.",
       "parametreler": "defense-5",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Savunma -5",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_opening_strike_II_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_opening_strike_II_desc"
     },
     {
       "id": "300fdd93-a489-4d40-8e65-ab7e9b7642f8",
@@ -17047,57 +17124,67 @@
     {
       "id": "34420807-8ea5-4643-9dfe-5a0d7d632521",
       "ad": "perk_my_father_blacksmith_martin",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Martin'in Mirası",
+      "aciklama_tr": "%10 daha fazla deneyim kazanacağın için Kılıç Dövüşü, Zanaatkârlık ve Hayatta Kalma becerilerinde daha hızlı gelişeceksin.",
       "parametreler": "xsw*1.1,xcr*1.1,xsu*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "xsw ×1.1 (+%10) · xcr ×1.1 (+%10) · xsu ×1.1 (+%10)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_my_father_blacksmith_martin_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_my_father_blacksmith_martin_desc"
     },
     {
       "id": "34859639-32b3-45e4-a6ab-d5ed0ac6ae6f",
       "ad": "perk_sandman",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Zımparacı",
+      "aciklama_tr": "Genellikle birini bayıltman veya sessiz öldürmen kolaylaşır.",
       "parametreler": "skp*1.3",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "skp ×1.3 (+%30)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_sandman_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_sandman_desc"
     },
     {
       "id": "3565bca8-d8cf-48e1-96f7-202cac228a0a",
       "ad": "perk_good_old_pebbles",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Canım Çakıl Taşı",
+      "aciklama_tr": "Çakıl Taşı'nın istatistikleri dikkate değer ölçüde arttı.",
       "parametreler": "strength+20,agility+20,vitality+20,courage+15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Güç +20 · Çeviklik +20 · Dayanıklılık +20 · courage +15",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_good_old_pebbles_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_good_old_pebbles_desc"
     },
     {
       "id": "3652816f-7376-4afc-a522-7c82df5cc4c6",
       "ad": "perk_deft_hands",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Marifetli Eller",
+      "aciklama_tr": "&lt;p&gt;Tüm silahlar için gerekli Çeviklik seviyesi 1 azalır.&lt;/p&gt;&lt;p&gt;Genel olarak, Çeviklik seviyen silahın gerektirdiğinden daha düşükse, onunla savaşmak sana daha zor gelir. Diğer yandan, Çevikliğin daha yüksekse saldırılar daha az Dayanıklılık harcar. Bu avantaj ile o noktaya daha erken ulaşırsın.&lt;/p&gt;",
       "parametreler": "war-1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Savaş -1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_deft_hands_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_deft_hands_desc"
     },
     {
       "id": "377d20b4-836c-4c74-95f1-3148bdf9e29b",
       "ad": "perk_dreaded_warrior_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Korkulan Savaşçı II",
+      "aciklama_tr": "Korkulan Savaşçı avantajının etkisi daha da güçlü olur!",
       "parametreler": "bad+0.3",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "bad +0.3",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_dreaded_warrior_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_dreaded_warrior_ii_desc"
     },
     {
       "id": "38128413-5a2a-4b22-9196-60913ed197f1",
@@ -17124,13 +17211,15 @@
     {
       "id": "38af79f3-bcc3-4006-a005-58ecb4808f8d",
       "ad": "perk_knight_training",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Şövalye Eğitimi",
+      "aciklama_tr": "At üstünden yapılan yakın dövüş saldırıları %15 daha az dayanıklılığa mal olur ve düşmanlar seni daha zor attan düşürür.",
       "parametreler": "pdp*0.75,wac*0.85",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "pdp ×0.75 (%75) · wac ×0.85 (%85)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_knight_training_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_knight_training_desc"
     },
     {
       "id": "3bd47522-914e-4039-8e30-51f250127a15",
@@ -17201,35 +17290,41 @@
     {
       "id": "3f630062-0b0d-4783-9d6e-aaf3698ad6e8",
       "ad": "perk_well_built",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "İyi Yapılmış",
+      "aciklama_tr": "Gücün arttıkça taşıma kapasiten de daha hızlı artar. Her güç seviyesi için normaldeki 10 puan yerine 12 puan taşıma kapasitesi kazanırsın. Geriye dönük olarak da çalışır.",
       "parametreler": "cps+2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "cps +2",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_well_built_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_well_built_desc"
     },
     {
       "id": "3f639ebf-e075-4a95-a825-f7dd6e497178",
       "ad": "perk_brute_force",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kaba Kuvvet",
+      "aciklama_tr": "Ağır silahlarla verdiğin hasar %5 daha yüksek olur.",
       "parametreler": "wat*1.05",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wat ×1.05 (+%5)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_brute_force_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_brute_force_desc"
     },
     {
       "id": "3f89a58f-ba92-4807-813d-53a678411068",
       "ad": "perk_help_in_the_workshop",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Yardım Eli",
+      "aciklama_tr": "Tamir işlerini zanaatkârlara %20 daha ucuza yaptırırsın.",
       "parametreler": "crp*0.8",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "crp ×0.8 (%80)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_help_in_the_workshop_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_help_in_the_workshop_desc"
     },
     {
       "id": "3f90092b-a053-4b9e-a6c4-28e77a23b75a",
@@ -17245,13 +17340,15 @@
     {
       "id": "3fe863fd-15f5-44d0-9d0a-18a3283129b8",
       "ad": "perk_weaponmaster_i",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Silah Ustası",
+      "aciklama_tr": "Seninle aynı tür silaha sahip bir rakiple karşılaşırsan, bu silah becerisine +3 bonus kazanırsın. Örneğin, bir kısa kılıcın varsa ve rakibiniz bir uzun kılıç ya da bir kılıç ve kalkan kullanıyorsa, bu avantajın etkisi olmaz.",
       "parametreler": "weapon_sword+3,heavy_weapons+3,weapon_shield+3,weapon_dagger+3,weapon_large+3,weapon_unarmed+3,",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "weapon_sword +3 · heavy_weapons +3 · weapon_shield +3 · weapon_dagger +3 · weapon_large +3 · weapon_unarmed +3",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_weaponmaster_i_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_weaponmaster_i_desc"
     },
     {
       "id": "43a8edd2-5c14-4698-bdaa-c57affb9fcaf",
@@ -17276,11 +17373,13 @@
     {
       "id": "44d83d12-9709-4e54-9b7d-9b6bcfb630be",
       "ad": "perk_featherweight",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Tüysiklet",
+      "aciklama_tr": "Düşme hasarı %30 azalır.",
       "parametreler": "fdm*0.7",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "fdm ×0.7 (%70)"
+      "parametreler_tr": "fdm ×0.7 (%70)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_featherweight_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_featherweight_desc"
     },
     {
       "id": "458147cb-540c-4e44-ade3-f3c594e62ecb",
@@ -17307,22 +17406,26 @@
     {
       "id": "485503c0-5dc4-4db1-b441-0604cdc21ec9",
       "ad": "perk_henry_shot_first_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Önce Hal Ateş Etti II",
+      "aciklama_tr": "İlk atışın ilk avantaj seviyesiyle toplam %30 olacak şekilde %15 daha fazla hasar verir. Etkinin kalanı değişmez.",
       "parametreler": "rat*1.15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "rat ×1.15 (+%15)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_henry_shot_first_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_henry_shot_first_ii_desc"
     },
     {
       "id": "4894a695-80e4-4276-8e2c-e34c312ba7c8",
       "ad": "perk_hidden_pockets",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Gizli Cepler",
+      "aciklama_tr": "Bir muhafız seni ararsa %33 ihtimalle üzerindeki çalıntı malları bulamaz.",
       "parametreler": "fac+0.33",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "fac +0.33"
+      "parametreler_tr": "fac +0.33",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hidden_pockets_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hidden_pockets_desc"
     },
     {
       "id": "49e55549-614a-4e02-9560-a552964fb81d",
@@ -17371,30 +17474,36 @@
     {
       "id": "4c7ad7f0-4f2b-4624-8bfc-98f0a4336213",
       "ad": "perk_eagle_eye",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kartal Gözlü",
+      "aciklama_tr": "Yay veya arbaletle nişan alırken etrafındaki hareketler bir an için büyük ölçüde yavaşlar ve nişan almanı kolaylaştırır. Etki 3 saniye veya sen atış yapana kadar sürer.",
       "parametreler": "ptw*0.2",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "ptw ×0.2 (%20)"
+      "parametreler_tr": "ptw ×0.2 (%20)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_eagle_eye_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_eagle_eye_desc"
     },
     {
       "id": "4dc34141-7b07-4a4a-8d4f-25959dfc2bfa",
       "ad": "perk_brute_force_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kaba Kuvvet II",
+      "aciklama_tr": "Ağır silahlarla verdiğin hasar ek %5 daha yüksek olur.",
       "parametreler": "wat*1.05",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wat ×1.05 (+%5)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_brute_force_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_brute_force_ii_desc"
     },
     {
       "id": "4dc87b89-0e2e-4c4c-9b22-6fd66e7fbcac",
       "ad": "perk_totentanz",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Totentanz",
+      "aciklama_tr": "Mükemmel bir kaçınma (Mükemmel blok için gereken zaman çerçevesinde yapılan bir kaçınma) gerçekleştirdikten sonra %15 silahlı saldırı bonusu kazanırsın. Etki 5 saniye sürer.",
       "parametreler": null,
-      "kaynak": "buff__perk.xml"
+      "kaynak": "buff__perk.xml",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_totentanz_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_totentanz_desc"
     },
     {
       "id": "4e13c60a-90a5-4c05-877a-d92de0da7214",
@@ -17443,13 +17552,15 @@
     {
       "id": "52848ef1-2730-4de7-be7b-d2c94e930479",
       "ad": "perk_long_reach_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Uzun Erişim II",
+      "aciklama_tr": "Mızraklarla yapılan saldırılar ek %10 daha az dayanıklılığa mal olur.",
       "parametreler": "wac*0.9",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wac ×0.9 (%90)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_long_reach_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_long_reach_ii_desc"
     },
     {
       "id": "535db3e9-4ab7-4e9e-9681-567c7b6aa5a0",
@@ -17465,13 +17576,15 @@
     {
       "id": "54e47564-c338-4de0-808d-fde58ec3c5be",
       "ad": "perk_dreaded_warrior",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Korkulan Savaşçı",
+      "aciklama_tr": "Dövüş sırasında savaş narası kullanırsan sana cesaret vermekle kalmaz, düşmanlarına da korku salar. Sonuç olarak, düşmanlarının moralleri düşer ve pes etme, kaçma veya genel olarak seninle dövüşmeyi daha zor bulma ihtimalleri artar.",
       "parametreler": "bad+0.15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "bad +0.15",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_dreaded_warrior_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_dreaded_warrior_desc"
     },
     {
       "id": "55d01a54-1de2-4c26-a800-27f115ee720a",
@@ -17487,33 +17600,39 @@
     {
       "id": "55ebf188-6fa2-497d-ba03-7219e2e3075a",
       "ad": "perk_thorough_maintenance_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Ayrıntılı Bakım II",
+      "aciklama_tr": "Ekipmanın %20 daha az hasar alır.",
       "parametreler": "wud*0.9,edm*0.9",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "wud ×0.9 (%90) · edm ×0.9 (%90)"
+      "parametreler_tr": "wud ×0.9 (%90) · edm ×0.9 (%90)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_thorough_maintenance_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_thorough_maintenance_ii_desc"
     },
     {
       "id": "567f86c7-6177-4c97-9df8-ce470d3ac701",
       "ad": "perk_zapasnik",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Güreşçi",
+      "aciklama_tr": "Güç niteliğin sayesinde, güreş pozisyonunda dövüş kazanman daha kolay olacak çünkü rakibin senin hamlelerine tepki vermekte zorlanacak.",
       "parametreler": "cli*1.2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "cli ×1.2 (+%20)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_zapasnik_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_zapasnik_desc"
     },
     {
       "id": "56e78053-1268-4ce0-b9dd-af2d412796f3",
       "ad": "perk_its_a_trap",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sürpriz Saldırı",
+      "aciklama_tr": "Varlığından haberi olmayan birini menzilli bir silahla vurursan, hedef bir dövüş becerisi zayıflamasına maruz kalır ve bu da onunla başa çıkmayı kolaylaştırır. Hatta paniğe kapılıp kaçabilir bile.",
       "parametreler": "uvh+1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "uvh +1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_its_a_trap_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_its_a_trap_desc"
     },
     {
       "id": "5815db0b-0d67-4559-b7a8-290a012cba4e",
@@ -17549,33 +17668,39 @@
     {
       "id": "5aad5c76-3fcb-4e91-88c2-227e82d34110",
       "ad": "perk_keeping_distance",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Mesafeyi Koruma",
+      "aciklama_tr": "Mızrak kullanırken bloklama daha kolay, daha etkilidir ve daha az dayanıklılığa mal olur.",
       "parametreler": "wde*1.75",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wde ×1.75 (+%75)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_keeping_distance_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_keeping_distance_desc"
     },
     {
       "id": "5ad75e59-7bc7-4b42-a016-62234d6332e3",
       "ad": "perk_poison_specialist",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Zehir Uzmanı",
+      "aciklama_tr": "Bir doz zehirle daha fazla oku zehirleyebilirsin ve zehir daha fazla vuruş boyunca silahında kalır.",
       "parametreler": "pwc*1.25,paa*1.25",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "pwc ×1.25 (+%25) · paa ×1.25 (+%25)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_poison_specialist_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_poison_specialist_desc"
     },
     {
       "id": "5ce5cbf9-7c8a-4b91-8168-24cf143a206c",
       "ad": "perk_first_strike",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "İlk Darbe",
+      "aciklama_tr": "Her dövüşte Mızraklı silahla yaptığın ilk saldırı %35 daha güçlü olur.",
       "parametreler": "wat*1.35",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "wat ×1.35 (+%35)"
+      "parametreler_tr": "wat ×1.35 (+%35)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_first_strike_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_first_strike_desc"
     },
     {
       "id": "5d669fd1-0f36-4e30-95b8-1b5e53fac46e",
@@ -17624,13 +17749,15 @@
     {
       "id": "656c1eab-4a40-47ed-b484-354b597c0fda",
       "ad": "perk_whirlwind",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Hortum",
+      "aciklama_tr": "Bir kısa kılıçla (av veya süvari kılıcı değil) dövüşüyorsan, savunma değeri %30 daha yüksek olur ve saldırıların ile blokların %20 daha az dayanıklılığa mal olur.",
       "parametreler": "wde*1.3, wac*0.8",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wde ×1.3 (+%30) · wac ×0.8 (%80)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_whirlwind_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_whirlwind_desc"
     },
     {
       "id": "66acdbc0-d36f-428c-98a0-e8486f384ff3",
@@ -17666,24 +17793,28 @@
     {
       "id": "70a789e6-3ff5-455b-916a-57e099535483",
       "ad": "perk_poacher_trail",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kaçak Avcının İzinde",
+      "aciklama_tr": "Şifalı bitkileri, av hayvanlarını, kürkleri ve av ganimetlerini iki katı fiyatına satabilirsin!",
       "parametreler": "bma+1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "bma +1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_poacher_trail_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_poacher_trail_desc"
     },
     {
       "id": "71b2c207-d1d9-4f8c-a722-e6c17bafd3de",
       "ad": "perk_train_hard_fight_easy_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sıkı Çalış, Kolay Dövüş! II",
+      "aciklama_tr": "&lt;p&gt;Tüm silahlar için gerekli Güç seviyesi 2 azalır.&lt;/p&gt;&lt;p&gt;Genel olarak, Güç seviyen silahın gerektirdiğinden daha düşükse, onunla daha az hasar verirsin. Diğer yandan, Gücün daha yüksekse biraz daha fazla hasar verirsin. Bu avantaj ile o noktaya daha erken ulaşırsın.&lt;/p&gt;Güç ayrıca yay germe ve yayı gerili tutabilme becerini etkiler.&lt;/p&gt;",
       "parametreler": "wsr-2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wsr -2",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_train_hard_fight_easy_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_train_hard_fight_easy_ii_desc"
     },
     {
       "id": "7426839f-07cf-4c68-8d35-896275d381f2",
@@ -17699,13 +17830,15 @@
     {
       "id": "74ebd8f1-8deb-4961-8871-3e47ae83aafe",
       "ad": "perk_poison_specialist_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Zehir Uzmanı II",
+      "aciklama_tr": "Oklar üzerinde bir doz zehir kullanırken daha fazla oku zehirleyebilirsin ve silah üzerinde daha uzun süre kalır.",
       "parametreler": "pwc*1.25,paa*1.25",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "pwc ×1.25 (+%25) · paa ×1.25 (+%25)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_poison_specialist_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_poison_specialist_ii_desc"
     },
     {
       "id": "763446ed-532e-4ff9-8968-3e33d6d1d407",
@@ -17721,13 +17854,15 @@
     {
       "id": "76559a29-306d-410f-88cf-2ce3c0fac0c2",
       "ad": "perk_strider",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Maraton Koşucusu",
+      "aciklama_tr": "Depar atarken %20 daha yavaş dayanıklılık harcarsın.",
       "parametreler": "StaminaSprint*0.8",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "StaminaSprint ×0.8 (%80)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_strider_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_strider_desc"
     },
     {
       "id": "76f01161-4b40-43b3-bf7c-3da14854a407",
@@ -17765,24 +17900,28 @@
     {
       "id": "7912b4a0-1565-430d-ac9b-2892ddac2042",
       "ad": "perk_hardwood",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sert Ahşap",
+      "aciklama_tr": "Mızraklar %25 daha yavaş hasar alır.",
       "parametreler": "wud*0.75",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wud ×0.75 (%75)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hardwood_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardwood_desc"
     },
     {
       "id": "7d77ad5c-6a64-4977-bd53-859e8eb81cee",
       "ad": "perk_deft_hands_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Marifetli Eller II",
+      "aciklama_tr": "&lt;p&gt;Tüm silahlar için gerekli Çeviklik seviyesi 2 azalır.&lt;/p&gt;&lt;p&gt;Genel olarak, Çeviklik seviyen silahın gerektirdiğinden daha düşükse, onunla savaşmak sana daha zor gelir. Diğer yandan, Çevikliğin daha yüksekse saldırılar daha az Dayanıklılık harcar. Bu avantaj ile o noktaya daha erken ulaşırsın.&lt;/p&gt;",
       "parametreler": "war-2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Savaş -2",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_deft_hands_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_deft_hands_ii_desc"
     },
     {
       "id": "7e51812f-9d1f-4263-a14b-a506ad75d143",
@@ -17827,35 +17966,41 @@
     {
       "id": "82501a7f-00fe-4bc9-9ac9-e350fcd37cd4",
       "ad": "perk_secrets_of_equilibrium_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Dengenin Sırrı II",
+      "aciklama_tr": "İksir hazırlama sürecinde hata toleransın dikkate değer olur. Bu avantajın ilk seviyesine de sahipsen etkiler birikecek ve sonuç avantajın daha da büyük olacaktır.",
       "parametreler": "apq+0.2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "apq +0.2",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_secrets_of_equilibrium_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_secrets_of_equilibrium_ii_desc"
     },
     {
       "id": "837fef23-9600-4d63-a87f-b01649f4536d",
       "ad": "perk_artisan",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Artizan",
+      "aciklama_tr": "Silahları, zırhları ve kıyafetleri %10 daha iyi fiyata alıp satabilirsin.",
       "parametreler": "sma-0.1,bma+0.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "sma -0.1 · bma +0.1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_artisan_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_artisan_desc"
     },
     {
       "id": "84676300-205d-4642-8c33-dc8d32aebcea",
       "ad": "perk_secrets_of_matter_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Maddenin Sırrı II",
+      "aciklama_tr": "İksir yapımında her başarılı olduğunda aynı kalitede fazladan 2 iksir alırsın. Ayrıca avantajın birinci seviyesine de sahipsen, fazladan 3 iksir alırsın.",
       "parametreler": "ala+2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ala +2",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_secrets_of_matter_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_secrets_of_matter_ii_desc"
     },
     {
       "id": "847a9f16-120e-44f7-9c62-d8c3d5cf132c",
@@ -17891,33 +18036,39 @@
     {
       "id": "854af3e0-abd9-4318-b9fb-559836c92d47",
       "ad": "perk_revenant",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Hortlak",
+      "aciklama_tr": "Canın yavaş yavaş 50 can puanı kadar yenilenecektir. Dövüşteysen veya kanaman varsa bu etki geçerli olmaz.",
       "parametreler": "health+0.125/s",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "health+0.125/s"
+      "parametreler_tr": "health+0.125/s",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_revenant_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_revenant_desc"
     },
     {
       "id": "85e8b56e-ba15-4fb6-b4d5-8fd0cba7be42",
       "ad": "perk_vycvicenej_pajsl",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Bira Göbeği",
+      "aciklama_tr": "Bira seni iki katı doyurur, bu yüzden, alkol bağımlısı olmaktan korkmuyorsan kolayca yemek yerine bira tüketebilirsin. Ancak iksirler seni yarı yarıya doyurur, bu yüzden daha fazla içebilirsin.",
       "parametreler": "bnv*2,pnv*0.5",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "bnv ×2 (+%100) · pnv ×0.5 (%50)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_vycvicenej_pajsl_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_vycvicenej_pajsl_desc"
     },
     {
       "id": "876d3d7c-27a9-452d-afc1-7e889fce932a",
       "ad": "perk_nezdolny_pijan",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Yılmaz Ayyaş",
+      "aciklama_tr": "Sarhoşluğun olumsuz etkileri senin için daha hafif olur.",
       "parametreler": "ano+0.3",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ano +0.3",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_nezdolny_pijan_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_nezdolny_pijan_desc"
     },
     {
       "id": "87b8c20d-f46b-4071-aa8c-195372a4f5e6",
@@ -17933,13 +18084,15 @@
     {
       "id": "87ca580a-b1bc-404a-a033-385fd8e42e9e",
       "ad": "perk_they_will_never_know",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Pusucu",
+      "aciklama_tr": "Senin farkında olmayan bir hedefe vurmak %20 daha fazla hasar verir.",
       "parametreler": "uva=1, uab*1.2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "uva = 1 · uab ×1.2 (+%20)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_they_will_never_know_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_they_will_never_know_desc"
     },
     {
       "id": "87fcba00-672f-4e6b-90f7-4322f316356e",
@@ -17955,11 +18108,13 @@
     {
       "id": "8a085ddc-2775-45d3-8896-a049a6231391",
       "ad": "perk_crippling_hit_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sakatlayıcı Atış II",
+      "aciklama_tr": "Menzilli bir silahla düşmana hasar verirsen dayanıklılıkları büyük ölçüde daha yavaş yenilenir ve dövüş etkililikleri daha da azalır. Olumsuz etki de daha uzun sürer.",
       "parametreler": "srg*0.60",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "Nefes Yenilenmesi ×0.6 (%60)"
+      "parametreler_tr": "Nefes Yenilenmesi ×0.6 (%60)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_crippling_hit_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_crippling_hit_ii_desc"
     },
     {
       "id": "8a1d9909-929a-4bde-8b0e-913117ed5688",
@@ -18006,35 +18161,41 @@
     {
       "id": "93c2e0e2-6393-40a8-8e82-2b7d1fcd35b2",
       "ad": "perk_iron_harvest",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Demir Hasadı",
+      "aciklama_tr": "Bir kombo yaptıktan sonra, dövüşmeye daha kolay devam etmen için dayanıklılığın bir kısmını geri kazanırsın.",
       "parametreler": "srr+0.15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "srr +0.15",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_iron_harvest_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_iron_harvest_desc"
     },
     {
       "id": "946070b9-1686-4041-a612-85612b9d78d5",
       "ad": "perk_hardened_veteran_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Deneyimli Gazi II",
+      "aciklama_tr": "Dövüşte dayanıklılığın ek %10 daha hızlı yenilenir.",
       "parametreler": "srg*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Nefes Yenilenmesi ×1.1 (+%10)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hardened_veteran_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardened_veteran_ii_desc"
     },
     {
       "id": "9646c875-5953-4b0c-abdc-5fe720941dd2",
       "ad": "perk_kurzkampf_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kurzkampf II",
+      "aciklama_tr": "Bir güreş esnasında yapılan tüm saldırılar %15 ek hasar verir.",
       "parametreler": "cat*1.15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "cat ×1.15 (+%15)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_kurzkampf_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_kurzkampf_ii_desc"
     },
     {
       "id": "964d2bd3-75ba-4145-bf6b-722a054b801d",
@@ -18050,33 +18211,39 @@
     {
       "id": "967f1088-7d15-4d8c-b5ec-7ec3ace5657a",
       "ad": "perk_jack_of_all_trades",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "On Parmağında On Marifet",
+      "aciklama_tr": "Beceri kontrollerinde +2 bonus kazanırsın. Ayrıca bu beceri kontrollerinden iki kat deneyim kazanırsın.",
       "parametreler": "scv+2,scx*2",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "scv +2 · scx ×2 (+%100)"
+      "parametreler_tr": "scv +2 · scx ×2 (+%100)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_jack_of_all_trades_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_jack_of_all_trades_desc"
     },
     {
       "id": "974a7d3e-a2c9-42f7-a862-37566d1aa116",
       "ad": "perk_towering_menace",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Şiddetli Bela",
+      "aciklama_tr": "Atını şaha kaldırmak düşmanlarını eskisinden daha fazla korkutur.",
       "parametreler": "rhm*1.2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "rhm ×1.2 (+%20)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_towering_menace_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_towering_menace_desc"
     },
     {
       "id": "97d6a748-fa09-4eb8-8f98-2f39cedc857c",
       "ad": "perk_finesse_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Ustalık II",
+      "aciklama_tr": "Tüm yakın dövüş silahlarının kesme hasarı ek olarak %5 artar.",
       "parametreler": "sla*1.05",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "sla ×1.05 (+%5)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_finesse_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_finesse_ii_desc"
     },
     {
       "id": "98a7eac8-d935-479f-8070-ab7034c4ff61",
@@ -18103,24 +18270,28 @@
     {
       "id": "99563e24-66de-4a8a-ba16-82cdad11aecf",
       "ad": "perk_keen_eye",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Keskin Gözlü",
+      "aciklama_tr": "Ekipmanını bir zanaatkâra tamir ettirirsen Zanaatkârlıkta biraz deneyim kazanırsın. Kazandığın deneyim, harcadığın tamir fiyatıyla orantılı olarak artar.",
       "parametreler": "rcx+0.05",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "rcx +0.05",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_keen_eye_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_keen_eye_desc"
     },
     {
       "id": "999f5d16-64d4-4959-bf07-aef341500d7d",
       "ad": "perk_enthusiast",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Hevesli",
+      "aciklama_tr": "İksirler hazırlarken Enerjin yavaşça yenilenir ve Tokluk değerin azalmaz.",
       "parametreler": "exhaust+0.1/s,dig=0",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "exhaust+0.1/s · dig = 0",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_enthusiast_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_enthusiast_desc"
     },
     {
       "id": "9c5ca38f-17ba-4fad-8324-267fb32864b1",
@@ -18136,23 +18307,26 @@
     {
       "id": "9d994e02-5948-4f93-984d-ff2b621ea252",
       "ad": "perk_fleeing_shadow_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Fani Gölge II",
+      "aciklama_tr": "Bir suçlu olarak aranmaya başladığında, kaçmanı kolaylaştıracak şekilde +5 Gizlilik bonusu ile +3 Çeviklik ve Canlılık bonusu kazanırsın. Bu etki 120 saniye sürer.",
       "parametreler": "stealth+2,agility+1,vitality+1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "stealth +2 · Çeviklik +1 · Dayanıklılık +1",
       "ikon_yolu": "icons/buffs/perk_fleeing_shadow_ii_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_fleeing_shadow_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_fleeing_shadow_ii_desc"
     },
     {
       "id": "9dc818e5-c766-4bd2-b3d9-2d5716b67ea5",
       "ad": "perk_archer",
       "ad_tr": "Özel Yapım Yay Teli",
-      "aciklama_tr": null,
+      "aciklama_tr": "Yaycı çantasıyla kendi onardığın yaylar ve arbaletler %10 daha güçlü olur. Böylece atışların daha uzağa ulaşır ve delici gücü de artar.",
       "parametreler": "wat*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wat ×1.1 (+%10)",
-      "ad_tr_kaynak": "Turkish_xml.pak"
+      "ad_tr_kaynak": "Turkish_xml.pak",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_archer_desc"
     },
     {
       "id": "9eda390a-792c-48e0-bc6b-1c0a6d439129",
@@ -18168,57 +18342,67 @@
     {
       "id": "a138ae06-d341-4ce9-8b04-89b28c884f86",
       "ad": "perk_hardened_veteran",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Deneyimli Gazi",
+      "aciklama_tr": "Dövüşte dayanıklılığın %10 daha hızlı yenilenir.",
       "parametreler": "srg*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Nefes Yenilenmesi ×1.1 (+%10)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hardened_veteran_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardened_veteran_desc"
     },
     {
       "id": "a30efc1d-8667-4d1a-ad56-752353766c3d",
       "ad": "perk_through_and_through_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kazıklı II",
+      "aciklama_tr": "Delme hasarı ek %10 daha yüksek olur.",
       "parametreler": "sta*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "sta ×1.1 (+%10)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_through_and_through_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_through_and_through_ii_desc"
     },
     {
       "id": "a3220969-bb60-4b8d-9906-5bf5199da134",
       "ad": "perk_militia_training",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Milis Eğitimi",
+      "aciklama_tr": "Mızraklı silahları kullanmak için gerekli olan Güç ve Çeviklik 3 azalır.",
       "parametreler": "wsr-3,war-3",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wsr -3 · Savaş -3",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_militia_training_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_militia_training_desc"
     },
     {
       "id": "a5018a05-c5f6-4c69-9727-a5ad9a2eb401",
       "ad": "perk_painkiller",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sarsıcı Darbe",
+      "aciklama_tr": "Bir savaş çekici, gürz veya kısa sopayla bir kombo yaptıktan sonra etkilenen düşman Kaçınma veya Ustalık darbesi yapamayacak ve genellikle kendini savunma becerisi büyük ölçüde azalacaktır. Etki 20 saniye sürer.",
       "parametreler": "atd=0,ams=0,defense-5",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "atd = 0 · ams = 0 · Savunma -5",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_painkiller_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_painkiller_desc"
     },
     {
       "id": "a5cd2f81-96dd-43d8-af24-ceeba25e367a",
       "ad": "perk_opening_strike",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Açılış Darbesi",
+      "aciklama_tr": "Kapalı olmayan bir alana (yani rakibinin blok yapmadığı bir alana) başarıyla vurursan bundan sonraki saldırılarını rakibinin bloklaması zorlaşır.",
       "parametreler": "defense-3",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Savunma -3",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_opening_strike_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_opening_strike_desc"
     },
     {
       "id": "a642b3cc-6c88-4ecb-be99-10cf2bb90d4a",
@@ -18234,23 +18418,27 @@
     {
       "id": "a684d24b-f828-4998-8164-acbadaa64af9",
       "ad": "perk_mule",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Yük Katırı",
+      "aciklama_tr": "Taşıma kapasiten 12 birim arttı.",
       "parametreler": "cap+12",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Taşıma Kapasitesi +12",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_mule_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_mule_desc"
     },
     {
       "id": "a8575bc5-f401-44bd-a3ed-9d716c1e2d43",
       "ad": "perk_spiteful_creature",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Savaş Atı",
+      "aciklama_tr": "Eyer üstünden öldürülen her düşman atının moralini artırır, böylece atın savaş esnasında kolayca duraksamaz.",
       "parametreler": null,
       "kaynak": "buff__perk.xml",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_spiteful_creature_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_spiteful_creature_desc"
     },
     {
       "id": "ab52bcd4-2a16-4bed-95fb-dac933f624e8",
@@ -18266,13 +18454,15 @@
     {
       "id": "ad31512d-d6df-4e38-850b-a7e1f0c890b2",
       "ad": "perk_grand_slam_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Ezici Zafer II",
+      "aciklama_tr": "Tüm yakın dövüş silahlarının küt hasarı ek olarak %5 artar.",
       "parametreler": "ssa*1.05",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ssa ×1.05 (+%5)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_grand_slam_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_grand_slam_ii_desc"
     },
     {
       "id": "ad401562-d450-48d8-afa6-8ce077ac4f2c",
@@ -18286,13 +18476,15 @@
     {
       "id": "ade16c8d-bb89-4903-9293-9ed397e9d91b",
       "ad": "perk_secrets_of_equilibrium_i",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Dengenin Sırrı",
+      "aciklama_tr": "Yapım süreci küçük hatalara karşı daha toleranslı hâle gelir, böylece daha iyi kalitede iksirler elde etmek kolaylaşır.",
       "parametreler": "apq+0.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "apq +0.1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_secrets_of_equilibrium_i_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_secrets_of_equilibrium_i_desc"
     },
     {
       "id": "ae48b141-6946-4714-9818-a253f81e792d",
@@ -18330,22 +18522,26 @@
     {
       "id": "b127f918-08cb-4bf0-a183-775938fb0065",
       "ad": "perk_start_me_up",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Beni başlat!",
+      "aciklama_tr": "Silahsız dövüşte bir kombo veya ustalık darbesi yaptıktan sonra dayanıklılığının bir kısmını derhâl geri kazanırsın.",
       "parametreler": "srr+0.1",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "srr +0.1"
+      "parametreler_tr": "srr +0.1",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_start_me_up_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_start_me_up_desc"
     },
     {
       "id": "b141e92e-020c-4713-b48b-3202431ac8e2",
       "ad": "perk_bonebreaker",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kemikkıran",
+      "aciklama_tr": "Savaş çekici, gürz veya sopayla bir rakibi yaralarsan rakibin dayanıklılığı %15 daha yavaş yenilenir. Bu etki 10 saniye sürer.",
       "parametreler": "srg*0.85",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Nefes Yenilenmesi ×0.85 (%85)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_bonebreaker_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_bonebreaker_desc"
     },
     {
       "id": "b2822778-82e9-4717-bcd0-caadbe2af6bd",
@@ -18372,24 +18568,28 @@
     {
       "id": "b3547b41-8750-43c9-9a9a-881befb1bf38",
       "ad": "perk_kurzkampf",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kurzkampf",
+      "aciklama_tr": "Bir güreş esnasında yapılan tüm saldırılar %10 daha fazla hasar verir.",
       "parametreler": "cat*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "cat ×1.1 (+%10)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_kurzkampf_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_kurzkampf_desc"
     },
     {
       "id": "b3a2375d-2286-4d6c-b6f0-74cef7d4a21c",
       "ad": "perk_vanguard",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Öncü Birlik",
+      "aciklama_tr": "Kalkanla blok yapmak %30 daha az dayanıklılığa mal olur.",
       "parametreler": "sls*0.7",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "sls ×0.7 (%70)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_vanguard_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_vanguard_desc"
     },
     {
       "id": "b3ae0db1-e975-4ea0-946f-7f4ee1aa3fe4",
@@ -18405,24 +18605,28 @@
     {
       "id": "b640bd3e-6d33-45f8-b0a9-a01d7713488d",
       "ad": "perk_wanderer",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Avare",
+      "aciklama_tr": "Hayatta Kalma becerilerin ne kadar yüksek olursa yatakların kalitesi de senin için artar. Fakat bu avantaj, bir yatağın kalitesini en fazla %50 artırır. Daha yüksek kaliteli yataklarda bu avantajın bir etkisi olmaz.",
       "parametreler": "bqc+0.3",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "bqc +0.3",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_wanderer_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_wanderer_desc"
     },
     {
       "id": "b7c451f0-1660-4b29-8140-7c79d57420b6",
       "ad": "perk_enhancing_mixture",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Zenginleştirilmiş Karışım",
+      "aciklama_tr": "Sarhoşken herhangi bir iksir kullanmak, o iksirin etkisiyle birlikte seni iyileştirir. Ne kadar sarhoş olursan iyileşme etkisi o kadar güçlü olur (sarhoşluğun olumlu aşamasında) ama iyileşen can miktarı asla 20 puanı geçmez.",
       "parametreler": "eph+20",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "eph +20",
       "ikon_yolu": "icons/buffs/perk_enhancing_mixture_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_enhancing_mixture_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_enhancing_mixture_desc"
     },
     {
       "id": "b897ea1a-b2e9-4c1c-b12a-a023a951c7ad",
@@ -18450,11 +18654,12 @@
       "id": "bbf765da-9968-44d8-839d-140f4f8db41e",
       "ad": "perk_smart_bootstraping",
       "ad_tr": "Kendi Kendine",
-      "aciklama_tr": null,
+      "aciklama_tr": "Bir zırh ustası kiti ile kendi tamir ettiğin zırh ve kıyafetler giyildiğinde daha az gürültü yapar. Bu etki, eşyanın kalite seviyesi düşene kadar sürer.",
       "parametreler": "nbi-0.05,nbi>-0.5",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "nbi -0.05 · nbi>-0.5",
-      "ad_tr_kaynak": "Turkish_xml.pak"
+      "ad_tr_kaynak": "Turkish_xml.pak",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_smart_bootstraping_desc"
     },
     {
       "id": "bc514b2d-a9ec-4f53-8b7f-6a630e8c0245",
@@ -18470,13 +18675,15 @@
     {
       "id": "bdeb2e5c-fcd9-471a-92ae-9ea358ea8e42",
       "ad": "perk_master_fletcher",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Usta Ok Yapımcısı",
+      "aciklama_tr": "Okların ve arbalet okların daha iyi balistik özelliklere sahip olur, böylece daha hızlı giderler, daha uzağa ulaşırlar ve delici güçleri artar.",
       "parametreler": "aps*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "aps ×1.1 (+%10)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_master_fletcher_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_master_fletcher_desc"
     },
     {
       "id": "be5e9b17-35d6-4b3a-b8cc-bcc7e9023ebd",
@@ -18490,13 +18697,15 @@
     {
       "id": "be9eabeb-3750-460c-8161-6748a2f0c154",
       "ad": "perk_heartseeker",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Yüreğe Güdümlü",
+      "aciklama_tr": "Hedefini göğsünden vurursan yaptığın atış %10 daha fazla hasar verir. Bu etki, hedefi arkadan vururken de geçerli olur.",
       "parametreler": "dth*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "dth ×1.1 (+%10)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_heartseeker_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_heartseeker_desc"
     },
     {
       "id": "bf861d60-b892-42a3-9c3b-d3787362f88b",
@@ -18512,13 +18721,15 @@
     {
       "id": "bfec26bd-6fbb-40ca-a71d-356278713833",
       "ad": "perk_masterful_feint",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Ustaca Çalım",
+      "aciklama_tr": "Çalımını o kadar mükemmel hâle getirdin ki deneyimli bir savaşçı bile ona zor karşılık verebilir.",
       "parametreler": "fob*1.2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "fob ×1.2 (+%20)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_masterful_feint_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_masterful_feint_desc"
     },
     {
       "id": "c26057b8-c901-434d-81e7-e65efccec0b5",
@@ -18544,68 +18755,80 @@
     {
       "id": "c3b1c0b6-f8ea-4827-9f1b-6a2358ee3f88",
       "ad": "perk_perfect_vigour",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kahramanca Yiğitlik",
+      "aciklama_tr": "Her Canlılık seviyesi fazladan 1 Dayanıklılık puanı ekler. Etki geçmişe dönük olarak da geçerlidir.",
       "parametreler": "spv+30",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "spv +30",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_perfect_vigour_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_perfect_vigour_desc"
     },
     {
       "id": "c49d2fed-5821-42f8-b444-d7705d2bbc82",
       "ad": "perk_henry_shot_first",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Önce Hal Ateş Etti",
+      "aciklama_tr": "İlk atışın %15 daha fazla hasar verecek. Bu avantaj, kullanıldığı dövüş bittikten sonra veya hiç dövüş yapılmadığından bir dakikada tekrar aktif hâle gelecek.",
       "parametreler": "rat*1.15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "rat ×1.15 (+%15)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_henry_shot_first_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_henry_shot_first_desc"
     },
     {
       "id": "c54eed34-93de-4a20-96db-f2d2e586ac7e",
       "ad": "perk_water_of_life",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Hayat Suyu",
+      "aciklama_tr": "İyileştirme iksirleri seni %25 daha hızlı iyileştirir.",
       "parametreler": "psp*1.25",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "psp ×1.25 (+%25)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_water_of_life_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_water_of_life_desc"
     },
     {
       "id": "c5ea9ac7-035a-47b8-aab7-2f1945b4016f",
       "ad": "perk_hammerer",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Çekiççi",
+      "aciklama_tr": "Ağır silahlarla yapılan saldırılar ve bloklar %10 daha az dayanıklılık tüketir.",
       "parametreler": "wac*0.9",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wac ×0.9 (%90)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hammerer_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hammerer_desc"
     },
     {
       "id": "c5f95c08-062e-4005-82c8-9ba4abc30bc0",
       "ad": "perk_heartseeker_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Yüreğe Güdümlü II",
+      "aciklama_tr": "Hedefini göğsünden vurursan yaptığın atış fazladan %25 hasar verecek. Bu etki, hedefi arkadan vururken de geçerli olur.",
       "parametreler": "dth*1.15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "dth ×1.15 (+%15)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_heartseeker_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_heartseeker_ii_desc"
     },
     {
       "id": "c6357595-cdd0-41b1-87d7-0549b2a5bdf9",
       "ad": "perk_cleaver",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Satır",
+      "aciklama_tr": "Bundan nasıl yararlanacağını iyi biliyorsun ve av kılıçlarıyla %15 daha fazla ezme hasarı veriyorsun.",
       "parametreler": "ssa*1.15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ssa ×1.15 (+%15)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_cleaver_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_cleaver_desc"
     },
     {
       "id": "c73fb207-9b80-47ec-b435-626621818f38",
@@ -18621,13 +18844,15 @@
     {
       "id": "c778d24f-5baf-4ef9-a05e-b6663e4ebcc0",
       "ad": "perk_train_hard_fight_easy",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sıkı Çalış, Kolay Dövüş!",
+      "aciklama_tr": "&lt;p&gt;Tüm silahlar için gerekli Güç seviyesi 1 azalır.&lt;/p&gt;&lt;p&gt;Genel olarak, Güç seviyen silahın gerektirdiğinden daha düşükse, onunla daha az hasar verirsin. Diğer yandan, Gücün daha yüksekse biraz daha fazla hasar verirsin. Bu avantaj ile o noktaya daha erken ulaşırsın.&lt;/p&gt;Güç ayrıca yay germe ve yayı gerili tutabilme becerini etkiler.&lt;/p&gt;",
       "parametreler": "wsr-1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wsr -1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_train_hard_fight_easy_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_train_hard_fight_easy_desc"
     },
     {
       "id": "c88660ae-d481-48eb-8289-c8fb5fc0930d",
@@ -18643,47 +18868,54 @@
     {
       "id": "c8e2a05e-9e93-4532-87f6-0fa17e14a277",
       "ad": "perk_finesse",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Ustalık",
+      "aciklama_tr": "Tüm yakın dövüş silahlarının kesme hasarı %5 artacak.",
       "parametreler": "sla*1.05",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "sla ×1.05 (+%5)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_finesse_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_finesse_desc"
     },
     {
       "id": "c9b42294-ea97-4943-9196-84c85ad602c4",
       "ad": "perk_razor_sharp",
       "ad_tr": "Ustura Gibi Keskin",
-      "aciklama_tr": null,
+      "aciklama_tr": "Bir silahı biley taşında %98 veya daha fazla bileylersen, silahın kesme hasarını %10 artıran bir bonus etkisi kazanır ve bu etki silahın durumu %75'in üzerinde kaldığı sürece aktif kalır.",
       "parametreler": "sla*1.10",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "sla ×1.1 (+%10)",
       "ad_tr_kaynak": "Turkish_xml.pak",
       "ikon_yolu": "icons/buffs/perk_razor_sharp_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_razor_sharp_desc"
     },
     {
       "id": "cac3a513-9384-4a8b-a52d-9f715db127a8",
       "ad": "perk_runaway_boy",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Hermes'in Hızı",
+      "aciklama_tr": "Depar atarken %20 daha hızlı olursun.",
       "parametreler": "Sprint+1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Sprint +1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_runaway_boy_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_runaway_boy_desc"
     },
     {
       "id": "cb647869-5765-484d-a5aa-84c172f0ccc2",
       "ad": "perk_no_pain_no_gain",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Acı Yoksa Kazanç Da Yok",
+      "aciklama_tr": "Silahsız dövüşürken Güç, Çeviklik ve Canlılıkta %15 daha fazla deneyim kazanırsın.",
       "parametreler": "xag*1.15,xvi*1.15,xst*1.15",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "xag ×1.15 (+%15) · xvi ×1.15 (+%15) · xst ×1.15 (+%15)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_no_pain_no_gain_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_no_pain_no_gain_desc"
     },
     {
       "id": "cd559797-50f4-44fa-a1b4-aef537a38a0a",
@@ -18710,24 +18942,28 @@
     {
       "id": "cfdf3015-1c51-4c40-bc33-c15bbac69e80",
       "ad": "perk_no_rest_for_the_wicked_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Son Esneme II",
+      "aciklama_tr": "Atını mahmuzlarsan eskisine göre daha fazla dayanıklılık yeniler. Etkinin geri kalanı aynı kalır.",
       "parametreler": "nrw+0.3",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "nrw +0.3",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_no_rest_for_the_wicked_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_no_rest_for_the_wicked_ii_desc"
     },
     {
       "id": "d0ada81c-1131-4056-937f-57b213249fd1",
       "ad": "perk_cistota_pul_zdravi",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Tanrısallık Sanki",
+      "aciklama_tr": "Bir küvette veya rıhtımda yıkanmak veya hamamda banyo yapmak seni 10 can puanı iyileştirir. Ayrıca uyumaya temiz gidersen, uyurken %25 daha hızlı iyileşirsin.",
       "parametreler": "shr*1.25",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "shr ×1.25 (+%25)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_cistota_pul_zdravi_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_cistota_pul_zdravi_desc"
     },
     {
       "id": "d2217865-127b-4637-94b6-e159d30d2c17",
@@ -18743,13 +18979,15 @@
     {
       "id": "d2466244-1e5e-4d9a-aa09-bb1382a1e8ec",
       "ad": "perk_zkusenej_kalic",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Deneyimli Sefa Pezevengi",
+      "aciklama_tr": "Sarhoş olduğunda hayat bir şekilde daha güzeldir. Sarhoşluğun olumlu evresindeki bonuslar daha erken tam etki göstermeye başlar.",
       "parametreler": "apo+0.3",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "apo +0.3",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_zkusenej_kalic_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_zkusenej_kalic_desc"
     },
     {
       "id": "d4257840-c780-44a5-b159-a0416cb22036",
@@ -18772,11 +19010,13 @@
     {
       "id": "d4575952-8be1-4a07-83f7-8cb6d4ce628e",
       "ad": "perk_silent_fiddler",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sessiz Düzenbaz",
+      "aciklama_tr": "Maymuncuk kullanırken neredeyse sessiz bir şekilde çalışabilirsin ve maymuncuk kırılırsa %75 daha az ses çıkar.",
       "parametreler": "lpn*0.25",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "lpn ×0.25 (%25)"
+      "parametreler_tr": "lpn ×0.25 (%25)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_silent_fiddler_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_silent_fiddler_desc"
     },
     {
       "id": "d5fd516d-89b8-4e9d-af75-8ce968c30814",
@@ -18790,13 +19030,15 @@
     {
       "id": "d872099d-a103-46f1-bf83-decbdfe56c4b",
       "ad": "perk_ghillie_suit_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Heykal II",
+      "aciklama_tr": "Ormanda sanki bir orman ciniymişsin gibi hareket edebilirsin. Dayanıklılığın %25 daha hızlı yenilenir, Gücün ve Çevikliğin 2 ve Gizlilik becerin 4 fazla sayılır. Etkilerin kalanı aynı kalır.",
       "parametreler": "srg*1.10,strength+1,agility+1,stealth+2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Nefes Yenilenmesi ×1.1 (+%10) · Güç +1 · Çeviklik +1 · stealth +2",
       "ikon_yolu": "icons/buffs/perk_ghillie_suit_ii_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_ghillie_suit_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_ghillie_suit_ii_desc"
     },
     {
       "id": "d8c62af9-fde6-43b7-a36d-1f044987d552",
@@ -18823,33 +19065,39 @@
     {
       "id": "de344688-0dbb-4f3f-bde2-a6e24be2ba0f",
       "ad": "perk_silver_tongue",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Gümüş Dilli",
+      "aciklama_tr": "Pazarlık yaparken daha iyi fiyatlar almanı kolaylaştıracak şekilde +4 Konuşma bonusu kazanırsın.",
       "parametreler": "speech+4",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Konuşma +4",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_silver_tongue_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_silver_tongue_desc"
     },
     {
       "id": "e0a7aac5-d516-429e-a146-f4251e426b8d",
       "ad": "perk_thrasher",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Dayakçı",
+      "aciklama_tr": "Enerji yüklenmiş bir saldırı yaptığında, bu saldırı varsayılan şekilde daha güçlüdür. Bu özellikle, fazladan %5 daha güçlü olarak vurmayı ve daha fazla hasar vermeyi kolaylaştırır.",
       "parametreler": "acm+0.05",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "acm +0.05",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_thrasher_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_thrasher_desc"
     },
     {
       "id": "e1b26e00-daa0-487d-9663-ef5164ba14d0",
       "ad": "perk_crippling_hit",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sakatlayıcı Vuruş",
+      "aciklama_tr": "Menzilli bir silahla düşmana hasar verirsen dayanıklılıkları daha yavaş yenilenir ve dövüş kabiliyetleri azalır.",
       "parametreler": "srg*0.75",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "Nefes Yenilenmesi ×0.75 (%75)"
+      "parametreler_tr": "Nefes Yenilenmesi ×0.75 (%75)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_crippling_hit_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_crippling_hit_desc"
     },
     {
       "id": "e2d4a058-978d-43cf-9097-e04cba3fce54",
@@ -18876,13 +19124,15 @@
     {
       "id": "e33475d3-8b9d-464c-8b13-d6b5ce10a170",
       "ad": "perk_dobrej_batvat_to_je_zaklad",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Kafa Koruması",
+      "aciklama_tr": "Bir miğfer giyiyorsan, kafana aldığın darbeler %20 daha az hasar verir.",
       "parametreler": "tdh*0.8",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "tdh ×0.8 (%80)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_dobrej_batvat_to_je_zaklad_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_dobrej_batvat_to_je_zaklad_desc"
     },
     {
       "id": "e53f7108-87a8-4dcd-a07c-7a60c52c5214",
@@ -18909,25 +19159,28 @@
     {
       "id": "e7c785a9-7d40-4997-8fc3-f6a8788c376d",
       "ad": "perk_blood_of_siegfried",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Siegfried'in Kanı",
+      "aciklama_tr": "Dövüşte basit bir ölümlüden çok daha dayanıklısın. Zırhın her zaman 10 puan daha yüksek olacak.",
       "parametreler": "bba+10",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "bba +10",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_blood_of_siegfried_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_blood_of_siegfried_desc"
     },
     {
       "id": "e82de782-c961-4b15-8bd9-696d4be52058",
       "ad": "perk_hardened_steel",
       "ad_tr": "Elle Dövülmüş",
-      "aciklama_tr": null,
+      "aciklama_tr": "Dövdüğün silahlar mükemmel özelliklere sahip olduğundan %20 daha yavaş hasar alır.",
       "parametreler": "wud*0.8",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "wud ×0.8 (%80)",
       "ad_tr_kaynak": "Turkish_xml.pak",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardened_steel_desc"
     },
     {
       "id": "e9ff22f2-2292-4998-a951-12f3d8c50aa8",
@@ -18943,22 +19196,26 @@
     {
       "id": "eb26bf65-508c-469a-ba47-6e4dbeb661f2",
       "ad": "perk_natural_camouflage",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Doğal Kamuflaj",
+      "aciklama_tr": "Ne kadar kirli olursan diğerlerinin seni fark etmesi o kadar zor olur. Ama dikkat et, kirin yanında bir de pis kokuyorsan seni yine de koklayabilirler.",
       "parametreler": "evi*0.25",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "evi ×0.25 (%25)"
+      "parametreler_tr": "evi ×0.25 (%25)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_natural_camouflage_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_natural_camouflage_desc"
     },
     {
       "id": "ec97ede4-64b4-4586-b59d-7f4cb11b1e26",
       "ad": "perk_steer",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Boğa Kadar Güçlü",
+      "aciklama_tr": "Taşıma kapasiten 20 birim artar.",
       "parametreler": "cap+20",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Taşıma Kapasitesi +20",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_steer_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_steer_desc"
     },
     {
       "id": "ef8ba347-bd2d-4ef7-8d18-4b1db38420d6",
@@ -18982,11 +19239,13 @@
     {
       "id": "efb01942-5570-41b9-af0a-c8cd3e7cc83d",
       "ad": "perk_finest_goods",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Cilalı Mallar",
+      "aciklama_tr": "Neredeyse mükemmel ya da mükemmel durumdaki (%98-100) silahları, zırhları veya kıyafetleri satarken bunlardan %10 daha fazla para kazanırsın.",
       "parametreler": "bma+0.1",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "bma +0.1"
+      "parametreler_tr": "bma +0.1",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_finest_goods_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_finest_goods_desc"
     },
     {
       "id": "f1a0dfcd-8ee3-4725-abc8-1348586c5f9f",
@@ -19002,13 +19261,15 @@
     {
       "id": "f1a483b4-a142-4311-87a8-150978216167",
       "ad": "perk_secrets_of_matter_i",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Maddenin Sırrı",
+      "aciklama_tr": "İksir yapımında her başarılı olduğunda aynı kalitede fazladan 1 iksir alırsın.",
       "parametreler": "ala+1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ala +1",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_secrets_of_matter_i_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_secrets_of_matter_i_desc"
     },
     {
       "id": "f240f866-90e8-41b4-b4b0-1b773347b5b0",
@@ -19024,33 +19285,39 @@
     {
       "id": "f278c697-9fbc-4a6b-b6bc-98c9934874aa",
       "ad": "perk_sundering_blow_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Bölücü Darbe II",
+      "aciklama_tr": "Düşmanı bir ağır silahla vurursan onun zırh değeri toplamda 20 daha düşükmüş gibi sayılacak.",
       "parametreler": "ode-10",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "ode -10",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_sundering_blow_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_sundering_blow_ii_desc"
     },
     {
       "id": "f28b2f4a-3aea-4757-a912-4715391c279f",
       "ad": "perk_plizivej_prizrak",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sürünen Hayalet",
+      "aciklama_tr": "Sessiz dolaşırken hareketin %15 hızlanır.",
       "parametreler": "rms*1.15",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "rms ×1.15 (+%15)"
+      "parametreler_tr": "rms ×1.15 (+%15)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_plizivej_prizrak_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_plizivej_prizrak_desc"
     },
     {
       "id": "f2d6a1ad-8685-441f-af80-09a7711edd36",
       "ad": "perk_kaminka",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Vücut Isısı",
+      "aciklama_tr": "Yabanda uyurken köpeğin seni sıcak tutar. Bu yüzden yatak kalitesi %20 değerine kadar artar ancak %50 yatak kalitesini aşmaz.",
       "parametreler": "bqc+0.2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "bqc +0.2",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_kaminka_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_kaminka_desc"
     },
     {
       "id": "f30d25fb-ee1e-4a5f-8cc9-1073678a896a",
@@ -19066,53 +19333,63 @@
     {
       "id": "f3325304-6973-4de0-8bc7-63d1dd9203ed",
       "ad": "perk_bushman",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Taşralı",
+      "aciklama_tr": "Çalıların içinde hareket ederken %50 daha az gürültü yaparsın.",
       "parametreler": "fbm*0.5,bmr=1",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "fbm ×0.5 (%50) · bmr = 1"
+      "parametreler_tr": "fbm ×0.5 (%50) · bmr = 1",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_bushman_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_bushman_desc"
     },
     {
       "id": "f4a8fb42-0d27-4e09-9b8d-253ddeabfb52",
       "ad": "perk_steadfast",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Sapasağlam",
+      "aciklama_tr": "Bloklar %20 daha az dayanıklılığa mal olur ve kılıcın ile kalkanın blok yüzünden %20 daha yavaş eskir.",
       "parametreler": "slh*0.8,bid*0.8",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "Saldırı/Hız ×0.8 (%80) · bid ×0.8 (%80)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_steadfast_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_steadfast_desc"
     },
     {
       "id": "f741eb92-78bf-4304-8a77-5392ac592eeb",
       "ad": "perk_charlatan",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "İksir Satıcısı",
+      "aciklama_tr": "Hazırladığın iksirleri %30 daha yüksek fiyata satabilirsin.",
       "parametreler": "pbm+0.3",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "pbm +0.3"
+      "parametreler_tr": "pbm +0.3",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_charlatan_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_charlatan_desc"
     },
     {
       "id": "f860e82d-a68e-42f4-a5de-829961a0ac00",
       "ad": "perk_my_father_sir_radzig",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Radzig'in Mirası",
+      "aciklama_tr": "%10 daha fazla deneyim kazanacağın için Ağır Silah, Atıcılık ve Bilgi becerilerinde daha hızlı gelişirsin.",
       "parametreler": "xhw*1.1,xma*1.1,xsc*1.1",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "xhw ×1.1 (+%10) · xma ×1.1 (+%10) · xsc ×1.1 (+%10)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_my_father_sir_radzig_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_my_father_sir_radzig_desc"
     },
     {
       "id": "f968bdf6-2b8b-4152-8ad4-6c65550f7c87",
       "ad": "perk_viper_ii",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Engerek II",
+      "aciklama_tr": "Tüm yakın dövüş silahlarının delme hasarı ek olarak %5 artar.",
       "parametreler": "sta*1.05",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "sta ×1.05 (+%5)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_viper_ii_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_viper_ii_desc"
     },
     {
       "id": "f9959a68-ff94-4410-8c0b-b18a5786398d",
@@ -19156,13 +19433,15 @@
     {
       "id": "fc8b6ed8-403b-4b8b-94c7-7e2ed95f248c",
       "ad": "perk_memorable",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Unutulmaz",
+      "aciklama_tr": "İtibarındaki olumlu veya olumsuz değişiklikler, bölgede ve farklı insan grupları arasında daha fazla duyulur.",
       "parametreler": "rpd*1.25,rpr*1.25,rpa*1.25",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "rpd ×1.25 (+%25) · rpr ×1.25 (+%25) · rpa ×1.25 (+%25)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_memorable_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_memorable_desc"
     },
     {
       "id": "fcf836e3-8e10-4e09-b4e8-b4546acbfaa1",
@@ -19178,33 +19457,39 @@
     {
       "id": "fdda5eda-aeea-44bb-a7b9-1d4963c2a87d",
       "ad": "perk_viper",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Engerek",
+      "aciklama_tr": "Tüm yakın dövüş silahlarının saplama hasarı %5 artar.",
       "parametreler": "sta*1.05",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "sta ×1.05 (+%5)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_viper_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_viper_desc"
     },
     {
       "id": "fdf4d0d0-e740-403d-991d-2768b4f64039",
       "ad": "perk_tool_master",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Alet Ustası",
+      "aciklama_tr": "Maymuncukların daha dayanıklı olur ve kırılmaları %15 daha uzun sürer. Maymuncuğu kırsan bile, kilidi başarıyla açtıktan sonra bir maymuncuk, envanterine iade edilir.",
       "parametreler": "pds*0.85,prc=1",
       "kaynak": "buff__perk.xml",
-      "parametreler_tr": "pds ×0.85 (%85) · prc = 1"
+      "parametreler_tr": "pds ×0.85 (%85) · prc = 1",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_tool_master_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_tool_master_desc"
     },
     {
       "id": "fdf55b6e-aa26-42c4-8468-8a01a014a796",
       "ad": "perk_basic_medicine",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Tıp",
+      "aciklama_tr": "Sargılar %25 daha etkili olur ve yiyeceklerin iyileştirme etkileri iki katına çıkar. Uyurken daha hızlı iyileşirsin, böylece tamamen iyileşmen daha kısa sürer.",
       "parametreler": "fae*1.25,fhm*2,shr*1.2",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "fae ×1.25 (+%25) · fhm ×2 (+%100) · shr ×1.2 (+%20)",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_basic_medicine_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_basic_medicine_desc"
     },
     {
       "id": "fe8608bd-78c0-4026-93b0-216dbe10b43f",
@@ -19220,13 +19505,15 @@
     {
       "id": "ffaa6525-1c1e-4a77-a17c-e4d136ea76d8",
       "ad": "perk_looter",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Eli Uzun",
+      "aciklama_tr": "Hırsız mini oyununda herhangi bir öğeyi çalmayı başarırsan daima fazladan birkaç groşen kazanacaksın. Ölü birini yağmaladığında ise nereye bakman gerektiğini çok iyi bildiğin için üzerlerinde biraz daha fazla para bulabilirsin.",
       "parametreler": "rml+5",
       "kaynak": "buff__perk.xml",
       "parametreler_tr": "rml +5",
       "ikon_yolu": "icons/buffs/replaceme_icon.png",
-      "ikon_durumu": "eslesti"
+      "ikon_durumu": "eslesti",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_looter_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_looter_desc"
     },
     {
       "id": "06b51f16-ce08-49e8-970e-14dab9531162",
@@ -19251,20 +19538,24 @@
     {
       "id": "347ba8f6-7e02-4be7-bee5-5a19a4a09dc7",
       "ad": "perk_hardcore_heavy_footed",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Hantal ayak",
+      "aciklama_tr": "Ağır adımların, başlangıç Gürültü seviyenin 0'dan 25'e çıkmasına neden olur. Ayrıca ayakkabıların iki kat daha hızlı eskiyeceği için onları sık sık tamir etmen gerekecek.",
       "parametreler": "bbn+0.25,shd*2,noi>0.25",
       "kaynak": "buff__perk_hardcore.xml",
-      "parametreler_tr": "bbn +0.25 · shd ×2 (+%100) · noi>0.25"
+      "parametreler_tr": "bbn +0.25 · shd ×2 (+%100) · noi>0.25",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hardcore_heavy_footed_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardcore_heavy_footed_desc"
     },
     {
       "id": "3569eadc-0823-48c3-92ec-561d6c440acf",
       "ad": "perk_hardcore_numbskull",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Mankafa",
+      "aciklama_tr": "%40 daha yavaş deneyim kazanırsın. %40 daha yavaş deneyim kazanırsın.",
       "parametreler": "xpm*0.6",
       "kaynak": "buff__perk_hardcore.xml",
-      "parametreler_tr": "XP Çarpanı ×0.6 (%60)"
+      "parametreler_tr": "XP Çarpanı ×0.6 (%60)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hardcore_numbskull_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardcore_numbskull_desc"
     },
     {
       "id": "37a359c2-fbc4-44e9-b92f-c594bac876e8",
@@ -19280,11 +19571,13 @@
     {
       "id": "4ec5fb15-c96b-43fc-a86e-f942dad9401c",
       "ad": "perk_hardcore_somnambulant",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Uyurgezer",
+      "aciklama_tr": "Dinlenmişliğini %40 daha hızlı kaybedersin ve her uyuduğunda uyurgezer bacaklarının seni başka yerlere götürme olasılığı vardır.",
       "parametreler": "atp+0.5, exh*1.5",
       "kaynak": "buff__perk_hardcore.xml",
-      "parametreler_tr": "atp +0.5 · Yorgunluk ×1.5 (+%50)"
+      "parametreler_tr": "atp +0.5 · Yorgunluk ×1.5 (+%50)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hardcore_somnambulant_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardcore_somnambulant_desc"
     },
     {
       "id": "543fb101-9e14-4208-8ceb-8d487a46a48b",
@@ -19297,10 +19590,12 @@
     {
       "id": "5b1b3855-e943-495c-ac03-c83e65746de7",
       "ad": "perk_hardcore_known_criminal",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Bela",
+      "aciklama_tr": "Bir suç yüzünden damgalandıktan sonra bu etki kalıcı olur ve başka bir ciddi suç işleyip yakalanman durumunda infaz edilirsin. Ayrıca muhafızlar seni daha ağır cezalandırırlar ve bu cezaların sonuçları daha şiddetli olacaktır. Rastgele aranma ihtimalin de iki katına çıkar.",
       "parametreler": null,
-      "kaynak": "buff__perk_hardcore.xml"
+      "kaynak": "buff__perk_hardcore.xml",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hardcore_known_criminal_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardcore_known_criminal_desc"
     },
     {
       "id": "62058f03-c55e-433f-acea-7fa777cf67c2",
@@ -19343,10 +19638,12 @@
     {
       "id": "85099ef3-aef6-4b71-860b-3e34972e053e",
       "ad": "perk_hardcore_picky_eater",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Yemek Beğenmez",
+      "aciklama_tr": "Seçiciliğin yüzünden envanterindeki yemekler %25 daha hızlı bozulur. Hayvanları keserken daha da seçicisin ve bu yüzden hayvanların etinin ve diğer öğelerinin sadece çeyreğini alırsın.",
       "parametreler": null,
-      "kaynak": "buff__perk_hardcore.xml"
+      "kaynak": "buff__perk_hardcore.xml",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hardcore_picky_eater_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardcore_picky_eater_desc"
     },
     {
       "id": "9be2c050-27e7-4cc1-b176-b8a8fb567a0a",
@@ -19383,20 +19680,23 @@
       "id": "a2369937-b2c8-476e-b728-4a4c4b488450",
       "ad": "perk_hardcore_bad_back",
       "ad_tr": "Bitik Bel",
-      "aciklama_tr": null,
+      "aciklama_tr": "Belin kötü durumda olduğu için taşıma kapasitesi %50 daha düşük ve bir bitki veya mantar toplamak için her eğildiğinde belini incitebilir ve bir süre topal gezebilirsin.",
       "parametreler": "cap*0.5, hcd+0.2",
       "kaynak": "buff__perk_hardcore.xml",
       "parametreler_tr": "Taşıma Kapasitesi ×0.5 (%50) · hcd +0.2",
-      "ad_tr_kaynak": "Turkish_xml.pak"
+      "ad_tr_kaynak": "Turkish_xml.pak",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardcore_bad_back_desc"
     },
     {
       "id": "a5a2cad7-7613-470d-bf2a-313e250c33b3",
       "ad": "perk_hardcore_sweaty",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Terli",
+      "aciklama_tr": "Aşırı terlediğin için kıyafetlerin %50 daha hızlı kirlenir ve de kokmaya başlar. Kokuşmaya başladığında kokun iki kat daha uzak mesafeden alınabilir ve bu da gizliliği zorlaştırır. Parfüm bile bu berbat kokuyu gizlemene yardımcı olamayacak.",
       "parametreler": "smi*2,cds*2,dip+1",
       "kaynak": "buff__perk_hardcore.xml",
-      "parametreler_tr": "smi ×2 (+%100) · cds ×2 (+%100) · dip +1"
+      "parametreler_tr": "smi ×2 (+%100) · cds ×2 (+%100) · dip +1",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hardcore_sweaty_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardcore_sweaty_desc"
     },
     {
       "id": "ad08caaf-d048-4fb2-a7c3-219a81ad91a5",
@@ -19432,11 +19732,13 @@
     {
       "id": "dda906cc-fb98-42c6-887d-ab5eb4e2fc7a",
       "ad": "perk_hardcore_shy",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Utangaç",
+      "aciklama_tr": "İnsanlara yol tarifi soramayacağın için dünyada yolunu bulmak daha zor olur. Hamam kızlarının karşısında bile utangaç olduğun için onların sunduğu her hizmeti talep edemezsin. Ketum doğan nedeniyle Konuşma deneyimi kazanımın da %25 daha yavaş olur.",
       "parametreler": "xsp*0.75",
       "kaynak": "buff__perk_hardcore.xml",
-      "parametreler_tr": "xsp ×0.75 (%75)"
+      "parametreler_tr": "xsp ×0.75 (%75)",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_hardcore_shy_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_hardcore_shy_desc"
     },
     {
       "id": "004a0fc5-9603-4352-9d9b-765f0736c595",
@@ -19573,11 +19875,13 @@
     {
       "id": "d2adfd58-d81e-45e7-b802-d4c21874cc8c",
       "ad": "perk_dog_person",
-      "ad_tr": null,
-      "aciklama_tr": null,
+      "ad_tr": "Köpeğin En İyi Dostu",
+      "aciklama_tr": "Yabancı köpekler sana havlayarak değil sadece hırlayarak tepki verir. Bu, örneğin, birisinin bahçesine izinsiz giriyorsan, kullanışlı olabilir, çünkü evin sahibi hırlayan bir köpeği bile fark etmeyebilir. Bununla birlikte, köpeğe saldırırsan, muhtemelen havlar ve gelip senin donunu yırtar.",
       "parametreler": "con-10,vib-10,ors=-1",
       "kaynak": "buff__perk_kcd1.xml",
-      "parametreler_tr": "Dikkat Çekicilik -10 · vib -10 · Denge/Ağır Hasar = -1"
+      "parametreler_tr": "Dikkat Çekicilik -10 · vib -10 · Denge/Ağır Hasar = -1",
+      "ad_tr_kanit": "text_ui_soul.xml: perk_dog_person_name",
+      "aciklama_tr_kanit": "text_ui_soul.xml: perk_dog_person_desc"
     },
     {
       "id": "feb22377-20e5-4b48-99a5-ead424fca392",
@@ -19611,5 +19915,24 @@
     "buff_ikon_eslesti_toplam": 435,
     "buff_ikon_yeni_resmi_icon_id": 348,
     "kanit": "Tables/Libs/Tables/rpg/buff*.xml icon_id == icons/buffs/<icon_id>_icon.png (87 mevcut eşleşmeyle %100 uyum)"
+  },
+  "v270_duzenleme_ozeti": {
+    "yontem": "Yalnızca birebir resmî anahtar eşleşmesi (<buff.ad>_name / <buff.ad>_desc / buff_<buff.ad>_desc / <buff_ui_name>_desc); 0 tahmin, 0 uyfurmaca.",
+    "kaynak": "Turkish_xml/*.xml (204.083 resmî EN/TR satırı) + Tables/Libs/Tables/rpg/buff*.xml buff_ui_name",
+    "yeni_ad_tr": 149,
+    "yeni_aciklama_tr": 155,
+    "etkilenen_buff_sayisi": 156,
+    "kalan_ad_tr_bos": 488,
+    "kalan_aciklama_tr_bos": 497,
+    "kanit_ornekleri": [
+      "perk_glissade_name",
+      "perk_master_thief_name",
+      "perk_discoverer_name",
+      "perk_art_of_preservation_name",
+      "perk_shieldbreaker_name",
+      "perk_glissade_desc",
+      "buff_branding_desc",
+      "perk_master_thief_desc"
+    ]
   }
 }
