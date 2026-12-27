@@ -1,13 +1,13 @@
 {
   "paket": "KCD2 Türkçe Çeviri Projesi — Tek Kaynak Paket",
-  "surum": "2.2.0",
+  "surum": "2.3.0",
   "olusturma_zamani": "2026-12-27T00:00:00Z",
-  "onceki_surum": "2.1.1",
-  "mohur_notu": "v2.2.0: Buff parametreleri Türkçeleştirildi (853/929 parametreler_tr); Perk/Buff/Eşya eksik TR adları Turkish_xml.pak ile tarandı; world_npcs_shops dersler_tr/yerlesim_ipucu eklendi. v2.1.2 level koordinat/pin/egitmen güncellemeleri ve kanonik rota/items_recipes korunur.",
+  "onceki_surum": "2.2.0",
+  "mohur_notu": "v2.3.0: objects_mission0.xml + layers/*.xml tam tarama (64.824 varlık), resmi level.xml CompassOffset 0°/45° kalibrasyonu, 185/242 gerçek görev pini, 67/78 eğitmen koordinatı, 1.156 Klášter + 993 Shop pini. Kanonik kcd2_rota_tr.json ve moduller/kcd2_items_recipes_tr.json korunur.",
   "toplam_dosya": 26,
   "ana_dosya_sayisi": 21,
   "denetim_dosya_sayisi": 4,
-  "toplam_boyut_bayt": 18369536,
+  "toplam_boyut_bayt": 30137848,
   "tek_kaynak_rolleri": {
     "kcd2_gorevler_tr.json": "242 görev: master + index/logic/media + v3.1 sıra + M05/kodsuz rehber + derin port bağları",
     "kcd2_rota_tr.json": "242 satırlık v3.1 rota (tasiinma_nedeni ve kume_bitisikligi düzeltilmiş) + 6 rota katmanı + 7 derin port + M05 rehber",
@@ -68,8 +68,8 @@
     {
       "yol": "kcd2_gorevler_tr.json",
       "rol": "tek kaynak",
-      "bayt": 2096954,
-      "sha256": "4aec9afe8765e5f0d51bfdc5b07da4a1650733fecc10f409d78703f34c604f4b"
+      "bayt": 2143161,
+      "sha256": "9a647c867b11c46d63ff2a5f87965148bcbfb41310729bf5207ba1903613b975"
     },
     {
       "yol": "kcd2_rota_tr.json",
@@ -110,8 +110,8 @@
     {
       "yol": "moduller/kcd2_world_npcs_shops_tr.json",
       "rol": "tek kaynak",
-      "bayt": 776351,
-      "sha256": "bf65c032e19638bc6f4da3f39ff63403afe48f65dd8f2a911ba9b1e0f22fad7f"
+      "bayt": 796351,
+      "sha256": "64ad5ee020392823b67345a4ea64668e90c90649920d7db608eb47daed51ceff"
     },
     {
       "yol": "moduller/kcd2_achievements_tr.json",
@@ -146,8 +146,8 @@
     {
       "yol": "kcd2_harita_katmani.json",
       "rol": "tek kaynak",
-      "bayt": 274091,
-      "sha256": "d8f271c3eff3dc5eb746e285ed430b2818abeecf6c267246ef1fe799f5db5a84"
+      "bayt": 1171098,
+      "sha256": "6ca2192a129745b6750edf6c88a6fd6e7f6168efd4aac21f07aadafb167891ab"
     },
     {
       "yol": "kcd2_harita_kalibrasyon.json",
@@ -186,10 +186,10 @@
       "sha256": "01a8146800bb63ecf5e53ed99bb3aff3f32ea30bfc0886a05d599b8560f62add"
     },
     {
-      "sha256": "e91c26eda24937111d140ac9f8575f8e31226944c1fc821c90cad3f857d1d239",
+      "sha256": "3aba131a32ab6e1d8b39aa19f465548cf96c35d81a75c7d354b38b7a55db1be7",
       "aciklama": "trose.7z, kutno.7z, klast.7z içinden çıkarılan 14.924 resmi CryEngine entity koordinatı (2D affine px_x, px_y dahil)",
       "yol": "moduller/kcd2_level_koordinat_tam_filtresiz.json",
-      "bayt": 3819408,
+      "bayt": 14624506,
       "rol": "tek kaynak"
     }
   ],

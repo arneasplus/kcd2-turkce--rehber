@@ -1808,7 +1808,27 @@
       "harita_bolgesi": "klaster",
       "dersler_tr": [
         "Bilginlik (Sv. 20)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "klaster",
+        "entity_adi": "ssed_knihovnik",
+        "world_xyz": [
+          1302.12,
+          997.08,
+          26.35
+        ],
+        "gorsel_px_xy": [
+          1302.12,
+          1050.92
+        ],
+        "norm_xy": [
+          0.6358,
+          0.51314
+        ],
+        "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/librarian",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "a7a6bc60-cb69-4de8-94f3-bdaebf69d836",
@@ -1840,15 +1860,15 @@
         ],
         "gorsel_px_xy": [
           1308.93,
-          1038.03
+          1009.97
         ],
         "norm_xy": [
           0.63913,
-          0.50685
+          0.49315
         ],
         "editor_layer": "Main/_quest/micro/staryMnich/streamed/oldMonk",
         "layer_file": "oldmonk_951e23ae-9aa7-4b37-b7fc-680f319aee86.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Sedlec Manastırı",
       "harita_bolgesi": "klaster",
@@ -1882,7 +1902,27 @@
       "dersler_tr": [
         "Kılıçlar (Sv. 20)",
         "Ağır Silahlar (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "klaster",
+        "entity_adi": "ssed_knight_5",
+        "world_xyz": [
+          1185.35,
+          1123.23,
+          26.16
+        ],
+        "gorsel_px_xy": [
+          1185.35,
+          924.77
+        ],
+        "norm_xy": [
+          0.57878,
+          0.45155
+        ],
+        "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/knights",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "37f29252-5abf-49e8-80da-161b7de6fbb7",
@@ -1914,15 +1954,15 @@
         ],
         "gorsel_px_xy": [
           1320.41,
-          1127.69
+          920.31
         ],
         "norm_xy": [
           0.64473,
-          0.55063
+          0.44937
         ],
         "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/blazenasBoss",
         "layer_file": "blazenasboss_af19a05d-1684-4967-9ef5-b196360a0768.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Sedlec Manastırı",
       "harita_bolgesi": "klaster",
@@ -1963,7 +2003,27 @@
         "Gizlilik (Sv. 10)",
         "Zanaatkarlık (Sv. 15)",
         "Nişancılık (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_man_328",
+        "world_xyz": [
+          2762.71,
+          642.15,
+          35.17
+        ],
+        "gorsel_px_xy": [
+          2407.98,
+          1248.74
+        ],
+        "norm_xy": [
+          0.78385,
+          0.48779
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/pach/03_home/_script/npc/others",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "43174d5d-1664-2d37-5b71-ce107375a193",
@@ -1997,7 +2057,27 @@
         "Gizlilik (Sv. 5)",
         "horse_riding (Sv. 5)",
         "weapon_unarmed (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tzel_frantisek",
+        "world_xyz": [
+          1798.42,
+          1990.84,
+          45.82
+        ],
+        "gorsel_px_xy": [
+          1178.66,
+          1235.44
+        ],
+        "norm_xy": [
+          0.49111,
+          0.51477
+        ],
+        "editor_layer": "Main/tzel_zelejov/village/2_home/_script/npc/frantisek",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4e7cfdf9-5ad3-30e9-7226-c3b8235d3ea3",
@@ -2034,16 +2114,16 @@
           59.68
         ],
         "gorsel_px_xy": [
-          2373.39,
-          1094.06
+          2453.15,
+          1038.54
         ],
         "norm_xy": [
-          0.77259,
-          0.42737
+          0.79855,
+          0.40568
         ],
         "editor_layer": "Main/kkut_kutnaHora/city/kupecka/12_tavernCisareKarla/_script/npc/menhart",
         "layer_file": "menhart_4f16f869-81dc-4e25-abbf-be4185bf302e.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Kuttenberg",
       "harita_bolgesi": "kutnohorsko",
@@ -2126,16 +2206,16 @@
           98.74
         ],
         "gorsel_px_xy": [
-          1797.79,
-          1474.64
+          1848.35,
+          1471.72
         ],
         "norm_xy": [
-          0.58522,
-          0.57603
+          0.60168,
+          0.57489
         ],
         "editor_layer": "Main/kbyl_bylansko/village/5_tavern/_script/npc/jan",
         "layer_file": "jan_3d6f7e18-e10a-4456-afcf-ed61920ce037.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Bylany",
       "harita_bolgesi": "kutnohorsko",
@@ -2171,7 +2251,27 @@
       "dersler_tr": [
         "Simya (Sv. 5)",
         "Zanaatkarlık (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "ttkc_bartosek",
+        "world_xyz": [
+          2360.79,
+          2041.75,
+          108.7
+        ],
+        "gorsel_px_xy": [
+          1687.59,
+          1189.37
+        ],
+        "norm_xy": [
+          0.70316,
+          0.49557
+        ],
+        "editor_layer": "Main/ttkc_troskovice/village/7_tailor/_script/npc/bartosek",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4bc10425-171d-37c4-4c5b-610024423fba",
@@ -2196,7 +2296,27 @@
       "dersler_tr": [
         "horse_riding (Sv. 5)",
         "Nişancılık (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tvez_bibrek",
+        "world_xyz": [
+          1037.99,
+          1905.01,
+          12.29
+        ],
+        "gorsel_px_xy": [
+          490.49,
+          1313.11
+        ],
+        "norm_xy": [
+          0.20437,
+          0.54713
+        ],
+        "editor_layer": "Main/tvez_vezicko/nomadCamp/_script/npc/bibrek",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4fc4dfec-f706-16e8-7db2-522512975793",
@@ -2221,7 +2341,27 @@
       "dersler_tr": [
         "horse_riding (Sv. 5)",
         "Gizlilik (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tvez_mikolaj",
+        "world_xyz": [
+          1078.62,
+          1905.73,
+          29.88
+        ],
+        "gorsel_px_xy": [
+          527.26,
+          1312.46
+        ],
+        "norm_xy": [
+          0.21969,
+          0.54686
+        ],
+        "editor_layer": "Main/tvez_vezicko/nomadCamp/_script/npc/mikolaj",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4483b844-45e5-46ef-0aa9-9a5d9ecaeaab",
@@ -2255,7 +2395,27 @@
         "Simya (Sv. 5)",
         "Bilginlik (Sv. 5)",
         "Hayatta Kalma (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "ttkc_emerich",
+        "world_xyz": [
+          2286.27,
+          2025.55,
+          104.85
+        ],
+        "gorsel_px_xy": [
+          1620.15,
+          1204.03
+        ],
+        "norm_xy": [
+          0.67506,
+          0.50168
+        ],
+        "editor_layer": "Main/ttkc_troskovice/village/9_pharmacist/_script/npc/emerich",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4aee38a9-a3f5-d23e-b86c-2be4efd65899",
@@ -2287,7 +2447,27 @@
         "Köpek Eğitmenliği (Sv. 5)",
         "Hayatta Kalma (Sv. 5)",
         "İçki İçme (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tvid_huntsman",
+        "world_xyz": [
+          1416.82,
+          2608.46,
+          58.6
+        ],
+        "gorsel_px_xy": [
+          833.32,
+          676.51
+        ],
+        "norm_xy": [
+          0.34722,
+          0.28188
+        ],
+        "editor_layer": "Main/tvid_vidlak/huntsman/_script/npc/huntsman",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "49ec2a62-9ecb-6c5a-ac22-fcbb38b1a085",
@@ -2355,7 +2535,27 @@
         "İçki İçme (Sv. 10)",
         "Bilginlik (Sv. 10)",
         "Zanaatkarlık (Sv. 10)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kpri_krizan",
+        "world_xyz": [
+          2279.49,
+          1845.3,
+          128.65
+        ],
+        "gorsel_px_xy": [
+          1755.5,
+          970.18
+        ],
+        "norm_xy": [
+          0.57145,
+          0.37898
+        ],
+        "editor_layer": "Main/kpri_pritoky/village/7_home/_script/npc/krizan",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "43bef37a-1599-c008-b737-fadf5758788d",
@@ -2404,16 +2604,16 @@
           239.54
         ],
         "gorsel_px_xy": [
-          1725.62,
-          748.32
+          1708.81,
+          715.19
         ],
         "norm_xy": [
-          0.71901,
-          0.3118
+          0.71201,
+          0.298
         ],
         "editor_layer": "Main/ttro_trosky/castle/babaTower/_script/npc/cernyBartos",
         "layer_file": "cernybartos_982f5f8c-3940-4390-911d-e33889111228.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Trosky Kalesi",
       "harita_bolgesi": "trosecko",
@@ -2458,23 +2658,23 @@
       ],
       "level_koordinat": {
         "level": "kutnohorsko",
-        "entity_adi": "kvrc_millersHelper_1",
+        "entity_adi": "kvrc_miller",
         "world_xyz": [
-          1572.1,
-          218.1,
-          55.65
+          1570.26,
+          216.3,
+          55.69
         ],
         "gorsel_px_xy": [
-          2055.28,
-          1872.2
+          2111.38,
+          1874.88
         ],
         "norm_xy": [
-          0.66904,
-          0.73133
+          0.6873,
+          0.73237
         ],
-        "editor_layer": "Main/kvrc_vrchlicko/danemarkMill/_script/npc/millers/millersHelpers",
-        "layer_file": "millershelpers_19cebe87-b1f8-4dc5-924e-f37274612be3.xml",
-        "guven": "yerlesim_ve_isim_kume:kvrc+miller"
+        "editor_layer": "Main/kvrc_vrchlicko/danemarkMill/_script/npc/millers/miller",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       }
     },
     {
@@ -2507,7 +2707,27 @@
         "Simya (Sv. 10)",
         "Hayatta Kalma (Sv. 10)",
         "weapon_unarmed (Sv. 10)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tkop_barnabas",
+        "world_xyz": [
+          2285.57,
+          2962.31,
+          118.62
+        ],
+        "gorsel_px_xy": [
+          1619.52,
+          356.28
+        ],
+        "norm_xy": [
+          0.6748,
+          0.14845
+        ],
+        "editor_layer": "Main/tkop_kopanina/herbalist/_script/npc/barnabas",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "92e0e532-d0ca-4d76-bf98-eb4f099dac7b",
@@ -2565,16 +2785,16 @@
           154.61
         ],
         "gorsel_px_xy": [
-          1376.4,
-          681.06
+          1419.78,
+          664.29
         ],
         "norm_xy": [
-          0.44805,
-          0.26604
+          0.46217,
+          0.25949
         ],
         "editor_layer": "Main/_quest/side/ztracenaCest/streamed/jezek",
         "layer_file": "jezek_aa255356-660f-4571-8acc-108189d6ad4a.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "dersler_tr": [
         "horse_riding (Sv. 10)",
@@ -2613,7 +2833,27 @@
         "weapon_unarmed (Sv. 15)",
         "Zanaatkarlık (Sv. 10)",
         "Gizlilik (Sv. 10)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kmis_man_14",
+        "world_xyz": [
+          1537.72,
+          1924.88,
+          144.78
+        ],
+        "gorsel_px_xy": [
+          1437.71,
+          1226.39
+        ],
+        "norm_xy": [
+          0.46801,
+          0.47906
+        ],
+        "editor_layer": "Main/kmis_miskovicko/village/6_blacksmith/_script/npc/other",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "37b704b6-27a9-44a3-ab9a-b907084797ab",
@@ -2640,7 +2880,27 @@
       "dersler_tr": [
         "horse_riding (Sv. 15)",
         "Köpek Eğitmenliği (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kgru_man_53",
+        "world_xyz": [
+          3267.54,
+          2214.79,
+          91.39
+        ],
+        "gorsel_px_xy": [
+          1994.83,
+          444.93
+        ],
+        "norm_xy": [
+          0.64936,
+          0.1738
+        ],
+        "editor_layer": "Main/kgru_grunta/village/5_home/_script/npc/other",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "c7bf0af6-4582-4df4-84fd-1560649672e5",
@@ -2674,7 +2934,27 @@
         "Gizlilik (Sv. 20)",
         "weapon_unarmed (Sv. 20)",
         "Zanaatkarlık (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_frantisek",
+        "world_xyz": [
+          3172.45,
+          958.19,
+          58.24
+        ],
+        "gorsel_px_xy": [
+          2444.24,
+          967.92
+        ],
+        "norm_xy": [
+          0.79565,
+          0.37809
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/ceska/02_home/_script/npc/frantisek",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4f4c224f-543f-53f0-18fc-df823cff26aa",
@@ -2706,7 +2986,27 @@
         "Ağır Silahlar (Sv. 5)",
         "Kılıçlar (Sv. 10)",
         "Sırıklı Silahlar (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tvez_vasko",
+        "world_xyz": [
+          1038.89,
+          1905.69,
+          12.31
+        ],
+        "gorsel_px_xy": [
+          491.3,
+          1312.5
+        ],
+        "norm_xy": [
+          0.20471,
+          0.54687
+        ],
+        "editor_layer": "Main/tvez_vezicko/nomadCamp/_script/npc/vasko",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4e3d6f1c-1b88-e234-02b8-f1fa4bce5585",
@@ -2743,16 +3043,16 @@
           34.25
         ],
         "gorsel_px_xy": [
-          424.87,
-          1136.83
+          285.74,
+          1189.56
         ],
         "norm_xy": [
-          0.17703,
-          0.47368
+          0.11906,
+          0.49565
         ],
         "editor_layer": "Main/_quest/activity/pytlakPtacek/streamed/secondCamp/npc",
         "layer_file": "npc_c494613c-d413-4613-9280-73467fe4bdb9.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "dersler_tr": [
         "Nişancılık (Sv. 5)",
@@ -2778,7 +3078,27 @@
       "harita_bolgesi": "trosecko",
       "dersler_tr": [
         "Zanaatkarlık (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "ttac_blacksmith",
+        "world_xyz": [
+          2002.49,
+          2494.15,
+          114.86
+        ],
+        "gorsel_px_xy": [
+          1363.34,
+          779.95
+        ],
+        "norm_xy": [
+          0.56806,
+          0.32498
+        ],
+        "editor_layer": "Main/ttac_tachov/village/1_smithy/_script/npc/blacksmith",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4b5d1400-8293-d227-fbd6-3d4389b2238b",
@@ -2840,16 +3160,16 @@
           10.98
         ],
         "gorsel_px_xy": [
-          542.57,
-          1773.28
+          581.52,
+          1780.6
         ],
         "norm_xy": [
-          0.22607,
-          0.73887
+          0.2423,
+          0.74192
         ],
         "editor_layer": "Main/tpod_podseminsko/mill/_script/npc/krejzl",
         "layer_file": "krejzl_ea1922fe-9eff-48bf-9573-22d17f5c130a.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "dersler_tr": [
         "Simya (Sv. 5)",
@@ -2886,16 +3206,16 @@
           14.97
         ],
         "gorsel_px_xy": [
-          1271.79,
-          1890.69
+          1462.69,
+          1831.1
         ],
         "norm_xy": [
-          0.52991,
-          0.78779
+          0.60945,
+          0.76296
         ],
         "editor_layer": "Main/tneb_nebakov/mill/_script/npc/miller",
         "layer_file": "miller_06e6531c-84cb-4682-96a4-80205384e20a.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Nebakov",
       "harita_bolgesi": "trosecko",
@@ -2936,7 +3256,27 @@
         "Nişancılık (Sv. 10)",
         "Köpek Eğitmenliği (Sv. 10)",
         "Hayatta Kalma (Sv. 10)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tneb_huntsman",
+        "world_xyz": [
+          2077.89,
+          1362.69,
+          24.25
+        ],
+        "gorsel_px_xy": [
+          1431.57,
+          1803.9
+        ],
+        "norm_xy": [
+          0.59649,
+          0.75163
+        ],
+        "editor_layer": "Main/tneb_nebakov/huntersCamp/_script/npc/huntsman",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4cbf7572-6737-6992-ec40-b2cd8724bdb6",
@@ -2973,16 +3313,16 @@
           78.78
         ],
         "gorsel_px_xy": [
-          938.0,
-          1655.59
+          1014.24,
+          1636.79
         ],
         "norm_xy": [
-          0.39083,
-          0.68983
+          0.4226,
+          0.68199
         ],
         "editor_layer": "Main/tsem_semin/studFarm/_script/npc/suk",
         "layer_file": "suk_1cd0a6fe-8f08-42cb-928b-e5e53df768ce.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Semin",
       "harita_bolgesi": "trosecko",
@@ -3015,16 +3355,16 @@
           204.14
         ],
         "gorsel_px_xy": [
-          1776.88,
-          685.3
+          1753.03,
+          651.47
         ],
         "norm_xy": [
-          0.74037,
-          0.28554
+          0.73043,
+          0.27144
         ],
         "editor_layer": "Main/ttro_trosky/lowerCastle/courtyard1/_script/npc/priest",
         "layer_file": "priest_60787c62-8c35-4c1e-90e1-5687a7f7f2af.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Trosky Kalesi",
       "harita_bolgesi": "trosecko",
@@ -3073,16 +3413,16 @@
           115.35
         ],
         "gorsel_px_xy": [
-          1969.3,
-          1024.33
+          2062.14,
+          955.57
         ],
         "norm_xy": [
-          0.82054,
-          0.4268
+          0.85923,
+          0.39816
         ],
         "editor_layer": "Main/tsem_semin/studFarm/_script/npc/cervenak",
         "layer_file": "cervenak_ba9a5d10-6d0d-4cdd-bc52-f1ad4970b4d6.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Semin",
       "harita_bolgesi": "trosecko",
@@ -3123,7 +3463,27 @@
         "Nişancılık (Sv. 5)",
         "Gizlilik (Sv. 5)",
         "Hayatta Kalma (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tvid_huntsmansSon",
+        "world_xyz": [
+          1416.56,
+          2607.47,
+          58.68
+        ],
+        "gorsel_px_xy": [
+          833.09,
+          677.4
+        ],
+        "norm_xy": [
+          0.34712,
+          0.28225
+        ],
+        "editor_layer": "Main/tvid_vidlak/huntsman/_script/npc/huntsmansSon",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4e12839d-c0bf-96fc-6f72-99959901c984",
@@ -3160,16 +3520,16 @@
           63.0
         ],
         "gorsel_px_xy": [
-          806.96,
-          1668.45
+          864.34,
+          1659.77
         ],
         "norm_xy": [
-          0.33623,
-          0.69519
+          0.36014,
+          0.69157
         ],
         "editor_layer": "Main/tvez_vezicko/nomadCamp/_script/npc/streamed/tibor",
         "layer_file": "tibor_92a0df3d-c6d8-47a2-abee-94e686481c55.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "dersler_tr": [
         "weapon_unarmed (Sv. 5)",
@@ -3202,7 +3562,27 @@
       "dersler_tr": [
         "horse_riding (Sv. 5)",
         "Zanaatkarlık (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tsem_man_2",
+        "world_xyz": [
+          1439.97,
+          1531.35,
+          62.4
+        ],
+        "gorsel_px_xy": [
+          854.27,
+          1651.27
+        ],
+        "norm_xy": [
+          0.35595,
+          0.68803
+        ],
+        "editor_layer": "Main/tsem_semin/village/1_home/_script/npc/other",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4c027101-6813-374e-b0df-ef9ab7e40387",
@@ -3287,7 +3667,27 @@
         "Ağır Silahlar (Sv. 5)",
         "Sırıklı Silahlar (Sv. 5)",
         "weapon_unarmed (Sv. 10)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tvez_kocour",
+        "world_xyz": [
+          1078.34,
+          1929.48,
+          29.51
+        ],
+        "gorsel_px_xy": [
+          527.0,
+          1290.97
+        ],
+        "norm_xy": [
+          0.21959,
+          0.5379
+        ],
+        "editor_layer": "Main/tvez_vezicko/nomadCamp/_script/npc/kocour",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4132dcc6-df4d-87f4-94e3-2d2413d159bd",
@@ -3321,7 +3721,27 @@
         "horse_riding (Sv. 5)",
         "Köpek Eğitmenliği (Sv. 5)",
         "Zanaatkarlık (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tzel_olbram",
+        "world_xyz": [
+          1718.8,
+          1981.91,
+          41.56
+        ],
+        "gorsel_px_xy": [
+          1106.61,
+          1243.52
+        ],
+        "norm_xy": [
+          0.46109,
+          0.51813
+        ],
+        "editor_layer": "Main/tzel_zelejov/village/1_home/_script/npc/olbram",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "45181eae-906f-33c4-a6cf-667907e38ea0",
@@ -3346,16 +3766,16 @@
           229.77
         ],
         "gorsel_px_xy": [
-          1723.85,
-          739.85
+          1704.64,
+          707.35
         ],
         "norm_xy": [
-          0.71827,
-          0.30827
+          0.71027,
+          0.29473
         ],
         "editor_layer": "Main/ttro_trosky/castle/scribe/_script/npc/pisar",
         "layer_file": "pisar_c44cc6ef-7f3b-4b99-a289-6964b3aa61d2.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Trosky Kalesi",
       "harita_bolgesi": "trosecko",
@@ -3400,7 +3820,27 @@
         "İçki İçme (Sv. 5)",
         "Gizlilik (Sv. 5)",
         "Hırsızlık (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tpod_malik",
+        "world_xyz": [
+          1138.56,
+          1390.26,
+          10.8
+        ],
+        "gorsel_px_xy": [
+          581.5,
+          1778.95
+        ],
+        "norm_xy": [
+          0.24229,
+          0.74123
+        ],
+        "editor_layer": "Main/tpod_podseminsko/mill/_script/npc/malik",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4986433e-3fc2-72f3-0a5b-4312af1404a9",
@@ -3525,7 +3965,27 @@
         "weapon_unarmed (Sv. 10)",
         "Hayatta Kalma (Sv. 5)",
         "İçki İçme (Sv. 5)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "trosecko",
+        "entity_adi": "tzel_fiala",
+        "world_xyz": [
+          1668.82,
+          2189.82,
+          34.35
+        ],
+        "gorsel_px_xy": [
+          1061.38,
+          1055.37
+        ],
+        "norm_xy": [
+          0.44224,
+          0.43974
+        ],
+        "editor_layer": "Main/tzel_zelejov/inn/_script/npc/fiala",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "519c93ba-6dac-4334-a98e-cf9d9122213f",
@@ -3559,7 +4019,27 @@
         "Simya (Sv. 20)",
         "Hayatta Kalma (Sv. 20)",
         "Bilginlik (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_oswald",
+        "world_xyz": [
+          3056.78,
+          804.89,
+          59.58
+        ],
+        "gorsel_px_xy": [
+          2458.8,
+          1071.99
+        ],
+        "norm_xy": [
+          0.80039,
+          0.41875
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/tarmark/02_apothecary/_script/npc/oswald",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "556657ff-f72c-4c89-9f92-91447aaa995f",
@@ -3614,16 +4094,16 @@
           192.57
         ],
         "gorsel_px_xy": [
-          1030.99,
-          1180.56
+          1053.26,
+          1208.6
         ],
         "norm_xy": [
-          0.33561,
-          0.46116
+          0.34286,
+          0.47211
         ],
         "editor_layer": "Main/kkop_kopecVysoka/series_banditCamp/banditCamp/_script/npc/kkop_bandit_1",
         "layer_file": "kkop_bandit_1_6aa63395-9809-4535-aef1-646e60de2e99.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Kopec / Vysoká",
       "harita_bolgesi": "kutnohorsko",
@@ -3668,7 +4148,27 @@
         "horse_riding (Sv. 15)",
         "Zanaatkarlık (Sv. 10)",
         "Gizlilik (Sv. 10)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kmal_hastal",
+        "world_xyz": [
+          448.55,
+          734.17,
+          115.25
+        ],
+        "gorsel_px_xy": [
+          1477.0,
+          2108.51
+        ],
+        "norm_xy": [
+          0.48079,
+          0.82364
+        ],
+        "editor_layer": "Main/kmal_malesov/studFarm/_script/npc/hastal",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "0335d3a1-ef19-4220-bcdf-163c45c2c446",
@@ -3695,7 +4195,27 @@
       "dersler_tr": [
         "Nişancılık (Sv. 20)",
         "Gizlilik (Sv. 10)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_lazar",
+        "world_xyz": [
+          3303.98,
+          773.72,
+          47.35
+        ],
+        "gorsel_px_xy": [
+          2566.5,
+          988.4
+        ],
+        "norm_xy": [
+          0.83545,
+          0.3861
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/havirska/04_home/_script/npc/lazar",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "c036eeed-b1ee-4955-a60c-2e444d465fc5",
@@ -3732,16 +4252,16 @@
           142.1
         ],
         "gorsel_px_xy": [
-          577.13,
-          938.32
+          583.56,
+          981.36
         ],
         "norm_xy": [
-          0.18787,
-          0.36653
+          0.18996,
+          0.38334
         ],
         "editor_layer": "Main/ksuc_suchdol/fortress/_script/npc/hejtman",
         "layer_file": "hejtman_15bcb729-1d74-4ce9-8c40-bda8812c9af4.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Suchdol",
       "harita_bolgesi": "kutnohorsko",
@@ -3780,16 +4300,16 @@
           146.51
         ],
         "gorsel_px_xy": [
-          558.05,
-          1033.42
+          562.42,
+          1082.23
         ],
         "norm_xy": [
-          0.18166,
-          0.40368
+          0.18308,
+          0.42274
         ],
         "editor_layer": "Main/ksuc_suchdol/village/7_home/_script/npc/other",
         "layer_file": "other_a4f45f38-e170-46d2-b46a-73d5a8aeab98.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Suchdol",
       "harita_bolgesi": "kutnohorsko",
@@ -3823,7 +4343,27 @@
       "dersler_tr": [
         "Simya (Sv. 5)",
         "İçki İçme (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_havel",
+        "world_xyz": [
+          3089.76,
+          856.46,
+          60.0
+        ],
+        "gorsel_px_xy": [
+          2451.61,
+          1039.28
+        ],
+        "norm_xy": [
+          0.79805,
+          0.40597
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/kupecka/12_tavernCisareKarla/_script/npc/havel",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "2270ce34-f4e9-4271-9c12-c1b64f5d0cb0",
@@ -3854,16 +4394,16 @@
           63.34
         ],
         "gorsel_px_xy": [
-          2328.56,
-          1153.84
+          2405.64,
+          1103.89
         ],
         "norm_xy": [
-          0.75799,
-          0.45072
+          0.78309,
+          0.43121
         ],
         "editor_layer": "Main/_quest/main/hledaniLichtenstejna/streamed/npc/kozina",
         "layer_file": "kozina_fa46bc8c-b206-4dcc-9447-c2439089c852.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "dersler_tr": [
         "Hırsızlık (Sv. 10)",
@@ -3939,16 +4479,16 @@
           191.85
         ],
         "gorsel_px_xy": [
-          1111.81,
-          850.77
+          1141.83,
+          857.93
         ],
         "norm_xy": [
-          0.36192,
-          0.33233
+          0.37169,
+          0.33513
         ],
         "editor_layer": "Main/kzik_zikmundovo/series_armyCamp/armyCamp/_script/npc/musa",
         "layer_file": "musa_8b9c357d-3c0e-4c53-8a45-da702662b3eb.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Sigismund Kampı",
       "harita_bolgesi": "kutnohorsko",
@@ -3987,16 +4527,16 @@
           38.3
         ],
         "gorsel_px_xy": [
-          2573.09,
-          1210.49
+          2659.69,
+          1148.85
         ],
         "norm_xy": [
-          0.8376,
-          0.47285
+          0.86578,
+          0.44877
         ],
         "editor_layer": "Main/kkut_kutnaHora/city/chmelna/12_tavernDira/_script/npc/vazoun",
         "layer_file": "vazoun_b5f651ec-1e2d-450c-97de-44787fe1839d.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Kuttenberg",
       "harita_bolgesi": "kutnohorsko",
@@ -4023,7 +4563,27 @@
       "harita_bolgesi": "kutnohorsko",
       "dersler_tr": [
         "Zanaatkarlık (Sv. 20)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_krondel",
+        "world_xyz": [
+          3212.87,
+          781.64,
+          51.85
+        ],
+        "gorsel_px_xy": [
+          2528.19,
+          1020.59
+        ],
+        "norm_xy": [
+          0.82298,
+          0.39867
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/platnerska/02_armourer/_script/npc/krondel",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "598318a7-93d4-4d6f-8754-78b23d0c2b38",
@@ -4043,7 +4603,27 @@
       "harita_bolgesi": "kutnohorsko",
       "dersler_tr": [
         "Zanaatkarlık (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_man_241",
+        "world_xyz": [
+          3203.28,
+          673.71,
+          51.3
+        ],
+        "gorsel_px_xy": [
+          2566.24,
+          1066.06
+        ],
+        "norm_xy": [
+          0.83536,
+          0.41643
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/leflirska/02_weaponsmith/_script/npc/other",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "e685ebf0-1118-405b-b71c-ec259e35032e",
@@ -4077,7 +4657,27 @@
         "Nişancılık (Sv. 15)",
         "Köpek Eğitmenliği (Sv. 10)",
         "Zanaatkarlık (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_holec",
+        "world_xyz": [
+          3174.95,
+          393.76,
+          31.25
+        ],
+        "gorsel_px_xy": [
+          2663.59,
+          1185.34
+        ],
+        "norm_xy": [
+          0.86705,
+          0.46302
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/chmelna/09_home/_script/npc/holec",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "47390bd6-3c12-137b-00c0-ce077db65b8b",
@@ -4120,16 +4720,16 @@
           59.89
         ],
         "gorsel_px_xy": [
-          2372.99,
-          1094.21
+          2452.73,
+          1038.72
         ],
         "norm_xy": [
-          0.77246,
-          0.42743
+          0.79842,
+          0.40575
         ],
         "editor_layer": "Main/kkut_kutnaHora/city/kupecka/12_tavernCisareKarla/_script/npc/arne",
         "layer_file": "arne_b265e240-ee96-4e6f-bbab-f192194437ac.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Kuttenberg",
       "harita_bolgesi": "kutnohorsko",
@@ -4181,16 +4781,16 @@
           144.95
         ],
         "gorsel_px_xy": [
-          1374.11,
-          1190.67
+          1410.65,
+          1198.92
         ],
         "norm_xy": [
-          0.4473,
-          0.46511
+          0.4592,
+          0.46833
         ],
         "editor_layer": "Main/kmis_miskovicko/village/_script/npc/kmis_hansZUher",
         "layer_file": "kmis_hanszuher_8621114c-66d1-4cee-b21b-f8e8b3f5c959.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Miskovice",
       "harita_bolgesi": "kutnohorsko",
@@ -4236,16 +4836,16 @@
           58.81
         ],
         "gorsel_px_xy": [
-          2353.14,
-          1182.88
+          2430.87,
+          1132.89
         ],
         "norm_xy": [
-          0.766,
-          0.46206
+          0.7913,
+          0.44253
         ],
         "editor_layer": "Main/kkut_kutnaHora/city/hradecka/07_fencing/_script/npc/mikulas",
         "layer_file": "mikulas_082882d0-20e4-4718-9d3b-0050d469bdaa.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Kuttenberg",
       "harita_bolgesi": "kutnohorsko",
@@ -4287,7 +4887,27 @@
         "weapon_unarmed (Sv. 15)",
         "Köpek Eğitmenliği (Sv. 15)",
         "Ağır Silahlar (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_jimram",
+        "world_xyz": [
+          3298.76,
+          775.56,
+          48.05
+        ],
+        "gorsel_px_xy": [
+          2563.77,
+          989.71
+        ],
+        "norm_xy": [
+          0.83456,
+          0.38661
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/havirska/05_home/_script/npc/jimram",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4dbdbe7f-8099-9b33-d06a-5b908a792d9e",
@@ -4335,7 +4955,27 @@
         "Ağır Silahlar (Sv. 10)",
         "weapon_unarmed (Sv. 15)",
         "Zanaatkarlık (Sv. 10)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_linhart",
+        "world_xyz": [
+          3140.16,
+          804.47,
+          55.56
+        ],
+        "gorsel_px_xy": [
+          2491.22,
+          1039.89
+        ],
+        "norm_xy": [
+          0.81094,
+          0.40621
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/radnicni/15_shoemaker/_script/npc/linhart",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "3335443d-0ad6-489e-ab1a-7275935b55bc",
@@ -4355,7 +4995,27 @@
       "harita_bolgesi": "kutnohorsko",
       "dersler_tr": [
         "Zanaatkarlık (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kgru_zdimir",
+        "world_xyz": [
+          3192.88,
+          2195.81,
+          96.72
+        ],
+        "gorsel_px_xy": [
+          1973.29,
+          481.16
+        ],
+        "norm_xy": [
+          0.64235,
+          0.18795
+        ],
+        "editor_layer": "Main/kgru_grunta/village/7_home/_script/npc/zdimir",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "90d9e811-bfcc-4b01-b864-34cbfeff2102",
@@ -4389,7 +5049,27 @@
         "weapon_unarmed (Sv. 15)",
         "Bilginlik (Sv. 10)",
         "Nişancılık (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kvys_priest",
+        "world_xyz": [
+          424.97,
+          2513.85,
+          217.5
+        ],
+        "gorsel_px_xy": [
+          779.29,
+          1429.05
+        ],
+        "norm_xy": [
+          0.25368,
+          0.55822
+        ],
+        "editor_layer": "Main/kvys_vysoka/village/02_home/_script/npc/other",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "4249af24-40f0-487e-8404-cdd187cccf29",
@@ -4423,7 +5103,27 @@
         "Simya (Sv. 10)",
         "Bilginlik (Sv. 15)",
         "Hayatta Kalma (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "krat_fararHroznata",
+        "world_xyz": [
+          1573.99,
+          3850.4,
+          114.4
+        ],
+        "gorsel_px_xy": [
+          706.74,
+          467.35
+        ],
+        "norm_xy": [
+          0.23006,
+          0.18256
+        ],
+        "editor_layer": "Main/krat_ratboricko/village/1_home/_script/npc/fararHroznata",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "3965655b-c894-423f-a4b3-2da8324bc279",
@@ -4460,16 +5160,16 @@
           106.2
         ],
         "gorsel_px_xy": [
-          1530.85,
-          355.5
+          1585.01,
+          313.71
         ],
         "norm_xy": [
-          0.49832,
-          0.13887
+          0.51596,
+          0.12254
         ],
         "editor_layer": "Main/kcer_certovka/_script/npc/kubenka",
         "layer_file": "kubenka_0eaa08fa-5e1e-4c64-94f0-a56915621f97.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Čertovka",
       "harita_bolgesi": "kutnohorsko",
@@ -4526,16 +5226,16 @@
           118.14
         ],
         "gorsel_px_xy": [
-          645.93,
-          508.73
+          660.93,
+          526.72
         ],
         "norm_xy": [
-          0.21026,
-          0.19872
+          0.21515,
+          0.20575
         ],
         "editor_layer": "Main/krat_ratboricko/_script/npc/baronBrabant",
         "layer_file": "baronbrabant_e439622b-29cd-4d47-8d27-9a6998e02a2a.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Raborsch",
       "harita_bolgesi": "kutnohorsko",
@@ -4606,7 +5306,27 @@
       "dersler_tr": [
         "Simya (Sv. 15)",
         "Zanaatkarlık (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_prokopEldris",
+        "world_xyz": [
+          3113.39,
+          400.29,
+          30.52
+        ],
+        "gorsel_px_xy": [
+          2637.25,
+          1206.63
+        ],
+        "norm_xy": [
+          0.85848,
+          0.47134
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/chmelna/01_home/_script/npc/prokopEldris",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "7e570b31-2a42-4173-805e-ed634f7319e3",
@@ -4688,7 +5408,27 @@
         "Nişancılık (Sv. 15)",
         "weapon_unarmed (Sv. 15)",
         "Ağır Silahlar (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_andreas",
+        "world_xyz": [
+          3201.13,
+          746.92,
+          52.2
+        ],
+        "gorsel_px_xy": [
+          2537.08,
+          1038.57
+        ],
+        "norm_xy": [
+          0.82587,
+          0.40569
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/platnerska/05_bailiff/_script/npc/andreas",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     },
     {
       "soul_guid": "bd672e35-7841-4e0f-be10-4cbaccf16cda",
@@ -4731,16 +5471,16 @@
           106.2
         ],
         "gorsel_px_xy": [
-          1531.18,
-          355.17
+          1585.36,
+          313.35
         ],
         "norm_xy": [
-          0.49843,
-          0.13874
+          0.51607,
+          0.1224
         ],
         "editor_layer": "Main/kcer_certovka/_script/npc/suchyCert",
         "layer_file": "suchycert_be5c28e1-b0cb-4f8b-a732-30e82012d74b.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Čertovka",
       "harita_bolgesi": "kutnohorsko",
@@ -4774,16 +5514,16 @@
           101.82
         ],
         "gorsel_px_xy": [
-          1797.91,
-          1510.24
+          1848.02,
+          1509.05
         ],
         "norm_xy": [
-          0.58526,
-          0.58994
+          0.60157,
+          0.58947
         ],
         "editor_layer": "Main/kbyl_bylansko/mikussHut/_script/npc/mikus",
         "layer_file": "mikus_af3f0fab-27d9-4b5c-b9fc-965a06f3b11f.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Bylany",
       "harita_bolgesi": "kutnohorsko",
@@ -4826,16 +5566,16 @@
           91.66
         ],
         "gorsel_px_xy": [
-          1925.5,
-          506.65
+          1994.23,
+          448.91
         ],
         "norm_xy": [
-          0.62679,
-          0.19791
+          0.64916,
+          0.17536
         ],
         "editor_layer": "Main/kgru_grunta/ironworks/ironworksCentral/_script/npc/vokrak",
         "layer_file": "vokrak_29f3c78d-1992-4ab5-b258-450eb21eb90b.xml",
-        "guven": "resmi_level_pak_soul_name_tam_eslesme"
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
       },
       "yerlesim_ipucu": "Grund",
       "harita_bolgesi": "kutnohorsko",
@@ -4891,7 +5631,27 @@
         "Sırıklı Silahlar (Sv. 15)",
         "weapon_unarmed (Sv. 15)",
         "Nişancılık (Sv. 15)"
-      ]
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kkut_commander",
+        "world_xyz": [
+          3148.31,
+          786.74,
+          55.07
+        ],
+        "gorsel_px_xy": [
+          2501.23,
+          1043.6
+        ],
+        "norm_xy": [
+          0.8142,
+          0.40766
+        ],
+        "editor_layer": "Main/kkut_kutnaHora/city/radnicni/21_swordsmith/_script/npc/commander",
+        "layer_file": "objects_mission0.xml",
+        "guven": "resmi_objects_mission0_veya_layer_tam_eslesme"
+      }
     }
   ],
   "dukkanlar": [
@@ -32247,16 +33007,7 @@
     "harita_ikon": "turetilmis_aday (resmi mark_type tablosu yok)"
   },
   "level_koordinat_eslesme_ozeti": {
-    "egitmen_toplam": 78,
-    "egitmen_eslesen": 29,
-    "egitmen_eslesme_kirilimi": {
-      "onceki_tam_soul_name": 28,
-      "editor_layer_veya_prefix": 0,
-      "yerlesim_ve_isim": 1,
-      "eslesmeyen": 49
-    },
-    "dukkan_toplam": 171,
-    "dukkan_eslesen": 0,
-    "shop_entity_toplam": 26
+    "egitmen_eslesen": 67,
+    "egitmen_toplam": 78
   }
 }

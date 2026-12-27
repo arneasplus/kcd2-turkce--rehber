@@ -127,7 +127,8 @@
         "diyalog_icinden_capraz_tetikleyiciler": [],
         "harita_isaretci_tetikleyicileri": []
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": null
     },
     {
       "order": "1.0",
@@ -276,25 +277,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 33,
+        "toplam_entity_pin": 497,
         "ana_pin": {
-          "class": "NPC",
-          "name": "prepadeni_bailiffsGroupSoldier_6",
+          "class": "TagPoint",
+          "name": "prepadeni_teleportToBankPlayer",
           "world_xyz": [
-            732.18,
-            1869.84,
-            12.65
+            1097.17,
+            1994.02,
+            11.06
           ],
           "gorsel_px_xy": [
-            329.98,
-            1293.12
+            544.05,
+            1232.56
           ],
           "norm_xy": [
-            0.13749,
-            0.5388
+            0.22669,
+            0.51357
           ],
-          "editor_layer": "Main/_quest/main/m01_prepadeni/streamed/bailiffsGroup",
-          "layer_file": "bailiffsgroup_9f38f4f2-3c98-4d1b-b81e-ac363af16293.xml"
+          "editor_layer": "Main/_quest/main/m01_prepadeni/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -571,25 +572,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 2,
+        "toplam_entity_pin": 128,
         "ana_pin": {
-          "class": "NPC",
-          "name": "zachrana_mrtvola",
+          "class": "TagPoint",
+          "name": "zachrana_trackview_start_player",
           "world_xyz": [
-            1489.99,
-            1989.04,
-            17.0
+            1366.43,
+            2049.65,
+            10.99
           ],
           "gorsel_px_xy": [
-            930.1,
-            1231.45
+            787.72,
+            1182.22
           ],
           "norm_xy": [
-            0.38754,
-            0.5131
+            0.32822,
+            0.49259
           ],
-          "editor_layer": "Main/_quest/main/m02_zachrana/streamed/deadBody",
-          "layer_file": "deadbody_48fe4887-0e88-4c96-84cc-07cfa5b18843.xml"
+          "editor_layer": "Main/_quest/main/m02_zachrana/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -789,25 +790,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 5,
+        "toplam_entity_pin": 100,
         "ana_pin": {
-          "class": "NPC",
-          "name": "socky_coachman",
+          "class": "TagPoint",
+          "name": "socky_pillory_teleport_player",
           "world_xyz": [
-            2345.54,
-            2083.7,
-            111.31
+            2338.74,
+            2047.0,
+            109.17
           ],
           "gorsel_px_xy": [
-            1599.63,
-            1199.38
+            1667.64,
+            1184.62
           ],
           "norm_xy": [
-            0.66651,
-            0.49974
+            0.69485,
+            0.49359
           ],
-          "editor_layer": "Main/_quest/main/socky/streamed/coachman",
-          "layer_file": "coachman_8ce202b2-2d2b-40ee-83a0-461a6f1ae29a.xml"
+          "editor_layer": "Main/_quest/main/socky/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -1491,25 +1492,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 529,
         "ana_pin": {
-          "class": "Stash",
-          "name": "svatba_stashWithTrainingWeapons",
+          "class": "TagPoint",
+          "name": "svatba_danceWithDoubravkaTeleportPointDoubravka",
           "world_xyz": [
-            1601.75,
-            1536.39,
-            78.39
+            1611.39,
+            1550.71,
+            78.11
           ],
           "gorsel_px_xy": [
-            924.41,
-            1664.9
+            1009.4,
+            1633.75
           ],
           "norm_xy": [
-            0.38517,
-            0.69371
+            0.42058,
+            0.68073
           ],
-          "editor_layer": "Main/_quest/main/m05_svatba/streamed/trainingWeaponsStash",
-          "layer_file": "trainingweaponsstash_73939bed-ed23-4038-9d0e-cc471f800e5e.xml"
+          "editor_layer": "Main/_quest/main/m05_svatba/static/common",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -1861,25 +1862,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 378,
         "ana_pin": {
           "class": "TagPoint",
-          "name": "npcEmergency_trosky3",
+          "name": "tp_kucharkaStartPoint",
           "world_xyz": [
-            2405.78,
-            2598.53,
-            209.7
+            2450.53,
+            2625.76,
+            212.0
           ],
           "gorsel_px_xy": [
-            1748.58,
-            718.86
+            1768.81,
+            660.85
           ],
           "norm_xy": [
-            0.72857,
-            0.29952
+            0.737,
+            0.27535
           ],
-          "editor_layer": "Main/_quest/main/m06_naTroskach/streamed/dvur",
-          "layer_file": "dvur_5152e8fd-4456-497a-9353-ba65bb08aa24.xml"
+          "editor_layer": "Main/_quest/main/m06_naTroskach/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -2527,25 +2528,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 23,
+        "toplam_entity_pin": 163,
         "ana_pin": {
           "class": "TagPoint",
-          "name": "deterredSpot_3_2_2_2_2_2_2_2[special/deterrentArea2_b9d4ea60-7d29-4062-9d6c-b37b38056498]",
+          "name": "nebakovPruzkum_tagpoint_cutscene_questStart_hasek",
           "world_xyz": [
-            2526.46,
-            2615.27,
-            178.87
+            2425.03,
+            2659.2,
+            198.34
           ],
           "gorsel_px_xy": [
-            1843.7,
-            711.15
+            1745.73,
+            630.59
           ],
           "norm_xy": [
-            0.76821,
-            0.29631
+            0.72739,
+            0.26275
           ],
-          "editor_layer": "Main/_quest/main/m07_nebakov/streamed/deterrentArea",
-          "layer_file": "deterrentarea_9c7e5bb3-2a03-496e-925b-cb368b1d26fa.xml"
+          "editor_layer": "Main/_quest/main/m07_nebakov/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -3088,25 +3089,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 8,
+        "toplam_entity_pin": 256,
         "ana_pin": {
-          "class": "NPC",
-          "name": "mucirna_vypaleniSemina_man_8",
+          "class": "TagPoint",
+          "name": "mucirna_travelBackStartTagpoint",
           "world_xyz": [
-            2360.65,
-            2656.18,
-            192.36
+            1796.25,
+            1686.3,
+            79.29
           ],
           "gorsel_px_xy": [
-            1725.81,
-            661.6
+            1176.7,
+            1511.04
           ],
           "norm_xy": [
-            0.71909,
-            0.27567
+            0.49029,
+            0.6296
           ],
-          "editor_layer": "Main/ttro_trosky/lowerCastle/_script/npc/m08_otherSolders",
-          "layer_file": "m08_othersolders_6d277314-4247-47b7-9038-9fabef350d12.xml"
+          "editor_layer": "Main/_quest/main/m08_mucirna_vypaleniSemina/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -3458,25 +3459,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 224,
+        "toplam_entity_pin": 643,
         "ana_pin": {
-          "class": "NPC",
-          "name": "utokNaNebakov_valley_shooter_18",
+          "class": "TagPoint",
+          "name": "utokNaNebakov_teleportArmyBacktoCamp_5",
           "world_xyz": [
-            2103.97,
-            1449.99,
-            40.99
+            2380.07,
+            2649.13,
+            195.44
           ],
           "gorsel_px_xy": [
-            1288.99,
-            1779.69
+            1705.04,
+            639.7
           ],
           "norm_xy": [
-            0.53708,
-            0.74154
+            0.71043,
+            0.26654
           ],
-          "editor_layer": "Main/_quest/main/m09_utokNaNebakov/streamed/valley/archers_bottomValley",
-          "layer_file": "archers_bottomvalley_15c85e75-41dc-4b01-9821-f4449be48007.xml"
+          "editor_layer": "Main/_quest/main/m09_utokNaNebakov/static/trosky/feast",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -3764,25 +3765,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 34,
+        "toplam_entity_pin": 146,
         "ana_pin": {
-          "class": "NPC",
-          "name": "bohutovaVlozka_bandit_1",
+          "class": "TagPoint",
+          "name": "bohutovaVlozka_preparingToStartTourSpot",
           "world_xyz": [
-            2046.01,
-            1327.58,
-            14.25
+            2038.38,
+            1333.62,
+            15.22
           ],
           "gorsel_px_xy": [
-            1220.4,
-            1891.04
+            1395.82,
+            1830.21
           ],
           "norm_xy": [
-            0.5085,
-            0.78793
+            0.58159,
+            0.76259
           ],
-          "editor_layer": "Main/_quest/main/m10_bohutovaVlozka/streamed/bandit",
-          "layer_file": "bandit_e114725c-18c7-48cd-88ca-e97ef5e90ba3.xml"
+          "editor_layer": "Main/_quest/main/m10_bohutovaVlozka/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -4231,25 +4232,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 183,
+        "toplam_entity_pin": 539,
         "ana_pin": {
-          "class": "NPC",
-          "name": "nebakovObrana_freeRanger_10",
+          "class": "TagPoint",
+          "name": "nebakovObrana_bibiana_teleportPoint2",
           "world_xyz": [
-            1917.5,
-            1165.13,
-            51.21
+            1947.9,
+            1194.12,
+            52.19
           ],
           "gorsel_px_xy": [
-            1090.13,
-            2035.36
+            1313.94,
+            1956.45
           ],
           "norm_xy": [
-            0.45422,
-            0.84807
+            0.54747,
+            0.81519
           ],
-          "editor_layer": "Main/_quest/main/m11_nebakovObrana/streamed/battle_archers",
-          "layer_file": "battle_archers_29b9d2a6-3e86-494d-905d-b20a0b626946.xml"
+          "editor_layer": "Main/_quest/main/m11_nebakovObrana/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -4523,25 +4524,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 88,
+        "toplam_entity_pin": 278,
         "ana_pin": {
-          "class": "NPC",
-          "name": "vezniNaTroskach_tapo_soldier_8",
+          "class": "TagPoint",
+          "name": "vezniNaTroskach_rojniceStartSpot_9",
           "world_xyz": [
-            2759.83,
-            2547.41,
-            131.24
+            2700.42,
+            2729.78,
+            128.19
           ],
           "gorsel_px_xy": [
-            2007.56,
-            790.57
+            1994.95,
+            566.71
           ],
           "norm_xy": [
-            0.83648,
-            0.3294
+            0.83123,
+            0.23613
           ],
-          "editor_layer": "Main/_quest/main/vezniNaTroskach/streamed/apolenaSoldiers",
-          "layer_file": "apolenasoldiers_0f48db39-5eb7-477c-9ee0-3ec128ca3800.xml"
+          "editor_layer": "Main/_quest/main/vezniNaTroskach/static/apolena/scenesAtStart",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -4709,25 +4710,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 46,
+        "toplam_entity_pin": 146,
         "ana_pin": {
-          "class": "NPC",
-          "name": "prijezdNaSuchdol_hoeMale_3",
+          "class": "TagPoint",
+          "name": "prijezdNaSuchdol_atmosphereCartStartPoint",
           "world_xyz": [
-            511.04,
-            3558.38,
-            141.91
+            607.87,
+            3460.82,
+            143.0
           ],
           "gorsel_px_xy": [
-            409.08,
-            938.63
+            483.66,
+            991.89
           ],
           "norm_xy": [
-            0.13316,
-            0.36665
+            0.15744,
+            0.38746
           ],
-          "editor_layer": "Main/_quest/main/prijezdNaSuchdol/streamed/pathLife",
-          "layer_file": "pathlife_3c9c2935-755e-4f2b-8fa7-f782221886b9.xml"
+          "editor_layer": "Main/_quest/main/prijezdNaSuchdol/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -4968,25 +4969,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 21,
+        "toplam_entity_pin": 275,
         "ana_pin": {
-          "class": "NPC",
-          "name": "sedmStatecnych_bandit_4",
+          "class": "DialogueHolder",
+          "name": "sedmStatecnych_dialogHolder_teleportAfterAssault",
           "world_xyz": [
-            2908.61,
-            2919.15,
-            106.5
+            2900.23,
+            2911.74,
+            106.86
           ],
           "gorsel_px_xy": [
-            1529.3,
-            353.1
+            1583.06,
+            317.39
           ],
           "norm_xy": [
-            0.49782,
-            0.13793
+            0.51532,
+            0.12398
           ],
-          "editor_layer": "Main/_quest/main/sedmStatecnych/streamed/bandits",
-          "layer_file": "bandits_5774b33d-df8d-4986-91a5-9aaea624ffc8.xml"
+          "editor_layer": "Main/_quest/main/sedmStatecnych/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -5174,25 +5175,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 8,
+        "toplam_entity_pin": 64,
         "ana_pin": {
-          "class": "NPC",
-          "name": "hledaniLichtenstejna_kozina",
+          "class": "TagPoint",
+          "name": "hledaniLichtenstejna_courtTrap_teleport_player2",
           "world_xyz": [
-            2946.87,
-            832.36,
-            63.34
+            3277.3,
+            708.49,
+            49.18
           ],
           "gorsel_px_xy": [
-            2328.56,
-            1153.84
+            2581.42,
+            1023.97
           ],
           "norm_xy": [
-            0.75799,
-            0.45072
+            0.84031,
+            0.39999
           ],
-          "editor_layer": "Main/_quest/main/hledaniLichtenstejna/streamed/npc/kozina",
-          "layer_file": "kozina_fa46bc8c-b206-4dcc-9447-c2439089c852.xml"
+          "editor_layer": "Main/_quest/main/hledaniLichtenstejna/static/samuelsTrap",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -5398,25 +5399,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 22,
+        "toplam_entity_pin": 98,
         "ana_pin": {
-          "class": "NPC",
-          "name": "kralovskeStribro_oldrichsSoldier_7",
+          "class": "TagPoint",
+          "name": "ruthardsFightStartPoint",
           "world_xyz": [
-            2994.38,
-            673.02,
-            52.15
+            2988.76,
+            675.16,
+            51.9
           ],
           "gorsel_px_xy": [
-            2405.95,
-            1199.45
+            2482.67,
+            1148.5
           ],
           "norm_xy": [
-            0.78319,
-            0.46854
+            0.80816,
+            0.44863
           ],
-          "editor_layer": "Main/_quest/main/kralovskeStribro/streamed/oldrichsSoldier_deadBody",
-          "layer_file": "oldrichssoldier_deadbody_04baeeca-4656-4115-952f-0a1b3e25acbf.xml"
+          "editor_layer": "Main/_quest/main/kralovskeStribro/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -5809,25 +5810,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 32,
+        "toplam_entity_pin": 214,
         "ana_pin": {
-          "class": "NPC",
-          "name": "zachranaPtacka_soldier_11",
+          "class": "SmartObjectHolder",
+          "name": "dialogPose_smartObject[zachranaPtacka_dialogPoseVilik_1e20606d-496b-4167-ad75-8abf753e5743]",
           "world_xyz": [
-            469.71,
-            370.05,
-            111.85
+            465.93,
+            375.48,
+            111.87
           ],
           "gorsel_px_xy": [
-            1593.62,
-            2196.8
+            1622.51,
+            2240.57
           ],
           "norm_xy": [
-            0.51876,
-            0.85813
+            0.52816,
+            0.87522
           ],
-          "editor_layer": "Main/_quest/main/zachranaPtacka/streamed/malesov_deadMenWalking",
-          "layer_file": "malesov_deadmenwalking_87b75a77-4f9c-4065-810b-0b471f39ed47.xml"
+          "editor_layer": "Main/_quest/main/zachranaPtacka/static/questEntities",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -6314,25 +6315,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 61,
+        "toplam_entity_pin": 324,
         "ana_pin": {
-          "class": "NPC",
-          "name": "setkaniVRatbori1_chancellor",
+          "class": "DialogueHolder",
+          "name": "setkaniVRatbori1_startDialog",
           "world_xyz": [
-            3169.95,
-            715.2,
-            52.34
+            875.71,
+            1793.53,
+            175.1
           ],
           "gorsel_px_xy": [
-            2454.5,
-            1121.86
+            1232.39,
+            1533.36
           ],
           "norm_xy": [
-            0.79899,
-            0.43823
+            0.40117,
+            0.59897
           ],
-          "editor_layer": "Main/_quest/main/setkaniVRatbori1/streamed/npc/chancellor",
-          "layer_file": "chancellor_e3497717-ebce-4fc0-b9c9-a073a6e7b080.xml"
+          "editor_layer": "Main/_quest/main/setkaniVRatbori1/static/_script/start",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -6539,25 +6540,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 28,
+        "toplam_entity_pin": 204,
         "ana_pin": {
-          "class": "NPC",
-          "name": "setkaniVRatbori2_court_enemy_soldier_17",
+          "class": "TagPoint",
+          "name": "setkaniVRatbori2_ptacekHasteTeleportSpot",
           "world_xyz": [
-            1426.48,
-            3846.86,
-            118.08
+            2905.2,
+            2918.47,
+            106.41
           ],
           "gorsel_px_xy": [
-            636.41,
-            507.31
+            1582.38,
+            312.86
           ],
           "norm_xy": [
-            0.20716,
-            0.19817
+            0.5151,
+            0.12221
           ],
-          "editor_layer": "Main/_quest/main/setkaniVRatbori2/streamed/enemiesCourt",
-          "layer_file": "enemiescourt_dfc776dd-55e6-4c5d-ae15-8d1ab72dd19a.xml"
+          "editor_layer": "Main/_quest/main/setkaniVRatbori2/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -6991,25 +6992,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 7,
+        "toplam_entity_pin": 138,
         "ana_pin": {
-          "class": "NPC",
-          "name": "sedmStatecnych2_ambush_deadBody_2",
+          "class": "TagPoint",
+          "name": "sedmStatecnych2_teleportToCertovkaAfterDialog_hans",
           "world_xyz": [
-            869.68,
-            2762.88,
-            194.52
+            2904.28,
+            2919.9,
+            106.4
           ],
           "gorsel_px_xy": [
-            840.0,
-            1124.07
+            1581.47,
+            312.67
           ],
           "norm_xy": [
-            0.27344,
-            0.43909
+            0.5148,
+            0.12214
           ],
-          "editor_layer": "Main/kkop_kopecVysoka/series_ambushSevenBraveMenll/ambush/_script",
-          "layer_file": "_script_f8c58b9e-8970-4d0a-886c-93f35f94dd74.xml"
+          "editor_layer": "Main/_quest/main/sedmStatecnych2/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -7206,25 +7207,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 162,
+        "toplam_entity_pin": 378,
         "ana_pin": {
-          "class": "NPC",
-          "name": "pogrom_trackview_nearSynagogue_enemy39",
+          "class": "DialogueHolder",
+          "name": "pogrom_startPolylogDH",
           "world_xyz": [
-            3247.89,
-            838.2,
-            50.26
+            1421.14,
+            3875.8,
+            120.54
           ],
           "gorsel_px_xy": [
-            2436.81,
-            1046.74
+            637.77,
+            516.66
           ],
           "norm_xy": [
-            0.79323,
-            0.40888
+            0.20761,
+            0.20182
           ],
-          "editor_layer": "Main/_quest/main/pogrom/streamed/finalBattleWaves/battleWave",
-          "layer_file": "battlewave_42f754fc-6719-40bf-9b8d-66bc60ffdaa8.xml"
+          "editor_layer": "Main/_quest/main/pogrom/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -7627,25 +7628,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 27,
+        "toplam_entity_pin": 234,
         "ana_pin": {
-          "class": "NPC",
-          "name": "zikmunduvTabor_cannonAmbushEnemy_1",
+          "class": "DialogueHolder",
+          "name": "zikmunduvTabor_bathHouseCustomDlgTeleports",
           "world_xyz": [
-            2748.11,
-            1660.08,
-            121.4
+            1746.14,
+            2786.03,
+            180.24
           ],
           "gorsel_px_xy": [
-            1944.18,
-            900.15
+            1185.16,
+            812.56
           ],
           "norm_xy": [
-            0.63287,
-            0.35162
+            0.3858,
+            0.31741
           ],
-          "editor_layer": "Main/_quest/main/zikmunduvTabor/streamed/ambushNpcs/ambushNpcs_Enemies",
-          "layer_file": "ambushnpcs_enemies_e5cc6668-651a-4fb5-864f-21584f0c5c83.xml"
+          "editor_layer": "Main/_quest/main/zikmunduvTabor/static/cinsPolylogs/bathHouse",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -7825,25 +7826,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 51,
+        "toplam_entity_pin": 402,
         "ana_pin": {
-          "class": "NPC",
-          "name": "utokNaMalesov_additionalVillageReinforcement_6",
+          "class": "TagPoint",
+          "name": "utokNaMalesov_stealthMissionStartPtacektSpot",
           "world_xyz": [
-            495.24,
-            405.48,
-            108.97
+            501.32,
+            461.25,
+            103.7
           ],
           "gorsel_px_xy": [
-            1589.66,
-            2174.09
+            1603.01,
+            2193.69
           ],
           "norm_xy": [
-            0.51747,
-            0.84925
+            0.52181,
+            0.85691
           ],
-          "editor_layer": "Main/_quest/main/utokNaMalesov/streamed/additionalVillageReinforcements",
-          "layer_file": "additionalvillagereinforcements_1b26cbee-c8af-404f-b8c9-f7b85e93f5e5.xml"
+          "editor_layer": "Main/_quest/main/utokNaMalesov/static/_script/questEntities",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -8025,25 +8026,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 42,
+        "toplam_entity_pin": 249,
         "ana_pin": {
-          "class": "NPC",
-          "name": "papezskyLegat_chase_man_1",
+          "class": "DialogueHolder",
+          "name": "papezskyLegat_dialogAfterTeleportToRuthardka",
           "world_xyz": [
-            3350.98,
-            1154.05,
-            50.61
+            2851.27,
+            699.86,
+            43.78
           ],
           "gorsel_px_xy": [
-            2355.79,
-            887.62
+            2419.92,
+            1192.14
           ],
           "norm_xy": [
-            0.76686,
-            0.34673
+            0.78773,
+            0.46568
           ],
-          "editor_layer": "Main/klor_lorec/vineyard/legatChase/_script",
-          "layer_file": "_script_0ab04741-da3f-49ce-b96f-08661669590d.xml"
+          "editor_layer": "Main/_quest/main/papezskyLegat/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -8243,25 +8244,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 176,
+        "toplam_entity_pin": 735,
         "ana_pin": {
-          "class": "NPC",
-          "name": "prepadeniVlasskehoDvora_civilian_13",
+          "class": "SmartObjectHolder",
+          "name": "standLikeGuard_gateStart_brabant2",
           "world_xyz": [
-            3181.95,
-            611.4,
-            50.5
+            3013.08,
+            683.46,
+            51.34
           ],
           "gorsel_px_xy": [
-            2497.96,
-            1158.18
+            2488.87,
+            1135.88
           ],
           "norm_xy": [
-            0.81314,
-            0.45241
+            0.81018,
+            0.4437
           ],
-          "editor_layer": "Main/_quest/main/prepadeniVlasskehoDvora/streamed/attackers",
-          "layer_file": "attackers_a73a29ae-05b4-40bc-a1d1-46899636650d.xml"
+          "editor_layer": "Main/_quest/main/prepadeniVlasskehoDvora/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -8434,28 +8435,28 @@
       },
       "v2_rehber": {},
       "harita_pin": {
-        "harita_id": "trosecko",
-        "harita_yolu": "maps/trosecko.webp",
+        "harita_id": "kutnohorsko",
+        "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 124,
+        "toplam_entity_pin": 245,
         "ana_pin": {
-          "class": "NPC",
-          "name": "ttro_erik",
+          "class": "TagPoint",
+          "name": "prepadeni_kubenkaHorseTeleport",
           "world_xyz": [
-            2400.37,
-            2602.78,
-            208.83
+            795.6,
+            3348.85,
+            140.75
           ],
           "gorsel_px_xy": [
-            1745.31,
-            714.5
+            599.62,
+            962.58
           ],
           "norm_xy": [
-            0.72721,
-            0.29771
+            0.19519,
+            0.37601
           ],
-          "editor_layer": "Main/ttro_trosky/castle/_script/npc/erik",
-          "layer_file": "erik_89bb0fb2-d322-47cb-91bc-0fde39ffea3d.xml"
+          "editor_layer": "Main/_quest/main/erik/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -8661,25 +8662,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 417,
+        "toplam_entity_pin": 708,
         "ana_pin": {
-          "class": "NPC",
-          "name": "oblehaniSuchdole_neprateleA_pesak16",
+          "class": "TagPoint",
+          "name": "oblehaniSuchdole_soundEmitterBattleStart",
           "world_xyz": [
-            826.94,
-            3288.79,
-            140.27
+            811.71,
+            3294.01,
+            141.25
           ],
           "gorsel_px_xy": [
-            626.43,
-            933.79
+            627.07,
+            977.56
           ],
           "norm_xy": [
-            0.20392,
-            0.36476
+            0.20413,
+            0.38186
           ],
-          "editor_layer": "Main/_quest/main/oblehaniSuchdole/streaming/firstSiege/enemies/groupA/AdditionalSoldiersA",
-          "layer_file": "additionalsoldiersa_db58a187-269f-447d-a871-3151c9f76e99.xml"
+          "editor_layer": "Main/_quest/main/oblehaniSuchdole/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -8916,25 +8917,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 189,
+        "toplam_entity_pin": 500,
         "ana_pin": {
-          "class": "NPC",
-          "name": "rutinaAVypad_enemy_archer_1",
+          "class": "TagPoint",
+          "name": "rutinaAVypad_startAssault_janek",
           "world_xyz": [
-            715.94,
-            3373.58,
-            142.93
+            720.73,
+            3309.36,
+            141.94
           ],
           "gorsel_px_xy": [
-            553.8,
-            939.37
+            585.93,
+            1006.82
           ],
           "norm_xy": [
-            0.18027,
-            0.36694
+            0.19073,
+            0.39329
           ],
-          "editor_layer": "Main/_quest/main/rutinaAVypad/streaming/enemies/archers",
-          "layer_file": "archers_61871ec2-cf36-4e87-a894-e4399939dbdf.xml"
+          "editor_layer": "Main/_quest/main/rutinaAVypad/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -9280,25 +9281,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 332,
+        "toplam_entity_pin": 613,
         "ana_pin": {
-          "class": "NPC",
-          "name": "hladAZmar_afterbattle_forecourtArcher_enemy_2",
+          "class": "DialogueHolder",
+          "name": "hladAZmar_nonbattle_teleportCert",
           "world_xyz": [
-            812.82,
-            3361.79,
-            141.27
+            746.56,
+            3334.07,
+            142.2
           ],
           "gorsel_px_xy": [
-            593.78,
-            910.23
+            586.37,
+            987.27
           ],
           "norm_xy": [
-            0.19329,
-            0.35556
+            0.19087,
+            0.38565
           ],
-          "editor_layer": "Main/_quest/main/hladAZmar/streamed/afterBattle_enemyShooters_deadBodies",
-          "layer_file": "afterbattle_enemyshooters_deadbodies_b65c0fe3-c86d-4ed7-9182-0f26d1c89757.xml"
+          "editor_layer": "Main/_quest/main/hladAZmar/static/nonBattle",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -9471,25 +9472,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 89,
+        "toplam_entity_pin": 144,
         "ana_pin": {
-          "class": "NPC",
-          "name": "stealthMiseZaJindru_aulitzsSoldier_40",
+          "class": "DialogueHolder",
+          "name": "stealthMiseZaJindru_chatToDialogTeleport",
           "world_xyz": [
-            554.04,
-            3224.87,
-            147.53
+            655.34,
+            3282.47,
+            144.11
           ],
           "gorsel_px_xy": [
-            550.35,
-            1053.76
+            571.04,
+            1042.53
           ],
           "norm_xy": [
-            0.17915,
-            0.41163
+            0.18588,
+            0.40724
           ],
-          "editor_layer": "Main/_quest/main/stealthMiseZaJindru/streamed/aulitzsSoldiers_customsOfficer",
-          "layer_file": "aulitzssoldiers_customsofficer_c0dfb42a-5ba3-4804-a213-00d652992f3c.xml"
+          "editor_layer": "Main/_quest/main/stealthMiseZaJindru/static/common",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -9664,25 +9665,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 178,
+        "toplam_entity_pin": 340,
         "ana_pin": {
-          "class": "NPC",
-          "name": "zoufalaObranaZaBohutu_attackers_backWallShooter_2",
+          "class": "SmartObjectHolder",
+          "name": "zoufalaObranaZaBohutu_soldierToSideWallGroupController",
           "world_xyz": [
-            700.84,
-            3369.6,
-            142.48
+            767.21,
+            3339.67,
+            139.19
           ],
           "gorsel_px_xy": [
-            549.75,
-            946.18
+            592.19,
+            977.11
           ],
           "norm_xy": [
-            0.17896,
-            0.3696
+            0.19277,
+            0.38169
           ],
-          "editor_layer": "Main/_quest/main/zoufalaObranaZaBohutu/streamed/backWallShooterAttackers",
-          "layer_file": "backwallshooterattackers_afabeb63-06a7-4b4a-94d9-ce84f357e1e2.xml"
+          "editor_layer": "Main/_quest/main/zoufalaObranaZaBohutu/static/quest",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -9852,25 +9853,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 286,
+        "toplam_entity_pin": 577,
         "ana_pin": {
-          "class": "NPC",
-          "name": "finale_man_4",
+          "class": "TagPoint",
+          "name": "finale_battle_startPoint_enemyGroup_31",
           "world_xyz": [
-            797.09,
-            3382.21,
-            141.25
+            779.39,
+            3356.04,
+            142.06
           ],
           "gorsel_px_xy": [
-            580.32,
-            907.74
+            590.57,
+            966.07
           ],
           "norm_xy": [
-            0.18891,
-            0.35459
+            0.19224,
+            0.37737
           ],
-          "editor_layer": "Main/_quest/main/finale/streamed/afterBattle_leavingSoldiers",
-          "layer_file": "afterbattle_leavingsoldiers_2381e88c-d87d-4d00-8e3b-19b79f884246.xml"
+          "editor_layer": "Main/_quest/main/finale/static/battle",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -10324,25 +10325,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 40,
+        "toplam_entity_pin": 160,
         "ana_pin": {
-          "class": "NPC",
-          "name": "kutnohorskyTurnaj_fanInBoothMale_6",
+          "class": "TagPoint",
+          "name": "tp_playerStartPoint",
           "world_xyz": [
-            2869.69,
-            802.35,
-            67.22
+            2889.3,
+            801.93,
+            66.3
           ],
           "gorsel_px_xy": [
-            2311.53,
-            1192.42
+            2395.14,
+            1137.93
           ],
           "norm_xy": [
-            0.75245,
-            0.46579
+            0.77967,
+            0.44451
           ],
-          "editor_layer": "Main/_quest/activity/kutnohorskyTurnaj/streamed/boothFans",
-          "layer_file": "boothfans_39753b80-6b09-49e5-9fe7-2d16c0f2333a.xml"
+          "editor_layer": "Main/_quest/activity/kutnohorskyTurnaj/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -10624,25 +10625,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 5,
         "ana_pin": {
-          "class": "NPC",
-          "name": "ttro_kovar",
+          "class": "TagPoint",
+          "name": "kovar_start",
           "world_xyz": [
-            2407.86,
-            2596.31,
-            209.87
+            1998.52,
+            2501.25,
+            115.26
           ],
           "gorsel_px_xy": [
-            1749.71,
-            721.09
+            1359.75,
+            773.53
           ],
           "norm_xy": [
-            0.72905,
-            0.30045
+            0.56656,
+            0.3223
           ],
-          "editor_layer": "Main/ttro_trosky/castle/courtyard2/_script/npc/kovar",
-          "layer_file": "kovar_4158a7b9-ddd5-492e-ba02-2dd8c124cd80.xml"
+          "editor_layer": "Main/_quest/side/kovar/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -10889,25 +10890,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 31,
+        "toplam_entity_pin": 194,
         "ana_pin": {
-          "class": "NPC",
-          "name": "zbranePanaSemina_bandit_8",
+          "class": "TagPoint",
+          "name": "tp_playerAfterTutorialTeleportSpot",
           "world_xyz": [
-            2776.28,
-            2299.82,
-            115.35
+            2046.58,
+            1815.6,
+            77.28
           ],
           "gorsel_px_xy": [
-            1970.47,
-            1024.69
+            1403.24,
+            1394.03
           ],
           "norm_xy": [
-            0.82103,
-            0.42695
+            0.58468,
+            0.58084
           ],
-          "editor_layer": "Main/_quest/side/zbranePanaSemina/streamed/tabor/bandits",
-          "layer_file": "bandits_7021f204-c093-4af8-ac83-4d4ae95cefaa.xml"
+          "editor_layer": "Main/_quest/side/zbranePanaSemina/static/roadTagpoints",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -11225,25 +11226,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 7,
+        "toplam_entity_pin": 45,
         "ana_pin": {
-          "class": "NPC",
-          "name": "poustevnik_arn",
+          "class": "TagPoint",
+          "name": "poustevnik_startSkirmishPoint",
           "world_xyz": [
-            2778.44,
-            2498.29,
-            117.29
+            2764.12,
+            2482.03,
+            116.3
           ],
           "gorsel_px_xy": [
-            2011.87,
-            838.04
+            2052.6,
+            790.92
           ],
           "norm_xy": [
-            0.83828,
-            0.34918
+            0.85525,
+            0.32955
           ],
-          "editor_layer": "Main/tapo_apolena/hermit/_script/streamed/npc/knights/arn",
-          "layer_file": "arn_37d5fe0e-70b1-4655-b67e-e8029642d44a.xml"
+          "editor_layer": "Main/_quest/side/poustevnik/static/other",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -11723,9 +11724,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 16,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "mlynaruvUcen_krejzlDH",
+          "world_xyz": [
+            1136.49,
+            1389.69,
+            10.62
+          ],
+          "gorsel_px_xy": [
+            579.63,
+            1779.47
+          ],
+          "norm_xy": [
+            0.24151,
+            0.74144
+          ],
+          "editor_layer": "Main/_quest/side/mlynaruvUcen/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -12171,25 +12190,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 10,
+        "toplam_entity_pin": 78,
         "ana_pin": {
-          "class": "NPC",
-          "name": "rasuvUcen_ambusher2",
+          "class": "TagPoint",
+          "name": "rasuvUcen_tagpoint_wolfRunToDeerStart_1",
           "world_xyz": [
-            2566.0,
-            1846.35,
-            105.77
+            2410.59,
+            1796.29,
+            73.74
           ],
           "gorsel_px_xy": [
-            1719.73,
-            1437.45
+            1732.66,
+            1411.5
           ],
           "norm_xy": [
-            0.71655,
-            0.59894
+            0.72194,
+            0.58813
           ],
-          "editor_layer": "Main/_quest/side/rasuvUcen/streamed/ambushers",
-          "layer_file": "ambushers_f2e347fb-e4fb-4baa-88f5-0b5b6e85cb48.xml"
+          "editor_layer": "Main/_quest/side/rasuvUcen/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -12741,25 +12760,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 38,
         "ana_pin": {
-          "class": "NPC",
-          "name": "ttro_firebookOwner",
+          "class": "TagPoint",
+          "name": "pracharna_teleportGuard3",
           "world_xyz": [
-            2360.16,
-            2582.67,
-            204.37
+            1333.6,
+            1267.39,
+            17.67
           ],
           "gorsel_px_xy": [
-            1710.71,
-            730.75
+            758.01,
+            1890.14
           ],
           "norm_xy": [
-            0.7128,
-            0.30448
+            0.31584,
+            0.78756
           ],
-          "editor_layer": "Main/_quest/side/pracharna/streamed/firebookOwner",
-          "layer_file": "firebookowner_7741baa2-d525-4cc8-832f-db8618074451.xml"
+          "editor_layer": "Main/_quest/side/pracharna/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -12974,25 +12993,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 11,
+        "toplam_entity_pin": 41,
         "ana_pin": {
-          "class": "NPC",
-          "name": "hledaniPsa_corpseRobber",
+          "class": "TagPoint",
+          "name": "hledaniPsa_questStartPlayerPosition",
           "world_xyz": [
-            1304.85,
-            2067.7,
-            11.15
+            2338.65,
+            2043.31,
+            109.17
           ],
           "gorsel_px_xy": [
-            805.08,
-            1145.08
+            1667.56,
+            1187.95
           ],
           "norm_xy": [
-            0.33545,
-            0.47712
+            0.69482,
+            0.49498
           ],
-          "editor_layer": "Main/_quest/side/hledaniPsa/streamed/corpse_robber",
-          "layer_file": "corpse_robber_625495d9-bd34-43f5-b1a0-49952de6f90c.xml"
+          "editor_layer": "Main/_quest/side/hledaniPsa/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -13686,25 +13705,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 2,
+        "toplam_entity_pin": 47,
         "ana_pin": {
-          "class": "TagPoint",
-          "name": "korenarkaZachrana_pigPoint",
+          "class": "SmartObjectHolder",
+          "name": "korenarkaZachrana",
           "world_xyz": [
-            2465.4,
-            1871.34,
-            87.86
+            1491.77,
+            1982.85,
+            33.82
           ],
           "gorsel_px_xy": [
-            1648.24,
-            1407.23
+            901.15,
+            1242.67
           ],
           "norm_xy": [
-            0.68677,
-            0.58635
+            0.37548,
+            0.51778
           ],
-          "editor_layer": "Main/_quest/side/korenarkaZachrana/streamed/pig",
-          "layer_file": "pig_39117187-a5b8-4ffb-9b9f-91b720935c55.xml"
+          "editor_layer": "Main/_quest/side/korenarkaZachrana/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -14367,9 +14386,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 40,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "zranenyLovci_tracking_start",
+          "world_xyz": [
+            1639.34,
+            3141.35,
+            22.57
+          ],
+          "gorsel_px_xy": [
+            1034.7,
+            194.25
+          ],
+          "norm_xy": [
+            0.43112,
+            0.08094
+          ],
+          "editor_layer": "Main/_quest/side/zranenyLovci/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -14730,25 +14767,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 31,
         "ana_pin": {
-          "class": "NPC",
-          "name": "kejkliri_luteCrusher",
+          "class": "DialogueHolder",
+          "name": "kejkliri_dialogueHolder_standingTrialog",
           "world_xyz": [
-            1643.85,
-            2157.23,
-            35.15
+            1646.32,
+            2157.42,
+            35.25
           ],
           "gorsel_px_xy": [
-            1080.79,
-            1083.41
+            1041.01,
+            1084.69
           ],
           "norm_xy": [
-            0.45033,
-            0.45142
+            0.43376,
+            0.45195
           ],
-          "editor_layer": "Main/_quest/side/kejkliri/streamed",
-          "layer_file": "streamed_8aa82c07-b0e9-47b0-9424-866cae184945.xml"
+          "editor_layer": "Main/_quest/side/kejkliri/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -15097,9 +15134,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 61,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "konecZabomysichValek_teleportZelejovJohan",
+          "world_xyz": [
+            1573.84,
+            2580.84,
+            75.83
+          ],
+          "gorsel_px_xy": [
+            975.42,
+            701.5
+          ],
+          "norm_xy": [
+            0.40643,
+            0.29229
+          ],
+          "editor_layer": "Main/_quest/side/konecZabomysichValek/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -15512,9 +15567,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 77,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "konecZabomysichValek_teleportZelejovJohan",
+          "world_xyz": [
+            1573.84,
+            2580.84,
+            75.83
+          ],
+          "gorsel_px_xy": [
+            975.42,
+            701.5
+          ],
+          "norm_xy": [
+            0.40643,
+            0.29229
+          ],
+          "editor_layer": "Main/_quest/side/konecZabomysichValek/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -15982,9 +16055,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 41,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "konecZabomysichValek_teleportZelejovJohan",
+          "world_xyz": [
+            1573.84,
+            2580.84,
+            75.83
+          ],
+          "gorsel_px_xy": [
+            975.42,
+            701.5
+          ],
+          "norm_xy": [
+            0.40643,
+            0.29229
+          ],
+          "editor_layer": "Main/_quest/side/konecZabomysichValek/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -16757,25 +16848,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 4,
+        "toplam_entity_pin": 122,
         "ana_pin": {
-          "class": "NPC",
-          "name": "kocovnickaCest_gejza",
+          "class": "DialogueHolder",
+          "name": "kocovnickaCest_startHorseRace_dialog",
           "world_xyz": [
-            1194.38,
-            1555.23,
-            60.55
+            1495.1,
+            2084.32,
+            14.84
           ],
           "gorsel_px_xy": [
-            618.41,
-            1620.02
+            904.16,
+            1150.84
           ],
           "norm_xy": [
-            0.25767,
-            0.67501
+            0.37673,
+            0.47952
           ],
-          "editor_layer": "Main/_quest/side/kocovnickaCest/streamed/npc/gejza",
-          "layer_file": "gejza_3bc12e25-cc44-4ecc-a690-4ed1facc9b98.xml"
+          "editor_layer": "Main/_quest/side/kocovnickaCest/static/betContest",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -17275,25 +17366,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 5,
+        "toplam_entity_pin": 79,
         "ana_pin": {
-          "class": "NPC",
-          "name": "kumaniNaTrosecku_troskoviceExtraGuard",
+          "class": "TagPoint",
+          "name": "kumaniNaTrosecku_leavePubTeleportTagpoint_3",
           "world_xyz": [
-            2319.06,
-            2076.46,
-            110.57
+            2336.24,
+            2051.31,
+            108.28
           ],
           "gorsel_px_xy": [
-            1578.05,
-            1204.43
+            1665.38,
+            1180.71
           ],
           "norm_xy": [
-            0.65752,
-            0.50185
+            0.69391,
+            0.49196
           ],
-          "editor_layer": "Main/_quest/side/kumaniNaTrosecku/streamed/troskoviceExtraGuard",
-          "layer_file": "troskoviceextraguard_5a28655e-da75-47f2-865b-44ddacdfcbbe.xml"
+          "editor_layer": "Main/_quest/side/kumaniNaTrosecku/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -17445,9 +17536,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 4,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "combat_tutorial_pro_pokrocile",
+          "world_xyz": [
+            1120.22,
+            1935.22,
+            23.31
+          ],
+          "gorsel_px_xy": [
+            564.9,
+            1285.77
+          ],
+          "norm_xy": [
+            0.23538,
+            0.53574
+          ],
+          "editor_layer": "Main/_quest/activity/combatTutorialProPokrocile/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -17649,9 +17758,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 6,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "masterstrike_tutorial",
+          "world_xyz": [
+            1124.37,
+            1938.44,
+            23.57
+          ],
+          "gorsel_px_xy": [
+            568.66,
+            1282.86
+          ],
+          "norm_xy": [
+            0.23694,
+            0.53452
+          ],
+          "editor_layer": "Main/_quest/activity/masterstrikeTutorial/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -17989,25 +18116,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 8,
+        "toplam_entity_pin": 114,
         "ana_pin": {
-          "class": "NPC",
-          "name": "drak_alchemist",
+          "class": "TagPoint",
+          "name": "drak_gerhart_teleport",
           "world_xyz": [
-            1703.42,
-            1006.61,
-            103.52
+            2743.93,
+            1132.39,
+            94.77
           ],
           "gorsel_px_xy": [
-            1806.76,
-            1518.87
+            2211.04,
+            1066.32
           ],
           "norm_xy": [
-            0.58814,
-            0.59331
+            0.71974,
+            0.41653
           ],
-          "editor_layer": "Main/_quest/side/drak/streamed/alchemist",
-          "layer_file": "alchemist_a0a3c10d-94f4-45c8-a5d7-caf68bd188fc.xml"
+          "editor_layer": "Main/_quest/side/drak/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -18620,25 +18747,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 36,
+        "toplam_entity_pin": 123,
         "ana_pin": {
-          "class": "NPC",
-          "name": "spizovaciOddil_cuman_1",
+          "class": "TagPoint",
+          "name": "spizovaciOddil_teleportHuntsmanHome",
           "world_xyz": [
-            1946.43,
-            3441.55,
-            105.43
+            2122.57,
+            3071.14,
+            132.19
           ],
           "gorsel_px_xy": [
-            979.7,
-            484.36
+            1220.5,
+            556.6
           ],
           "norm_xy": [
-            0.31891,
-            0.1892
+            0.3973,
+            0.21742
           ],
-          "editor_layer": "Main/kboh_bohounovice/village/_script/npc/streamed/spizovaciOddil/cumans/cuman1",
-          "layer_file": "cuman1_dd19865f-9cb3-4c85-a5f5-243a8673faa9.xml"
+          "editor_layer": "Main/_quest/side/spizovaciOddil/static/other/cin1_teleport",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -18966,9 +19093,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 28,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "klasterniTajemstvi",
+          "world_xyz": [
+            3077.5,
+            857.5,
+            75.0
+          ],
+          "gorsel_px_xy": [
+            2446.46,
+            1043.62
+          ],
+          "norm_xy": [
+            0.79637,
+            0.40766
+          ],
+          "editor_layer": "Main/_quest/side/klasterniTajemstvi/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -19229,25 +19374,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 18,
+        "toplam_entity_pin": 68,
         "ana_pin": {
-          "class": "NPC",
-          "name": "bratriZCimburka_cuman_5",
+          "class": "TagPoint",
+          "name": "bratriZCimburka_teleportCimburk_balsanHorse",
           "world_xyz": [
-            1445.58,
-            487.0,
-            104.29
+            1447.23,
+            486.33,
+            103.95
           ],
           "gorsel_px_xy": [
-            1907.67,
-            1811.35
+            1959.3,
+            1818.0
           ],
           "norm_xy": [
-            0.62099,
-            0.70756
+            0.63779,
+            0.71016
           ],
-          "editor_layer": "Main/_quest/side/bratriZCimburka/streamed/cumans",
-          "layer_file": "cumans_4260449b-7cda-46ae-ae70-30e1cdce39c5.xml"
+          "editor_layer": "Main/_quest/side/bratriZCimburka/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -19572,25 +19717,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 3,
+        "toplam_entity_pin": 12,
         "ana_pin": {
-          "class": "NPC",
-          "name": "hromovyKamen_bandit_1",
+          "class": "DialogueHolder",
+          "name": "thomlinDuelFinished",
           "world_xyz": [
-            1887.31,
-            3770.12,
-            86.46
+            2529.82,
+            2623.0,
+            137.83
           ],
           "gorsel_px_xy": [
-            834.37,
-            376.77
+            1551.46,
+            572.43
           ],
           "norm_xy": [
-            0.2716,
-            0.14718
+            0.50503,
+            0.2236
           ],
-          "editor_layer": "Main/_quest/side/hromovyKamen/streamed/bandit_1",
-          "layer_file": "bandit_1_719b132e-408b-4d1d-811b-100f7da10374.xml"
+          "editor_layer": "Main/_quest/side/hromovyKamen/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -19813,25 +19958,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 2,
+        "toplam_entity_pin": 44,
         "ana_pin": {
-          "class": "NPC",
-          "name": "listovniTajemstvi_kvetoslav",
+          "class": "TagPoint",
+          "name": "listovniTajemstvi_teleportTrialogPlayer",
           "world_xyz": [
-            2739.15,
-            1155.41,
-            95.05
+            3249.35,
+            691.63,
+            54.02
           ],
           "gorsel_px_xy": [
-            2130.79,
-            1100.15
+            2577.13,
+            1041.3
           ],
           "norm_xy": [
-            0.69362,
-            0.42975
+            0.83891,
+            0.40676
           ],
-          "editor_layer": "Main/_quest/side/listovniTajemstvi/streamed/questgiver",
-          "layer_file": "questgiver_7808db9a-1fd6-4c05-9178-291b1c6b81ff.xml"
+          "editor_layer": "Main/_quest/side/listovniTajemstvi/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -20548,25 +20693,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 9,
+        "toplam_entity_pin": 111,
         "ana_pin": {
-          "class": "TagPoint",
-          "name": "kubaParalu_lynchTower_3",
+          "class": "DialogueHolder",
+          "name": "kubaParalu_newMurderScene",
           "world_xyz": [
-            2896.94,
-            876.29,
-            68.65
+            2948.1,
+            929.75,
+            96.73
           ],
           "gorsel_px_xy": [
-            2293.71,
-            1154.09
+            2368.44,
+            1065.73
           ],
           "norm_xy": [
-            0.74665,
-            0.45082
+            0.77098,
+            0.4163
           ],
-          "editor_layer": "Main/_quest/side/kubaParalu/streamed/extras",
-          "layer_file": "extras_9de3b689-62da-4c09-9ddf-aa7bb7eeab76.xml"
+          "editor_layer": "Main/_quest/side/kubaParalu/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -20851,9 +20996,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 29,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "stareKosti_cutscene_teleport_morticius",
+          "world_xyz": [
+            1543.92,
+            1991.9,
+            144.75
+          ],
+          "gorsel_px_xy": [
+            1414.18,
+            1198.06
+          ],
+          "norm_xy": [
+            0.46035,
+            0.46799
+          ],
+          "editor_layer": "Main/_quest/side/stareKosti/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -21385,25 +21548,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 17,
+        "toplam_entity_pin": 192,
         "ana_pin": {
-          "class": "NPC",
-          "name": "sermiri_kumelBodyguard_2",
+          "class": "SmartObjectHolder",
+          "name": "sermiri__start",
           "world_xyz": [
-            3199.72,
-            814.55,
-            51.72
+            2936.56,
+            765.88,
+            62.58
           ],
           "gorsel_px_xy": [
-            2428.04,
-            1072.74
+            2427.38,
+            1133.6
           ],
           "norm_xy": [
-            0.79038,
-            0.41904
+            0.79016,
+            0.44281
           ],
-          "editor_layer": "Main/kkut_kutnaHora/city/radnicni/16_townhall/_script/npc/kumelGuards",
-          "layer_file": "kumelguards_346ee96f-95c7-41a4-a05b-7b2b3b05b41b.xml"
+          "editor_layer": "Main/_quest/side/sermiri/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -21894,25 +22057,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 3,
+        "toplam_entity_pin": 42,
         "ana_pin": {
-          "class": "NPC",
-          "name": "tarasMura_extrafighter_1",
+          "class": "TagPoint",
+          "name": "tarasMura_inTheMines_teleport",
           "world_xyz": [
-            2760.18,
-            1780.13,
-            122.63
+            2751.32,
+            1778.97,
+            107.16
           ],
           "gorsel_px_xy": [
-            1903.43,
-            849.12
+            1963.73,
+            813.29
           ],
           "norm_xy": [
-            0.61961,
-            0.33169
+            0.63923,
+            0.31769
           ],
-          "editor_layer": "Main/_quest/side/tarasMura/streamed/extra_fighters/extra_fighter_1",
-          "layer_file": "extra_fighter_1_9901c1c8-1137-4381-bf3a-cc0d57ea7f31.xml"
+          "editor_layer": "Main/_quest/side/tarasMura/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -22397,25 +22560,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 10,
+        "toplam_entity_pin": 69,
         "ana_pin": {
-          "class": "NPC",
-          "name": "budovaniLazni_drunkard4",
+          "class": "TagPoint",
+          "name": "budovaniLazni_startProhlidky_beta",
           "world_xyz": [
-            3086.15,
-            466.16,
-            35.88
+            3074.89,
+            464.64,
+            35.58
           ],
           "gorsel_px_xy": [
-            2517.46,
-            1248.19
+            2597.45,
+            1196.63
           ],
           "norm_xy": [
-            0.81949,
-            0.48757
+            0.84552,
+            0.46743
           ],
-          "editor_layer": "Main/_quest/side/budovaniLazni/streamed/drunkards",
-          "layer_file": "drunkards_a606c9d0-d5fa-4db8-bb01-13455088b4c1.xml"
+          "editor_layer": "Main/_quest/side/budovaniLazni/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -22782,25 +22945,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 4,
+        "toplam_entity_pin": 33,
         "ana_pin": {
-          "class": "NPC",
-          "name": "sabotazLazni_duelReferee",
+          "class": "DialogueHolder",
+          "name": "ff_beforeDuelNPC",
           "world_xyz": [
-            2463.97,
-            1060.44,
-            111.27
+            3485.57,
+            2274.06,
+            87.62
           ],
           "gorsel_px_xy": [
-            2065.56,
-            1233.02
+            2056.26,
+            337.64
           ],
           "norm_xy": [
-            0.67238,
-            0.48165
+            0.66936,
+            0.13189
           ],
-          "editor_layer": "Main/_quest/side/sabotazLazni/streamed/duelReferee",
-          "layer_file": "duelreferee_3e4913be-629f-48e7-8035-e5f82b77b5a1.xml"
+          "editor_layer": "Main/_quest/side/sabotazLazni/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -23036,9 +23199,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 20,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "spravedlnost_dialogueHolder_zadani",
+          "world_xyz": [
+            385.15,
+            2426.93,
+            220.15
+          ],
+          "gorsel_px_xy": [
+            797.52,
+            1478.09
+          ],
+          "norm_xy": [
+            0.25961,
+            0.57738
+          ],
+          "editor_layer": "Main/_quest/side/spravedlnost/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -23480,25 +23661,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 2,
+        "toplam_entity_pin": 91,
         "ana_pin": {
-          "class": "NPC",
-          "name": "magickySip_karelSip",
+          "class": "TagPoint",
+          "name": "karelNesePytel_hasteStartPosition",
           "world_xyz": [
-            3096.87,
-            2567.78,
-            104.15
+            2940.58,
+            2761.54,
+            111.92
           ],
           "gorsel_px_xy": [
-            1730.59,
-            424.61
+            1656.78,
+            359.89
           ],
           "norm_xy": [
-            0.56334,
-            0.16586
+            0.53932,
+            0.14058
           ],
-          "editor_layer": "Main/_quest/side/magickySip/streamed/karel",
-          "layer_file": "karel_ca402db7-5ed3-4303-ab20-b5e6b0b9d639.xml"
+          "editor_layer": "Main/_quest/side/magickySip/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -23751,9 +23932,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 22,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "svatyAntonin",
+          "world_xyz": [
+            2939.53,
+            845.31,
+            65.14
+          ],
+          "gorsel_px_xy": [
+            2397.79,
+            1101.72
+          ],
+          "norm_xy": [
+            0.78053,
+            0.43036
+          ],
+          "editor_layer": "Main/_quest/side/svatyAntonin/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -24447,25 +24646,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 3,
+        "toplam_entity_pin": 68,
         "ana_pin": {
-          "class": "NPC",
-          "name": "sesivaniTonici_fighter_2",
+          "class": "TagPoint",
+          "name": "sesivaniTonici_AntonTeleport",
           "world_xyz": [
-            2867.73,
-            688.13,
-            37.54
+            3067.5,
+            721.81,
+            54.5
           ],
           "gorsel_px_xy": [
-            2353.79,
-            1237.66
+            2495.09,
+            1099.99
           ],
           "norm_xy": [
-            0.76621,
-            0.48346
+            0.8122,
+            0.42968
           ],
-          "editor_layer": "Main/_quest/side/sesivaniTonici/streamed/fight_additionalEnemySvaty",
-          "layer_file": "fight_additionalenemysvaty_a9efb6f4-4bc1-44f4-bf32-4cc042d97c53.xml"
+          "editor_layer": "Main/_quest/side/sesivaniTonici/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -24939,9 +25138,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 5,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "hostinaProChude",
+          "world_xyz": [
+            3216.72,
+            451.54,
+            38.5
+          ],
+          "gorsel_px_xy": [
+            2657.4,
+            1146.82
+          ],
+          "norm_xy": [
+            0.86504,
+            0.44798
+          ],
+          "editor_layer": "Main/_quest/side/hostinaProChude/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -25475,9 +25692,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 94,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "traskavePoselstvi_commanderTeleport3",
+          "world_xyz": [
+            2947.51,
+            2187.85,
+            121.76
+          ],
+          "gorsel_px_xy": [
+            1881.43,
+            579.18
+          ],
+          "norm_xy": [
+            0.61245,
+            0.22624
+          ],
+          "editor_layer": "Main/_quest/side/traskavePoselstvi/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -26197,25 +26432,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 6,
+        "toplam_entity_pin": 65,
         "ana_pin": {
-          "class": "NPC",
-          "name": "zakopanyZitrek_bandit_1",
+          "class": "TagPoint",
+          "name": "zakopanyZitrek_jindrichTeleportToHostageSituation",
           "world_xyz": [
-            596.39,
-            1377.29,
-            118.3
+            1296.08,
+            1335.9,
+            137.18
           ],
           "gorsel_px_xy": [
-            1261.1,
-            1759.76
+            1572.1,
+            1547.77
           ],
           "norm_xy": [
-            0.41051,
-            0.68741
+            0.51175,
+            0.6046
           ],
-          "editor_layer": "Main/_quest/side/zakopanyZitrek/streamed/bandit_1",
-          "layer_file": "bandit_1_c4a04203-f2a5-4202-b6bb-f6a1c012812b.xml"
+          "editor_layer": "Main/_quest/side/zakopanyZitrek/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -26733,25 +26968,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 19,
+        "toplam_entity_pin": 101,
         "ana_pin": {
-          "class": "NPC",
-          "name": "dvojityAgent_hynek",
+          "class": "TagPoint",
+          "name": "dvojityAgent_EventTeleportPlayer",
           "world_xyz": [
-            1688.23,
-            2823.83,
-            177.78
+            2000.35,
+            98.38,
+            46.43
           ],
           "gorsel_px_xy": [
-            1117.4,
-            815.25
+            2323.41,
+            1754.09
           ],
           "norm_xy": [
-            0.36374,
-            0.31846
+            0.75632,
+            0.68519
           ],
-          "editor_layer": "Main/_quest/side/dvojityAgent/streamed/npc/hynek",
-          "layer_file": "hynek_ccce0b77-5761-48e9-94ed-9685885ce810.xml"
+          "editor_layer": "Main/_quest/side/dvojityAgent/static/ambushOnTheRoad",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -26990,25 +27225,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 3,
+        "toplam_entity_pin": 36,
         "ana_pin": {
-          "class": "NPC",
-          "name": "ztracenaCest_jezek",
+          "class": "SmartObjectHolder",
+          "name": "smartObject[ztracenaCest_cheeringSpot_standing_7_eae8755a-9bee-4ab2-967e-d3716d6c2ada]",
           "world_xyz": [
-            2240.93,
-            2674.45,
-            154.61
+            1680.76,
+            2755.88,
+            179.29
           ],
           "gorsel_px_xy": [
-            1376.4,
-            681.06
+            1171.53,
+            849.52
           ],
           "norm_xy": [
-            0.44805,
-            0.26604
+            0.38136,
+            0.33185
           ],
-          "editor_layer": "Main/_quest/side/ztracenaCest/streamed/jezek",
-          "layer_file": "jezek_aa255356-660f-4571-8acc-108189d6ad4a.xml"
+          "editor_layer": "Main/_quest/side/ztracenaCest/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -27559,9 +27794,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 40,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "damaVNesnazich_teleportLacekToTavern",
+          "world_xyz": [
+            3148.45,
+            642.46,
+            52.72
+          ],
+          "gorsel_px_xy": [
+            2557.11,
+            1099.37
+          ],
+          "norm_xy": [
+            0.83239,
+            0.42944
+          ],
+          "editor_layer": "Main/_quest/side/damaVNesnazich/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -27801,9 +28054,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 16,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "viktorka_viktorkaTeleportSpot",
+          "world_xyz": [
+            1902.76,
+            2631.85,
+            180.3
+          ],
+          "gorsel_px_xy": [
+            1305.42,
+            811.62
+          ],
+          "norm_xy": [
+            0.42494,
+            0.31704
+          ],
+          "editor_layer": "Main/_quest/side/viktorka/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -27981,9 +28252,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "masterstrike_tutorial_kh",
+          "world_xyz": [
+            2864.0,
+            2915.98,
+            108.65
+          ],
+          "gorsel_px_xy": [
+            1567.4,
+            329.77
+          ],
+          "norm_xy": [
+            0.51022,
+            0.12882
+          ],
+          "editor_layer": "Main/_quest/activity/masterstrikeTutorial/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -28188,25 +28477,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 4,
+        "toplam_entity_pin": 19,
         "ana_pin": {
-          "class": "NPC",
-          "name": "ttro_malir",
+          "class": "TagPoint",
+          "name": "malirTroskyTeleport",
           "world_xyz": [
-            2384.21,
-            2579.97,
+            2385.42,
+            2581.26,
             229.74
           ],
           "gorsel_px_xy": [
-            1728.46,
-            734.89
+            1709.88,
+            701.12
           ],
           "norm_xy": [
-            0.72019,
-            0.3062
+            0.71245,
+            0.29213
           ],
-          "editor_layer": "Main/ttro_trosky/_script/npc/malir",
-          "layer_file": "malir_28eb81ad-66d4-47ca-ba42-9e3e980a2dce.xml"
+          "editor_layer": "Main/_quest/side/malir/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -28517,9 +28806,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 17,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "svatyne_shrineDialogueHolder",
+          "world_xyz": [
+            1544.31,
+            1027.55,
+            19.18
+          ],
+          "gorsel_px_xy": [
+            948.7,
+            2107.19
+          ],
+          "norm_xy": [
+            0.39529,
+            0.878
+          ],
+          "editor_layer": "Main/_quest/side/svatyne/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -28723,25 +29030,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 4,
         "ana_pin": {
-          "class": "NPC",
-          "name": "tkop_vrah",
+          "class": "SmartObjectHolder",
+          "name": "vrah",
           "world_xyz": [
-            2692.75,
-            2770.97,
-            128.0
+            2440.61,
+            2592.37,
+            245.93
           ],
           "gorsel_px_xy": [
-            2001.34,
-            575.7
+            1759.83,
+            691.07
           ],
           "norm_xy": [
-            0.83389,
-            0.23988
+            0.73326,
+            0.28794
           ],
-          "editor_layer": "Main/_quest/side/vrah/streamed/vrah_lapka",
-          "layer_file": "vrah_lapka_bbb76f3b-8d4b-4852-a7a2-6ccc54c3ba31.xml"
+          "editor_layer": "Main/_quest/side/vrah/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -28976,9 +29283,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 14,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "bazilisci_vejce",
+          "world_xyz": [
+            2418.92,
+            2582.5,
+            247.79
+          ],
+          "gorsel_px_xy": [
+            1740.2,
+            700.0
+          ],
+          "norm_xy": [
+            0.72508,
+            0.29167
+          ],
+          "editor_layer": "Main/_quest/side/bazilisciVejce/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -29168,9 +29493,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 21,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "strasidlo_kraskuvPokojTeleportLocation",
+          "world_xyz": [
+            2906.53,
+            789.22,
+            69.91
+          ],
+          "gorsel_px_xy": [
+            2406.73,
+            1136.19
+          ],
+          "norm_xy": [
+            0.78344,
+            0.44382
+          ],
+          "editor_layer": "Main/_quest/side/strasidlo/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -29379,25 +29722,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 18,
         "ana_pin": {
-          "class": "NPC",
-          "name": "malovanoJest_guard",
+          "class": "TagPoint",
+          "name": "bailiffTeleportSpot",
           "world_xyz": [
-            2250.91,
-            1813.3,
-            126.37
+            2253.43,
+            1815.99,
+            126.91
           ],
           "gorsel_px_xy": [
-            1704.1,
-            1013.52
+            1756.76,
+            991.61
           ],
           "norm_xy": [
-            0.55472,
-            0.39591
+            0.57186,
+            0.38735
           ],
-          "editor_layer": "Main/_quest/micro/malovanoJest/streamed/guard",
-          "layer_file": "guard_a24ceb51-004d-43c4-a068-de00a6c0474d.xml"
+          "editor_layer": "Main/_quest/micro/malovanoJest/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -29632,25 +29975,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 3,
+        "toplam_entity_pin": 49,
         "ana_pin": {
-          "class": "NPC",
-          "name": "maliruvLek_vykradacHrobu_1",
+          "class": "TagPoint",
+          "name": "maliruvLek_vykradac1TeleportTagPoint",
           "world_xyz": [
-            3075.2,
-            971.47,
-            66.23
+            3095.99,
+            956.84,
+            63.49
           ],
           "gorsel_px_xy": [
-            2323.3,
-            1054.88
+            2415.18,
+            998.03
           ],
           "norm_xy": [
-            0.75628,
-            0.41206
+            0.78619,
+            0.38985
           ],
-          "editor_layer": "Main/_quest/side/maliruvLek/streamed/maliruvLek_vykradaciHrobu",
-          "layer_file": "maliruvlek_vykradacihrobu_73738153-c7bf-468a-9838-4bc6dc6b6753.xml"
+          "editor_layer": "Main/_quest/side/maliruvLek/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -29932,25 +30275,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 23,
         "ana_pin": {
-          "class": "NPC",
-          "name": "truhlari_chrudos",
+          "class": "TagPoint",
+          "name": "truhlari_teleportPoint1",
           "world_xyz": [
-            1213.68,
-            390.85,
-            104.77
+            2459.85,
+            1060.1,
+            111.91
           ],
           "gorsel_px_xy": [
-            1858.77,
-            1929.62
+            2129.09,
+            1204.21
           ],
           "norm_xy": [
-            0.60507,
-            0.75376
+            0.69306,
+            0.47039
           ],
-          "editor_layer": "Main/_quest/side/truhlari/streamed/chrudos",
-          "layer_file": "chrudos_a5c2c8a8-77fb-4898-b881-9b2f385688a1.xml"
+          "editor_layer": "Main/_quest/side/truhlari/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -30182,9 +30525,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 11,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "pomatenec",
+          "world_xyz": [
+            1162.61,
+            247.1,
+            116.81
+          ],
+          "gorsel_px_xy": [
+            1941.73,
+            2020.69
+          ],
+          "norm_xy": [
+            0.63207,
+            0.78933
+          ],
+          "editor_layer": "Main/_quest/side/pomatenec/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -30402,25 +30763,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 5,
+        "toplam_entity_pin": 17,
         "ana_pin": {
-          "class": "InteractionTrigger",
-          "name": "hrob_triggerBury",
+          "class": "SmartObjectHolder",
+          "name": "so_playerMonologPraying[hrob_playerMonologPraying_8623cfa9-611b-41a5-b9f9-b7512c28492c]",
           "world_xyz": [
-            893.49,
-            1460.58,
-            141.28
+            893.47,
+            1461.89,
+            143.07
           ],
           "gorsel_px_xy": [
-            1338.77,
-            1623.81
+            1367.58,
+            1654.8
           ],
           "norm_xy": [
-            0.4358,
-            0.6343
+            0.44518,
+            0.64641
           ],
-          "editor_layer": "Main/_quest/side/hrob/streamed/triggerBury",
-          "layer_file": "triggerbury_f0720cd0-79ad-42b3-9873-6c0c12bf7200.xml"
+          "editor_layer": "Main/_quest/side/hrob/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -30680,25 +31041,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 4,
+        "toplam_entity_pin": 55,
         "ana_pin": {
           "class": "TagPoint",
-          "name": "deterredSpot_3[special/deterrentArea1_0f3ea162-4db7-44b7-8564-02588a8f3ffc]",
+          "name": "uchazec_planekDoleTeleport",
           "world_xyz": [
-            3199.4,
-            818.87,
-            51.85
+            3186.09,
+            495.98,
+            41.39
           ],
           "gorsel_px_xy": [
-            2426.29,
-            1071.16
+            2628.35,
+            1141.48
           ],
           "norm_xy": [
-            0.78981,
-            0.41842
+            0.85558,
+            0.44589
           ],
-          "editor_layer": "Main/_quest/side/uchazec/streamed/deterrentArea",
-          "layer_file": "deterrentarea_2734a015-5901-48ce-9aaa-604c41c77b37.xml"
+          "editor_layer": "Main/_quest/side/uchazec/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -30937,9 +31298,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 35,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "navstevaLekare_albikWokeUpPlayerScene",
+          "world_xyz": [
+            3044.45,
+            773.18,
+            61.56
+          ],
+          "gorsel_px_xy": [
+            2466.3,
+            1089.03
+          ],
+          "norm_xy": [
+            0.80283,
+            0.4254
+          ],
+          "editor_layer": "Main/_quest/side/navstevaLekare/static/dialogues",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -31143,25 +31522,25 @@
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 2,
+        "toplam_entity_pin": 59,
         "ana_pin": {
-          "class": "NPC",
-          "name": "puvodNemoci_confessor",
+          "class": "DialogueHolder",
+          "name": "monasteryTourStart_dialogueHolder",
           "world_xyz": [
-            1397.3,
-            1002.75,
+            1310.68,
+            1046.03,
             26.35
           ],
           "gorsel_px_xy": [
-            1397.3,
-            1002.75
+            1310.68,
+            1001.97
           ],
           "norm_xy": [
-            0.68228,
-            0.48962
+            0.63998,
+            0.48924
           ],
-          "editor_layer": "Main/_quest/side/puvodNemoci/streamed/confessor",
-          "layer_file": "confessor_2315c75c-f9e6-4679-b6a4-629c6aa72424.xml"
+          "editor_layer": "Main/_quest/side/puvodNemoci/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -31438,25 +31817,25 @@
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 29,
         "ana_pin": {
-          "class": "NPC",
-          "name": "nakaza_prepadak",
+          "class": "DialogueHolder",
+          "name": "nakaza_latePolylogWithAlbikAndZachy",
           "world_xyz": [
-            1358.53,
-            1049.19,
-            21.35
+            1390.52,
+            990.86,
+            26.35
           ],
           "gorsel_px_xy": [
-            1358.53,
-            1049.19
+            1390.52,
+            1057.14
           ],
           "norm_xy": [
-            0.66334,
-            0.5123
+            0.67896,
+            0.51618
           ],
-          "editor_layer": "Main/_quest/side/nakaza/streamed/prepadak",
-          "layer_file": "prepadak_e7628416-485b-4860-b596-43e4d3f73bd4.xml"
+          "editor_layer": "Main/_quest/side/nakaza/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -31755,25 +32134,25 @@
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 11,
+        "toplam_entity_pin": 53,
         "ana_pin": {
-          "class": "TagPoint",
-          "name": "nalezeniDelnici_barkspot",
+          "class": "SmartObjectHolder",
+          "name": "nalezeniDelnici",
           "world_xyz": [
-            1282.02,
-            1125.82,
-            25.65
+            1391.83,
+            965.67,
+            26.3
           ],
           "gorsel_px_xy": [
-            1282.02,
-            1125.82
+            1391.83,
+            1082.33
           ],
           "norm_xy": [
-            0.62599,
-            0.54972
+            0.6796,
+            0.52848
           ],
-          "editor_layer": "Main/_quest/side/nalezeniDelnici/streamed/dog",
-          "layer_file": "dog_2594e410-bbb3-4831-adbb-a71e527bcdf1.xml"
+          "editor_layer": "Main/_quest/side/nalezeniDelnici/static/QSO",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -32078,25 +32457,25 @@
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 14,
+        "toplam_entity_pin": 148,
         "ana_pin": {
-          "class": "NPC",
-          "name": "artefakt_zachariasMercenary_1",
+          "class": "TagPoint",
+          "name": "artefakt_diggingGrave_playerTeleportPoint",
           "world_xyz": [
-            1423.55,
-            1004.7,
-            26.3
+            1421.28,
+            1007.92,
+            26.34
           ],
           "gorsel_px_xy": [
-            1423.55,
-            1004.7
+            1421.28,
+            1040.08
           ],
           "norm_xy": [
-            0.69509,
-            0.49058
+            0.69398,
+            0.50785
           ],
-          "editor_layer": "Main/_quest/side/artefakt/streamed/zachariasMercenaries/bandit_1",
-          "layer_file": "bandit_1_038e8b44-589e-4a70-9c6c-ada81dca0255.xml"
+          "editor_layer": "Main/_quest/side/artefakt/static/graveRobbing",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -32522,25 +32901,25 @@
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 22,
+        "toplam_entity_pin": 142,
         "ana_pin": {
-          "class": "NPC",
-          "name": "predaniVChramu_chram_opatoviMuzi1",
+          "class": "SmartObjectHolder",
+          "name": "smartObject[profession/parson/praying18_b33e59bb-771c-4790-bfa1-7fa6ccf8f968]",
           "world_xyz": [
-            1316.87,
-            1086.08,
+            1376.05,
+            1037.62,
             26.35
           ],
           "gorsel_px_xy": [
-            1316.87,
-            1086.08
+            1376.05,
+            1010.38
           ],
           "norm_xy": [
-            0.643,
-            0.53031
+            0.6719,
+            0.49335
           ],
-          "editor_layer": "Main/_quest/side/predaniVChramu/streamed/pronasledovani/opatoviRytiri",
-          "layer_file": "opatovirytiri_c63937c6-e73c-4c03-9768-d5420efe9200.xml"
+          "editor_layer": "Main/_quest/side/predaniVChramu/static/epilog",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -32696,9 +33075,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 18,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "rodinnaChlouba_horseRace_start_showRunner",
+          "world_xyz": [
+            2617.23,
+            2351.67,
+            144.6
+          ],
+          "gorsel_px_xy": [
+            1690.26,
+            643.59
+          ],
+          "norm_xy": [
+            0.55021,
+            0.2514
+          ],
+          "editor_layer": "Main/_quest/micro/rodinnaChlouba/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -32908,25 +33305,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 8,
+        "toplam_entity_pin": 35,
         "ana_pin": {
-          "class": "NPC",
-          "name": "ztracenyTovarys_pusko",
+          "class": "DialogueHolder",
+          "name": "ztracenyTovarys_puskoArrived_DH",
           "world_xyz": [
-            3113.9,
-            397.86,
-            30.62
+            3117.22,
+            393.12,
+            30.54
           ],
           "gorsel_px_xy": [
-            2553.34,
-            1265.17
+            2641.5,
+            1207.92
           ],
           "norm_xy": [
-            0.83117,
-            0.49421
+            0.85986,
+            0.47185
           ],
-          "editor_layer": "Main/_quest/micro/legacyOfTheForge/ztracenyTovarys/streamed/pusko",
-          "layer_file": "pusko_afde82c5-9a6a-4920-baf1-d0e5b7f3d17e.xml"
+          "editor_layer": "Main/_quest/micro/legacyOfTheForge/ztracenyTovarys/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -33179,9 +33576,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 41,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "vlasskaTransmise_fewStepsFromStartTP",
+          "world_xyz": [
+            2941.25,
+            855.62,
+            64.84
+          ],
+          "gorsel_px_xy": [
+            2394.47,
+            1097.06
+          ],
+          "norm_xy": [
+            0.77945,
+            0.42854
+          ],
+          "editor_layer": "Main/_quest/micro/legacyOfTheForge/vlasskaTransmise/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -33445,9 +33860,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 7,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "stary_mistr_start",
+          "world_xyz": [
+            3026.2,
+            886.71,
+            59.01
+          ],
+          "gorsel_px_xy": [
+            2415.31,
+            1052.16
+          ],
+          "norm_xy": [
+            0.78623,
+            0.411
+          ],
+          "editor_layer": "Main/_quest/micro/staryMistr/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -33691,9 +34124,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 18,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "certiNaTroskach",
+          "world_xyz": [
+            2561.28,
+            2578.97,
+            174.97
+          ],
+          "gorsel_px_xy": [
+            1869.03,
+            703.19
+          ],
+          "norm_xy": [
+            0.77876,
+            0.293
+          ],
+          "editor_layer": "Main/_quest/micro/certiNaTroskach/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -33820,25 +34271,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 14,
         "ana_pin": {
-          "class": "Stash",
-          "name": "poustevnik_a_vdova_suicideBonesStash",
+          "class": "TagPoint",
+          "name": "poustevnikAVdova_placingRemainsTeleport_player",
           "world_xyz": [
-            2674.62,
-            2051.02,
-            109.32
+            2656.6,
+            2058.25,
+            110.26
           ],
           "gorsel_px_xy": [
-            1843.32,
-            1252.07
+            1955.29,
+            1174.43
           ],
           "norm_xy": [
-            0.76805,
-            0.5217
+            0.81471,
+            0.48935
           ],
-          "editor_layer": "Main/ttkc_troskovice/series_hermitGrave/behindWall/interactiveGrave/_common",
-          "layer_file": "_common_af2fa763-77d3-4cfa-9f04-267ea5a30d63.xml"
+          "editor_layer": "Main/_quest/side/poustevnikAVdova/static/cutscenes",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -34298,9 +34749,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 13,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "hadkaKonaru",
+          "world_xyz": [
+            962.43,
+            1874.24,
+            36.37
+          ],
+          "gorsel_px_xy": [
+            422.11,
+            1340.96
+          ],
+          "norm_xy": [
+            0.17588,
+            0.55873
+          ],
+          "editor_layer": "Main/_quest/side/hadkaKonaru/static/qSO",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -34603,9 +35072,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 2,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "zavodniPodkovy",
+          "world_xyz": [
+            1447.15,
+            1547.11,
+            63.35
+          ],
+          "gorsel_px_xy": [
+            860.77,
+            1637.0
+          ],
+          "norm_xy": [
+            0.35865,
+            0.68209
+          ],
+          "editor_layer": "Main/_quest/micro/zavodniPodkovy/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -34868,9 +35355,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 2,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "vajdova_kletba_quest_item",
+          "world_xyz": [
+            1089.11,
+            1948.35,
+            29.49
+          ],
+          "gorsel_px_xy": [
+            536.75,
+            1273.89
+          ],
+          "norm_xy": [
+            0.22365,
+            0.53079
+          ],
+          "editor_layer": "Main/_quest/micro/vajdovaKletba/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -35008,9 +35513,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 43,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "poklad",
+          "world_xyz": [
+            1988.15,
+            2519.07,
+            116.84
+          ],
+          "gorsel_px_xy": [
+            1350.36,
+            757.4
+          ],
+          "norm_xy": [
+            0.56265,
+            0.31558
+          ],
+          "editor_layer": "Main/_quest/micro/poklad/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -35273,9 +35796,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 2,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "plesnivec",
+          "world_xyz": [
+            2177.33,
+            1585.97,
+            27.26
+          ],
+          "gorsel_px_xy": [
+            1521.57,
+            1601.84
+          ],
+          "norm_xy": [
+            0.63399,
+            0.66743
+          ],
+          "editor_layer": "Main/_quest/activity/taboryLapkuTrosecko/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -35521,9 +36062,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "hezounKarlik",
+          "world_xyz": [
+            943.32,
+            2605.7,
+            78.3
+          ],
+          "gorsel_px_xy": [
+            404.81,
+            679.0
+          ],
+          "norm_xy": [
+            0.16867,
+            0.28292
+          ],
+          "editor_layer": "Main/_quest/activity/taboryLapkuTrosecko/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -35796,9 +36355,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "janTlama",
+          "world_xyz": [
+            904.0,
+            1998.0,
+            14.5
+          ],
+          "gorsel_px_xy": [
+            369.23,
+            1228.96
+          ],
+          "norm_xy": [
+            0.15385,
+            0.51207
+          ],
+          "editor_layer": "Main/_quest/activity/taboryLapkuTrosecko/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -36072,9 +36649,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 97,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "kaspar",
+          "world_xyz": [
+            2827.29,
+            2576.39,
+            119.03
+          ],
+          "gorsel_px_xy": [
+            2109.76,
+            705.53
+          ],
+          "norm_xy": [
+            0.87907,
+            0.29397
+          ],
+          "editor_layer": "Main/_quest/activity/taboryLapkuTrosecko/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -36379,9 +36974,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "pasacek_zibrid",
+          "world_xyz": [
+            1950.0,
+            2785.0,
+            117.0
+          ],
+          "gorsel_px_xy": [
+            1315.84,
+            516.74
+          ],
+          "norm_xy": [
+            0.54827,
+            0.21531
+          ],
+          "editor_layer": "Main/_quest/activity/lovVlku/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -36576,9 +37189,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "pasacek_smolik",
+          "world_xyz": [
+            1885.0,
+            2300.0,
+            65.5
+          ],
+          "gorsel_px_xy": [
+            1257.01,
+            955.66
+          ],
+          "norm_xy": [
+            0.52376,
+            0.39819
+          ],
+          "editor_layer": "Main/_quest/activity/lovVlku/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -36752,23 +37383,23 @@
         "pin_turu": "gercek_level_entity",
         "toplam_entity_pin": 1,
         "ana_pin": {
-          "class": "TagPoint",
-          "name": "tsla_animalSpawn_tagPointDefault_6",
+          "class": "SmartObjectHolder",
+          "name": "pasacek_safarik",
           "world_xyz": [
-            3030.71,
-            2006.02,
-            82.82
+            3031.5,
+            2018.76,
+            82.83
           ],
           "gorsel_px_xy": [
-            2105.08,
-            1318.15
+            2294.57,
+            1210.17
           ],
           "norm_xy": [
-            0.87712,
-            0.54923
+            0.95607,
+            0.50424
           ],
-          "editor_layer": "Main/tsla_slatejov/_script/animals/u08c",
-          "layer_file": "u08c_f24480d7-0738-4c45-945c-23e5321b13a8.xml"
+          "editor_layer": "Main/_quest/activity/lovVlku/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -36938,9 +37569,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "pasacek_nechuta",
+          "world_xyz": [
+            1376.73,
+            1906.36,
+            67.7
+          ],
+          "gorsel_px_xy": [
+            797.04,
+            1311.89
+          ],
+          "norm_xy": [
+            0.3321,
+            0.54662
+          ],
+          "editor_layer": "Main/_quest/activity/lovVlku/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -37048,9 +37697,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "bruncvikovaZbroj",
+          "world_xyz": [
+            2418.45,
+            3039.85,
+            81.67
+          ],
+          "gorsel_px_xy": [
+            1739.77,
+            286.11
+          ],
+          "norm_xy": [
+            0.72491,
+            0.11921
+          ],
+          "editor_layer": "Main/_quest/micro/bruncvikovaZbroj",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -37222,9 +37889,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 2,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "hledaniSpravedlnosti",
+          "world_xyz": [
+            386.56,
+            2419.24,
+            222.2
+          ],
+          "gorsel_px_xy": [
+            801.04,
+            1480.52
+          ],
+          "norm_xy": [
+            0.26075,
+            0.57833
+          ],
+          "editor_layer": "Main/_quest/side/spravedlnost/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -37528,9 +38213,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 5,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "leceniSuchdol",
+          "world_xyz": [
+            805.44,
+            3263.47,
+            141.23
+          ],
+          "gorsel_px_xy": [
+            636.46,
+            991.8
+          ],
+          "norm_xy": [
+            0.20718,
+            0.38742
+          ],
+          "editor_layer": "Main/_quest/micro/leceniPecky/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -37963,9 +38666,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 6,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "karelNesePytel_hasteStartPosition",
+          "world_xyz": [
+            2940.58,
+            2761.54,
+            111.92
+          ],
+          "gorsel_px_xy": [
+            1656.78,
+            359.89
+          ],
+          "norm_xy": [
+            0.53932,
+            0.14058
+          ],
+          "editor_layer": "Main/_quest/side/magickySip/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -38499,9 +39220,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 15,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "sMlynariNejsouZerty",
+          "world_xyz": [
+            987.9,
+            1078.06,
+            96.38
+          ],
+          "gorsel_px_xy": [
+            1552.63,
+            1766.77
+          ],
+          "norm_xy": [
+            0.50541,
+            0.69015
+          ],
+          "editor_layer": "Main/_quest/micro/sMlynariNejsouZerty/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -38777,25 +39516,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 11,
         "ana_pin": {
-          "class": "NPC",
-          "name": "ukradenyKun_stableCorpse",
+          "class": "SmartObjectHolder",
+          "name": "ukradenyKun",
           "world_xyz": [
-            435.74,
-            744.41,
-            115.01
+            441.7,
+            706.84,
+            114.35
           ],
           "gorsel_px_xy": [
-            1440.29,
-            2062.59
+            1484.92,
+            2121.74
           ],
           "norm_xy": [
-            0.46884,
-            0.8057
+            0.48337,
+            0.8288
           ],
-          "editor_layer": "Main/_quest/micro/ukradenyKun/streamed/corpse",
-          "layer_file": "corpse_1634f68e-c332-454e-b393-e0d934f32542.xml"
+          "editor_layer": "Main/_quest/micro/ukradenyKun/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -38972,9 +39711,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 33,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "DialogueHolder1",
+          "world_xyz": [
+            1028.05,
+            161.3,
+            114.78
+          ],
+          "gorsel_px_xy": [
+            1922.87,
+            2105.95
+          ],
+          "norm_xy": [
+            0.62593,
+            0.82264
+          ],
+          "editor_layer": "Main/_quest/micro/relikviarProCimburky/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -39271,9 +40028,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "lovNaBanditu",
+          "world_xyz": [
+            3577.59,
+            2775.73,
+            68.04
+          ],
+          "gorsel_px_xy": [
+            1897.76,
+            107.93
+          ],
+          "norm_xy": [
+            0.61776,
+            0.04216
+          ],
+          "editor_layer": "Main/_quest/micro/lovNaBanditu/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -39457,9 +40232,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 8,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "kovarskaSoutez_teleportMatejDuelStartTP",
+          "world_xyz": [
+            3219.69,
+            2318.6,
+            92.92
+          ],
+          "gorsel_px_xy": [
+            1936.15,
+            423.28
+          ],
+          "norm_xy": [
+            0.63026,
+            0.16534
+          ],
+          "editor_layer": "Main/_quest/micro/kovarskaSoutez/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -39714,25 +40507,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 2,
+        "toplam_entity_pin": 19,
         "ana_pin": {
-          "class": "NPC",
-          "name": "katuvSleh_hangman",
+          "class": "SmartObjectHolder",
+          "name": "SmartObjectHolder5[katuvSleh_horseIdling_b63f058d-aff4-4ea0-bb6a-0b189b757531]",
           "world_xyz": [
-            3983.48,
-            837.45,
-            29.85
+            3427.12,
+            1451.6,
+            84.74
           ],
           "gorsel_px_xy": [
-            2706.99,
-            790.88
+            2351.87,
+            678.48
           ],
           "norm_xy": [
-            0.88118,
-            0.30894
+            0.76558,
+            0.26503
           ],
-          "editor_layer": "Main/_quest/micro/katuvSleh/streamed/hangman_body",
-          "layer_file": "hangman_body_832e3a20-a5cc-44af-8978-f9c55dac18ee.xml"
+          "editor_layer": "Main/_quest/micro/katuvSleh/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -40043,25 +40836,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 3,
         "ana_pin": {
-          "class": "Stash",
-          "name": "asiDoVezi_minciStash",
+          "class": "SmartObjectHolder",
+          "name": "asi_do_vezi__quest_items",
           "world_xyz": [
-            3159.63,
-            655.67,
-            49.82
+            3098.08,
+            685.18,
+            53.9
           ],
           "gorsel_px_xy": [
-            2473.11,
-            1148.68
+            2521.1,
+            1102.33
           ],
           "norm_xy": [
-            0.80505,
-            0.4487
+            0.82067,
+            0.4306
           ],
-          "editor_layer": "Main/kkut_kutnaHora/city/tarmark/17_tavernLokal/_common/talisman",
-          "layer_file": "talisman_ed060d17-bfb0-41c9-83c6-2161ac8486ea.xml"
+          "editor_layer": "Main/_quest/micro/asiDoVezi/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -40475,9 +41268,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 21,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "symbolSermirny",
+          "world_xyz": [
+            2937.1,
+            816.53,
+            64.62
+          ],
+          "gorsel_px_xy": [
+            2407.99,
+            1113.79
+          ],
+          "norm_xy": [
+            0.78385,
+            0.43507
+          ],
+          "editor_layer": "Main/_quest/micro/symbolSermirny/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -40630,9 +41441,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 8,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "kopie",
+          "world_xyz": [
+            1699.04,
+            2755.83,
+            177.45
+          ],
+          "gorsel_px_xy": [
+            1178.62,
+            842.47
+          ],
+          "norm_xy": [
+            0.38367,
+            0.32909
+          ],
+          "editor_layer": "Main/_quest/micro/kopie/static/qso",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -40823,25 +41652,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 3,
+        "toplam_entity_pin": 6,
         "ana_pin": {
-          "class": "InteractionTrigger",
-          "name": "relikvie_vikoZavrene",
+          "class": "SmartObjectHolder",
+          "name": "relikvie",
           "world_xyz": [
-            3969.15,
-            733.3,
-            22.98
+            3934.93,
+            755.37,
+            28.9
           ],
           "gorsel_px_xy": [
-            2740.92,
-            836.5
+            2817.73,
+            751.38
           ],
           "norm_xy": [
-            0.89223,
-            0.32676
+            0.91723,
+            0.29351
           ],
-          "editor_layer": "Main/_quest/micro/relikvie/streamed/graveInteractor_closed",
-          "layer_file": "graveinteractor_closed_fe6a8897-09e5-496b-851b-d2b641f9d82a.xml"
+          "editor_layer": "Main/_quest/micro/relikvie/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -41057,25 +41886,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 6,
+        "toplam_entity_pin": 26,
         "ana_pin": {
-          "class": "NPC",
-          "name": "taborOdboje_deadBody_5",
+          "class": "SmartObjectHolder",
+          "name": "taborOdboje",
           "world_xyz": [
-            1086.08,
-            2083.75,
-            194.5
+            1080.03,
+            2069.03,
+            193.75
           ],
           "gorsel_px_xy": [
-            1174.94,
-            1313.64
+            1204.85,
+            1347.71
           ],
           "norm_xy": [
-            0.38247,
-            0.51314
+            0.3922,
+            0.52645
           ],
-          "editor_layer": "Main/_quest/micro/taborOdboje/streamed/injured_rebel",
-          "layer_file": "injured_rebel_e9f7f2aa-772c-4778-9fa9-e8aa4186a1c3.xml"
+          "editor_layer": "Main/_quest/micro/taborOdboje/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -41279,9 +42108,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 3,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "poPytlackeStezce",
+          "world_xyz": [
+            711.94,
+            3219.82,
+            141.8
+          ],
+          "gorsel_px_xy": [
+            617.18,
+            1044.87
+          ],
+          "norm_xy": [
+            0.2009,
+            0.40815
+          ],
+          "editor_layer": "Main/_quest/micro/poPytlackeStezce/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -41482,9 +42329,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 3,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "taborCertovka",
+          "world_xyz": [
+            3313.26,
+            2533.42,
+            89.87
+          ],
+          "gorsel_px_xy": [
+            1889.24,
+            303.96
+          ],
+          "norm_xy": [
+            0.61499,
+            0.11873
+          ],
+          "editor_layer": "Main/_quest/micro/taborCertovka/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -41619,9 +42484,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 2,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "mapaKPokladu",
+          "world_xyz": [
+            3754.8,
+            1119.0,
+            55.88
+          ],
+          "gorsel_px_xy": [
+            2607.34,
+            680.38
+          ],
+          "norm_xy": [
+            0.84874,
+            0.26577
+          ],
+          "editor_layer": "Main/_quest/micro/mapaKPokladu/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -41892,9 +42775,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 20,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "smartObject[tragedieNaDanemarku_groundSitPlaceMillersDaughter_35ba75ca-b869-44ad-be59-5cc26c7ba215]",
+          "world_xyz": [
+            1574.22,
+            262.78,
+            60.68
+          ],
+          "gorsel_px_xy": [
+            2094.92,
+            1855.36
+          ],
+          "norm_xy": [
+            0.68194,
+            0.72475
+          ],
+          "editor_layer": "Main/_quest/micro/tragedieNaDanemarku/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -42534,25 +43435,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 28,
         "ana_pin": {
-          "class": "NPC",
-          "name": "lovSPtackem_deadHuntsman",
+          "class": "SmartObjectHolder",
+          "name": "lovSPtackem",
           "world_xyz": [
-            1520.3,
-            3218.32,
-            142.32
+            2912.93,
+            2908.33,
+            106.12
           ],
           "gorsel_px_xy": [
-            907.35,
-            719.83
+            1589.29,
+            313.8
           ],
           "norm_xy": [
-            0.29536,
-            0.28118
+            0.51735,
+            0.12258
           ],
-          "editor_layer": "Main/_quest/micro/lovSPtackem/streamed/corpse",
-          "layer_file": "corpse_f9092828-1570-4a0e-beee-a0f7d00c09c8.xml"
+          "editor_layer": "Main/_quest/micro/lovSPtackem/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -42877,25 +43778,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 21,
+        "toplam_entity_pin": 63,
         "ana_pin": {
-          "class": "NPC",
-          "name": "havirskyTurnaj_spectator_12",
+          "class": "DialogueHolder",
+          "name": "havirskyTurnaj_teleportSpectators",
           "world_xyz": [
-            3178.13,
-            392.65,
-            31.2
+            3180.8,
+            388.18,
+            30.82
           ],
           "gorsel_px_xy": [
-            2578.87,
-            1244.84
+            2668.01,
+            1185.23
           ],
           "norm_xy": [
-            0.83948,
-            0.48627
+            0.86849,
+            0.46298
           ],
-          "editor_layer": "Main/_quest/micro/havirskyTurnaj/streamed/animcharsSpectators",
-          "layer_file": "animcharsspectators_80c75c06-55c5-4ae0-885f-86cb433c9914.xml"
+          "editor_layer": "Main/_quest/micro/havirskyTurnaj/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -43063,9 +43964,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 16,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "rozinaKniha",
+          "world_xyz": [
+            2970.36,
+            677.79,
+            67.87
+          ],
+          "gorsel_px_xy": [
+            2474.54,
+            1154.6
+          ],
+          "norm_xy": [
+            0.80551,
+            0.45102
+          ],
+          "editor_layer": "Main/_quest/micro/rozinaKniha/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -43337,9 +44256,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 2,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "azZaHrob",
+          "world_xyz": [
+            3948.75,
+            735.99,
+            22.12
+          ],
+          "gorsel_px_xy": [
+            2830.57,
+            753.53
+          ],
+          "norm_xy": [
+            0.92141,
+            0.29435
+          ],
+          "editor_layer": "Main/_quest/micro/azZaHrob/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -43575,25 +44512,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 4,
         "ana_pin": {
-          "class": "Stash",
-          "name": "nemcuvPoklad_stashInTheWall",
+          "class": "SmartObjectHolder",
+          "name": "nemcuvPoklad",
           "world_xyz": [
-            3036.62,
-            713.69,
-            51.57
+            3216.39,
+            462.38,
+            38.1
           ],
           "gorsel_px_xy": [
-            2406.14,
-            1168.88
+            2653.08,
+            1142.76
           ],
           "norm_xy": [
-            0.78325,
-            0.45659
+            0.86363,
+            0.44639
           ],
-          "editor_layer": "Main/kkut_kutnaHora/city/vlasska/04_tavernSvatych/series_stash/stash/_common",
-          "layer_file": "_common_90d185b1-caaa-43a1-88c8-8f79ec1cdeb7.xml"
+          "editor_layer": "Main/_quest/micro/nemcuvPoklad/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -43936,9 +44873,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 3,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "falesnaPosadka",
+          "world_xyz": [
+            3306.3,
+            1598.73,
+            87.18
+          ],
+          "gorsel_px_xy": [
+            2248.19,
+            668.3
+          ],
+          "norm_xy": [
+            0.73183,
+            0.26105
+          ],
+          "editor_layer": "Main/_quest/micro/falesnaPosadka/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -44422,25 +45377,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 16,
         "ana_pin": {
-          "class": "NPC",
-          "name": "proMistraZavet_referee",
+          "class": "DialogueHolder",
+          "name": "proMistraZavet_afterDuelPolylog",
           "world_xyz": [
-            2463.26,
-            1055.74,
-            110.78
+            2469.33,
+            1055.15,
+            110.32
           ],
           "gorsel_px_xy": [
-            2067.06,
-            1235.1
+            2134.68,
+            1202.45
           ],
           "norm_xy": [
-            0.67287,
-            0.48246
+            0.69488,
+            0.46971
           ],
-          "editor_layer": "Main/_quest/micro/proMistraZavet/streamed/referee",
-          "layer_file": "referee_e3c22f99-ab3a-404e-bd7d-1c7a0d9665ca.xml"
+          "editor_layer": "Main/_quest/micro/proMistraZavet/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -44632,9 +45587,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 4,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "zatimcoTuSpis",
+          "world_xyz": [
+            1741.24,
+            2795.68,
+            181.46
+          ],
+          "gorsel_px_xy": [
+            1179.53,
+            810.73
+          ],
+          "norm_xy": [
+            0.38396,
+            0.31669
+          ],
+          "editor_layer": "Main/_quest/micro/zatimcoTuSpis/static/qSo",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -44957,9 +45930,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "nahlaseniTovarystva",
+          "world_xyz": [
+            3206.42,
+            460.0,
+            38.33
+          ],
+          "gorsel_px_xy": [
+            2650.14,
+            1147.53
+          ],
+          "norm_xy": [
+            0.86268,
+            0.44826
+          ],
+          "editor_layer": "Main/_quest/micro/nahlaseniTovarystva/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -45341,9 +46332,27 @@
       "harita_pin": {
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 4,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "morovyOblek",
+          "world_xyz": [
+            1408.14,
+            1045.0,
+            26.4
+          ],
+          "gorsel_px_xy": [
+            1408.14,
+            1003.0
+          ],
+          "norm_xy": [
+            0.68757,
+            0.48975
+          ],
+          "editor_layer": "Main/_quest/micro/morovyOblek/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -45538,9 +46547,27 @@
       "harita_pin": {
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 4,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "knihovnik",
+          "world_xyz": [
+            1298.82,
+            997.98,
+            26.35
+          ],
+          "gorsel_px_xy": [
+            1298.82,
+            1050.02
+          ],
+          "norm_xy": [
+            0.63419,
+            0.51271
+          ],
+          "editor_layer": "Main/_quest/micro/knihovnik/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -45852,9 +46879,27 @@
       "harita_pin": {
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 3,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "zasobovani",
+          "world_xyz": [
+            1207.74,
+            1092.92,
+            26.26
+          ],
+          "gorsel_px_xy": [
+            1207.74,
+            955.08
+          ],
+          "norm_xy": [
+            0.58972,
+            0.46635
+          ],
+          "editor_layer": "Main/_quest/micro/zasobovani/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -46038,25 +47083,25 @@
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 9,
         "ana_pin": {
-          "class": "NPC",
-          "name": "ssed_oldMonk",
+          "class": "DialogueHolder",
+          "name": "withMonkAtTheGarden_dialogHolder",
           "world_xyz": [
-            1308.93,
-            1038.03,
+            1338.91,
+            1012.54,
             26.35
           ],
           "gorsel_px_xy": [
-            1308.93,
-            1038.03
+            1338.91,
+            1035.46
           ],
           "norm_xy": [
-            0.63913,
-            0.50685
+            0.65376,
+            0.5056
           ],
-          "editor_layer": "Main/_quest/micro/staryMnich/streamed/oldMonk",
-          "layer_file": "oldmonk_951e23ae-9aa7-4b37-b7fc-680f319aee86.xml"
+          "editor_layer": "Main/_quest/micro/staryMnich/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -46233,9 +47278,27 @@
       "harita_pin": {
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 13,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "dialogPose_smartObject[nemocnaDevecka_madlaInfirmatoryDialogPose_0eee36e5-82b2-4af4-9cbf-7fcbbf8f494b]",
+          "world_xyz": [
+            1406.88,
+            1023.84,
+            26.44
+          ],
+          "gorsel_px_xy": [
+            1406.88,
+            1024.16
+          ],
+          "norm_xy": [
+            0.68695,
+            0.50008
+          ],
+          "editor_layer": "Main/_quest/micro/nemocnaDevecka/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -46473,9 +47536,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 4,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "naKovarne_startFight_DialogueHolder",
+          "world_xyz": [
+            852.94,
+            1898.07,
+            184.49
+          ],
+          "gorsel_px_xy": [
+            1183.14,
+            1501.72
+          ],
+          "norm_xy": [
+            0.38514,
+            0.58661
+          ],
+          "editor_layer": "Main/_quest/micro/naKovarne/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -46626,9 +47707,27 @@
       "harita_pin": {
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 11,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "rytiriVeSpitale",
+          "world_xyz": [
+            1401.93,
+            1012.63,
+            26.36
+          ],
+          "gorsel_px_xy": [
+            1401.93,
+            1035.37
+          ],
+          "norm_xy": [
+            0.68454,
+            0.50555
+          ],
+          "editor_layer": "Main/_quest/poi/rytiriVeSpitale/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -46798,9 +47897,27 @@
       "harita_pin": {
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 12,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "smartObject[spankovaParalyza_vincekPrayingPrefab_9321f394-ecc4-42a0-b49c-2fda1016d2ff]",
+          "world_xyz": [
+            1328.63,
+            1033.81,
+            33.34
+          ],
+          "gorsel_px_xy": [
+            1328.63,
+            1014.19
+          ],
+          "norm_xy": [
+            0.64875,
+            0.49521
+          ],
+          "editor_layer": "Main/_quest/poi/spankovaParalyza/static/vincekBehaviorPrefabs",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -47428,25 +48545,25 @@
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 6,
+        "toplam_entity_pin": 56,
         "ana_pin": {
-          "class": "NPC",
-          "name": "pytlakPtacek_poacher_1",
+          "class": "TagPoint",
+          "name": "pytlakPtacek_camp5_PtacekTeleport",
           "world_xyz": [
-            1261.22,
-            3077.23,
-            76.5
+            2543.66,
+            3038.21,
+            92.59
           ],
           "gorsel_px_xy": [
-            974.14,
-            192.05
+            1853.09,
+            287.59
           ],
           "norm_xy": [
-            0.40589,
-            0.08002
+            0.77212,
+            0.11983
           ],
-          "editor_layer": "Main/_quest/activity/pytlakPtacek/streamed/firstCamp/npc",
-          "layer_file": "npc_81548731-4dd8-4c83-9eb1-dda332e42475.xml"
+          "editor_layer": "Main/_quest/activity/pytlakPtacek/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -49566,9 +50683,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "A201r_nahodnaKovarskaZakazka",
+          "world_xyz": [
+            3177.61,
+            493.51,
+            41.41
+          ],
+          "gorsel_px_xy": [
+            2626.03,
+            1145.72
+          ],
+          "norm_xy": [
+            0.85483,
+            0.44755
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/blacksmithing/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -50125,9 +51260,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "legacyOfTheForge_ucednik_afterBlacksmithingDialogHolder",
+          "world_xyz": [
+            3185.77,
+            499.13,
+            42.84
+          ],
+          "gorsel_px_xy": [
+            2627.01,
+            1140.38
+          ],
+          "norm_xy": [
+            0.85515,
+            0.44546
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/blacksmithing/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -51349,9 +52502,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 6,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "oblehaniSuchdole_prohlidka_zbrojnice_frencl",
+          "world_xyz": [
+            795.24,
+            3360.76,
+            141.06
+          ],
+          "gorsel_px_xy": [
+            594.88,
+            958.11
+          ],
+          "norm_xy": [
+            0.19364,
+            0.37426
+          ],
+          "editor_layer": "Main/_quest/main/oblehaniSuchdole/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -51577,9 +52748,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "random_duel",
+          "world_xyz": [
+            3175.54,
+            494.44,
+            40.91
+          ],
+          "gorsel_px_xy": [
+            2624.87,
+            1146.16
+          ],
+          "norm_xy": [
+            0.85445,
+            0.44772
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/duels/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -51727,9 +52916,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 5,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "initialDuel_playerTeleportSpot",
+          "world_xyz": [
+            3244.12,
+            430.92,
+            38.69
+          ],
+          "gorsel_px_xy": [
+            2675.98,
+            1144.2
+          ],
+          "norm_xy": [
+            0.87109,
+            0.44695
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/duels/static/initial",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -51948,9 +53155,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 16,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "tvrdaRana_teleportSpotOponent",
+          "world_xyz": [
+            2736.39,
+            1163.43,
+            95.14
+          ],
+          "gorsel_px_xy": [
+            2196.11,
+            1057.23
+          ],
+          "norm_xy": [
+            0.71488,
+            0.41298
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/duels/static/tvrdaRana",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -52215,9 +53440,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 40,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "SmartObjectHolder5[Animal/horseBehavior_idling10_c80127c8-f6d7-451d-bd30-275689267570]",
+          "world_xyz": [
+            712.73,
+            1710.53,
+            161.73
+          ],
+          "gorsel_px_xy": [
+            1201.45,
+            1628.53
+          ],
+          "norm_xy": [
+            0.3911,
+            0.63614
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/duels/static/treninkSeStraznim",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -52388,9 +53631,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 14,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "cerny_rytir_quest",
+          "world_xyz": [
+            3176.08,
+            491.65,
+            40.85
+          ],
+          "gorsel_px_xy": [
+            2626.15,
+            1147.03
+          ],
+          "norm_xy": [
+            0.85487,
+            0.44806
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/duels/static/cernyRytir",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -52777,9 +54038,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 6,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "A203_ziskavaniZasilek",
+          "world_xyz": [
+            3749.16,
+            1118.1,
+            55.94
+          ],
+          "gorsel_px_xy": [
+            2605.5,
+            682.91
+          ],
+          "norm_xy": [
+            0.84815,
+            0.26676
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/kradeneZasilky",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -52892,9 +54171,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "iniciacni_aktivita",
+          "world_xyz": [
+            2198.3,
+            1184.45,
+            105.24
+          ],
+          "gorsel_px_xy": [
+            1979.78,
+            1257.29
+          ],
+          "norm_xy": [
+            0.64446,
+            0.49113
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/kradeneZasilky/_initialVariant",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -53258,25 +54555,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 5,
         "ana_pin": {
-          "class": "Stash",
-          "name": "stash[Chest/chest49_16992f6e-2537-44b1-82b6-d2ed08d048f6]",
+          "class": "SmartObjectHolder",
+          "name": "cernokneznik_doorKickAnimation",
           "world_xyz": [
-            2783.27,
-            1097.83,
-            95.6
+            2733.88,
+            1138.28,
+            98.66
           ],
           "gorsel_px_xy": [
-            2168.64,
-            1107.25
+            2204.87,
+            1067.93
           ],
           "norm_xy": [
-            0.70594,
-            0.43252
+            0.71773,
+            0.41716
           ],
-          "editor_layer": "Main/_quest/activity/legacyOfTheForge/kradeneZasilky/uniqueVariants/cernokneznik/streamed/mess",
-          "layer_file": "mess_7fd34aca-9ff0-4f78-9ac0-8fdcd0dc02b7.xml"
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/kradeneZasilky/uniqueVariants/cernokneznik/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -53671,25 +54968,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 8,
         "ana_pin": {
-          "class": "NPC",
-          "name": "mrtviNemluvi_woundedBandit",
+          "class": "TagPoint",
+          "name": "mrtviNemluvi_woundedSoldier_playerTeleport",
           "world_xyz": [
-            202.31,
-            1491.36,
-            136.73
+            202.65,
+            1492.46,
+            136.87
           ],
           "gorsel_px_xy": [
-            1073.58,
-            1852.49
+            1088.47,
+            1910.26
           ],
           "norm_xy": [
-            0.34947,
-            0.72363
+            0.35432,
+            0.7462
           ],
-          "editor_layer": "Main/_quest/activity/legacyOfTheForge/kradeneZasilky/uniqueVariants/mrtviNemluvi/streamed/woundedBandit",
-          "layer_file": "woundedbandit_92d781f7-86db-46ae-a58c-399788b12f8c.xml"
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/kradeneZasilky/uniqueVariants/mrtviNemluvi/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -54008,25 +55305,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 13,
+        "toplam_entity_pin": 36,
         "ana_pin": {
-          "class": "NPC",
-          "name": "posledniBereVse_bandit4",
+          "class": "TagPoint",
+          "name": "posledniBereVse_teleportOlbert",
           "world_xyz": [
-            2617.19,
-            920.81,
-            90.79
+            3085.32,
+            791.99,
+            57.81
           ],
           "gorsel_px_xy": [
-            2174.31,
-            1234.14
+            2474.83,
+            1065.94
           ],
           "norm_xy": [
-            0.70778,
-            0.48209
+            0.80561,
+            0.41638
           ],
-          "editor_layer": "Main/_quest/activity/legacyOfTheForge/kradeneZasilky/uniqueVariants/posledniBereVse/streamed/bandits",
-          "layer_file": "bandits_4299db7d-bc80-4ef2-8d4b-8b3e18b5bdf8.xml"
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/kradeneZasilky/uniqueVariants/posledniBereVse/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -54280,25 +55577,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 213,
+        "toplam_entity_pin": 245,
         "ana_pin": {
-          "class": "NPC",
-          "name": "archery_bloodTrail_bandit_2",
+          "class": "TagPoint",
+          "name": "nobodyWantsArchery_duelTeleport_bandit_2",
           "world_xyz": [
-            2333.39,
-            702.98,
-            72.44
+            2218.99,
+            1210.39,
+            104.78
           ],
           "gorsel_px_xy": [
-            2152.15,
-            1417.94
+            1977.75,
+            1239.25
           ],
           "norm_xy": [
-            0.70057,
-            0.55388
+            0.6438,
+            0.48408
           ],
-          "editor_layer": "Main/_quest/activity/legacyOfTheForge/archery/streamed/bloodTrail",
-          "layer_file": "bloodtrail_6cb49f78-d118-4c29-bf21-2f348e629134.xml"
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/archery/static/nobodyWantsArchery",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -54433,9 +55730,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "initialArchery",
+          "world_xyz": [
+            2495.12,
+            607.89,
+            65.66
+          ],
+          "gorsel_px_xy": [
+            2317.71,
+            1365.52
+          ],
+          "norm_xy": [
+            0.75446,
+            0.53341
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/archery/static/initial",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -54593,9 +55908,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "archeryBloodyTrail",
+          "world_xyz": [
+            2494.21,
+            601.06,
+            65.02
+          ],
+          "gorsel_px_xy": [
+            2320.0,
+            1368.52
+          ],
+          "norm_xy": [
+            0.75521,
+            0.53458
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/archery/static/bloodTrail",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -54709,9 +56042,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 27,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "archery_unpleasantSurprise_naStrelnici_DH",
+          "world_xyz": [
+            2493.5,
+            606.5,
+            65.5
+          ],
+          "gorsel_px_xy": [
+            2317.62,
+            1366.69
+          ],
+          "norm_xy": [
+            0.75443,
+            0.53386
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/archery/static/unpleasantSurprise",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -54896,25 +56247,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 13,
         "ana_pin": {
-          "class": "Stash",
-          "name": "nobodyWantsArchery_brothersStash",
+          "class": "TagPoint",
+          "name": "nobodyWantsArchery_duelTeleport_bandit_2",
           "world_xyz": [
-            2133.41,
-            760.85,
-            84.52
+            2218.99,
+            1210.39,
+            104.78
           ],
           "gorsel_px_xy": [
-            2057.0,
-            1465.0
+            1977.75,
+            1239.25
           ],
           "norm_xy": [
-            0.6696,
-            0.57227
+            0.6438,
+            0.48408
           ],
-          "editor_layer": "Main/_quest/activity/legacyOfTheForge/archery/streamed/nobodyWantsArchery_stash",
-          "layer_file": "nobodywantsarchery_stash_78875a64-4e7d-483c-b9a0-28aca6a0c679.xml"
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/archery/static/nobodyWantsArchery",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -55620,9 +56971,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 4,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "parchant_crimeScene",
+          "world_xyz": [
+            2178.2,
+            1545.58,
+            106.74
+          ],
+          "gorsel_px_xy": [
+            1832.28,
+            1125.34
+          ],
+          "norm_xy": [
+            0.59645,
+            0.43959
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/dice/static/problemovejParchant",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -56474,9 +57843,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "donationstournament",
+          "world_xyz": [
+            2856.62,
+            1733.62,
+            130.3
+          ],
+          "gorsel_px_xy": [
+            2022.01,
+            790.1
+          ],
+          "norm_xy": [
+            0.65821,
+            0.30863
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/donationsTournament/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -56878,25 +58265,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 55,
+        "toplam_entity_pin": 68,
         "ana_pin": {
-          "class": "NPC",
-          "name": "donations_boziMuka_villager",
+          "class": "SmartObjectHolder",
+          "name": "donationstournament",
           "world_xyz": [
-            849.24,
-            290.92,
-            118.34
+            2856.62,
+            1733.62,
+            130.3
           ],
           "gorsel_px_xy": [
-            1762.65,
-            2095.51
+            2022.01,
+            790.1
           ],
           "norm_xy": [
-            0.57378,
-            0.81856
+            0.65821,
+            0.30863
           ],
-          "editor_layer": "Main/_quest/activity/legacyOfTheForge/donations/streamed/unique/boziMuka/box",
-          "layer_file": "box_a2ce49b0-7ccc-4c91-bebe-f141a75e97aa.xml"
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/donationsTournament/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -57238,9 +58625,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 6,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "smartObject[GroundSitPlace/groundSitPlace_var16_116119b1-d49d-4b62-aff9-f41212c65cc0]",
+          "world_xyz": [
+            849.98,
+            290.3,
+            118.36
+          ],
+          "gorsel_px_xy": [
+            1804.06,
+            2124.93
+          ],
+          "norm_xy": [
+            0.58726,
+            0.83005
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/donations/streamed/unique/boziMuka/box",
+          "layer_file": "box_a2ce49b0-7ccc-4c91-bebe-f141a75e97aa.xml"
+        }
       }
     },
     {
@@ -57418,9 +58823,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 2,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "donations_zvonYellerSpot",
+          "world_xyz": [
+            3058.47,
+            1370.49,
+            101.95
+          ],
+          "gorsel_px_xy": [
+            2240.61,
+            852.5
+          ],
+          "norm_xy": [
+            0.72937,
+            0.33301
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/donations/streamed/unique/zvonStaraKutna/box",
+          "layer_file": "box_58c72dc2-6035-41d3-bcbf-1d08c3c82c55.xml"
+        }
       }
     },
     {
@@ -57832,25 +59255,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 4,
+        "toplam_entity_pin": 47,
         "ana_pin": {
-          "class": "NPC",
-          "name": "baladaZHadru_almuznik",
+          "class": "TagPoint",
+          "name": "hrisniLide_initTeleportHadrar",
           "world_xyz": [
-            3088.82,
-            853.96,
-            59.97
+            3223.56,
+            749.31,
+            57.32
           ],
           "gorsel_px_xy": [
-            2372.52,
-            1095.98
+            2544.83,
+            1028.96
           ],
           "norm_xy": [
-            0.7723,
-            0.42812
+            0.8284,
+            0.40194
           ],
-          "editor_layer": "Main/_quest/activity/legacyOfTheForge/zlodejskeZakazky/uniqueVariants/baladaZHadru/streamed/almuznik",
-          "layer_file": "almuznik_0f40355e-dac0-4084-ab82-34b0afc94711.xml"
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/zlodejskeZakazky/uniqueVariants/hrisniLide/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -58223,25 +59646,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 1,
+        "toplam_entity_pin": 5,
         "ana_pin": {
-          "class": "NPC",
-          "name": "malirBezBudoucnosti_poslicek",
+          "class": "SmartObjectHolder",
+          "name": "malirBezBudoucnosti",
           "world_xyz": [
-            3180.21,
-            490.73,
-            41.14
+            3208.75,
+            451.68,
+            36.31
           ],
           "gorsel_px_xy": [
-            2542.72,
-            1205.85
+            2654.26,
+            1149.85
           ],
           "norm_xy": [
-            0.82771,
-            0.47104
+            0.86402,
+            0.44916
           ],
-          "editor_layer": "Main/_quest/activity/legacyOfTheForge/zlodejskeZakazky/uniqueVariants/malirBezBudoucnosti/streamed/poslicek",
-          "layer_file": "poslicek_8eb1d611-4eae-40bd-9a3f-96f741224c30.xml"
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/zlodejskeZakazky/uniqueVariants/malirBezBudoucnosti/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -58557,9 +59980,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 12,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "hrisniLide_initTeleportHadrar",
+          "world_xyz": [
+            3223.56,
+            749.31,
+            57.32
+          ],
+          "gorsel_px_xy": [
+            2544.83,
+            1028.96
+          ],
+          "norm_xy": [
+            0.8284,
+            0.40194
+          ],
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/zlodejskeZakazky/uniqueVariants/hrisniLide/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -58930,25 +60371,25 @@
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
         "pin_turu": "gercek_level_entity",
-        "toplam_entity_pin": 3,
+        "toplam_entity_pin": 28,
         "ana_pin": {
-          "class": "NPC",
-          "name": "baladaZHadru_almuznik",
+          "class": "DialogueHolder",
+          "name": "baladaZHadru_meetingPoint_dialog",
           "world_xyz": [
-            3088.82,
-            853.96,
-            59.97
+            2936.09,
+            982.12,
+            71.06
           ],
           "gorsel_px_xy": [
-            2372.52,
-            1095.98
+            2343.53,
+            1050.11
           ],
           "norm_xy": [
-            0.7723,
-            0.42812
+            0.76287,
+            0.4102
           ],
-          "editor_layer": "Main/_quest/activity/legacyOfTheForge/zlodejskeZakazky/uniqueVariants/baladaZHadru/streamed/almuznik",
-          "layer_file": "almuznik_0f40355e-dac0-4084-ab82-34b0afc94711.xml"
+          "editor_layer": "Main/_quest/activity/legacyOfTheForge/zlodejskeZakazky/uniqueVariants/baladaZHadru/static",
+          "layer_file": "objects_mission0.xml"
         }
       }
     },
@@ -59112,9 +60553,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "karelNaCeste",
+          "world_xyz": [
+            3108.81,
+            2575.75,
+            105.2
+          ],
+          "gorsel_px_xy": [
+            1793.76,
+            366.69
+          ],
+          "norm_xy": [
+            0.58391,
+            0.14324
+          ],
+          "editor_layer": "Main/_quest/side/magickySip/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -59600,9 +61059,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "kajicna_pout__kutnohorsko",
+          "world_xyz": [
+            1624.67,
+            391.96,
+            99.29
+          ],
+          "gorsel_px_xy": [
+            2064.46,
+            1785.86
+          ],
+          "norm_xy": [
+            0.67203,
+            0.6976
+          ],
+          "editor_layer": "Main/_quest/activity/kajicnaPut/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -59711,9 +61188,27 @@
       "harita_pin": {
         "harita_id": "trosecko",
         "harita_yolu": "maps/trosecko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "kajicna_pout__trosecko",
+          "world_xyz": [
+            2337.98,
+            2595.61,
+            425.44
+          ],
+          "gorsel_px_xy": [
+            1666.95,
+            688.14
+          ],
+          "norm_xy": [
+            0.69456,
+            0.28672
+          ],
+          "editor_layer": "Main/_quest/activity/kajicnaPout/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -59863,9 +61358,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 18,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "praceNaVinici",
+          "world_xyz": [
+            3479.0,
+            1041.0,
+            74.0
+          ],
+          "gorsel_px_xy": [
+            2530.81,
+            817.27
+          ],
+          "norm_xy": [
+            0.82383,
+            0.31925
+          ],
+          "editor_layer": "Main/_quest/activity/praceNaVinici/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -60229,9 +61742,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 812,
+        "ana_pin": {
+          "class": "TagPoint",
+          "name": "sedmStatecnych_zizkaHorseTeleportToCertovka",
+          "world_xyz": [
+            2884.87,
+            2921.93,
+            107.06
+          ],
+          "gorsel_px_xy": [
+            1573.17,
+            319.39
+          ],
+          "norm_xy": [
+            0.5121,
+            0.12476
+          ],
+          "editor_layer": "Main/_quest/main/sedmStatecnych/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -60354,9 +61885,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 14561,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "fistfightsKutnaHora_teleportAndFightDialogHolder",
+          "world_xyz": [
+            3235.67,
+            420.05,
+            36.82
+          ],
+          "gorsel_px_xy": [
+            2676.91,
+            1151.67
+          ],
+          "norm_xy": [
+            0.87139,
+            0.44987
+          ],
+          "editor_layer": "Main/_quest/activity/fistfightsKutnaHora/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -60459,9 +62008,27 @@
       "harita_pin": {
         "harita_id": "kutnohorsko",
         "harita_yolu": "maps/kutnohorsko.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 234,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "zikmunduvTabor_bathHouseCustomDlgTeleports",
+          "world_xyz": [
+            1746.14,
+            2786.03,
+            180.24
+          ],
+          "gorsel_px_xy": [
+            1185.16,
+            812.56
+          ],
+          "norm_xy": [
+            0.3858,
+            0.31741
+          ],
+          "editor_layer": "Main/_quest/main/zikmunduvTabor/static/cinsPolylogs/bathHouse",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -60610,9 +62177,27 @@
       "harita_pin": {
         "harita_id": "klaster",
         "harita_yolu": "maps/klaster.webp",
-        "pin_turu": "bolge_haritasi_yedek",
-        "toplam_entity_pin": 0,
-        "ana_pin": null
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 17,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "arena_poDruhemSouboji",
+          "world_xyz": [
+            1194.53,
+            1115.9,
+            26.05
+          ],
+          "gorsel_px_xy": [
+            1194.53,
+            932.1
+          ],
+          "norm_xy": [
+            0.58327,
+            0.45513
+          ],
+          "editor_layer": "Main/_quest/poi/arena/static",
+          "layer_file": "objects_mission0.xml"
+        }
       }
     },
     {
@@ -60770,7 +62355,32 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "DialogueHolder",
+          "name": "mysi_tipsterDialogWithProcek",
+          "world_xyz": [
+            2009.6,
+            2531.36,
+            119.36
+          ],
+          "gorsel_px_xy": [
+            1369.77,
+            746.28
+          ],
+          "norm_xy": [
+            0.57074,
+            0.31095
+          ],
+          "editor_layer": "Main/_quest/side/mysi/static",
+          "layer_file": "objects_mission0.xml"
+        }
+      }
     },
     {
       "order": "6.1",
@@ -60903,7 +62513,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.2",
@@ -61036,7 +62653,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.3",
@@ -61169,7 +62793,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.4",
@@ -61302,7 +62933,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.5",
@@ -61435,7 +63073,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.6",
@@ -61568,7 +63213,32 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "kutnohorsko",
+        "harita_yolu": "maps/kutnohorsko.webp",
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "zavrazdenyPasacek",
+          "world_xyz": [
+            2178.06,
+            1900.74,
+            124.44
+          ],
+          "gorsel_px_xy": [
+            1694.81,
+            987.98
+          ],
+          "norm_xy": [
+            0.5517,
+            0.38593
+          ],
+          "editor_layer": "Main/_quest/poi/zavrazdenyPasacek",
+          "layer_file": "objects_mission0.xml"
+        }
+      }
     },
     {
       "order": "6.7",
@@ -61703,7 +63373,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.8",
@@ -61838,7 +63515,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.9",
@@ -61971,7 +63655,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.10",
@@ -62108,7 +63799,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.11",
@@ -62241,7 +63939,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.12",
@@ -62374,7 +64079,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.13",
@@ -62509,7 +64221,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.14",
@@ -62642,7 +64361,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.15",
@@ -62775,7 +64501,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.16",
@@ -62908,7 +64641,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.17",
@@ -63041,7 +64781,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.18",
@@ -63174,7 +64921,32 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 2,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "prevracenyVuz",
+          "world_xyz": [
+            1419.05,
+            2345.85,
+            15.57
+          ],
+          "gorsel_px_xy": [
+            835.34,
+            914.16
+          ],
+          "norm_xy": [
+            0.34806,
+            0.3809
+          ],
+          "editor_layer": "Main/_quest/poi/prevracenyVuz",
+          "layer_file": "objects_mission0.xml"
+        }
+      }
     },
     {
       "order": "6.19",
@@ -63307,7 +65079,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.20",
@@ -63440,7 +65219,32 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "vodnik",
+          "world_xyz": [
+            1125.36,
+            2099.86,
+            10.13
+          ],
+          "gorsel_px_xy": [
+            569.56,
+            1136.78
+          ],
+          "norm_xy": [
+            0.23732,
+            0.47366
+          ],
+          "editor_layer": "Main/_quest/poi/vodnik",
+          "layer_file": "objects_mission0.xml"
+        }
+      }
     },
     {
       "order": "6.21",
@@ -63577,7 +65381,32 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "gercek_level_entity",
+        "toplam_entity_pin": 1,
+        "ana_pin": {
+          "class": "SmartObjectHolder",
+          "name": "hibernable",
+          "world_xyz": [
+            2342.62,
+            2068.9,
+            110.65
+          ],
+          "gorsel_px_xy": [
+            1671.15,
+            1164.8
+          ],
+          "norm_xy": [
+            0.69631,
+            0.48533
+          ],
+          "editor_layer": "Main/_quest/main/socky/static",
+          "layer_file": "objects_mission0.xml"
+        }
+      }
     },
     {
       "order": "6.22",
@@ -63710,7 +65539,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.23",
@@ -63843,7 +65679,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.24",
@@ -63976,7 +65819,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     },
     {
       "order": "6.25",
@@ -64111,7 +65961,14 @@
           }
         ]
       },
-      "v2_rehber": {}
+      "v2_rehber": {},
+      "harita_pin": {
+        "harita_id": "trosecko",
+        "harita_yolu": "maps/trosecko.webp",
+        "pin_turu": "bolge_haritasi_yedek",
+        "toplam_entity_pin": 0,
+        "ana_pin": null
+      }
     }
   ],
   "medya": {
