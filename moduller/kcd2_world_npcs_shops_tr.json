@@ -1803,6 +1803,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Sedlec Manastırı",
+      "harita_bolgesi": "klaster",
+      "dersler_tr": [
+        "Bilginlik (Sv. 20)"
       ]
     },
     {
@@ -1844,7 +1849,13 @@
         "editor_layer": "Main/_quest/micro/staryMnich/streamed/oldMonk",
         "layer_file": "oldmonk_951e23ae-9aa7-4b37-b7fc-680f319aee86.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Sedlec Manastırı",
+      "harita_bolgesi": "klaster",
+      "dersler_tr": [
+        "Gizlilik (Sv. 15)",
+        "Hayatta Kalma (Sv. 15)"
+      ]
     },
     {
       "soul_guid": "82d1c12a-adbd-4947-ae2a-fe022083915e",
@@ -1865,6 +1876,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Sedlec Manastırı",
+      "harita_bolgesi": "klaster",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 20)",
+        "Ağır Silahlar (Sv. 15)"
       ]
     },
     {
@@ -1906,7 +1923,13 @@
         "editor_layer": "Main/ssed_sedlcko/monastery/_script/npc/blazenasBoss",
         "layer_file": "blazenasboss_af19a05d-1684-4967-9ef5-b196360a0768.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Sedlec Manastırı",
+      "harita_bolgesi": "klaster",
+      "dersler_tr": [
+        "Gizlilik (Sv. 5)",
+        "Hırsızlık (Sv. 20)"
+      ]
     },
     {
       "soul_guid": "76550ca5-9a82-4015-9f84-edd7bd86e9d0",
@@ -1933,6 +1956,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Gizlilik (Sv. 10)",
+        "Zanaatkarlık (Sv. 15)",
+        "Nişancılık (Sv. 15)"
       ]
     },
     {
@@ -1960,6 +1990,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Želejov",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Gizlilik (Sv. 5)",
+        "horse_riding (Sv. 5)",
+        "weapon_unarmed (Sv. 5)"
       ]
     },
     {
@@ -2007,7 +2044,14 @@
         "editor_layer": "Main/kkut_kutnaHora/city/kupecka/12_tavernCisareKarla/_script/npc/menhart",
         "layer_file": "menhart_4f16f869-81dc-4e25-abbf-be4185bf302e.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 20)",
+        "Sırıklı Silahlar (Sv. 10)",
+        "Ağır Silahlar (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "93d05c6f-2e53-498b-96ed-18a7bf7ff1bf",
@@ -2034,6 +2078,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "Gizlilik (Sv. 5)",
+        "horse_riding (Sv. 5)",
+        "Kılıçlar (Sv. 5)"
       ]
     },
     {
@@ -2087,7 +2136,15 @@
         "editor_layer": "Main/kbyl_bylansko/village/5_tavern/_script/npc/jan",
         "layer_file": "jan_3d6f7e18-e10a-4456-afcf-ed61920ce037.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Bylany",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Ağır Silahlar (Sv. 20)",
+        "Kılıçlar (Sv. 20)",
+        "Sırıklı Silahlar (Sv. 20)",
+        "horse_riding (Sv. 15)"
+      ]
     },
     {
       "soul_guid": "4ac3f7af-2a2f-7fad-ed54-78999338c5b7",
@@ -2108,6 +2165,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Troskovice",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "Zanaatkarlık (Sv. 5)"
       ]
     },
     {
@@ -2129,6 +2192,10 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "horse_riding (Sv. 5)",
+        "Nişancılık (Sv. 5)"
       ]
     },
     {
@@ -2150,6 +2217,10 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "horse_riding (Sv. 5)",
+        "Gizlilik (Sv. 5)"
       ]
     },
     {
@@ -2177,6 +2248,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Troskovice",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "Bilginlik (Sv. 5)",
+        "Hayatta Kalma (Sv. 5)"
       ]
     },
     {
@@ -2204,6 +2282,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "Köpek Eğitmenliği (Sv. 5)",
+        "Hayatta Kalma (Sv. 5)",
+        "İçki İçme (Sv. 5)"
       ]
     },
     {
@@ -2231,6 +2314,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Želejov",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Hayatta Kalma (Sv. 5)",
+        "Zanaatkarlık (Sv. 10)",
+        "Simya (Sv. 5)"
       ]
     },
     {
@@ -2258,6 +2348,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Přítoky",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "İçki İçme (Sv. 10)",
+        "Bilginlik (Sv. 10)",
+        "Zanaatkarlık (Sv. 10)"
       ]
     },
     {
@@ -2317,7 +2414,16 @@
         "editor_layer": "Main/ttro_trosky/castle/babaTower/_script/npc/cernyBartos",
         "layer_file": "cernybartos_982f5f8c-3940-4390-911d-e33889111228.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Trosky Kalesi",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "weapon_unarmed (Sv. 10)",
+        "Ağır Silahlar (Sv. 5)",
+        "Kılıçlar (Sv. 10)",
+        "Sırıklı Silahlar (Sv. 10)",
+        "Bilginlik (Sv. 5)"
+      ]
     },
     {
       "soul_guid": "9f96412a-162b-449e-a6f2-a8315133d3a1",
@@ -2344,7 +2450,32 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
-      ]
+      ],
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "Hırsızlık (Sv. 20)",
+        "Gizlilik (Sv. 20)"
+      ],
+      "level_koordinat": {
+        "level": "kutnohorsko",
+        "entity_adi": "kvrc_millersHelper_1",
+        "world_xyz": [
+          1572.1,
+          218.1,
+          55.65
+        ],
+        "gorsel_px_xy": [
+          2055.28,
+          1872.2
+        ],
+        "norm_xy": [
+          0.66904,
+          0.73133
+        ],
+        "editor_layer": "Main/kvrc_vrchlicko/danemarkMill/_script/npc/millers/millersHelpers",
+        "layer_file": "millershelpers_19cebe87-b1f8-4dc5-924e-f37274612be3.xml",
+        "guven": "yerlesim_ve_isim_kume:kvrc+miller"
+      }
     },
     {
       "soul_guid": "50982937-7b7c-4ebe-86a2-5cd36dfe3128",
@@ -2371,6 +2502,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "Simya (Sv. 10)",
+        "Hayatta Kalma (Sv. 10)",
+        "weapon_unarmed (Sv. 10)"
       ]
     },
     {
@@ -2392,6 +2528,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Bilginlik (Sv. 15)",
+        "Nişancılık (Sv. 10)"
       ]
     },
     {
@@ -2433,7 +2575,11 @@
         "editor_layer": "Main/_quest/side/ztracenaCest/streamed/jezek",
         "layer_file": "jezek_aa255356-660f-4571-8acc-108189d6ad4a.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "dersler_tr": [
+        "horse_riding (Sv. 10)",
+        "weapon_unarmed (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "4411e76e-d613-64b2-2f52-bea733b7f790",
@@ -2460,6 +2606,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Miskovice",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "weapon_unarmed (Sv. 15)",
+        "Zanaatkarlık (Sv. 10)",
+        "Gizlilik (Sv. 10)"
       ]
     },
     {
@@ -2481,6 +2634,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Grund",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "horse_riding (Sv. 15)",
+        "Köpek Eğitmenliği (Sv. 15)"
       ]
     },
     {
@@ -2508,6 +2667,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Gizlilik (Sv. 20)",
+        "weapon_unarmed (Sv. 20)",
+        "Zanaatkarlık (Sv. 15)"
       ]
     },
     {
@@ -2535,6 +2701,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "Ağır Silahlar (Sv. 5)",
+        "Kılıçlar (Sv. 10)",
+        "Sırıklı Silahlar (Sv. 5)"
       ]
     },
     {
@@ -2582,7 +2753,12 @@
         "editor_layer": "Main/_quest/activity/pytlakPtacek/streamed/secondCamp/npc",
         "layer_file": "npc_c494613c-d413-4613-9280-73467fe4bdb9.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "dersler_tr": [
+        "Nişancılık (Sv. 5)",
+        "Gizlilik (Sv. 5)",
+        "Hayatta Kalma (Sv. 5)"
+      ]
     },
     {
       "soul_guid": "47766d82-a19e-adaf-8fdc-c272aa4aca86",
@@ -2597,6 +2773,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Tachov",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Zanaatkarlık (Sv. 5)"
       ]
     },
     {
@@ -2618,6 +2799,10 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "Hayatta Kalma (Sv. 5)"
       ]
     },
     {
@@ -2665,7 +2850,12 @@
         "editor_layer": "Main/tpod_podseminsko/mill/_script/npc/krejzl",
         "layer_file": "krejzl_ea1922fe-9eff-48bf-9573-22d17f5c130a.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "Hırsızlık (Sv. 5)",
+        "Gizlilik (Sv. 5)"
+      ]
     },
     {
       "soul_guid": "478105c1-c6d4-990d-5c75-b22f2c7d7899",
@@ -2706,7 +2896,13 @@
         "editor_layer": "Main/tneb_nebakov/mill/_script/npc/miller",
         "layer_file": "miller_06e6531c-84cb-4682-96a4-80205384e20a.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Nebakov",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "horse_riding (Sv. 10)",
+        "Hayatta Kalma (Sv. 5)"
+      ]
     },
     {
       "soul_guid": "434d9448-0770-00ba-0530-42eebfd06397",
@@ -2733,6 +2929,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Nebakov",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Nişancılık (Sv. 10)",
+        "Köpek Eğitmenliği (Sv. 10)",
+        "Hayatta Kalma (Sv. 10)"
       ]
     },
     {
@@ -2780,7 +2983,14 @@
         "editor_layer": "Main/tsem_semin/studFarm/_script/npc/suk",
         "layer_file": "suk_1cd0a6fe-8f08-42cb-928b-e5e53df768ce.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Semin",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Ağır Silahlar (Sv. 5)",
+        "Kılıçlar (Sv. 5)",
+        "Sırıklı Silahlar (Sv. 5)"
+      ]
     },
     {
       "soul_guid": "4f766c50-f6ff-d9c0-f57e-ba685fb107b4",
@@ -2815,7 +3025,12 @@
         "editor_layer": "Main/ttro_trosky/lowerCastle/courtyard1/_script/npc/priest",
         "layer_file": "priest_60787c62-8c35-4c1e-90e1-5687a7f7f2af.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Trosky Kalesi",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Bilginlik (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "acbb818a-5c32-4606-9405-8b54b66c9a27",
@@ -2868,7 +3083,15 @@
         "editor_layer": "Main/tsem_semin/studFarm/_script/npc/cervenak",
         "layer_file": "cervenak_ba9a5d10-6d0d-4cdd-bc52-f1ad4970b4d6.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Semin",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "weapon_unarmed (Sv. 5)",
+        "Kılıçlar (Sv. 10)",
+        "Hırsızlık (Sv. 10)",
+        "Gizlilik (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "44832c5a-a851-55d8-67dc-39214faeeb88",
@@ -2895,6 +3118,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "Nişancılık (Sv. 5)",
+        "Gizlilik (Sv. 5)",
+        "Hayatta Kalma (Sv. 5)"
       ]
     },
     {
@@ -2942,7 +3170,12 @@
         "editor_layer": "Main/tvez_vezicko/nomadCamp/_script/npc/streamed/tibor",
         "layer_file": "tibor_92a0df3d-c6d8-47a2-abee-94e686481c55.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "dersler_tr": [
+        "weapon_unarmed (Sv. 5)",
+        "Nişancılık (Sv. 5)",
+        "Hayatta Kalma (Sv. 5)"
+      ]
     },
     {
       "soul_guid": "4e4ed54e-aa51-0f94-7669-8c0df1840baa",
@@ -2963,6 +3196,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Semin",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "horse_riding (Sv. 5)",
+        "Zanaatkarlık (Sv. 5)"
       ]
     },
     {
@@ -3002,6 +3241,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "Hırsızlık (Sv. 5)",
+        "Gizlilik (Sv. 5)",
+        "Hayatta Kalma (Sv. 5)",
+        "Nişancılık (Sv. 5)"
       ]
     },
     {
@@ -3035,6 +3281,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "Kılıçlar (Sv. 5)",
+        "Ağır Silahlar (Sv. 5)",
+        "Sırıklı Silahlar (Sv. 5)",
+        "weapon_unarmed (Sv. 10)"
       ]
     },
     {
@@ -3062,6 +3314,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Želejov",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "horse_riding (Sv. 5)",
+        "Köpek Eğitmenliği (Sv. 5)",
+        "Zanaatkarlık (Sv. 5)"
       ]
     },
     {
@@ -3097,7 +3356,12 @@
         "editor_layer": "Main/ttro_trosky/castle/scribe/_script/npc/pisar",
         "layer_file": "pisar_c44cc6ef-7f3b-4b99-a289-6964b3aa61d2.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Trosky Kalesi",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Bilginlik (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "49f99682-6460-7e10-1980-1c46ffcdb0ae",
@@ -3130,6 +3394,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "weapon_unarmed (Sv. 5)",
+        "İçki İçme (Sv. 5)",
+        "Gizlilik (Sv. 5)",
+        "Hırsızlık (Sv. 5)"
       ]
     },
     {
@@ -3157,6 +3427,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "Hırsızlık (Sv. 10)",
+        "Gizlilik (Sv. 10)"
       ]
     },
     {
@@ -3178,6 +3453,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Nebakov",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Hırsızlık (Sv. 5)",
+        "Gizlilik (Sv. 5)"
       ]
     },
     {
@@ -3205,6 +3486,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "Hayatta Kalma (Sv. 5)",
+        "Bilginlik (Sv. 5)"
       ]
     },
     {
@@ -3232,6 +3518,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Želejov",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "weapon_unarmed (Sv. 10)",
+        "Hayatta Kalma (Sv. 5)",
+        "İçki İçme (Sv. 5)"
       ]
     },
     {
@@ -3259,6 +3552,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Simya (Sv. 20)",
+        "Hayatta Kalma (Sv. 20)",
+        "Bilginlik (Sv. 15)"
       ]
     },
     {
@@ -3324,7 +3624,17 @@
         "editor_layer": "Main/kkop_kopecVysoka/series_banditCamp/banditCamp/_script/npc/kkop_bandit_1",
         "layer_file": "kkop_bandit_1_6aa63395-9809-4535-aef1-646e60de2e99.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Kopec / Vysoká",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 10)",
+        "Sırıklı Silahlar (Sv. 10)",
+        "Ağır Silahlar (Sv. 10)",
+        "Hırsızlık (Sv. 10)",
+        "Gizlilik (Sv. 10)",
+        "Nişancılık (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "e3a3f781-a695-4bea-8c11-797385afc0db",
@@ -3351,6 +3661,13 @@
           "varsayilan_acik": false,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Maleshov",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "horse_riding (Sv. 15)",
+        "Zanaatkarlık (Sv. 10)",
+        "Gizlilik (Sv. 10)"
       ]
     },
     {
@@ -3372,6 +3689,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Nişancılık (Sv. 20)",
+        "Gizlilik (Sv. 10)"
       ]
     },
     {
@@ -3419,7 +3742,14 @@
         "editor_layer": "Main/ksuc_suchdol/fortress/_script/npc/hejtman",
         "layer_file": "hejtman_15bcb729-1d74-4ce9-8c40-bda8812c9af4.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Suchdol",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 15)",
+        "Sırıklı Silahlar (Sv. 15)",
+        "Ağır Silahlar (Sv. 15)"
+      ]
     },
     {
       "soul_guid": "7d063ba3-7d27-4d58-b582-d3771f323cce",
@@ -3460,7 +3790,13 @@
         "editor_layer": "Main/ksuc_suchdol/village/7_home/_script/npc/other",
         "layer_file": "other_a4f45f38-e170-46d2-b46a-73d5a8aeab98.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Suchdol",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "Hayatta Kalma (Sv. 5)"
+      ]
     },
     {
       "soul_guid": "a9a3e090-ee0f-417b-af10-02e8336f00e9",
@@ -3481,6 +3817,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "İçki İçme (Sv. 15)"
       ]
     },
     {
@@ -3522,7 +3864,11 @@
         "editor_layer": "Main/_quest/main/hledaniLichtenstejna/streamed/npc/kozina",
         "layer_file": "kozina_fa46bc8c-b206-4dcc-9447-c2439089c852.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "dersler_tr": [
+        "Hırsızlık (Sv. 10)",
+        "Gizlilik (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "b0e024e7-a13b-450d-8950-fa025ed93975",
@@ -3549,6 +3895,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Hırsızlık (Sv. 15)",
+        "Gizlilik (Sv. 15)",
+        "Nişancılık (Sv. 10)"
       ]
     },
     {
@@ -3596,7 +3949,14 @@
         "editor_layer": "Main/kzik_zikmundovo/series_armyCamp/armyCamp/_script/npc/musa",
         "layer_file": "musa_8b9c357d-3c0e-4c53-8a45-da702662b3eb.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Sigismund Kampı",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Simya (Sv. 20)",
+        "Bilginlik (Sv. 20)",
+        "Hayatta Kalma (Sv. 20)"
+      ]
     },
     {
       "soul_guid": "be2f788a-3b68-4721-af6c-ea1ec0dc5292",
@@ -3637,7 +3997,13 @@
         "editor_layer": "Main/kkut_kutnaHora/city/chmelna/12_tavernDira/_script/npc/vazoun",
         "layer_file": "vazoun_b5f651ec-1e2d-450c-97de-44787fe1839d.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Ağır Silahlar (Sv. 10)",
+        "weapon_unarmed (Sv. 15)"
+      ]
     },
     {
       "soul_guid": "5cfd3ec5-6d69-4ee6-a8d9-d9f830eec2f0",
@@ -3652,6 +4018,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Zanaatkarlık (Sv. 20)"
       ]
     },
     {
@@ -3667,6 +4038,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Zanaatkarlık (Sv. 15)"
       ]
     },
     {
@@ -3694,6 +4070,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Nişancılık (Sv. 15)",
+        "Köpek Eğitmenliği (Sv. 10)",
+        "Zanaatkarlık (Sv. 15)"
       ]
     },
     {
@@ -3747,7 +4130,15 @@
         "editor_layer": "Main/kkut_kutnaHora/city/kupecka/12_tavernCisareKarla/_script/npc/arne",
         "layer_file": "arne_b265e240-ee96-4e6f-bbab-f192194437ac.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 10)",
+        "Sırıklı Silahlar (Sv. 20)",
+        "Ağır Silahlar (Sv. 20)",
+        "weapon_unarmed (Sv. 15)"
+      ]
     },
     {
       "soul_guid": "6cc3bb5a-8427-4a49-8ed9-ea9dcdbd3ab7",
@@ -3800,7 +4191,15 @@
         "editor_layer": "Main/kmis_miskovicko/village/_script/npc/kmis_hansZUher",
         "layer_file": "kmis_hanszuher_8621114c-66d1-4cee-b21b-f8e8b3f5c959.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Miskovice",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Ağır Silahlar (Sv. 15)",
+        "Hırsızlık (Sv. 10)",
+        "Gizlilik (Sv. 10)",
+        "Hayatta Kalma (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "4aa85ef3-74d6-021d-e481-47d4794f6486",
@@ -3847,7 +4246,14 @@
         "editor_layer": "Main/kkut_kutnaHora/city/hradecka/07_fencing/_script/npc/mikulas",
         "layer_file": "mikulas_082882d0-20e4-4718-9d3b-0050d469bdaa.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 15)",
+        "Sırıklı Silahlar (Sv. 10)",
+        "Ağır Silahlar (Sv. 15)"
+      ]
     },
     {
       "soul_guid": "4a55bfa3-0545-7ec3-aa37-a8fa019d6fb0",
@@ -3874,6 +4280,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "weapon_unarmed (Sv. 15)",
+        "Köpek Eğitmenliği (Sv. 15)",
+        "Ağır Silahlar (Sv. 15)"
       ]
     },
     {
@@ -3913,6 +4326,15 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 15)",
+        "Sırıklı Silahlar (Sv. 15)",
+        "Ağır Silahlar (Sv. 10)",
+        "weapon_unarmed (Sv. 15)",
+        "Zanaatkarlık (Sv. 10)"
       ]
     },
     {
@@ -3928,6 +4350,11 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Grund",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Zanaatkarlık (Sv. 15)"
       ]
     },
     {
@@ -3955,6 +4382,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Vysoká",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "weapon_unarmed (Sv. 15)",
+        "Bilginlik (Sv. 10)",
+        "Nişancılık (Sv. 15)"
       ]
     },
     {
@@ -3982,6 +4416,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Raborsch",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Simya (Sv. 10)",
+        "Bilginlik (Sv. 15)",
+        "Hayatta Kalma (Sv. 15)"
       ]
     },
     {
@@ -4029,7 +4470,14 @@
         "editor_layer": "Main/kcer_certovka/_script/npc/kubenka",
         "layer_file": "kubenka_0eaa08fa-5e1e-4c64-94f0-a56915621f97.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Čertovka",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "weapon_unarmed (Sv. 15)",
+        "Nişancılık (Sv. 15)",
+        "İçki İçme (Sv. 15)"
+      ]
     },
     {
       "soul_guid": "b77185e0-0ec9-4a72-8ae2-048a286cced4",
@@ -4088,7 +4536,16 @@
         "editor_layer": "Main/krat_ratboricko/_script/npc/baronBrabant",
         "layer_file": "baronbrabant_e439622b-29cd-4d47-8d27-9a6998e02a2a.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Raborsch",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 10)",
+        "Sırıklı Silahlar (Sv. 10)",
+        "Nişancılık (Sv. 10)",
+        "horse_riding (Sv. 10)",
+        "Bilginlik (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "4ee6712c-b00e-45a5-9ad6-d1083e2201b5",
@@ -4115,6 +4572,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Trosky Kalesi",
+      "harita_bolgesi": "trosecko",
+      "dersler_tr": [
+        "Köpek Eğitmenliği (Sv. 10)",
+        "Hırsızlık (Sv. 15)",
+        "Gizlilik (Sv. 15)"
       ]
     },
     {
@@ -4136,6 +4600,12 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Simya (Sv. 15)",
+        "Zanaatkarlık (Sv. 15)"
       ]
     },
     {
@@ -4163,6 +4633,13 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Grund",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Simya (Sv. 5)",
+        "Zanaatkarlık (Sv. 10)",
+        "Hayatta Kalma (Sv. 15)"
       ]
     },
     {
@@ -4202,6 +4679,15 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 15)",
+        "Sırıklı Silahlar (Sv. 15)",
+        "Nişancılık (Sv. 15)",
+        "weapon_unarmed (Sv. 15)",
+        "Ağır Silahlar (Sv. 15)"
       ]
     },
     {
@@ -4255,7 +4741,15 @@
         "editor_layer": "Main/kcer_certovka/_script/npc/suchyCert",
         "layer_file": "suchycert_be5c28e1-b0cb-4f8b-a732-30e82012d74b.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Čertovka",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 15)",
+        "Sırıklı Silahlar (Sv. 10)",
+        "Ağır Silahlar (Sv. 15)",
+        "horse_riding (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "5102ec8d-747d-4f21-99c2-740fcde0e393",
@@ -4290,7 +4784,12 @@
         "editor_layer": "Main/kbyl_bylansko/mikussHut/_script/npc/mikus",
         "layer_file": "mikus_af3f0fab-27d9-4b5c-b9fc-965a06f3b11f.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Bylany",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Zanaatkarlık (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "c2be2067-23b8-493c-b3d6-ff2870e49f08",
@@ -4337,7 +4836,14 @@
         "editor_layer": "Main/kgru_grunta/ironworks/ironworksCentral/_script/npc/vokrak",
         "layer_file": "vokrak_29f3c78d-1992-4ab5-b258-450eb21eb90b.xml",
         "guven": "resmi_level_pak_soul_name_tam_eslesme"
-      }
+      },
+      "yerlesim_ipucu": "Grund",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Zanaatkarlık (Sv. 15)",
+        "İçki İçme (Sv. 15)",
+        "Hırsızlık (Sv. 10)"
+      ]
     },
     {
       "soul_guid": "c9d41b01-9cdc-4312-9d18-13455067f19c",
@@ -4376,6 +4882,15 @@
           "varsayilan_acik": true,
           "varsayilan_bilinen": true
         }
+      ],
+      "yerlesim_ipucu": "Kuttenberg",
+      "harita_bolgesi": "kutnohorsko",
+      "dersler_tr": [
+        "Kılıçlar (Sv. 15)",
+        "Ağır Silahlar (Sv. 15)",
+        "Sırıklı Silahlar (Sv. 15)",
+        "weapon_unarmed (Sv. 15)",
+        "Nişancılık (Sv. 15)"
       ]
     }
   ],
@@ -31732,7 +32247,16 @@
     "harita_ikon": "turetilmis_aday (resmi mark_type tablosu yok)"
   },
   "level_koordinat_eslesme_ozeti": {
-    "egitmen_eslesen": 28,
-    "egitmen_toplam": 78
+    "egitmen_toplam": 78,
+    "egitmen_eslesen": 29,
+    "egitmen_eslesme_kirilimi": {
+      "onceki_tam_soul_name": 28,
+      "editor_layer_veya_prefix": 0,
+      "yerlesim_ve_isim": 1,
+      "eslesmeyen": 49
+    },
+    "dukkan_toplam": 171,
+    "dukkan_eslesen": 0,
+    "shop_entity_toplam": 26
   }
 }
