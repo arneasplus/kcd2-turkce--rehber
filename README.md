@@ -1,16 +1,16 @@
-# KCD2 Türkçe Çeviri Rehberi — v2.8.5 (Tek Kaynak Paket)
+# KCD2 Türkçe Çeviri Rehberi — v2.8.6 (Tek Kaynak Paket)
 
 Kingdom Come: Deliverance II için **filtresiz ham kaynak taramasından** üretilmiş Türkçe görev, rota, bağlantı, eşya ve harita verisi + tek dosyalık çevrimdışı arşiv arayüzü.
 
 - **Canlı site:** https://arneasplus.github.io/kcd2-turkce--rehber/
 - **Yol haritası (ayrıntılı pencere tablosu):** [`YOL_HARITASI.md`](YOL_HARITASI.md)
-- **Sürüm:** `2.8.5` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
+- **Sürüm:** `2.8.6` · **Doğrulama:** `manifest.json` (her dosya için SHA-256 + bayt)
 
 ---
 
-## 1. Paket yapısı (34 dosya)
+## 1. Paket yapısı (36 dosya)
 
-`manifest.json` içinde mühürlü **29 ana + 4 `_denetim`** dosyası vardır; ZIP ayrıca `manifest.json` içerir → **34 girdi**, disk kökü ile birebir senkron.
+`manifest.json` içinde mühürlü **31 ana + 4 `_denetim`** dosyası vardır; ZIP ayrıca `manifest.json` içerir → **36 girdi**, disk kökü ile birebir senkron.
 
 | Rol | Dosya | İçerik |
 |---|---|---|
@@ -23,7 +23,7 @@ Kingdom Come: Deliverance II için **filtresiz ham kaynak taramasından** üreti
 | Arayüz | `index.html` | Tüm veriyi tek sayfada filtresiz sunar (Tailwind/fonts CDN) |
 | Denetim | `_denetim/*.json` (4) | `kcd2_v31_tam_denetim_tr.json`, `kcd2_5_kategori_resmi_denetim.json`, `moduller/manifest.json`, `moduller/kcd2_audit_meta.json` |
 | Modüller | `moduller/` | Eşya, tarif, NPC, başarım vb. ayrı ham modüller |
-| Görseller | `maps/`, `icons/` | 4 harita katmanı + **4.744 orijinal PNG** (eşya 3.574, perk 898, buff 150, harita 98, yerleşim 24); **6.027 doğrulanmış birebir resmî eşleşme**, 0 uydurma/türetilmiş aday (`KCD2_Resimler/` repoya yüklenmez) |
+| Başarım logoları | `icons/achievements/kcd2-achievement-*.webp` (83), `moduller/basarim_logolari_manifest.json`, `moduller/basarim_logolari_eslesme_v2_8_6.json` | `KCD2_Resimler/images/` içinden ayıklanan **83 orijinal başarım logosu**; `achievement.xml achievement_id` + resmî İngilizce ad ile **83/84 birebir 1:1 eşleşme**, her webp SHA-256 mühürlü (#31 `ach_oldFriends_name` karşılığı yok → temiz yer tutucu) |\n| Görseller | `maps/`, `icons/` | 4 harita katmanı + **4.744 orijinal PNG** (eşya 3.574, perk 898, buff 150, harita 98, yerleşim 24); **6.027 doğrulanmış birebir resmî eşleşme**, 0 uydurma/türetilmiş aday (`KCD2_Resimler/` repoya yüklenmez) |
 
 Eski mühürlü `v1.3.0` / `v3.1` paketleri ve gereksiz kalıntılar `arsiv/` altında tutulur, yayına girmez.
 
@@ -51,6 +51,7 @@ Pencere tablosu ve öneriler için [`YOL_HARITASI.md`](YOL_HARITASI.md) dosyası
 - `ui_map_label.xml` (23), `ui_local_maps.xml` (25), `level.xml` (15): yerleşim merkezi/sınır ve harita kalibrasyonu → **23 kalibreli yerleşim pini**.
 - `skald_location.xml` (382): `skald_position="x;y"` var ama `skald_location_id` başka hiçbir tabloda geçmiyor → **sahte pin üretilmedi**, 382 POI görevlere bağlanmadı.
 - `soul*.xml` (167), `skald_character.xml` (1.162): yalnızca kimlik/rol/fraksiyon.
+- **v2.8.6 (83 orijinal başarım logosu):** `kcd2_basarim_logolari_v2_8_6.zip` içindeki 83 `kcd2-achievement-*.webp` logosu `icons/achievements/` altına açıldı; `achievement.xml` (`achievement_id`), `Turkish_xml/text_ui_misc.xml` (resmî İngilizce başarım adı) ve `basarim_logolari_manifest.json` ile **83/84 birebir, 1:1 eşleşme** doğrulandı (0 tahmin, 0 logo tekrarı, 83 webp SHA-256 mühürlü). Başarımlar sekmesinde `object-fit:contain`, 40×40, solda; gizli başarımlarda spoiler bulanıklığı korunur. Eşleşmeyen tek kayıt (`achievement_id=31`, `ach_oldFriends_name`) kırık `<img>` olmadan temiz yer tutucuyla bırakıldı. Kanonik `kcd2_rota_tr.json` + `moduller/kcd2_items_recipes_tr.json`, v2.8.5 katmanları ve 4.744 PNG değişmedi.
 - **v2.8.5 (0 görünen 5 katman + orijinal ikon bağlantıları + canlı pürüzler):** Haritalar (Pinli) sekmesindeki 5 katman gerçek filtresiz veriye bağlandı: **Resmî Harita Noktaları 689** (`MapVizLocation`, 47 MB’lık level modülü yerine arayüze gömülü), **NPC Varlıkları 7.306**, **İlgi Çekici Varlıklar 122 ayrı POI / 1.423 varlık** (birleştirmesiz), **Hazine / Sandık 4.616** (`tr:true` 209 + `hazine_strict_398` 398 belirgin), **Han / Yatak 4.136**. `xy` doğrudan `[norm_x, norm_y]`, `l` bölge, `ok` harita içi; **yakınlığa göre BİRLEŞTİRME yok**; yüksek sayılı katmanlar ilk tıklamada tembel yüklenir, sayaçlar açılışta doğru görünür. Ayrıca 23 `icons/locations/*.png` yerleşim ikonu `width/height` + `loading="eager"` ile yüklendi; aynı gerçek koordinatı paylaşan görevler (ör. **S27 3.16 + S28 3.17 → Usta Toraman `tvez_kocour`**) dahil **181 gerçek görev pini** ayrı `data-pin-quest` düğmesiyle çizilir. 6 yeni modül `manifest.json`’a mühürlendi (**33 mühür / 34 ZIP girdi**); kanonik `kcd2_rota_tr.json` + `moduller/kcd2_items_recipes_tr.json` ve v2.8.2/v2.8.3 verisi değişmedi.
 - **v2.8.5 (4.744 orijinal PNG ile eksik ikon bağlantıları):** v2.8.2 birebir resmî indeksinden **Simya 31/31**, **Demircilik 61/61** (ilk ürün `urunler[0].item_id`), **Kitaplar 93/93** (kendi `item_id`), **Eğitmen & Dükkan 249/249** (`skillTeacher_icon.png` + dükkân türüne göre resmî `icons/map/*_icon.png`), **Harita, Bölge & POI 653/653** (24 resmî `icons/locations/*.png` + `generalPoi_icon.png` / `poiTipster_icon.png` vb.) kartlarına gerçek ikon bağlandı; **Başarımlar 84** orijinal arşivde ikon bulunmadığı için dokunulmadı. **0 uydurma / 0 `replaceme` / 0 kırık `<img>`**; kanonik tarif/rota dosyalarına dokunulmadı.
 - **v2.8.3 (122 ayrı ilginç yer POI katmanı):** 4.313 CryEngine level XML’i (`trose` / `kutno` / `klast` `objects_mission0.xml` + `layers/*.xml` ve `Tables.pak → level.xml` CompassOffset kalibrasyonu) üzerinden **122 ayrı POI** ve **1.423 resmî varlık** (`Main/_quest/poi/<id>` katmanları) tek tek çıkarıldı; **birleştirme yapılmadı, gizli eleme 0**, 122/122 nokta harita sınırları içinde, tamamı oyunun `icons/map/generalPoi_icon.png` ikonuyla işaretlenir. Haritalar (Pinli) sekmesindeki **«İlginç Yerler / 122 ayrı POI»** katmanı açılıp kapanır ve pinler dedupe’den geçmez (68 / 45 / 9 ayrı pin). Resmî TR POI adı bulunmadığından uydurma ad üretilmedi; ham POI kodu ve varlık/sınıf kanıtı gösterilir. v2.8.2 ikon verisi, v2.7.2 pin ayrımı ve kanonik dosyalar değişmedi.
