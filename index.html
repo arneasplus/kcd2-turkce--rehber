@@ -201,7 +201,7 @@
     if (c.includes('bed')) return 'Yatak';
     return cls || 'Pin';
   }
-  let ENR_MAP = null, LOG_MAP = null, UI18N = null;
+  let ENR_MAP = null, LOG_MAP = null, UI18N = null, SUMMARIES = null;
   const enName = (tr) => (UI18N && UI18N.en && tr ? UI18N.en[tr] : '') || '';
   const enTag = (tr) => { const e = enName(tr); return e ? ` <span class="text-slate-500">(${esc(e)})</span>` : ''; };
   async function ensureI18N() {
@@ -674,6 +674,10 @@
       const l = await loadJSON('data/logs.json');
       LOG_MAP = l.by_id || {};
     }
+    if (!SUMMARIES) {
+      const sm = await loadJSON('data/lazy/quest_summaries.json');
+      SUMMARIES = sm.ozetler || {};
+    }
   }
 
   const LOG_CATS = [
@@ -965,11 +969,14 @@
           </div>
         </div>
 
-        <!-- 4. Tek Uyarı + Kısa Özet -->
-        ${(q.nk || q.ny) ? `
+        <!-- 4. Tek Uyarı + Kısa Özet (Başarılı Tamamlanma günlüğünden birebir alıntı) -->
+        ${(q.nk || (SUMMARIES && SUMMARIES[q.id])) ? `
         <div class="p-4 space-y-2.5 border-b border-slate-800/80">
           ${q.nk ? `<div class="rounded-xl border border-rose-800/50 bg-rose-950/35 px-3 py-2 text-xs text-rose-200 flex items-start gap-2"><i data-lucide="triangle-alert" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i><span><strong>Ne kaçırırım:</strong> ${esc(q.nk)}</span></div>` : ''}
-          ${q.ny ? `<p class="text-xs text-slate-300 leading-relaxed"><strong class="text-amber-300">Kısa özet:</strong> ${esc(q.ny)}</p>` : ''}
+          ${SUMMARIES && SUMMARIES[q.id] ? `<div class="space-y-1">
+            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-amber-300">Kısa özet:</strong> ${esc(SUMMARIES[q.id].ozet)}</p>
+            <div class="text-[10px] text-slate-500 truncate" title="${esc(SUMMARIES[q.id].tam || SUMMARIES[q.id].ozet)}">Başarılı Tamamlanma günlüğü · ${esc(SUMMARIES[q.id].kaynak)}${SUMMARIES[q.id].durum ? ' · ' + esc(SUMMARIES[q.id].durum) : ''}</div>
+          </div>` : ''}
         </div>` : ''}
 
 
