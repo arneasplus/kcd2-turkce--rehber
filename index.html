@@ -92,7 +92,7 @@
     hideDone: false,
     spoiler: false,
     showXml: true,
-    wide: false,
+    wide: true,
     page: 1,
     perPage: 25,
     done: {},
@@ -502,6 +502,28 @@
   };
   let SEARCH_INDEX = [], SEARCH_EXTRA = false;
 
+  const SECTION_ALIASES = {
+    quests: 'görevler görev günlüğü ana görev yan görev dikkat etmen gerekenler süreli kritik',
+    achievements: 'başarımlar rozetler ps5',
+    alchemy: 'simya iksir tarifleri malzemeler adımlar',
+    smithing: 'demircilik demirci tarifleri silah zırh',
+    books: 'kitaplar beceri kitapları ödüller',
+    perks: 'perkler yetenekler',
+    buffs: 'etkiler bufflar',
+    items: 'eşya kataloğu eşyalar tümü',
+    poi: 'ilginç yerler poi ilginç yer',
+    treasures: 'hazine noktaları hazine define',
+    treasure_maps: 'hazine haritaları harita',
+    treasure_chests: 'hazine sandıkları sandık',
+    world_stashes: 'dünya sandıkları stash',
+    rules: 'xml kanıtlı kurallar kural',
+    save_rooms: 'kayıtlı oda oda kiralama konaklama yatak ayrımı',
+    inns: 'han taverna konaklama yatak ayrımı',
+    beds_save: 'kayıtlı yatak uyku kaydet konaklama yatak ayrımı',
+    beds_sleep: 'sadece uyku yatak konaklama yatak ayrımı',
+    maps: 'haritalar pinli harita',
+  };
+
   function addSearch(view, title, sub, match = title, ...extra) {
     const t = String(title || '').trim();
     if (!t) return;
@@ -510,6 +532,9 @@
 
   function buildBaseIndex() {
     SEARCH_INDEX = [];
+    Object.keys(SEARCH_LABELS).forEach(v => {
+      addSearch(v, SEARCH_LABELS[v], 'Rehber Bölümü', '', SEARCH_LABELS[v], SECTION_ALIASES[v] || '');
+    });
     const rec = CORE.recipes || {};
     (CORE.quests || []).forEach(q => addSearch('quests', `${q.sira ? '#' + q.sira + ' · ' : ''}${q.ad_tr || q.ad_en || q.kod}`, [q.kod, q.ad_en, q.bolge, q.mekan].filter(Boolean).join(' · '), q.ad_tr || q.kod, q.ad_en, q.kod, (q.npcler_tr || []).join(' ')));
     (CORE.achievements || []).forEach(a => addSearch('achievements', a.ad_tr, [enName(a.ad_tr), a.ui_name_key, `${a.ps5_puan ?? 0} PS5`].filter(Boolean).join(' · '), a.ad_tr || a.id, enName(a.ad_tr), a.aciklama_tr));
@@ -577,7 +602,7 @@
       shown += arr.length;
       return `<div class="space-y-1.5">
         <div class="flex items-center justify-between text-[10px] font-semibold text-amber-300"><span>${esc(SEARCH_LABELS[v] || v)}</span><span class="text-slate-500">${groups[v].length} sonuç</span></div>
-        ${arr.map(e => `<button type="button" data-result-view="${v}" data-result-term="${esc(e.match || e.title)}" title="${esc(e.title)}${e.sub ? ' · ' + esc(e.sub) : ''}" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/50 px-3 py-2 flex items-center justify-between gap-2 text-left transition">
+        ${arr.map(e => `<button type="button" data-result-view="${v}" data-result-term="${esc(e.match || e.title)}"${e.sub === 'Rehber Bölümü' ? ' data-result-section="1"' : ''} title="${esc(e.title)}${e.sub ? ' · ' + esc(e.sub) : ''}" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/50 px-3 py-2 flex items-center justify-between gap-2 text-left transition">
           <span class="min-w-0"><span class="block text-xs font-semibold text-slate-100 truncate">${esc(e.title)}</span>${e.sub ? `<span class="block text-[10px] text-slate-500 truncate">${esc(e.sub)}</span>` : ''}</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
         </button>`).join('')}
@@ -775,14 +800,14 @@
           ${(prevCodes.length || nextCodes.length) ? `
           <div class="text-[10px]">
             ${prevCodes.length ? `
-            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 bg-rose-950/45">
-              <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="arrow-left-circle" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
-              <div class="flex flex-nowrap items-stretch divide-x divide-slate-700/60">${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}</div>
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-rose-950/45">
+              <span class="inline-flex items-center justify-end gap-1 w-[62px] px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="arrow-left-circle" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
+              ${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}
             </div>` : ''}
             ${nextCodes.length ? `
-            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 bg-emerald-950/45">
-              <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Bağlı</span>
-              <div class="flex flex-nowrap items-stretch divide-x divide-slate-700/60">${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(nx.k || '')}</button>`).join('')}</div>
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-emerald-950/45">
+              <span class="inline-flex items-center justify-end gap-1 w-[62px] px-2 py-1 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Bağlı</span>
+              ${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(nx.k || '')}</button>`).join('')}
             </div>` : ''}
           </div>` : ''}
 
@@ -1751,7 +1776,7 @@
       document.querySelectorAll('[data-clear-global]').forEach(el => el.addEventListener('click', clearGlobal));
     }
     document.querySelectorAll('[data-result-view]').forEach(el => {
-      el.addEventListener('click', () => nav(el.dataset.resultView, { inline: true, search: el.dataset.resultTerm }));
+      el.addEventListener('click', () => nav(el.dataset.resultView, { inline: true, search: el.dataset.resultSection ? '' : el.dataset.resultTerm }));
     });
     const hd = document.getElementById('btn-hidedone');
     if (hd) hd.addEventListener('click', () => { state.hideDone = !state.hideDone; state.page = 1; render(); });
