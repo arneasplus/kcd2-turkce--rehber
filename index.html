@@ -1077,6 +1077,7 @@
           </article>`;
         }, 'Hazine ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
       } else if (state.view === 'treasure_maps') {
+        await ensureI18N();
         setHeader('Hazine Haritaları', `${CORE.treasureMaps.length} resmî harita · kaynak & NPC bilgileri`, true);
         const qs = norm(state.search);
         const list = CORE.treasureMaps.filter(m => {
@@ -1106,7 +1107,7 @@
                 ${gIcon('map', 'amber')}
                 <div class="min-w-0 flex-1">
                   <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(m.ad_tr)}</h2>
-                  <p class="text-[11px] text-slate-400">${esc(m.kategori)}</p>
+                  <p class="text-[11px] text-slate-400">${enName(m.ad_tr) ? `<span class="text-slate-500">${esc(enName(m.ad_tr))}</span> · ` : ''}${esc(m.kategori)}</p>
                 </div>
               </div>
               <div class="flex flex-wrap gap-1.5 text-[10px]">
@@ -1235,7 +1236,7 @@
                 ${hasIcon ? `<img src="${esc(item.ikon_yolu)}" alt="${esc(item.ad_tr || '')}" onerror="this.style.display='none'" class="h-10 w-10 shrink-0 rounded-xl border border-orange-500/35 bg-slate-900 object-contain p-0.5" />` : ''}
                 <div class="min-w-0 flex-1">
                   <h2 class="text-sm font-bold text-slate-50">${esc(s.ad_tr || s.id)}</h2>
-                  <p class="text-[11px] text-slate-400">${enName(s.ad_tr) ? `<span class="text-slate-500">${esc(enName(s.ad_tr))}</span> · ` : ''}${hasIcon ? 'Gerçek eşya ikonu • item.xml istatistik önizleme' : 'item.xml istatistik eşleşmesi yok'} • ${esc(s.kategori || '')}</p>
+                  <p class="text-[11px] text-slate-400">${enName(s.ad_tr) ? `<span class="text-slate-500">${esc(enName(s.ad_tr))}</span> · ` : ''}${item && enName(item.ad_tr) ? `<span class="text-slate-500">${esc(enName(item.ad_tr))}</span> · ` : ''}${hasIcon ? 'Gerçek eşya ikonu • item.xml istatistik önizleme' : 'item.xml istatistik eşleşmesi yok'} • ${esc(s.kategori || '')}</p>
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-1.5 text-[10px] text-center">
@@ -1286,7 +1287,7 @@
           ? renderSimple('Perkler', `${pb.perkler.length} perk · ${pb.perkler.filter(p => p.ikon_yolu).length} gerçek ikon`, pb.perkler, p => `<article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-yellow-400 bg-[#151a24] shadow-lg overflow-hidden">
               ${gHead('Perkler', `${pb.perkler.length} Kayıt • ${pb.perkler.filter(x => x.ikon_yolu).length} gerçek ikon`, 'yellow', 'sparkles')}
               <div class="p-4 space-y-2.5">
-                <div class="flex items-center gap-2.5">${gIcon('sparkles', 'yellow')}<div class="min-w-0 flex-1"><h2 class="text-sm font-bold text-slate-50">${esc(p.ad_tr || p.ad)}</h2><p class="text-[11px] text-slate-400">${esc(p.ad || 'perk.xml')} · ${esc(p.kaynak || 'perk.xml')}</p></div></div>
+                <div class="flex items-center gap-2.5">${gIcon('sparkles', 'yellow')}<div class="min-w-0 flex-1"><h2 class="text-sm font-bold text-slate-50">${esc(p.ad_tr || p.ad)}</h2><p class="text-[11px] text-slate-400">${enName(p.ad_tr) ? `<span class="text-slate-500">${esc(enName(p.ad_tr))}</span> · ` : ''}${esc(p.ad || 'perk.xml')} · ${esc(p.kaynak || 'perk.xml')}</p></div></div>
                 <div class="flex flex-wrap gap-1.5 text-[10px]">
                   <span class="px-2 py-0.5 rounded-full ${p.otomatik_ogrenilir ? 'bg-emerald-950/60 text-emerald-200 border border-emerald-700/60' : 'bg-slate-800 text-slate-400 border border-slate-700'}">${p.otomatik_ogrenilir ? 'Otomatik Öğrenilebilir' : 'Otomatik Öğrenilmez'}</span>
                   <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Kodeks Bağlantılı</span>
@@ -1301,7 +1302,7 @@
                 <div class="p-4 space-y-2.5">
                   <div class="flex items-center gap-2.5">
                     ${gIcon('shield-plus', neg ? 'red' : 'emerald')}
-                    <div class="min-w-0 flex-1"><h2 class="text-sm font-bold text-slate-50">${esc(b.ad_tr || b.ad)}</h2><p class="text-[11px] text-slate-400">${esc(b.ad || 'buff.xml')} • ${esc(b.kaynak || 'buff.xml')}</p></div>
+                    <div class="min-w-0 flex-1"><h2 class="text-sm font-bold text-slate-50">${esc(b.ad_tr || b.ad)}</h2><p class="text-[11px] text-slate-400">${enName(b.ad_tr) ? `<span class="text-slate-500">${esc(enName(b.ad_tr))}</span> · ` : ''}${esc(b.ad || 'buff.xml')} • ${esc(b.kaynak || 'buff.xml')}</p></div>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${neg ? 'bg-red-950/70 text-red-200 border border-red-700/60' : 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/60'} shrink-0">${neg ? 'Olumsuz' : 'Pozitif'}</span>
                   </div>
                   <p class="text-[11px] text-slate-300 leading-relaxed">${esc(b.aciklama_tr || '')}</p>
