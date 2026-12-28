@@ -807,7 +807,11 @@
       <article id="quest-card-${esc(k)}" class="rounded-2xl border border-slate-800 border-l-4 ${borderCls} bg-[#151a24] shadow-xl overflow-hidden transition-colors">
         <!-- 1. Üst Meta Satırı + Başlık + Rozetler -->
         <div class="border-b border-slate-800/80">
-          <div class="px-4 py-2 border-b border-slate-800/80 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-none bg-[#121620]">
+          <div class="px-4 py-2 border-b border-slate-800/80 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-none bg-[#121620]">
+            <button type="button" data-toggle="${esc(k)}" aria-label="Görevi tamamlandı işaretle" title="Görevi tamamlandı işaretle / kaldır"
+              class="h-4 w-4 mr-1 shrink-0 rounded ${done ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-slate-800 border border-slate-600 text-transparent hover:border-orange-400'} inline-flex items-center justify-center shadow-sm transition">
+              <i data-lucide="check" class="w-2.5 h-2.5 stroke-[3]"></i>
+            </button>
             <span class="font-semibold text-amber-300">Sıra #${esc(q.sira ?? '?')}</span>
             <span class="text-slate-600">•</span>
             <span class="font-semibold text-slate-200">Kod ${esc(q.kod || 'Kodsuz')}</span>
@@ -828,10 +832,6 @@
           <!-- Görev adı ve pin -->
           <div class="px-4 pt-3 pb-2">
             <div class="flex items-center gap-2.5 cursor-pointer" data-open-details="${esc(k)}" title="Görev kartının alt kısımlarını aç / kapat">
-              <button type="button" data-toggle="${esc(k)}" aria-label="Görevi tamamlandı işaretle"
-                class="h-7 w-7 shrink-0 rounded-lg ${done ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-slate-800 border border-slate-600 text-transparent hover:border-orange-400'} flex items-center justify-center shadow-sm transition">
-                <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-              </button>
               <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400">
                 <i data-lucide="${q.tur === 'Ana görev' ? 'crown' : 'shield-half'}" class="w-5 h-5"></i>
               </span>
