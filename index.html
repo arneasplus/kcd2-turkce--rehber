@@ -176,7 +176,16 @@
     if (c.includes('bed')) return 'Yatak';
     return cls || 'Pin';
   }
-  let ENR_MAP = null, LOG_MAP = null;
+  let ENR_MAP = null, LOG_MAP = null, UI18N = null;
+  const enName = (tr) => (UI18N && UI18N.en && tr ? UI18N.en[tr] : '') || '';
+  const enTag = (tr) => { const e = enName(tr); return e ? ` <span class="text-slate-500">(${esc(e)})</span>` : ''; };
+  async function ensureI18N() {
+    if (!UI18N) {
+      const d = await loadJSON('data/lazy/i18n_ui.json');
+      UI18N = { steps: d.steps || {}, en: d.en_by_tr || {} };
+    }
+    return UI18N;
+  }
 
 
   function getQuestPin(q) {
@@ -922,7 +931,8 @@
 
   // Diğer 9 Rehber Bölümü — onaylı kart tasarımı yardımcıları
   // Simya: AlchemyRecipe.xml <step> Condition ifadelerinden gerçek pişirme adımları
-  function simyaAdimlari(a) {
+  function simyaAdimlari(a, stepMap) {
+    const sm = stepMap || (UI18N && UI18N.steps) || {};
     const ns = {};
     (a.malzemeler || []).forEach(m => { if (m.item_id) ns[m.item_id] = m.ad_tr || m.item_id; });
     const baseMap = { Water: 'Su', Spiritus: 'Spiritus', Wine: 'Şarap' };
@@ -946,7 +956,8 @@
         if (t && phrases[phrases.length - 1] !== t) phrases.push(t);
       }
       if (!phrases.length && c.trim()) phrases.push(`XML koşulu: ${c.trim()}`);
-      return { n: i + 1, type: st.StepType || '—', key: st.UIText || '', text: phrases.join(' · ') };
+      const off = st.UIText ? sm[st.UIText] : null;
+      return { n: i + 1, type: st.StepType || '—', key: st.UIText || '', text: phrases.join(' · '), tr: off ? off.tr : '', en: off ? off.en : '' };
     });
   }
 
@@ -970,6 +981,7 @@
       if (state.view === 'home') html = renderHome();
       else if (state.view === 'quests') html = await renderQuests();
       else if (state.view === 'achievements') {
+        await ensureI18N();
         setHeader('Başarımlar', `${CORE.achievements.length} başarım · 83 logo`, true);
         const qs = norm(state.search);
         const list = CORE.achievements.filter(a => {
@@ -990,7 +1002,7 @@
                   ${gIcon('award', 'purple')}
                   <div class="min-w-0 flex-1">
                     <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(a.ad_tr || a.id)}</h2>
-                    <p class="text-[11px] text-slate-400">${esc(a.ui_name_key || a.id)} · ${esc(a.ps5_puan ?? 0)} PS5 / ${esc(a.gamerscore ?? 0)} GS</p>
+                    <p class="text-[11px] text-slate-400">${enName(a.ad_tr) ? `<span class="text-slate-500">${esc(enName(a.ad_tr))}</span> · ` : ''}${esc(a.ui_name_key || a.id)} · ${esc(a.ps5_puan ?? 0)} PS5 / ${esc(a.gamerscore ?? 0)} GS</p>
                   </div>
                 </div>
                 <div class="flex flex-wrap gap-1.5 text-[10px]">
@@ -1162,6 +1174,7 @@
           </article>`;
         }, 'Dünya sandığı ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
       } else if (state.view === 'alchemy') {
+        await ensureI18N();
         html = renderSimple('Simya', `${CORE.recipes.simya_tarifleri.length} resmî tarif`, CORE.recipes.simya_tarifleri, a => `
           <article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-teal-400 bg-[#151a24] shadow-lg overflow-hidden">
             ${gHead('Simya', `${CORE.recipes.simya_tarifleri.length} Tarif • AlchemyRecipe.xml`, 'teal', 'flask-conical')}
@@ -1170,7 +1183,7 @@
                 ${gIcon('flask-conical', 'teal')}
                 <div class="min-w-0 flex-1">
                   <h2 class="text-sm font-bold text-slate-50">${esc(a.ad_tr)}</h2>
-                  <p class="text-[11px] text-slate-400">AlchemyRecipe.xml • ${esc(a.malzemeler ? a.malzemeler.length : 0)} malzeme · ${esc(a.adim_sayisi || 0)} adım</p>
+                  <p class="text-[11px] text-slate-400">${enName(a.ad_tr) ? `<span class="text-slate-500">${esc(enName(a.ad_tr))}</span> · ` : ''}AlchemyRecipe.xml • ${esc(a.malzemeler ? a.malzemeler.length : 0)} malzeme · ${esc(a.adim_sayisi || 0)} adım</p>
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-1.5 text-[10px] text-center">
@@ -1181,24 +1194,27 @@
               <details class="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-[11px]" open>
                 <summary class="cursor-pointer flex items-center justify-between text-teal-200 font-medium"><span>Malzemeler &amp; Pişirme Adımları (${(a.adimlar || []).length} adım)</span><i data-lucide="chevron-right" class="chev w-3.5 h-3.5"></i></summary>
                 <div class="text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800 space-y-2">
-                  <div class="text-[10px] text-teal-200/90 font-medium">${(a.malzemeler || []).map(m => `${esc(m.ad_tr || m.item_id)} (${esc(m.adet || 1)})`).join(' + ') || 'Malzeme kaydı yok'}</div>
+                  <div class="text-[10px] text-teal-200/90 font-medium">${(a.malzemeler || []).map(m => `${esc(m.ad_tr || m.item_id)}${enTag(m.ad_tr)} (${esc(m.adet || 1)})`).join(' + ') || 'Malzeme kaydı yok'}</div>
                   ${a.kullanim_tr ? `<p class="text-slate-300 leading-relaxed">${esc(a.kullanim_tr)}</p>` : ''}
                   <ol class="space-y-1.5">
-                    ${simyaAdimlari(a).map(st => {
+                    ${simyaAdimlari(a, UI18N.steps).map(st => {
                       const tc = st.type === 'Hard' ? 'bg-rose-950/70 text-rose-200 border-rose-700/60' : (st.type === 'Easy' ? 'bg-emerald-950/60 text-emerald-200 border-emerald-700/60' : 'bg-slate-800 text-slate-300 border-slate-700');
+                      const main = st.tr ? esc(st.tr) : esc(st.text);
+                      const sub = st.tr ? `<div class="text-[10px] text-slate-500 italic mt-0.5">${esc(st.en)}</div>` : '';
                       return `<li class="flex items-start gap-2 leading-snug">
                         <span class="font-mono text-[10px] text-slate-500 mt-0.5 shrink-0">${st.n}.</span>
-                        <span class="min-w-0 flex-1">${esc(st.text)}</span>
+                        <span class="min-w-0 flex-1">${main}${sub}${st.key ? `<div class="text-[9px] font-mono text-slate-600">${esc(st.key)}</div>` : ''}</span>
                         <span class="px-1.5 py-0.5 rounded border text-[9px] font-medium shrink-0 ${tc}">${esc(st.type)}</span>
-                      </li>${st.key ? `<li class="pl-5 -mt-1 text-[9px] font-mono text-slate-500">${esc(st.key)}</li>` : ''}`;
+                      </li>`;
                     }).join('')}
                   </ol>
-                  ${(a.urunler || []).length ? `<div class="text-teal-200/90 text-[10px] pt-1 border-t border-slate-800">Ürünler: ${a.urunler.map(u => esc(u.ad_tr || '')).filter(Boolean).join(' · ')}</div>` : ''}
+                  ${(a.urunler || []).length ? `<div class="text-teal-200/90 text-[10px] pt-1 border-t border-slate-800">Ürünler: ${a.urunler.map(u => `${esc(u.ad_tr || '')}${enTag(u.ad_tr)}`).filter(Boolean).join(' · ')}</div>` : ''}
                 </div>
               </details>
             </div>
           </article>`, 'İksir ara...');
       } else if (state.view === 'smithing') {
+        await ensureI18N();
         const itemD = await loadJSON('data/lazy/items.json');
         const ITEM_MAP = {};
         (itemD.esyalar || []).forEach(x => { if (x.id) ITEM_MAP[x.id] = x; });
@@ -1219,7 +1235,7 @@
                 ${hasIcon ? `<img src="${esc(item.ikon_yolu)}" alt="${esc(item.ad_tr || '')}" onerror="this.style.display='none'" class="h-10 w-10 shrink-0 rounded-xl border border-orange-500/35 bg-slate-900 object-contain p-0.5" />` : ''}
                 <div class="min-w-0 flex-1">
                   <h2 class="text-sm font-bold text-slate-50">${esc(s.ad_tr || s.id)}</h2>
-                  <p class="text-[11px] text-slate-400">${hasIcon ? 'Gerçek eşya ikonu • item.xml istatistik önizleme' : 'item.xml istatistik eşleşmesi yok'} • ${esc(s.kategori || '')}</p>
+                  <p class="text-[11px] text-slate-400">${enName(s.ad_tr) ? `<span class="text-slate-500">${esc(enName(s.ad_tr))}</span> · ` : ''}${hasIcon ? 'Gerçek eşya ikonu • item.xml istatistik önizleme' : 'item.xml istatistik eşleşmesi yok'} • ${esc(s.kategori || '')}</p>
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-1.5 text-[10px] text-center">
@@ -1230,9 +1246,9 @@
               <details class="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-[11px]" open>
                 <summary class="cursor-pointer flex items-center justify-between text-orange-200 font-medium"><span>Malzemeler &amp; Ürünler (${mats.length} malzeme · ${prods.length} ürün)</span><i data-lucide="chevron-right" class="chev w-3.5 h-3.5"></i></summary>
                 <div class="text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800 space-y-1.5">
-                  <div class="text-[10px] text-orange-200/90 font-medium">${mats.length ? mats.map(m => `${esc(m.ad_tr || m.item_id)} (${esc(m.adet || 1)})`).join(' + ') : 'Malzeme kaydı yok'}</div>
+                  <div class="text-[10px] text-orange-200/90 font-medium">${mats.length ? mats.map(m => `${esc(m.ad_tr || m.item_id)}${enTag(m.ad_tr)} (${esc(m.adet || 1)})`).join(' + ') : 'Malzeme kaydı yok'}</div>
                   ${s.aciklama_tr ? `<p class="text-slate-300 leading-relaxed">${esc(s.aciklama_tr)}</p>` : ''}
-                  ${prods.length ? `<div class="text-[10px] text-amber-200/90 pt-1 border-t border-slate-800">Ürünler: ${prods.map(u => `${esc(u.ad_tr || u.item_id)}${u.min_kalite ? ' (kalite ≥ ' + esc(u.min_kalite) + ')' : ''}`).join(' · ')}</div>` : ''}
+                  ${prods.length ? `<div class="text-[10px] text-amber-200/90 pt-1 border-t border-slate-800">Ürünler: ${prods.map(u => `${esc(u.ad_tr || u.item_id)}${enTag(u.ad_tr)}${u.min_kalite ? ' (kalite ≥ ' + esc(u.min_kalite) + ')' : ''}`).join(' · ')}</div>` : ''}
                   ${item && item.ozellikler ? `<div class="text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800">item.xml: ${Object.entries(st).filter(([k]) => /Attack|Defense|MaxStatus|StrReq|AgiReq|Price|Weight/.test(k)).map(([k,v]) => `${k}=${esc(v)}`).join(' · ')}</div>` : ''}
                   ${s.kaynak_anomali ? `<div class="text-[10px] text-rose-300/90 pt-1 border-t border-rose-900/40">Kaynak uyarısı: ${esc(s.kaynak_anomali.aciklama || '')}</div>` : ''}
                 </div>
@@ -1241,6 +1257,7 @@
           </article>`;
         }, 'Plan ara...');
       } else if (state.view === 'books') {
+        await ensureI18N();
         const allB = [...CORE.recipes.kitap_beceri_kosullari, ...CORE.recipes.kitap_odulleri];
         html = renderSimple('Kitaplar', `${allB.length} resmî kitap`, allB, b => {
           const done = !!state.done['book:' + (b.ad_tr || b.item_id)];
@@ -1252,7 +1269,7 @@
                 ${gIcon('book-open', 'sky')}
                 <div class="min-w-0 flex-1">
                   <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(b.ad_tr || b.item_id)}</h2>
-                  <p class="text-[11px] text-slate-400">Okundu işaretleme • ${b.xp_kazanci ? '+' + esc(b.xp_kazanci) + ' XP' : 'Resmî kitap ödülü'}</p>
+                  <p class="text-[11px] text-slate-400">${enName(b.ad_tr) ? `<span class="text-slate-500">${esc(enName(b.ad_tr))}</span> · ` : ''}Okundu işaretleme • ${b.xp_kazanci ? '+' + esc(b.xp_kazanci) + ' XP' : 'Resmî kitap ödülü'}</p>
                 </div>
               </div>
               <div class="flex flex-wrap gap-1.5 text-[10px]">
@@ -1263,6 +1280,7 @@
           </article>`;
         }, 'Kitap ara...');
       } else if (state.view === 'perks' || state.view === 'buffs') {
+        await ensureI18N();
         const pb = await loadJSON('data/lazy/perks_buffs.json');
         html = state.view === 'perks'
           ? renderSimple('Perkler', `${pb.perkler.length} perk · ${pb.perkler.filter(p => p.ikon_yolu).length} gerçek ikon`, pb.perkler, p => `<article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-yellow-400 bg-[#151a24] shadow-lg overflow-hidden">
