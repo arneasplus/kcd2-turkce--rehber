@@ -921,6 +921,35 @@
   }
 
   // Diğer 9 Rehber Bölümü — onaylı kart tasarımı yardımcıları
+  // Simya: AlchemyRecipe.xml <step> Condition ifadelerinden gerçek pişirme adımları
+  function simyaAdimlari(a) {
+    const ns = {};
+    (a.malzemeler || []).forEach(m => { if (m.item_id) ns[m.item_id] = m.ad_tr || m.item_id; });
+    const baseMap = { Water: 'Su', Spiritus: 'Spiritus', Wine: 'Şarap' };
+    const base = baseMap[a.taban_sivi] || a.taban_sivi || 'Taban';
+    const nm = id => ns[id] || String(id || '').slice(0, 8);
+    const re = /(PotionBase\s*\(\s*\))|(IngredientCount\s*\(\s*'([^']+)'\s*\)\s*(==|>=)\s*(\d+))|(IsMilled\s*\(\s*'([^']+)'\s*,\s*(\d+)\s*\))|(WeakBoilingTime\s*\(\s*'([^']+)'\s*,\s*(\d+)\s*\))|(StrongBoilingTime\s*\(\s*'([^']+)'\s*,\s*(\d+)\s*\))|(IsResultMilled\s*\(([^)]*)\))|(IsBaseDistilled\s*\(\s*(\d+)\s*\))/g;
+    return (a.adimlar || []).map((st, i) => {
+      const c = String(st.Condition || '');
+      const phrases = [];
+      let m;
+      re.lastIndex = 0;
+      while ((m = re.exec(c))) {
+        let t = '';
+        if (m[1]) t = `${base} tabanı kazana konur`;
+        else if (m[2]) t = `${nm(m[3])} (${m[4] === '==' ? '' : '≥ '}${m[5]} adet) eklenir`;
+        else if (m[6]) t = `${nm(m[7])}: ${m[8] === '0' ? 'öğütülmez (bütün)' : m[8] + ' kez öğütülür'}`;
+        else if (m[9]) t = `${nm(m[10])}: zayıf kaynatma ×${m[11]}${m[11] === '0' ? ' (kaynatılmaz)' : ''}`;
+        else if (m[12]) t = `${nm(m[13])}: güçlü kaynatma ×${m[14]}${m[14] === '0' ? ' (kaynatılmaz)' : ''}`;
+        else if (m[15]) t = `Sonuç öğütmesi: ${m[16].replace(/[',]/g, ' ').trim()}`;
+        else if (m[17]) t = `Taban: ${m[18] === '0' ? 'damıtılmaz → şişelenir' : m[18] + ' kez damıtılır → şişelenir'}`;
+        if (t && phrases[phrases.length - 1] !== t) phrases.push(t);
+      }
+      if (!phrases.length && c.trim()) phrases.push(`XML koşulu: ${c.trim()}`);
+      return { n: i + 1, type: st.StepType || '—', key: st.UIText || '', text: phrases.join(' · ') };
+    });
+  }
+
   function gHead(title, sub, color, icon) {
     return `<div class="px-4 py-2 border-b border-slate-800/80 bg-[#121620] flex items-center justify-between text-[11px] gap-2">
       <span class="font-semibold text-${color}-300 inline-flex items-center gap-1.5 shrink-0"><i data-lucide="${icon}" class="w-3.5 h-3.5"></i> ${title}</span>
@@ -1149,12 +1178,22 @@
                 <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">XP</div><div class="text-slate-100 font-medium">${esc(a.xp_odul || 0)} XP</div></div>
                 <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Adım</div><div class="text-amber-200 font-medium">${esc(a.adim_sayisi || 0)} adım</div></div>
               </div>
-              <details class="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-[11px]">
-                <summary class="cursor-pointer flex items-center justify-between text-teal-200 font-medium"><span>Malzemeler &amp; Pişirme Adımları</span><i data-lucide="chevron-right" class="chev w-3.5 h-3.5"></i></summary>
-                <div class="text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800 space-y-1.5">
-                  ${(a.malzemeler || []).length ? `<div>${a.malzemeler.map(m => `${esc(m.ad_tr || m.item_id)} (${esc(m.adet || 1)})`).join(' + ')}</div>` : ''}
-                  ${a.kullanim_tr ? `<p>${esc(a.kullanim_tr)}</p>` : ''}
-                  ${(a.urunler || []).length ? `<div class="text-teal-200/90 text-[10px]">Ürünler: ${a.urunler.map(u => esc(u.ad_tr || '')).filter(Boolean).join(' · ')}</div>` : ''}
+              <details class="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-[11px]" open>
+                <summary class="cursor-pointer flex items-center justify-between text-teal-200 font-medium"><span>Malzemeler &amp; Pişirme Adımları (${(a.adimlar || []).length} adım)</span><i data-lucide="chevron-right" class="chev w-3.5 h-3.5"></i></summary>
+                <div class="text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800 space-y-2">
+                  <div class="text-[10px] text-teal-200/90 font-medium">${(a.malzemeler || []).map(m => `${esc(m.ad_tr || m.item_id)} (${esc(m.adet || 1)})`).join(' + ') || 'Malzeme kaydı yok'}</div>
+                  ${a.kullanim_tr ? `<p class="text-slate-300 leading-relaxed">${esc(a.kullanim_tr)}</p>` : ''}
+                  <ol class="space-y-1.5">
+                    ${simyaAdimlari(a).map(st => {
+                      const tc = st.type === 'Hard' ? 'bg-rose-950/70 text-rose-200 border-rose-700/60' : (st.type === 'Easy' ? 'bg-emerald-950/60 text-emerald-200 border-emerald-700/60' : 'bg-slate-800 text-slate-300 border-slate-700');
+                      return `<li class="flex items-start gap-2 leading-snug">
+                        <span class="font-mono text-[10px] text-slate-500 mt-0.5 shrink-0">${st.n}.</span>
+                        <span class="min-w-0 flex-1">${esc(st.text)}</span>
+                        <span class="px-1.5 py-0.5 rounded border text-[9px] font-medium shrink-0 ${tc}">${esc(st.type)}</span>
+                      </li>${st.key ? `<li class="pl-5 -mt-1 text-[9px] font-mono text-slate-500">${esc(st.key)}</li>` : ''}`;
+                    }).join('')}
+                  </ol>
+                  ${(a.urunler || []).length ? `<div class="text-teal-200/90 text-[10px] pt-1 border-t border-slate-800">Ürünler: ${a.urunler.map(u => esc(u.ad_tr || '')).filter(Boolean).join(' · ')}</div>` : ''}
                 </div>
               </details>
             </div>
