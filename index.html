@@ -666,12 +666,12 @@
 
     // Referans #3.2 Yolculuk kartı — birebir bölüm/renk/sınıf düzeni, gerçek veriye bağlı
     const LOG_GROUPS = [
-      { key:'basarili_tamamlanma', label:'Başarılı / Tamamlanan', pill:'bg-emerald-950 text-emerald-300 border border-emerald-700/60', wrap:'rounded-lg border border-slate-800 bg-slate-900/50 overflow-hidden', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300 border-t border-slate-800/70', ttl:'text-emerald-300 font-medium', meta:'text-[10px] text-slate-500 ml-1', p:'mt-0.5' },
-      { key:'basarisiz_tamamlama', label:'Başarısız Tamamlama', pill:'bg-red-950 text-red-200 border border-red-600/70', wrap:'rounded-lg border border-red-900/60 bg-red-950/20 overflow-hidden', sum:'text-red-300', body:'px-3 pb-2.5 pt-1 text-[11px] text-red-100/90 space-y-1 border-t border-red-900/50', ttl:'font-medium text-red-200', meta:'text-[10px] text-red-400/90 ml-1', p:'' },
-      { key:'kritik_npc_olumu', label:'Kritik — NPC Ölümü', pill:'bg-red-950/80 text-red-300/90 border border-red-800/60', wrap:'rounded-lg border border-red-900/40 bg-red-950/10 overflow-hidden', sum:'text-red-300/80', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-400 border-t border-red-900/30', ttl:'font-medium text-red-300', meta:'text-[10px] text-red-400/90 ml-1', p:'' },
-      { key:'kritik_sure_veya_basarisizlik', label:'Kritik — Süre / Başarısızlık', pill:'bg-orange-950 text-orange-200 border border-orange-700/70', wrap:'rounded-lg border border-orange-900/60 bg-orange-950/20 overflow-hidden', sum:'text-orange-300', body:'px-3 pb-2.5 pt-1 text-[11px] text-orange-100/90 space-y-1 border-t border-orange-900/50', ttl:'font-medium text-orange-200', meta:'text-[10px] text-orange-400/90 ml-1', p:'' },
-      { key:'atlanan_adim_veya_alternatif', label:'Atlanan Adım / Alternatif Yol', pill:'bg-slate-800 text-slate-300 border border-slate-700', wrap:'rounded-lg border border-slate-800 bg-slate-900/50 overflow-hidden', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300 space-y-1 border-t border-slate-800/70', ttl:'font-medium text-slate-200', meta:'text-[10px] text-slate-500 ml-1', p:'' },
-      { key:'baslangic_ve_guncelleme', label:'Başlangıç / Ara Adımlar', pill:'bg-slate-800 text-slate-300 border border-slate-700', wrap:'rounded-lg border border-slate-800 bg-slate-900/50 overflow-hidden', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300 space-y-1 border-t border-slate-800/70', ttl:'font-medium text-slate-200', meta:'text-[10px] text-slate-500 ml-1', p:'' },
+      { key:'basarili_tamamlanma', label:'Başarılı / Tamamlanan', pill:'bg-emerald-950 text-emerald-300 border border-emerald-700/60', wrap:'border-t border-slate-800/60 first:border-t-0', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300', ttl:'text-emerald-300 font-medium', meta:'text-[10px] text-slate-500 ml-1', p:'mt-0.5' },
+      { key:'basarisiz_tamamlama', label:'Başarısız Tamamlama', pill:'bg-red-950 text-red-200 border border-red-600/70', wrap:'border-t border-red-900/50 first:border-t-0 bg-red-950/15', sum:'text-red-300', body:'px-3 pb-2.5 pt-1 text-[11px] text-red-100/90 space-y-1', ttl:'font-medium text-red-200', meta:'text-[10px] text-red-400/90 ml-1', p:'' },
+      { key:'kritik_npc_olumu', label:'Kritik — NPC Ölümü', pill:'bg-red-950/80 text-red-300/90 border border-red-800/60', wrap:'border-t border-red-900/40 first:border-t-0', sum:'text-red-300/80', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-400', ttl:'font-medium text-red-300', meta:'text-[10px] text-red-400/90 ml-1', p:'' },
+      { key:'kritik_sure_veya_basarisizlik', label:'Kritik — Süre / Başarısızlık', pill:'bg-orange-950 text-orange-200 border border-orange-700/70', wrap:'border-t border-orange-900/50 first:border-t-0 bg-orange-950/15', sum:'text-orange-300', body:'px-3 pb-2.5 pt-1 text-[11px] text-orange-100/90 space-y-1', ttl:'font-medium text-orange-200', meta:'text-[10px] text-orange-400/90 ml-1', p:'' },
+      { key:'atlanan_adim_veya_alternatif', label:'Atlanan Adım / Alternatif Yol', pill:'bg-slate-800 text-slate-300 border border-slate-700', wrap:'border-t border-slate-800/60 first:border-t-0', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300 space-y-1 border-t border-slate-800/70', ttl:'font-medium text-slate-200', meta:'text-[10px] text-slate-500 ml-1', p:'' },
+      { key:'baslangic_ve_guncelleme', label:'Başlangıç / Ara Adımlar', pill:'bg-slate-800 text-slate-300 border border-slate-700', wrap:'border-t border-slate-800/60 first:border-t-0', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300 space-y-1 border-t border-slate-800/70', ttl:'font-medium text-slate-200', meta:'text-[10px] text-slate-500 ml-1', p:'' },
     ];
     const TOTAL_NPC_DEATHS = Object.values(LOG_MAP).reduce((n, v) => n + ((v && v.kritik_npc_olumu) || []).length, 0);
     window.__LOC_ITEMS = [];
@@ -747,6 +747,10 @@
                 <h1 class="text-base font-bold text-slate-50 leading-snug truncate">${esc(q.ad_tr || q.ad_en)}</h1>
                 <p class="text-[11px] text-slate-400 leading-snug mt-0.5 truncate">${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}</p>
               </div>
+              <button type="button" data-open-qpin="${esc(k)}" title="Görev pinlerini aç / kapat${qp && qp.toplam_entity_pin ? ` (${qp.toplam_entity_pin})` : ''}" aria-label="Görev pinleri"
+                class="h-7 w-7 shrink-0 rounded-lg ${qpOpen ? 'bg-rose-500/30 border border-rose-400/60 text-rose-100' : 'bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300'} flex items-center justify-center transition">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              </button>
               <i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-500 shrink-0 transition-transform ${detOpen ? 'rotate-90' : ''}"></i>
             </div>
 
@@ -759,6 +763,49 @@
             </div>
           </div>
         </div>
+
+        ${qpOpen ? `
+        <div class="px-4 py-3 border-b border-slate-800/80 bg-[#0f131c] space-y-2.5">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-semibold text-rose-300 inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Görev Pinleri · ${qp && qp.harita_id ? esc(MAP_LABEL[qp.harita_id] || qp.harita_id) : 'Harita yok'}</span>
+            <div class="flex items-center gap-2">
+              ${qp && qp.harita_id && qp.ana_pin ? `<button type="button" data-qpin-focus="${esc(k)}" class="px-2 py-0.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 font-medium transition">Ana Haritada Aç →</button>` : ''}
+              <button type="button" data-open-qpin="${esc(k)}" class="text-slate-400 hover:text-slate-200">Kapat ✕</button>
+            </div>
+          </div>
+          ${qp && qp.harita_id && qpList.length ? `
+            ${renderPinCanvas(qp.harita_id, qpList, 'h-56', 'qp-' + k)}
+            ${qp.ana_pin ? `
+              <div class="space-y-1">
+                <div class="text-[10px] font-semibold uppercase tracking-wide text-amber-300/90">Veren / Ana Pin</div>
+                <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-amber-950/25 border border-amber-600/40 text-[11px]">
+                  <div class="min-w-0 flex items-center gap-1.5">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                    <span class="font-semibold text-slate-100 truncate">${esc(qp.ana_pin.name)}</span>
+                    <span class="px-1.5 py-0.5 rounded border text-[9px] font-medium shrink-0 ${entityBadgeCls(qp.ana_pin.class)}">${esc(entityShortType(qp.ana_pin.class))}</span>
+                  </div>
+                  <span class="text-[10px] font-mono text-amber-200/80 shrink-0">${esc(fmtXYZ(qp.ana_pin.world_xyz))}</span>
+                </div>
+              </div>` : ''}
+            ${qp.ek_pinler && qp.ek_pinler.length ? `
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-sky-300/90">
+                  <span>Ek Pinler (${qp.ek_pinler.length})</span>
+                  ${qp.ek_pinler.length > 12 ? `<span class="text-slate-500 normal-case font-normal">İlk 12 gösteriliyor</span>` : ''}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 max-h-36 overflow-y-auto pr-0.5">
+                  ${qp.ek_pinler.slice(0, 12).map(ep => `
+                    <div class="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 text-[10px]">
+                      <div class="min-w-0 flex items-center gap-1.5">
+                        <span class="inline-block w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                        <span class="text-slate-200 truncate">${esc(ep.name)}</span>
+                        <span class="px-1 py-0.5 rounded border text-[9px] shrink-0 ${entityBadgeCls(ep.class)}">${esc(entityShortType(ep.class))}</span>
+                      </div>
+                      <span class="font-mono text-slate-400 shrink-0">${ep.world_xyz ? esc(fmtXYZ(ep.world_xyz.slice(0,2))) : ''}</span>
+                    </div>`).join('')}
+                </div>
+              </div>` : ''}` : '<div class="text-xs text-slate-400 py-2">Bu görev için harita koordinat pini yok (ara sahne / Prolog veya kodsuz).</div>'}
+        </div>` : ''}
 
         <!-- Kartın geri kalanı: tıklayınca tam genişlikte açılır -->
         <div id="details-${esc(k)}" class="${detOpen ? '' : 'hidden '}border-t border-slate-800/80">
@@ -828,154 +875,90 @@
           ${q.ny ? `<p class="text-xs text-slate-300 leading-relaxed"><strong class="text-amber-300">Kısa özet:</strong> ${esc(q.ny)}</p>` : ''}
         </div>` : ''}
 
-        <!-- 5. Sabit Aksiyon Çubuğu (3 Tam Genişlikli Buton) -->
-        <div class="px-4 py-2.5 border-b border-slate-800/80 bg-[#121620] grid grid-cols-3 gap-2">
-          <button type="button" data-open-qpin="${esc(k)}" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-200 text-xs font-medium transition">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Pin${qp && qp.toplam_entity_pin ? ` (${qp.toplam_entity_pin})` : ''}
-          </button>
-          <button type="button" data-open-steps="${esc(k)}" class="relative overflow-hidden flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-medium transition">
-            <i data-lucide="list-checks" class="w-3.5 h-3.5 text-emerald-400"></i> <span>Adım (${stDone}/${steps.length})</span>
-            <span class="absolute left-0 bottom-0 h-[3px] bg-emerald-400 transition-all duration-300" style="width:${stPct}%;"></span>
-          </button>
-          <button type="button" data-jump-journal="${esc(k)}" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-200 text-xs font-medium transition">
-            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Günlük (${logTotal})
-          </button>
-        </div>
 
-        <div id="action-feedback-${esc(k)}" class="hidden mx-4 mt-3 rounded-lg border border-sky-700/50 bg-sky-950/50 px-3 py-2 text-[11px] text-sky-200"></div>
-
-        ${qpOpen ? `
-        <div class="px-4 py-3 border-b border-slate-800/80 bg-[#0f131c] space-y-2.5">
-          <div class="flex items-center justify-between gap-2 text-[11px]">
-            <span class="font-semibold text-rose-300 inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Görev Pinleri · ${qp && qp.harita_id ? esc(MAP_LABEL[qp.harita_id] || qp.harita_id) : 'Harita yok'}</span>
-            <div class="flex items-center gap-2">
-              ${qp && qp.harita_id && qp.ana_pin ? `<button type="button" data-qpin-focus="${esc(k)}" class="px-2 py-0.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 font-medium transition">Ana Haritada Aç →</button>` : ''}
-              <button type="button" data-open-qpin="${esc(k)}" class="text-slate-400 hover:text-slate-200">Kapat ✕</button>
-            </div>
+        <!-- 5. Görev Günlük (kart çizgilerine birleşik, aşağı açılır) -->
+        <details id="journal-section-${esc(k)}" class="border-t border-slate-800/80">
+          <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-slate-800/40">
+            <span class="text-xs font-semibold text-amber-300 inline-flex items-center gap-1.5"><i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> Görev Günlük (${logTotal})</span>
+            <span class="inline-flex items-center gap-2"><span class="text-[10px] text-slate-500">v2.9.2 gerçek kayıtlar</span><i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-400"></i></span>
+          </summary>
+          <div class="px-4 pb-2 border-t border-slate-800/70">
+            ${LOG_GROUPS.map((g, gi) => {
+              const items = (log && log[g.key]) || [];
+              const emptyMsg = g.key === 'kritik_npc_olumu'
+                ? `Bu görevde kritik NPC ölümü kaydı yok (tüm oyunda ${TOTAL_NPC_DEATHS} kayıt).`
+                : `Bu görevde ${g.label.toLocaleLowerCase('tr-TR')} kaydı yok.`;
+              return `<details ${g.key === 'basarisiz_tamamlama' && items.length ? 'open' : ''} class="${g.wrap}">
+                <summary class="px-2 py-2 cursor-pointer flex items-center justify-between hover:brightness-110">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${g.pill}">${g.label} (${items.length})</span>
+                  <i data-lucide="chevron-right" class="chev w-4 h-4 ${g.sum}"></i>
+                </summary>
+                <div class="${g.body}">
+                  ${items.length ? items.map(it => {
+                    const ttl = Array.isArray(it) ? (it[0] || '') : (it.hedef_adi_tr || it.hedef_kodu || '');
+                    const dsc = Array.isArray(it) ? (it[1] || '') : (it.metin_tr || it.durum || '');
+                    const meta = Array.isArray(it) ? [it[2], it[3]].filter(Boolean).join(' · ') : '';
+                    return `<div><div class="${g.ttl}">${esc(ttl)}${meta ? `<span class="${g.meta}">${esc(meta)}</span>` : ''}</div>${dsc ? `<p class="${g.p}">${esc(dsc)}</p>` : ''}</div>`;
+                  }).join('') : emptyMsg}
+                </div>
+              </details>`;
+            }).join('')}
           </div>
-          ${qp && qp.harita_id && qpList.length ? `
-            ${renderPinCanvas(qp.harita_id, qpList, 'h-56', 'qp-' + k)}
-            ${qp.ana_pin ? `
-              <div class="space-y-1">
-                <div class="text-[10px] font-semibold uppercase tracking-wide text-amber-300/90">Veren / Ana Pin</div>
-                <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-amber-950/25 border border-amber-600/40 text-[11px]">
-                  <div class="min-w-0 flex items-center gap-1.5">
-                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-                    <span class="font-semibold text-slate-100 truncate">${esc(qp.ana_pin.name)}</span>
-                    <span class="px-1.5 py-0.5 rounded border text-[9px] font-medium shrink-0 ${entityBadgeCls(qp.ana_pin.class)}">${esc(entityShortType(qp.ana_pin.class))}</span>
-                  </div>
-                  <span class="text-[10px] font-mono text-amber-200/80 shrink-0">${esc(fmtXYZ(qp.ana_pin.world_xyz))}</span>
-                </div>
-              </div>` : ''}
-            ${qp.ek_pinler && qp.ek_pinler.length ? `
-              <div class="space-y-1">
-                <div class="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-sky-300/90">
-                  <span>Ek Pinler (${qp.ek_pinler.length})</span>
-                  ${qp.ek_pinler.length > 12 ? `<span class="text-slate-500 normal-case font-normal">İlk 12 gösteriliyor</span>` : ''}
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 max-h-36 overflow-y-auto pr-0.5">
-                  ${qp.ek_pinler.slice(0, 12).map(ep => `
-                    <div class="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 text-[10px]">
-                      <div class="min-w-0 flex items-center gap-1.5">
-                        <span class="inline-block w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
-                        <span class="text-slate-200 truncate">${esc(ep.name)}</span>
-                        <span class="px-1 py-0.5 rounded border text-[9px] shrink-0 ${entityBadgeCls(ep.class)}">${esc(entityShortType(ep.class))}</span>
-                      </div>
-                      <span class="font-mono text-slate-400 shrink-0">${ep.world_xyz ? esc(fmtXYZ(ep.world_xyz.slice(0,2))) : ''}</span>
-                    </div>`).join('')}
-                </div>
-              </div>` : ''}` : '<div class="text-xs text-slate-400 py-2">Bu görev için harita koordinat pini yok (ara sahne / Prolog veya kodsuz).</div>'}
+        </details>
+
+        <!-- 6. Rehber Adımları (kart çizgilerine birleşik, aşağı açılır) -->
+        <details id="steps-drawer-${esc(k)}" class="border-t border-slate-800/80">
+          <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-slate-800/40">
+            <span class="text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-emerald-400"></i> Rehber Adımları (${stDone}/${steps.length})</span>
+            <span class="inline-flex items-center gap-2">${steps.length ? `<span class="text-[10px] text-emerald-400">${stPct}%</span>` : ''}<i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-400"></i></span>
+          </summary>
+          <div class="px-4 pb-3 pt-2 text-[11px] text-slate-300 border-t border-slate-800/70">
+            ${steps.length ? `<ul class="space-y-1.5">${steps.map(s => {
+              const sk = `${k}:s${s.s}`;
+              const sd = !!state.done[sk];
+              return `<li class="flex items-start gap-2 leading-snug">
+                <input type="checkbox" data-toggle-chk="${esc(sk)}" ${sd ? 'checked' : ''} class="mt-0.5 h-3.5 w-3.5 accent-emerald-500 shrink-0 cursor-pointer" />
+                <span class="${sd ? 'line-through text-slate-500' : 'text-slate-200'}"><span class="text-slate-500 font-mono text-[10px] mr-1">${esc(s.s)}.</span>${esc(s.t)}${s.opt ? ' <span class="text-[10px] text-sky-400">(opsiyonel)</span>' : ''}</span>
+              </li>`;
+            }).join('')}</ul>` : 'Bu görev için adım kaydı yok.'}
+          </div>
+        </details>
+
+        <!-- 7. Yol Üstü Sandık / Hazine (aynı kart çizgisi) -->
+        <details class="border-t border-slate-800/80">
+          <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-slate-800/40">
+            <span class="text-xs font-semibold text-amber-200 inline-flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-amber-400"></i> Yol Üstü Sandık, Hazine &amp; Nadir Ganimet</span>
+            <span class="inline-flex items-center gap-2"><span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">${nearby.length ? nearby.length + ' yakın' : 'Bağlanacak'}</span><i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-400"></i></span>
+          </summary>
+          <div class="px-4 pb-3 pt-2 text-[11px] text-slate-400 border-t border-slate-800/70 leading-relaxed space-y-1.5">
+            ${nearby.length ? nearby.map(n => `
+              <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/70 border border-slate-800">
+                <div class="min-w-0"><div class="text-slate-200 truncate">${esc(n.name)}</div><div class="text-[10px] text-slate-500">${esc(n.kind)} · ~${n.px} px</div></div>
+                <button type="button" data-focus-loc="${n.idx}" class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200 text-[10px]"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada Göster</button>
+              </div>`).join('') : `<strong>${CORE.treasureChests.length} Stash/sandık</strong> ve <strong>${CORE.treasures.length} hazine</strong> noktasından bu görevin konumuna yakın olanlar (mesafesi ve pin bağlantısıyla) burada listelenecek.`}
+          </div>
+        </details>
+
+        <!-- Çoklu Alt XML Yuvası (Yalnızca Tekrarlı / DLC Görevlerde) -->
+        ${subXmlCount > 1 ? `
+        <details class="xml-extra border-t border-indigo-900/50">
+          <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-indigo-950/30">
+            <span class="text-xs font-semibold text-indigo-200 inline-flex items-center gap-1.5"><i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-400"></i> Alt Görev Modülleri (DLC / Tekrarlı Örneği)</span>
+            <i data-lucide="chevron-right" class="chev w-4 h-4 text-indigo-300"></i>
+          </summary>
+          <div class="px-4 pb-3 pt-2 text-[11px] text-slate-300 border-t border-indigo-900/40 leading-relaxed">
+            Aynı başlıklı alt XML dosyaları (${esc(enr.ge || enr.dlc_etiketi || enr.gorev_dosyasi || q.ana_xml || '')} için <strong>${subXmlCount}</strong>) listede ayrı satırlar açmak yerine bu çekmecede gruplanacak.
+          </div>
+        </details>` : ''}
+
+        <!-- Görev Zinciri (aynı kart çizgisi) -->
+        ${(prevCodes.length || nextQ) ? `
+        <div class="px-4 py-2.5 border-t border-slate-800/80 bg-rose-950/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-rose-200 inline-flex items-center gap-1.5 flex-wrap"><i data-lucide="arrow-left-circle" class="w-3.5 h-3.5 text-rose-400"></i> Önce bitir:
+            ${prevCodes.length ? prevCodes.map(c => `<button type="button" data-nav="quests" data-search="${esc(c)}" class="px-2 py-0.5 rounded bg-rose-950 hover:bg-rose-900 border border-rose-700/60 text-rose-200 text-[11px] font-medium transition">${esc(c)}</button>`).join('') : '<span class="text-rose-300/70 text-[11px]">yok</span>'}
+          </span>
+          ${nextQ ? `<button type="button" data-nav="quests" data-search="${esc(nextQ.k || nextQ.n || '')}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-[11px] font-medium transition">Sonra: ${esc(nextQ.k || '')} ${esc(nextQ.n || '')} <i data-lucide="arrow-right" class="w-3 h-3"></i></button>` : ''}
         </div>` : ''}
-
-        <!-- 6. Ek Çekmeceler -->
-        <div class="p-4 space-y-3 border-t border-slate-800/80">
-          <!-- Sabit Görev Günlük Başlığı (6 Kategori, ayrı açılır menüler) -->
-          <section id="journal-section-${esc(k)}" class="rounded-xl border border-slate-800 bg-[#11151f] p-3">
-            <div class="flex items-center justify-between mb-2.5">
-              <h2 class="text-xs font-semibold text-amber-300 inline-flex items-center gap-1.5"><i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> Görev Günlük (${logTotal})</h2>
-              <span class="text-[10px] text-slate-400">v2.9.2 gerçek kayıtlar</span>
-            </div>
-            <div class="space-y-2">
-              ${LOG_GROUPS.map((g, gi) => {
-                const items = (log && log[g.key]) || [];
-                const emptyMsg = g.key === 'kritik_npc_olumu'
-                  ? `Bu görevde kritik NPC ölümü kaydı yok (tüm oyunda ${TOTAL_NPC_DEATHS} kayıt).`
-                  : `Bu görevde ${g.label.toLocaleLowerCase('tr-TR')} kaydı yok.`;
-                return `<details ${g.key === 'basarisiz_tamamlama' && items.length ? 'open' : ''} class="${g.wrap}">
-                  <summary class="px-3 py-2 cursor-pointer flex items-center justify-between hover:brightness-110">
-                    <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${g.pill}">${g.label} (${items.length})</span>
-                    <i data-lucide="chevron-right" class="chev w-4 h-4 ${g.sum}"></i>
-                  </summary>
-                  <div class="${g.body}">
-                    ${items.length ? items.map(it => {
-                      const ttl = Array.isArray(it) ? (it[0] || '') : (it.hedef_adi_tr || it.hedef_kodu || '');
-                      const dsc = Array.isArray(it) ? (it[1] || '') : (it.metin_tr || it.durum || '');
-                      const meta = Array.isArray(it) ? [it[2], it[3]].filter(Boolean).join(' · ') : '';
-                      return `<div><div class="${g.ttl}">${esc(ttl)}${meta ? `<span class="${g.meta}">${esc(meta)}</span>` : ''}</div>${dsc ? `<p class="${g.p}">${esc(dsc)}</p>` : ''}</div>`;
-                    }).join('') : emptyMsg}
-                  </div>
-                </details>`;
-              }).join('')}
-            </div>
-          </section>
-
-          <!-- Yol Üstü Sandık / Hazine -->
-          <details class="rounded-xl border border-slate-800 bg-[#11151f] overflow-hidden">
-            <summary class="px-3 py-2.5 cursor-pointer flex items-center justify-between hover:bg-slate-800/40">
-              <span class="text-xs font-semibold text-amber-200 inline-flex items-center gap-1.5"><i data-lucide="gem" class="w-3.5 h-3.5 text-amber-400"></i> Yol Üstü Sandık, Hazine &amp; Nadir Ganimet</span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">${nearby.length ? nearby.length + ' yakın' : 'Bağlanacak'}</span>
-                <i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-400"></i>
-              </span>
-            </summary>
-            <div class="px-3 pb-3 pt-1 text-[11px] text-slate-400 border-t border-slate-800/70 leading-relaxed space-y-1.5">
-              ${nearby.length ? nearby.map(n => `
-                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/70 border border-slate-800">
-                  <div class="min-w-0"><div class="text-slate-200 truncate">${esc(n.name)}</div><div class="text-[10px] text-slate-500">${esc(n.kind)} · ~${n.px} px</div></div>
-                  <button type="button" data-focus-loc="${n.idx}" class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200 text-[10px]"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada Göster</button>
-                </div>`).join('') : `<strong>${CORE.treasureChests.length} Stash/sandık</strong> ve <strong>${CORE.treasures.length} hazine</strong> noktasından bu görevin konumuna yakın olanlar (mesafesi ve pin bağlantısıyla) burada listelenecek.`}
-            </div>
-          </details>
-
-          <!-- Çoklu Alt XML Yuvası (Yalnızca Tekrarlı / DLC Görevlerde) -->
-          ${subXmlCount > 1 ? `
-          <details class="xml-extra rounded-xl border border-indigo-900/50 bg-indigo-950/15 overflow-hidden">
-            <summary class="px-3 py-2.5 cursor-pointer flex items-center justify-between hover:bg-indigo-950/30">
-              <span class="text-xs font-semibold text-indigo-200 inline-flex items-center gap-1.5"><i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-400"></i> Alt Görev Modülleri (DLC / Tekrarlı Örneği)</span>
-              <i data-lucide="chevron-right" class="chev w-4 h-4 text-indigo-300"></i>
-            </summary>
-            <div class="px-3 pb-3 pt-1.5 text-[11px] text-slate-300 border-t border-indigo-900/40 leading-relaxed">
-              Aynı başlıklı alt XML dosyaları (${esc(enr.ge || enr.dlc_etiketi || enr.gorev_dosyasi || q.ana_xml || '')} için <strong>${subXmlCount}</strong>) listede ayrı satırlar açmak yerine bu çekmecede gruplanacak.
-            </div>
-          </details>` : ''}
-
-          <!-- Rehber Adımları -->
-          <details id="steps-drawer-${esc(k)}" class="rounded-xl border border-slate-800 bg-[#11151f] overflow-hidden">
-            <summary class="px-3 py-2.5 cursor-pointer flex items-center justify-between hover:bg-slate-800/40">
-              <span class="text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-emerald-400"></i> Rehber Adımları (${stDone}/${steps.length})</span>
-              <i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-400"></i>
-            </summary>
-            <div class="px-3 pb-3 pt-2 text-[11px] text-slate-300 border-t border-slate-800/70">
-              ${steps.length ? `<ul class="space-y-1.5">${steps.map(s => {
-                const sk = `${k}:s${s.s}`;
-                const sd = !!state.done[sk];
-                return `<li class="flex items-start gap-2 leading-snug">
-                  <input type="checkbox" data-toggle-chk="${esc(sk)}" ${sd ? 'checked' : ''} class="mt-0.5 h-3.5 w-3.5 accent-emerald-500 shrink-0 cursor-pointer" />
-                  <span class="${sd ? 'line-through text-slate-500' : 'text-slate-200'}"><span class="text-slate-500 font-mono text-[10px] mr-1">${esc(s.s)}.</span>${esc(s.t)}${s.opt ? ' <span class="text-[10px] text-sky-400">(opsiyonel)</span>' : ''}</span>
-                </li>`;
-              }).join('')}</ul>` : 'Bu görev için adım kaydı yok.'}
-            </div>
-          </details>
-
-          <!-- Görev Zinciri -->
-          ${(prevCodes.length || nextQ) ? `
-          <div class="rounded-xl border border-rose-900/50 bg-rose-950/25 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-rose-200 inline-flex items-center gap-1.5 flex-wrap"><i data-lucide="arrow-left-circle" class="w-3.5 h-3.5 text-rose-400"></i> Önce bitir:
-              ${prevCodes.length ? prevCodes.map(c => `<button type="button" data-nav="quests" data-search="${esc(c)}" class="px-2 py-0.5 rounded bg-rose-950 hover:bg-rose-900 border border-rose-700/60 text-rose-200 text-[11px] font-medium transition">${esc(c)}</button>`).join('') : '<span class="text-rose-300/70 text-[11px]">yok</span>'}
-            </span>
-            ${nextQ ? `<button type="button" data-nav="quests" data-search="${esc(nextQ.k || nextQ.n || '')}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-[11px] font-medium transition">Sonra: ${esc(nextQ.k || '')} ${esc(nextQ.n || '')} <i data-lucide="arrow-right" class="w-3 h-3"></i></button>` : ''}
-          </div>` : ''}
-        </div>
         </div>
       </article>`;
     }).join('');
@@ -1629,33 +1612,6 @@
         const k = el.dataset.openDetails;
         if (state.openDetails[k]) delete state.openDetails[k]; else state.openDetails[k] = 1;
         render();
-      });
-    });
-    document.querySelectorAll('[data-open-steps]').forEach(el => {
-      el.addEventListener('click', () => {
-        const k = el.dataset.openSteps;
-        const box = document.getElementById('details-' + k);
-        if (box && box.classList.contains('hidden')) { state.openDetails[k] = 1; render(); }
-        const d = document.getElementById('steps-drawer-' + k);
-        if (!d) return;
-        d.open = !d.open;
-        d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        const fb = document.getElementById('action-feedback-' + el.dataset.openSteps);
-        if (fb) {
-          fb.textContent = d.open ? 'Rehber adımları açıldı.' : 'Rehber adımları kapandı.';
-          fb.classList.remove('hidden');
-          clearTimeout(fb._t);
-          fb._t = setTimeout(() => fb.classList.add('hidden'), 2600);
-        }
-      });
-    });
-    document.querySelectorAll('[data-jump-journal]').forEach(el => {
-      el.addEventListener('click', () => {
-        const k = el.dataset.jumpJournal;
-        const box = document.getElementById('details-' + k);
-        if (box && box.classList.contains('hidden')) { state.openDetails[k] = 1; render(); }
-        const j = document.getElementById('journal-section-' + k);
-        if (j) j.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
     document.querySelectorAll('[data-map-id]').forEach(el => {
