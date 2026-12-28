@@ -370,19 +370,19 @@
 
           <!-- 3 Bölge Özeti -->
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-nav="poi" data-region="trosecko" class="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-amber-500/50 px-2.5 py-2 text-left transition">
+            <button type="button" data-nav="poi" data-region="trosecko" data-inline="1" class="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-amber-500/50 px-2.5 py-2 text-left transition">
               <div class="flex items-center gap-1 text-[11px] font-semibold text-slate-100">
                 <i data-lucide="map" class="w-3 h-3 text-amber-400"></i> Trosky
               </div>
               <div class="text-[10px] text-slate-400 mt-0.5">68 POI · 122 hazine</div>
             </button>
-            <button type="button" data-nav="poi" data-region="kutnohorsko" class="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-amber-500/50 px-2.5 py-2 text-left transition">
+            <button type="button" data-nav="poi" data-region="kutnohorsko" data-inline="1" class="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-amber-500/50 px-2.5 py-2 text-left transition">
               <div class="flex items-center gap-1 text-[11px] font-semibold text-slate-100">
                 <i data-lucide="castle" class="w-3 h-3 text-emerald-400"></i> Kuttenberg
               </div>
               <div class="text-[10px] text-slate-400 mt-0.5">45 POI · 276 hazine</div>
             </button>
-            <button type="button" data-nav="poi" data-region="klaster" class="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-amber-500/50 px-2.5 py-2 text-left transition">
+            <button type="button" data-nav="poi" data-region="klaster" data-inline="1" class="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-amber-500/50 px-2.5 py-2 text-left transition">
               <div class="flex items-center gap-1 text-[11px] font-semibold text-slate-100">
                 <i data-lucide="church" class="w-3 h-3 text-sky-400"></i> Klášter
               </div>
@@ -395,7 +395,7 @@
       ${acc('Dikkat Etmen Gerekenler', 'bell-ring', 'text-amber-400', 'Hızlı uyarılar', `
         <div class="p-4 space-y-2.5">
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-nav="quests" data-filter="timed" class="rounded-xl border border-orange-600/50 border-l-4 border-l-orange-500 bg-orange-950/30 hover:bg-orange-950/45 p-2.5 text-left transition">
+            <button type="button" data-nav="quests" data-filter="timed" data-inline="1" class="rounded-xl border border-orange-600/50 border-l-4 border-l-orange-500 bg-orange-950/30 hover:bg-orange-950/45 p-2.5 text-left transition">
               <div class="flex items-center justify-between text-orange-300">
                 <i data-lucide="clock" class="w-4 h-4"></i>
                 <span class="text-base font-bold leading-none">${timedQ}</span>
@@ -404,7 +404,7 @@
               <div class="text-[10px] text-orange-200/75 mt-0.5">Süre dolunca kapanır</div>
             </button>
 
-            <button type="button" data-nav="quests" data-filter="crit" class="rounded-xl border border-red-600/50 border-l-4 border-l-red-500 bg-red-950/30 hover:bg-red-950/45 p-2.5 text-left transition">
+            <button type="button" data-nav="quests" data-filter="crit" data-inline="1" class="rounded-xl border border-red-600/50 border-l-4 border-l-red-500 bg-red-950/30 hover:bg-red-950/45 p-2.5 text-left transition">
               <div class="flex items-center justify-between text-red-300">
                 <i data-lucide="alert-triangle" class="w-4 h-4"></i>
                 <span class="text-base font-bold leading-none">${critQ}</span>
@@ -415,7 +415,7 @@
           </div>
 
           ${nextQ ? `
-          <button type="button" data-nav="quests" class="w-full rounded-xl border border-slate-700/80 bg-slate-900/80 hover:bg-slate-800/80 px-3 py-2.5 flex items-center justify-between gap-2 transition">
+          <button type="button" data-nav="quests" data-search="${esc(nextQ.kod || '')}" data-inline="1" class="w-full rounded-xl border border-slate-700/80 bg-slate-900/80 hover:bg-slate-800/80 px-3 py-2.5 flex items-center justify-between gap-2 transition">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-400">
                 <i data-lucide="play" class="w-4 h-4"></i>
@@ -452,7 +452,7 @@
       ${acc('Konaklama &amp; Yatak Ayrımı', 'bed-double', 'text-emerald-400', 'Ham XML', `
         <div class="p-4 space-y-2.5">
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-nav="save_rooms" class="rounded-xl border border-emerald-700/50 border-l-4 border-l-emerald-500 bg-emerald-950/25 hover:bg-emerald-950/40 p-2.5 text-left transition">
+            <button type="button" data-nav="save_rooms" data-inline="1" class="rounded-xl border border-emerald-700/50 border-l-4 border-l-emerald-500 bg-emerald-950/25 hover:bg-emerald-950/40 p-2.5 text-left transition">
               <div class="flex items-center justify-between text-emerald-300">
                 <i data-lucide="key-round" class="w-4 h-4"></i>
                 <span class="text-sm font-bold">21</span>
@@ -460,7 +460,7 @@
               <div class="text-[11px] font-semibold text-emerald-200 mt-1">Henry Özel / Kayıtlı</div>
               <div class="text-[10px] text-emerald-200/70">rentRoom / OneNight</div>
             </button>
-            <button type="button" data-nav="inns" class="rounded-xl border border-amber-700/50 border-l-4 border-l-amber-500 bg-amber-950/25 hover:bg-amber-950/40 p-2.5 text-left transition">
+            <button type="button" data-nav="inns" data-inline="1" class="rounded-xl border border-amber-700/50 border-l-4 border-l-amber-500 bg-amber-950/25 hover:bg-amber-950/40 p-2.5 text-left transition">
               <div class="flex items-center justify-between text-amber-300">
                 <i data-lucide="beer" class="w-4 h-4"></i>
                 <span class="text-sm font-bold">37</span>
@@ -468,22 +468,22 @@
               <div class="text-[11px] font-semibold text-amber-200 mt-1">Han &amp; Taverna</div>
               <div class="text-[10px] text-amber-200/70">Yataktan ayrı katman</div>
             </button>
-            <button type="button" data-nav="beds_save" class="rounded-xl border border-sky-800/60 bg-slate-900/70 hover:border-sky-500/50 p-2.5 text-left transition">
+            <button type="button" data-nav="beds_save" data-inline="1" class="rounded-xl border border-sky-800/60 bg-slate-900/70 hover:border-sky-500/50 p-2.5 text-left transition">
               <div class="text-xs font-bold text-sky-300">859</div>
               <div class="text-[11px] font-medium text-slate-200">Kayıtlı Yatak</div>
               <div class="text-[10px] text-slate-400">Uyu + Kaydet</div>
             </button>
-            <button type="button" data-nav="beds_sleep" class="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-slate-600 p-2.5 text-left transition">
+            <button type="button" data-nav="beds_sleep" data-inline="1" class="rounded-xl border border-slate-800 bg-slate-900/70 hover:border-slate-600 p-2.5 text-left transition">
               <div class="text-xs font-bold text-slate-200">1.055</div>
               <div class="text-[11px] font-medium text-slate-300">Sadece Uyku</div>
               <div class="text-[10px] text-slate-500">Kayıt yok</div>
             </button>
           </div>
-          <button type="button" data-nav="rules" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-sky-500/45 px-3 py-2 flex items-center justify-between text-xs transition">
+          <button type="button" data-nav="rules" data-inline="1" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-sky-500/45 px-3 py-2 flex items-center justify-between text-xs transition">
             <span class="inline-flex items-center gap-2 text-slate-200"><i data-lucide="list-checks" class="w-4 h-4 text-sky-400"></i> XML Kanıtlı Kurallar</span>
             <span class="text-sky-300 font-semibold">${CORE.kurallar.length}</span>
           </button>
-          <button type="button" data-nav="items" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-indigo-500/45 px-3 py-2 flex items-center justify-between text-xs transition">
+          <button type="button" data-nav="items" data-inline="1" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-indigo-500/45 px-3 py-2 flex items-center justify-between text-xs transition">
             <span class="inline-flex items-center gap-2 text-slate-200"><i data-lucide="package" class="w-4 h-4 text-indigo-400"></i> Eşya Kataloğu (Tümü)</span>
             <span class="text-indigo-300 font-semibold">4.177</span>
           </button>
@@ -748,23 +748,8 @@
             ${isCrit ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-red-950/80 text-red-200 shrink-0"><i data-lucide="alert-triangle" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</span>` : ''}
           </div>` : ''}
 
-          <!-- Ham XML zinciri: tek tablo, Önce bitir (kırmızı) üst satır / Bağlı (yeşil) alt satır, 0-0 -->
-          ${(prevCodes.length || nextCodes.length) ? `
-          <div class="text-[10px]">
-            ${prevCodes.length ? `
-            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-rose-950/45">
-              <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="arrow-left-circle" class="w-2.5 h-2.5 shrink-0"></i> Önce bitir:</span>
-              ${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}
-            </div>` : ''}
-            ${nextCodes.length ? `
-            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-emerald-950/45">
-              <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Bağlı:</span>
-              ${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(nx.k || '')}</button>`).join('')}
-            </div>` : ''}
-          </div>` : ''}
-
           <!-- Görev adı ve pin -->
-                    <div class="px-4 pt-3 pb-2">
+          <div class="px-4 pt-3 pb-2">
             <div class="flex items-center gap-2.5 cursor-pointer" data-open-details="${esc(k)}" title="Görev kartının alt kısımlarını aç / kapat">
               <button type="button" data-toggle="${esc(k)}" aria-label="Görevi tamamlandı işaretle"
                 class="h-7 w-7 shrink-0 rounded-lg ${done ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-slate-800 border border-slate-600 text-transparent hover:border-orange-400'} flex items-center justify-center shadow-sm transition">
@@ -786,6 +771,20 @@
 
           </div>
 
+          <!-- Ham XML zinciri: görev adının altında, Bitir (kırmızı) üst satır / Bağlı (yeşil) alt satır, 0-0 -->
+          ${(prevCodes.length || nextCodes.length) ? `
+          <div class="text-[10px]">
+            ${prevCodes.length ? `
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-rose-950/45">
+              <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="arrow-left-circle" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
+              ${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}
+            </div>` : ''}
+            ${nextCodes.length ? `
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-emerald-950/45">
+              <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Bağlı</span>
+              ${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(nx.k || '')}</button>`).join('')}
+            </div>` : ''}
+          </div>` : ''}
 
         </div>
 
@@ -1777,25 +1776,24 @@
     tip.setAttribute('role', 'tooltip');
     Object.assign(tip.style, {
       position: 'fixed', display: 'none', zIndex: '99999', pointerEvents: 'none',
-      maxWidth: 'min(86vw, 360px)', padding: '8px 10px', borderRadius: '10px',
-      background: '#0b1018', color: '#f1f5f9', border: '1px solid rgba(251,191,36,.65)',
-      boxShadow: '0 10px 30px rgba(0,0,0,.6)', fontSize: '12px', lineHeight: '1.45',
+      maxWidth: 'min(86vw, 360px)', padding: '9px 11px',
+      background: '#121620', color: '#e2e8f0', border: '1px solid rgba(245,158,11,.5)',
+      borderLeft: '4px solid rgba(245,158,11,.95)', borderRadius: '12px',
+      boxShadow: '0 12px 32px rgba(0,0,0,.55)', fontSize: '12px', lineHeight: '1.45',
       whiteSpace: 'normal', wordBreak: 'break-word'
     });
     if (document.body && document.body.appendChild) document.body.appendChild(tip);
-    let holdTimer = null, hideTimer = null, active = false, suppressClick = false;
+    let holdTimer = null, active = false;
     let sx = 0, sy = 0, lastStart = 0;
-    const clearTimers = () => {
+    const hide = () => {
       if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
-      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      active = false; tip.style.display = 'none';
     };
-    const hide = () => { clearTimers(); active = false; tip.style.display = 'none'; };
     const show = (text, x, y) => {
-      clearTimers();
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
       tip.textContent = text;
       tip.style.display = 'block';
       active = true;
-      suppressClick = true;
       const vw = window.innerWidth || 390, vh = window.innerHeight || 800;
       const w = tip.offsetWidth > 0 ? tip.offsetWidth : Math.min(320, vw * 0.8);
       const h = tip.offsetHeight > 0 ? tip.offsetHeight : 52;
@@ -1809,9 +1807,7 @@
       const now = Date.now();
       if (now - lastStart < 120) return;
       lastStart = now;
-      suppressClick = false;
-      active = false; tip.style.display = 'none';
-      clearTimers();
+      hide();
       if (e.pointerType === 'mouse') return;
       const el = e.target && e.target.closest && e.target.closest('[data-tip], [title]');
       const text = el ? ((el.dataset && el.dataset.tip) || el.getAttribute('title')) : '';
@@ -1831,10 +1827,6 @@
       const t = e.touches && e.touches[0];
       if (t && holdTimer && Math.hypot(t.clientX - sx, t.clientY - sy) > 12) hide();
     }, true);
-    document.addEventListener('pointerup', () => {
-      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
-      if (active) hideTimer = setTimeout(() => { active = false; tip.style.display = 'none'; }, 2600);
-    }, true);
     ['pointercancel', 'touchcancel', 'scroll'].forEach(ev =>
       document.addEventListener(ev, hide, true));
     document.addEventListener('contextmenu', e => {
@@ -1845,9 +1837,7 @@
         if (text) show(text, e.clientX || sx, e.clientY || sy);
       }
     }, true);
-    document.addEventListener('click', e => {
-      if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; hide(); }
-    }, true);
+    document.addEventListener('click', () => { if (active) hide(); }, true);
   }
 
   async function init() {
