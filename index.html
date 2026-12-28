@@ -37,7 +37,7 @@
         </button>
         <div class="truncate">
           <div id="hdr-title" class="text-sm font-semibold text-slate-100 leading-tight truncate">KCD2 Türkçe Kontrol Rehberi</div>
-          <div id="hdr-sub" class="text-[11px] text-slate-400 truncate">Genel Bakış · v3.0.0 ham XML</div>
+          <div id="hdr-sub" class="text-[11px] text-slate-400 truncate">Genel Bakış · v3.0.2 ham XML</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -94,13 +94,27 @@
   const saveState = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify({ done: state.done })); } catch {} };
 
   const CACHE = {};
-  async function loadJSON(path) {
+  const DATA_VER = '3.0.2';
+  async function loadJSON(path, tries = 4) {
     if (CACHE[path]) return CACHE[path];
-    const r = await fetch(path, { cache: 'no-store' });
-    if (!r.ok) throw new Error(`${path} HTTP ${r.status}`);
-    const d = await r.json();
-    CACHE[path] = d;
-    return d;
+    const url = path.includes('?') ? path : `${path}?v=${DATA_VER}`;
+    let lastErr;
+    for (let i = 0; i < tries; i++) {
+      try {
+        const r = await fetch(url);
+        if (r.ok) {
+          const d = await r.json();
+          CACHE[path] = d;
+          return d;
+        }
+        lastErr = new Error(`${path} HTTP ${r.status}`);
+        if (![429, 502, 503, 504].includes(r.status)) throw lastErr;
+      } catch (e) {
+        lastErr = e;
+      }
+      await new Promise(res => setTimeout(res, 400 * (i + 1)));
+    }
+    throw lastErr;
   }
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
@@ -238,7 +252,7 @@
   }
 
   function renderHome() {
-    setHeader('KCD2 Türkçe Kontrol Rehberi', 'Genel Bakış · v3.0.0 gerçek ham XML', false);
+    setHeader('KCD2 Türkçe Kontrol Rehberi', 'Genel Bakış · v3.0.2 gerçek ham XML', false);
     const totalQ = CORE.quests.length;
     const doneQ = CORE.quests.filter(q => state.done[qKey(q)]).length;
     const pctQ = totalQ ? Math.round((doneQ / totalQ) * 100) : 0;
@@ -1284,13 +1298,17 @@
   async function init() {
     applyToggles();
     try {
-      const [q, a, r, p, t, tm, tc, m, pn] = await Promise.all([
+      const [q, a, r] = await Promise.all([
         loadJSON('data/quests.json'),
         loadJSON('data/achievements.json'),
         loadJSON('data/recipes_books.json'),
+      ]);
+      const [p, t, tm] = await Promise.all([
         loadJSON('data/poi_122.json'),
         loadJSON('data/treasures.json'),
         loadJSON('data/treasure_maps.json'),
+      ]);
+      const [tc, m, pn] = await Promise.all([
         loadJSON('data/treasure_chests.json'),
         loadJSON('data/maps_meta.json'),
         loadJSON('data/pins.json'),
