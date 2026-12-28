@@ -685,6 +685,39 @@
     ['baslangic_ve_guncelleme', 'Başlangıç & Güncelleme', 'text-slate-300 bg-slate-800/70 border-slate-700'],
   ];
 
+  const LOG_STATE = {
+    None:      { tr: 'Başlangıç',  cls: 'bg-slate-800/90 text-slate-400 border-slate-700/70' },
+    Started:   { tr: 'Başladı',    cls: 'bg-amber-950/70 text-amber-300 border-amber-800/60' },
+    Updated:   { tr: 'Güncellendi',cls: 'bg-sky-950/70 text-sky-300 border-sky-800/60' },
+    DirectLog: { tr: 'Doğrudan Günlük', cls: 'bg-violet-950/70 text-violet-300 border-violet-800/60' },
+    Completed: { tr: 'Tamamlandı', cls: 'bg-emerald-950/70 text-emerald-300 border-emerald-800/60' },
+    Canceled:  { tr: 'İptal',      cls: 'bg-rose-950/70 text-rose-300 border-rose-800/60' },
+  };
+
+  function splitStepLogs(steps, logRows) {
+    const byTitle = new Map();
+    steps.forEach(st => { if (!byTitle.has(st.t)) byTitle.set(st.t, []); });
+    const extra = [];
+    (logRows || []).forEach(it => {
+      if (!Array.isArray(it)) return;
+      const rec = { ttl: String(it[0] || ''), dsc: String(it[1] || ''), st: String(it[2] || 'None'), raw: String(it[3] || '') };
+      if (byTitle.has(rec.ttl)) byTitle.get(rec.ttl).push(rec);
+      else extra.push(rec);
+    });
+    return { byTitle, extra };
+  }
+
+  function renderStepLogLines(rows) {
+    return rows.map(r => {
+      const m = LOG_STATE[r.st] || LOG_STATE.None;
+      const rawTip = r.raw && r.raw !== 'None' ? `${r.st} · ${r.raw}` : r.st;
+      return `<div class="mt-1 ml-5 pl-2 border-l border-slate-700/70 text-[10px] leading-snug text-slate-400 flex items-start gap-1.5">
+        <span class="shrink-0 px-1 py-0.5 rounded border text-[9px] font-medium ${m.cls}" title="${esc(rawTip)}">${esc(m.tr)}</span>
+        <span class="min-w-0" title="${esc(r.dsc)}">${esc(r.dsc)}</span>
+      </div>`;
+    }).join('');
+  }
+
   async function renderQuests() {
     await ensureExtras();
     setHeader('Görevler', `${CORE.quests.length} görev · 2.170 adım · 205 XML günlük`, true);
@@ -713,7 +746,6 @@
       { key:'kritik_npc_olumu', label:'Kritik — NPC Ölümü', pill:'bg-red-950/80 text-red-300/90 border border-red-800/60', wrap:'border-t border-red-900/40 first:border-t-0', sum:'text-red-300/80', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-400', ttl:'font-medium text-red-300', meta:'text-[10px] text-red-400/90 ml-1', p:'' },
       { key:'kritik_sure_veya_basarisizlik', label:'Kritik — Süre / Başarısızlık', pill:'bg-orange-950 text-orange-200 border border-orange-700/70', wrap:'border-t border-orange-900/50 first:border-t-0 bg-orange-950/15', sum:'text-orange-300', body:'px-3 pb-2.5 pt-1 text-[11px] text-orange-100/90 space-y-1', ttl:'font-medium text-orange-200', meta:'text-[10px] text-orange-400/90 ml-1', p:'' },
       { key:'atlanan_adim_veya_alternatif', label:'Atlanan Adım / Alternatif Yol', pill:'bg-slate-800 text-slate-300 border border-slate-700', wrap:'border-t border-slate-800/60 first:border-t-0', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300 space-y-1 border-t border-slate-800/70', ttl:'font-medium text-slate-200', meta:'text-[10px] text-slate-500 ml-1', p:'' },
-      { key:'baslangic_ve_guncelleme', label:'Başlangıç / Ara Adımlar', pill:'bg-slate-800 text-slate-300 border border-slate-700', wrap:'border-t border-slate-800/60 first:border-t-0', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300 space-y-1 border-t border-slate-800/70', ttl:'font-medium text-slate-200', meta:'text-[10px] text-slate-500 ml-1', p:'' },
     ];
     const TOTAL_NPC_DEATHS = Object.values(LOG_MAP).reduce((n, v) => n + ((v && v.kritik_npc_olumu) || []).length, 0);
     window.__LOC_ITEMS = [];
@@ -732,7 +764,8 @@
       const isTimed = !!q.tm || !!zr.zamanlayici || /süre|time/i.test(q.risk_etiket || '');
       const isCrit = !!q.missable || (q.ezer_list || []).length > 0 || (q.ezilen_by || []).length > 0 || (q.kapisi || []).length > 0;
       const borderCls = done ? 'border-l-emerald-500' : (isCrit ? 'border-l-red-500' : (isTimed ? 'border-l-orange-500' : (q.tur === 'Ana görev' ? 'border-l-amber-500' : 'border-l-sky-500')));
-      const logTotal = log ? LOG_GROUPS.reduce((acc, g) => acc + ((log[g.key] || []).length), 0) : 0;
+      const logTotal = log ? LOG_GROUPS.reduce((acc, g) => acc + ((log[g.key] || []).length), 0) + ((log.baslangic_ve_guncelleme || []).length) : 0;
+      const { byTitle: stepLogs, extra: extraStepLogs } = splitStepLogs(q.st || [], log && log.baslangic_ve_guncelleme);
       const steps = q.st || [];
       const stDone = steps.filter(s => state.done[`${k}:s${s.s}`]).length;
       const stPct = steps.length ? Math.round((stDone / steps.length) * 100) : (done ? 100 : 0);
@@ -944,7 +977,7 @@
         <details id="journal-section-${esc(k)}" class="border-t border-slate-800/80">
           <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-slate-800/40">
             <span class="text-xs font-semibold text-amber-300 inline-flex items-center gap-1.5"><i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> Görev Günlük (${logTotal})</span>
-            <span class="inline-flex items-center gap-2"><span class="text-[10px] text-slate-500">v2.9.2 gerçek kayıtlar</span><i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-400"></i></span>
+            <span class="inline-flex items-center gap-2"><span class="text-[10px] text-slate-500">Adım anlatıları Rehber Adımları'nda</span><i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-400"></i></span>
           </summary>
           <div class="px-4 pb-2 border-t border-slate-800/70">
             ${LOG_GROUPS.map((g, gi) => {
@@ -980,11 +1013,25 @@
             ${steps.length ? `<ul class="space-y-1.5">${steps.map(s => {
               const sk = `${k}:s${s.s}`;
               const sd = !!state.done[sk];
-              return `<li class="flex items-start gap-2 leading-snug">
-                <input type="checkbox" data-toggle-chk="${esc(sk)}" ${sd ? 'checked' : ''} class="mt-0.5 h-3.5 w-3.5 accent-emerald-500 shrink-0 cursor-pointer" />
-                <span class="${sd ? 'line-through text-slate-500' : 'text-slate-200'}"><span class="text-slate-500 font-mono text-[10px] mr-1">${esc(s.s)}.</span>${esc(s.t)}${s.opt ? ' <span class="text-[10px] text-sky-400">(opsiyonel)</span>' : ''}</span>
+              const lines = renderStepLogLines(stepLogs.get(s.t) || []);
+              return `<li>
+                <div class="flex items-start gap-2 leading-snug">
+                  <input type="checkbox" data-toggle-chk="${esc(sk)}" ${sd ? 'checked' : ''} class="mt-0.5 h-3.5 w-3.5 accent-emerald-500 shrink-0 cursor-pointer" />
+                  <span class="${sd ? 'line-through text-slate-500' : 'text-slate-200'}"><span class="text-slate-500 font-mono text-[10px] mr-1">${esc(s.s)}.</span>${esc(s.t)}${s.opt ? ' <span class="text-[10px] text-sky-400">(opsiyonel)</span>' : ''}</span>
+                </div>
+                ${lines}
               </li>`;
             }).join('')}</ul>` : 'Bu görev için adım kaydı yok.'}
+            ${extraStepLogs.length ? `<details class="mt-2 pt-2 border-t border-slate-800/70">
+              <summary class="cursor-pointer text-[10px] font-medium text-slate-400 hover:text-slate-200">Günlüğe Özel Ek Kayıtlar (${extraStepLogs.length})</summary>
+              <div class="mt-1.5 space-y-1.5">${extraStepLogs.map(r => {
+                const m = LOG_STATE[r.st] || LOG_STATE.None;
+                return `<div>
+                  <div class="text-[10px] font-medium text-slate-300" title="${esc(r.ttl)}">${esc(r.ttl)} <span class="px-1 py-0.5 rounded border text-[9px] ml-1 ${m.cls}" title="${esc(r.raw && r.raw !== 'None' ? r.st + ' · ' + r.raw : r.st)}">${esc(m.tr)}</span></div>
+                  <div class="mt-0.5 ml-2 pl-2 border-l border-slate-700/70 text-[10px] leading-snug text-slate-400" title="${esc(r.dsc)}">${esc(r.dsc)}</div>
+                </div>`;
+              }).join('')}</div>
+            </details>` : ''}
           </div>
         </details>
 
