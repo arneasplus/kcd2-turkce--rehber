@@ -649,6 +649,8 @@
     await ensureExtras();
     setHeader('Görevler', `${CORE.quests.length} görev · 2.170 adım · 205 XML günlük`, true);
     const qs = norm(state.search);
+    const CODE_NAME = {};
+    CORE.quests.forEach(x => { if (x.kod) CODE_NAME[x.kod] = x.ad_tr || x.ad_en || ''; });
     const list = CORE.quests.filter(q => {
       const k = qKey(q);
       if (state.hideDone && state.done[k]) return false;
@@ -718,11 +720,14 @@
       const subXmlCount = enr ? (enr.ga ?? enr.grup_alt_xml_sayisi ?? 0) : 0;
       const prevCodes = [...new Set([...(q.ezilen_by || []), ...(q.kapisi || []), ...(q.prev || []).map(p => typeof p === 'string' ? p : p.k)])].filter(Boolean).slice(0, 4);
       const nextCodes = q.next || [];
+      const li = list.indexOf(q);
+      const prevInList = li > 0 ? list[li - 1] : null;
+      const nextInList = li >= 0 && li < list.length - 1 ? list[li + 1] : null;
       const achList = (q.achs || []).filter(ac => !(ac.gz && !state.spoiler));
 
       return `
       <!-- Onaylı Görev Kartı (Referans #3.2 Birebir Düzen + Gerçek Veri) -->
-      <article class="rounded-2xl border border-slate-800 border-l-4 ${borderCls} bg-[#151a24] shadow-xl overflow-hidden transition-colors">
+      <article id="quest-card-${esc(k)}" class="rounded-2xl border border-slate-800 border-l-4 ${borderCls} bg-[#151a24] shadow-xl overflow-hidden transition-colors">
         <!-- 1. Üst Meta Satırı + Başlık + Rozetler -->
         <div class="border-b border-slate-800/80">
           <div class="px-4 py-2 border-b border-slate-800/80 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-none bg-[#121620]">
@@ -734,7 +739,7 @@
             ${q.zorluk ? `<span class="text-slate-600">•</span><span class="inline-flex items-center gap-1 text-slate-300"><i data-lucide="gauge" class="w-3 h-3 text-sky-400"></i> Zorluk ${esc(q.zorluk)}</span>` : ''}
           </div>
 
-          <div class="px-4 pt-3 pb-2.5">
+          <div class="px-4 pt-3 pb-2">
             <div class="flex items-center gap-2.5 cursor-pointer" data-open-details="${esc(k)}" title="Görev kartının alt kısımlarını aç / kapat">
               <button type="button" data-toggle="${esc(k)}" aria-label="Görevi tamamlandı işaretle"
                 class="h-7 w-7 shrink-0 rounded-lg ${done ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-slate-800 border border-slate-600 text-transparent hover:border-orange-400'} flex items-center justify-center shadow-sm transition">
@@ -765,13 +770,18 @@
             ${isCrit ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-red-950/80 text-red-200 shrink-0"><i data-lucide="alert-triangle" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</span>` : ''}
           </div>` : ''}
 
-          <!-- Ham XML Önce bitir / Sonra zinciri: kart çizgilerine 0-0 hizalı dikdörtgenler -->
-          ${(prevCodes.length || nextCodes.length) ? `
+          <!-- Ham XML Önce bitir: ayrı 0-0 şerit -->
+          ${prevCodes.length ? `
           <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-[#10141d] text-[10px]">
-            ${prevCodes.length ? `<span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-rose-300 bg-rose-950/40"><i data-lucide="arrow-left-circle" class="w-2.5 h-2.5 shrink-0"></i> Önce bitir:</span>` : ''}
-            ${prevCodes.map(c => `<button type="button" data-nav="quests" data-search="${esc(c)}" class="px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-950/60 transition">${esc(c)}</button>`).join('')}
-            ${nextCodes.length ? `<span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-emerald-300 bg-emerald-950/40"><i data-lucide="arrow-right-circle" class="w-2.5 h-2.5 shrink-0"></i> Sonra:</span>` : ''}
-            ${nextCodes.map(nx => `<button type="button" data-nav="quests" data-search="${esc(nx.k || nx.n || '')}" class="px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-950/50 transition">${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}</button>`).join('')}
+            <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-rose-300 bg-rose-950/40"><i data-lucide="arrow-left-circle" class="w-2.5 h-2.5 shrink-0"></i> Önce bitir:</span>
+            ${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-950/60 transition">${esc(c)}</button>`).join('')}
+          </div>` : ''}
+
+          <!-- Ham XML Bağlı: ayrı 0-0 şerit, yalnızca kod -->
+          ${nextCodes.length ? `
+          <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-[#10141d] text-[10px]">
+            <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-emerald-300 bg-emerald-950/40"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Bağlı:</span>
+            ${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-950/50 transition">${esc(nx.k || '')}</button>`).join('')}
           </div>` : ''}
         </div>
 
@@ -962,6 +972,11 @@
           </div>
         </details>` : ''}
 
+        ${(prevInList || nextInList) ? `
+        <div class="flex flex-nowrap items-stretch border-t border-slate-700/80 divide-x divide-slate-700/60 bg-[#121620]/70 text-[11px]">
+          ${prevInList ? `<button type="button" data-jump-quest="${esc(prevInList.kod || '')}" title="${esc(prevInList.kod || '')} · ${esc(prevInList.ad_tr || '')}" class="flex-1 min-w-0 px-3 py-2 flex items-center gap-1.5 text-left text-slate-300 hover:bg-slate-800/50 transition"><i data-lucide="arrow-left" class="w-3 h-3 text-slate-400 shrink-0"></i><span class="font-semibold text-slate-400 shrink-0">Önceki</span><span class="truncate">${esc(prevInList.kod || '')} · ${esc(prevInList.ad_tr || '')}</span></button>` : `<span class="flex-1 px-3 py-2 text-slate-600">Önceki yok</span>`}
+          ${nextInList ? `<button type="button" data-jump-quest="${esc(nextInList.kod || '')}" title="${esc(nextInList.kod || '')} · ${esc(nextInList.ad_tr || '')}" class="flex-1 min-w-0 px-3 py-2 flex items-center justify-end gap-1.5 text-right text-slate-300 hover:bg-slate-800/50 transition"><span class="truncate">${esc(nextInList.kod || '')} · ${esc(nextInList.ad_tr || '')}</span><span class="font-semibold text-slate-400 shrink-0">Sonraki</span><i data-lucide="arrow-right" class="w-3 h-3 text-slate-400 shrink-0"></i></button>` : `<span class="flex-1 px-3 py-2 text-right text-slate-600">Sonraki yok</span>`}
+        </div>` : ''}
         </div>
       </article>`;
     }).join('');
@@ -1598,6 +1613,31 @@
     if (bpj) bpj.addEventListener('click', () => {
       const sel = mapState.selected;
       if (sel && sel.jump) nav(sel.jump, { search: sel.query || '', region: sel.region || 'all' });
+    });
+    document.querySelectorAll('[data-jump-quest]').forEach(el => {
+      el.addEventListener('click', async () => {
+        const code = el.dataset.jumpQuest;
+        const tgt = CORE.quests.find(x => norm(x.kod || '') === norm(code) || qKey(x) === code);
+        if (!tgt) return;
+        state.view = 'quests';
+        let card = document.getElementById('quest-card-' + qKey(tgt));
+        if (!card) {
+          state.search = ''; state.filter = 'all'; state.region = 'all';
+          state.hideDone = false; state.globalQuery = '';
+          const gi = CORE.quests.indexOf(tgt);
+          state.page = Math.floor(gi / state.perPage) + 1;
+          await render();
+          card = document.getElementById('quest-card-' + qKey(tgt));
+        }
+        if (card) {
+          if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (card.classList) {
+            card.classList.add('ring-2', 'ring-amber-400/80');
+            clearTimeout(window.__questHighlightTimer);
+            window.__questHighlightTimer = setTimeout(() => card.classList.remove('ring-2', 'ring-amber-400/80'), 2200);
+          }
+        }
+      });
     });
     document.querySelectorAll('[data-open-qpin]').forEach(el => {
       el.addEventListener('click', () => { state.openQPin = state.openQPin === el.dataset.openQpin ? null : el.dataset.openQpin; render(); });
