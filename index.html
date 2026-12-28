@@ -1199,25 +1199,47 @@
             </div>
           </article>`, 'İksir ara...');
       } else if (state.view === 'smithing') {
-        html = renderSimple('Demircilik', `${CORE.recipes.demircilik_tarifleri.length} resmî plan`, CORE.recipes.demircilik_tarifleri, s => `
+        const itemD = await loadJSON('data/lazy/items.json');
+        const ITEM_MAP = {};
+        (itemD.esyalar || []).forEach(x => { if (x.id) ITEM_MAP[x.id] = x; });
+        html = renderSimple('Demircilik', `${CORE.recipes.demircilik_tarifleri.length} resmî plan`, CORE.recipes.demircilik_tarifleri, s => {
+          const prod = (s.urunler || [])[0] || null;
+          const item = prod && ITEM_MAP[prod.item_id] ? ITEM_MAP[prod.item_id] : null;
+          const st = (item && item.ozellikler) || {};
+          const hasIcon = item && item.ikon_durumu === 'eslesti' && item.ikon_yolu;
+          const req = [st.StrReq ? `Str ${st.StrReq}` : '', st.AgiReq ? `Agi ${st.AgiReq}` : ''].filter(Boolean).join(' / ');
+          const mats = s.malzemeler || [];
+          const prods = s.urunler || [];
+          return `
           <article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-orange-400 bg-[#151a24] shadow-lg overflow-hidden">
-            ${gHead('Demircilik', `${CORE.recipes.demircilik_tarifleri.length} Plan • ${CORE.recipes.demircilik_tarifleri.length} gerçek kayıt`, 'orange', 'hammer')}
+            ${gHead('Demircilik', `${CORE.recipes.demircilik_tarifleri.length} Plan • ${CORE.recipes.demircilik_tarifleri.filter(x => (x.urunler || []).some(u => ITEM_MAP[u.item_id])).length} item.xml istatistikli`, 'orange', 'hammer')}
             <div class="p-4 space-y-2.5">
               <div class="flex items-center gap-2.5">
                 ${gIcon('hammer', 'orange')}
+                ${hasIcon ? `<img src="${esc(item.ikon_yolu)}" alt="${esc(item.ad_tr || '')}" onerror="this.style.display='none'" class="h-10 w-10 shrink-0 rounded-xl border border-orange-500/35 bg-slate-900 object-contain p-0.5" />` : ''}
                 <div class="min-w-0 flex-1">
                   <h2 class="text-sm font-bold text-slate-50">${esc(s.ad_tr || s.id)}</h2>
-                  <p class="text-[11px] text-slate-400">${esc(s.kategori || '')} • item.xml plan kaydı</p>
+                  <p class="text-[11px] text-slate-400">${hasIcon ? 'Gerçek eşya ikonu • item.xml istatistik önizleme' : 'item.xml istatistik eşleşmesi yok'} • ${esc(s.kategori || '')}</p>
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-1.5 text-[10px] text-center">
-                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Kategori</div><div class="text-slate-100 font-semibold truncate">${esc(s.kategori || '—')}</div></div>
-                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Gereksinim</div><div class="text-amber-200 font-semibold">${s.min_beceri ? 'Beceri ' + esc(s.min_beceri) : '—'}</div></div>
-                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Malzeme</div><div class="text-slate-100 font-semibold">${(s.malzemeler || []).length}</div></div>
+                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Saldırı (Attack)</div><div class="text-slate-100 font-semibold">${st.Attack ? esc(st.Attack) : '—'}</div></div>
+                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Savunma (Defense)</div><div class="text-slate-100 font-semibold">${st.Defense ? esc(st.Defense) : '—'}</div></div>
+                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Gereksinim</div><div class="text-amber-200 font-semibold">${req ? esc(req) : (s.min_beceri ? 'Beceri ' + esc(s.min_beceri) : '—')}</div></div>
               </div>
-              ${s.aciklama_tr ? `<p class="text-[11px] text-slate-300 leading-relaxed">${esc(s.aciklama_tr)}</p>` : ''}
+              <details class="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-[11px]" open>
+                <summary class="cursor-pointer flex items-center justify-between text-orange-200 font-medium"><span>Malzemeler &amp; Ürünler (${mats.length} malzeme · ${prods.length} ürün)</span><i data-lucide="chevron-right" class="chev w-3.5 h-3.5"></i></summary>
+                <div class="text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800 space-y-1.5">
+                  <div class="text-[10px] text-orange-200/90 font-medium">${mats.length ? mats.map(m => `${esc(m.ad_tr || m.item_id)} (${esc(m.adet || 1)})`).join(' + ') : 'Malzeme kaydı yok'}</div>
+                  ${s.aciklama_tr ? `<p class="text-slate-300 leading-relaxed">${esc(s.aciklama_tr)}</p>` : ''}
+                  ${prods.length ? `<div class="text-[10px] text-amber-200/90 pt-1 border-t border-slate-800">Ürünler: ${prods.map(u => `${esc(u.ad_tr || u.item_id)}${u.min_kalite ? ' (kalite ≥ ' + esc(u.min_kalite) + ')' : ''}`).join(' · ')}</div>` : ''}
+                  ${item && item.ozellikler ? `<div class="text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800">item.xml: ${Object.entries(st).filter(([k]) => /Attack|Defense|MaxStatus|StrReq|AgiReq|Price|Weight/.test(k)).map(([k,v]) => `${k}=${esc(v)}`).join(' · ')}</div>` : ''}
+                  ${s.kaynak_anomali ? `<div class="text-[10px] text-rose-300/90 pt-1 border-t border-rose-900/40">Kaynak uyarısı: ${esc(s.kaynak_anomali.aciklama || '')}</div>` : ''}
+                </div>
+              </details>
             </div>
-          </article>`, 'Plan ara...');
+          </article>`;
+        }, 'Plan ara...');
       } else if (state.view === 'books') {
         const allB = [...CORE.recipes.kitap_beceri_kosullari, ...CORE.recipes.kitap_odulleri];
         html = renderSimple('Kitaplar', `${allB.length} resmî kitap`, allB, b => {
