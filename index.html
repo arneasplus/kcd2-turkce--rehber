@@ -746,11 +746,12 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${q.bolge ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-800 text-slate-200 border border-slate-700"><i data-lucide="map" class="w-3 h-3 text-slate-300"></i> ${esc(q.bolge)}</span>` : ''}
-              ${q.mekan ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-950/60 text-emerald-200 border border-emerald-700/50"><i data-lucide="castle" class="w-3 h-3 text-emerald-400"></i> ${esc(q.mekan)}</span>` : ''}
-              ${isTimed ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-orange-950/80 text-orange-300 border border-orange-500/60"><i data-lucide="clock" class="w-3 h-3 text-orange-400"></i> Süreli${q.tm_sure ? ' · '+esc(q.tm_sure) : ''}</span>` : ''}
-              ${isCrit ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-red-950/80 text-red-200 border border-red-600/70"><i data-lucide="alert-triangle" class="w-3 h-3 text-red-400"></i> Kaçırılabilir / Kritik</span>` : ''}
+            <!-- Konum + Risk: mobilde tek satır, bitişik küçük dikdörtgenler -->
+            <div class="flex flex-nowrap items-stretch overflow-x-auto rounded-lg border border-slate-700/80 divide-x divide-slate-700/60">
+              ${q.bolge ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-slate-800/80 text-slate-200 shrink-0"><i data-lucide="map" class="w-2.5 h-2.5 text-slate-300 shrink-0"></i> ${esc(q.bolge)}</span>` : ''}
+              ${q.mekan ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-emerald-950/60 text-emerald-200 shrink-0"><i data-lucide="castle" class="w-2.5 h-2.5 text-emerald-400 shrink-0"></i> ${esc(q.mekan)}</span>` : ''}
+              ${isTimed ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-orange-950/80 text-orange-300 shrink-0"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli${q.tm_sure ? ' · '+esc(q.tm_sure) : ''}</span>` : ''}
+              ${isCrit ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-red-950/80 text-red-200 shrink-0"><i data-lucide="alert-triangle" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</span>` : ''}
             </div>
           </div>
         </div>
@@ -785,14 +786,16 @@
           </div>
         </div>
 
-        <!-- 2.5 Ham XML Sinyalleri (Beceri / İtibar / Suç / Romantizm) -->
+        <!-- 2.5 Görevde Geçen Sistemler (XML) -->
         ${(zr.beceri_sinavi || zr.itibar_etkisi || zr.suc_aranma_riski || zr.romantizm_spoiler) ? `
-        <div class="px-4 py-2 border-b border-slate-800/80 bg-[#121620]/60 flex flex-wrap items-center gap-1.5">
-          <span class="text-[10px] font-semibold uppercase tracking-wide text-slate-500 mr-1 inline-flex items-center gap-1"><i data-lucide="file-code-2" class="w-3 h-3 text-slate-400"></i> Ham XML Sinyalleri</span>
-          ${zr.beceri_sinavi ? `<span class="xml-extra inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-900 text-slate-300 border border-slate-700/90" title="${esc(zs.beceri_sinavi || '')} görev XML'inde tespit edildi"><i data-lucide="message-square" class="w-2.5 h-2.5 text-amber-400"></i> Beceri Sınavı</span>` : ''}
-          ${zr.itibar_etkisi ? `<span class="xml-extra inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-sky-950/60 text-sky-300 border border-sky-700/50" title="${esc(zs.itibar_etkisi || '')} görev XML'inde tespit edildi"><i data-lucide="scale" class="w-2.5 h-2.5"></i> İtibar Etkisi</span>` : ''}
-          ${zr.suc_aranma_riski ? `<span class="xml-extra inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-950/50 text-rose-200 border border-rose-700/60" title="${esc(zs.suc_aranma || '')} görev XML'inde tespit edildi"><i data-lucide="shield-alert" class="w-2.5 h-2.5 text-rose-400"></i> Suç / Aranma</span>` : ''}
-          ${zr.romantizm_spoiler ? `<span class="rom-extra inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-pink-950/60 text-pink-200 border border-pink-600/60" title="${esc(zs.romantizm || '')} görev XML'inde tespit edildi (spoiler anahtarına bağlı)"><i data-lucide="heart" class="w-2.5 h-2.5 text-pink-400"></i> Romantizm</span>` : ''}
+        <div class="px-4 py-2 border-b border-slate-800/80 bg-[#121620]/60">
+          <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-1.5 inline-flex items-center gap-1"><i data-lucide="file-code-2" class="w-3 h-3 text-slate-400"></i> Görevde Geçen Sistemler (XML)</div>
+          <div class="flex flex-wrap gap-1">
+            ${zr.beceri_sinavi ? `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-slate-900 text-slate-300 border border-slate-700/90" title="${esc(zs.beceri_sinavi || '')} eşleşme · görev XML'inde tespit edildi"><i data-lucide="message-square" class="w-2.5 h-2.5 text-amber-400 shrink-0"></i> Beceri Sınavı <span class="text-slate-500 font-normal">· beceri / zorluk kontrolü</span></span>` : ''}
+            ${zr.itibar_etkisi ? `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-sky-950/60 text-sky-300 border border-sky-700/50" title="${esc(zs.itibar_etkisi || '')} eşleşme · görev XML'inde tespit edildi"><i data-lucide="scale" class="w-2.5 h-2.5 shrink-0"></i> İtibar Etkisi <span class="text-sky-300/60 font-normal">· itibar / onur değişimi</span></span>` : ''}
+            ${zr.suc_aranma_riski ? `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-rose-950/50 text-rose-200 border border-rose-700/60" title="${esc(zs.suc_aranma || '')} eşleşme · görev XML'inde tespit edildi"><i data-lucide="shield-alert" class="w-2.5 h-2.5 text-rose-400 shrink-0"></i> Suç / Aranma <span class="text-rose-200/60 font-normal">· suç, izinsiz girme, aranma</span></span>` : ''}
+            ${zr.romantizm_spoiler ? `<span class="rom-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-pink-950/60 text-pink-200 border border-pink-600/60" title="${esc(zs.romantizm || '')} eşleşme · görev XML'inde tespit edildi (spoiler anahtarına bağlı)"><i data-lucide="heart" class="w-2.5 h-2.5 text-pink-400 shrink-0"></i> Romantizm <span class="text-pink-200/60 font-normal">· romantik diyalog / baştan çıkarma</span></span>` : ''}
+          </div>
         </div>` : ''}
 
         <!-- 3. Ödül & Başarım Vitrini (Ham XML Ödülleriyle) -->
