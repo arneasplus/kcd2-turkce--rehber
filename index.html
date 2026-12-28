@@ -776,13 +776,13 @@
           <div class="text-[10px]">
             ${prevCodes.length ? `
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-rose-950/45">
-              <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="arrow-left-circle" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
-              ${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}
+              <span class="inline-flex items-center gap-1 w-24 px-2 py-1.5 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="arrow-left-circle" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
+              ${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="inline-flex items-center px-2.5 py-1.5 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}
             </div>` : ''}
             ${nextCodes.length ? `
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-emerald-950/45">
-              <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Bağlı</span>
-              ${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(nx.k || '')}</button>`).join('')}
+              <span class="inline-flex items-center gap-1 w-24 px-2 py-1.5 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Bağlı</span>
+              ${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="inline-flex items-center px-2.5 py-1.5 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(nx.k || '')}</button>`).join('')}
             </div>` : ''}
           </div>` : ''}
 
@@ -1545,8 +1545,14 @@
       return html;
   }
 
+  let LAST_RENDER_KEY = '';
+
   async function render() {
     const w = document.getElementById('preview-wrapper');
+    const rk = JSON.stringify([state.view, state.homeModule, state.search, state.filter, state.region, state.page]);
+    const openIdx = rk === LAST_RENDER_KEY && w.querySelectorAll
+      ? Array.from(w.querySelectorAll('details')).map((d, i) => d.open ? i : -1).filter(i => i >= 0) : [];
+    LAST_RENDER_KEY = rk;
     try {
       let html = '';
       if (state.view === 'home') {
@@ -1576,6 +1582,10 @@
       }
       w.innerHTML = html;
       bindEvents();
+      if (openIdx.length && w.querySelectorAll) {
+        const ds = w.querySelectorAll('details');
+        openIdx.forEach(i => { if (ds[i]) ds[i].open = true; });
+      }
       lucide.createIcons();
     } catch (e) {
       w.innerHTML = `<div class="rounded-2xl border border-rose-800 bg-rose-950/40 p-5 text-xs text-rose-200">Hata: ${esc(e.message)}</div>`;
@@ -1703,7 +1713,26 @@
       el.addEventListener('change', () => {
         const k = el.dataset.toggleChk;
         if (el.checked) state.done[k] = 1; else delete state.done[k];
-        saveState(); render();
+        saveState();
+        const li = el.closest && el.closest('li');
+        if (li) {
+          const txt = li.querySelector && li.querySelector('span');
+          if (txt) txt.className = el.checked ? 'line-through text-slate-500' : 'text-slate-200';
+        }
+        const dr = el.closest && el.closest('details');
+        if (dr && dr.querySelectorAll) {
+          const boxes = dr.querySelectorAll('[data-toggle-chk]');
+          const done = Array.from(boxes).filter(b => b.checked).length;
+          const sum = dr.querySelector && dr.querySelector('summary');
+          if (sum) {
+            const spans = sum.querySelectorAll ? Array.from(sum.querySelectorAll('span')) : [];
+            const lbl = spans[0];
+            if (lbl) lbl.innerHTML = '<i data-lucide="list-checks" class="w-3.5 h-3.5 text-emerald-400"></i> Rehber Adımları (' + done + '/' + boxes.length + ')';
+            const pct = spans.find(sp => sp.textContent.includes('%'));
+            if (pct) pct.textContent = boxes.length ? Math.round(done / boxes.length * 100) + '%' : '';
+          }
+          if (window.lucide) lucide.createIcons();
+        }
       });
     });
     const gs = document.getElementById('global-search');
@@ -1766,7 +1795,7 @@
     if (document.getElementById('longpress-tip')) return;
     if (document.head) {
       const css = document.createElement('style');
-      css.textContent = '[title],[data-tip]{-webkit-touch-callout:none}'
+      css.textContent = '[title],[data-tip]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}'
         + '[class*="overflow-x-auto"],[class*="overflow-y-auto"]{scrollbar-width:none;-ms-overflow-style:none}'
         + '[class*="overflow-x-auto"]::-webkit-scrollbar,[class*="overflow-y-auto"]::-webkit-scrollbar{display:none;width:0;height:0}';
       document.head.appendChild(css);
@@ -1776,10 +1805,10 @@
     tip.setAttribute('role', 'tooltip');
     Object.assign(tip.style, {
       position: 'fixed', display: 'none', zIndex: '99999', pointerEvents: 'none',
-      maxWidth: 'min(86vw, 360px)', padding: '9px 11px',
+      maxWidth: 'min(72vw, 240px)', padding: '7px 9px', userSelect: 'none',
       background: '#121620', color: '#e2e8f0', border: '1px solid rgba(245,158,11,.5)',
-      borderLeft: '4px solid rgba(245,158,11,.95)', borderRadius: '12px',
-      boxShadow: '0 12px 32px rgba(0,0,0,.55)', fontSize: '12px', lineHeight: '1.45',
+      borderLeft: '4px solid rgba(245,158,11,.95)', borderRadius: '8px',
+      boxShadow: '0 12px 32px rgba(0,0,0,.55)', fontSize: '11px', lineHeight: '1.4',
       whiteSpace: 'normal', wordBreak: 'break-word'
     });
     if (document.body && document.body.appendChild) document.body.appendChild(tip);
@@ -1795,9 +1824,9 @@
       tip.style.display = 'block';
       active = true;
       const vw = window.innerWidth || 390, vh = window.innerHeight || 800;
-      const w = tip.offsetWidth > 0 ? tip.offsetWidth : Math.min(320, vw * 0.8);
-      const h = tip.offsetHeight > 0 ? tip.offsetHeight : 52;
-      const left = Math.max(8, Math.min(x + 12, vw - w - 8));
+      const w = tip.offsetWidth > 0 ? tip.offsetWidth : Math.min(220, vw * 0.65);
+      const h = tip.offsetHeight > 0 ? tip.offsetHeight : 44;
+      const left = Math.max(8, Math.min(x + 8, vw - w - 8));
       let top = y - h - 14;
       if (top < 8) top = Math.min(y + 18, vh - h - 8);
       tip.style.left = left + 'px';
@@ -1827,7 +1856,7 @@
       const t = e.touches && e.touches[0];
       if (t && holdTimer && Math.hypot(t.clientX - sx, t.clientY - sy) > 12) hide();
     }, true);
-    ['pointercancel', 'touchcancel', 'scroll'].forEach(ev =>
+    ['pointercancel', 'touchcancel'].forEach(ev =>
       document.addEventListener(ev, hide, true));
     document.addEventListener('contextmenu', e => {
       const el = e.target && e.target.closest && e.target.closest('[data-tip], [title]');
