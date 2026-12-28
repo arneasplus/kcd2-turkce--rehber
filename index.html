@@ -55,6 +55,14 @@
         </button>
       </div>
     </div>
+    <div class="max-w-4xl mx-auto px-4 pb-2.5">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="global-search" type="text" value="" autocomplete="off" placeholder="Her şeyde ara: görev, eşya, iksir, başarım, perk, yer..."
+          class="w-full rounded-xl border border-slate-700/80 bg-[#151a24] pl-9 pr-9 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500/70 transition" />
+        <button id="global-search-clear" type="button" aria-label="Aramayı temizle" class="hidden absolute right-2 top-1/2 -translate-y-1/2 h-6 w-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs leading-none">✕</button>
+      </div>
+    </div>
   </header>
 
   <main class="px-3 sm:px-6 pt-4">
@@ -76,6 +84,7 @@
   const state = {
     view: 'home',
     homeModule: null,
+    globalQuery: '',
     search: '',
     filter: 'all',
     region: 'all',
@@ -295,7 +304,7 @@
       { id: 'buffs', title: 'Etkiler (Buff)', count: '929', sub: 'Durum etkileri', icon: 'shield-plus', iconCls: 'text-emerald-300' },
     ];
 
-    const acc = (title, icon, iconCls, meta, body, open = true) => `
+    const acc = (title, icon, iconCls, meta, body, open = false) => `
       <details ${open ? 'open' : ''} class="rounded-2xl border border-slate-800 bg-[#151a24] overflow-hidden">
         <summary class="px-4 py-2 border-b border-slate-800/80 bg-[#121620] flex items-center justify-between text-[11px] gap-2">
           <span class="font-semibold text-slate-200 inline-flex items-center gap-1.5"><i data-lucide="${icon}" class="w-3.5 h-3.5 ${iconCls}"></i> ${title}</span>
@@ -481,23 +490,116 @@
     `;
   }
 
+  // Tek global arama: tüm bölümlerin birleşik dizini (temel veri + tembel zenginleştirme)
+  const SEARCH_LABELS = {
+    quests: 'Görevler', achievements: 'Başarımlar', alchemy: 'Simya', smithing: 'Demircilik',
+    books: 'Kitaplar', perks: 'Perkler', buffs: 'Etkiler (Buff)', items: 'Eşya Kataloğu',
+    poi: 'İlginç Yerler', treasures: 'Hazine Noktaları', treasure_maps: 'Hazine Haritaları',
+    treasure_chests: 'Hazine Sandıkları', world_stashes: 'Dünya Sandıkları', rules: 'XML Kanıtlı Kurallar',
+    save_rooms: 'Kayıtlı Oda', inns: 'Han & Taverna', beds_save: 'Kayıtlı Yatak', beds_sleep: 'Sadece Uyku',
+    maps: 'Haritalar (Pinli)',
+  };
+  let SEARCH_INDEX = [], SEARCH_EXTRA = false;
+
+  function addSearch(view, title, sub, match = title, ...extra) {
+    const t = String(title || '').trim();
+    if (!t) return;
+    SEARCH_INDEX.push({ view, title: t, sub: String(sub || '').trim(), match: String(match || t), blob: norm([t, sub, match, ...extra].filter(Boolean).join(' ')) });
+  }
+
+  function buildBaseIndex() {
+    SEARCH_INDEX = [];
+    const rec = CORE.recipes || {};
+    (CORE.quests || []).forEach(q => addSearch('quests', `${q.sira ? '#' + q.sira + ' · ' : ''}${q.ad_tr || q.ad_en || q.kod}`, [q.kod, q.ad_en, q.bolge, q.mekan].filter(Boolean).join(' · '), q.ad_tr || q.kod, q.ad_en, q.kod, (q.npcler_tr || []).join(' ')));
+    (CORE.achievements || []).forEach(a => addSearch('achievements', a.ad_tr, [enName(a.ad_tr), a.ui_name_key, `${a.ps5_puan ?? 0} PS5`].filter(Boolean).join(' · '), a.ad_tr || a.id, enName(a.ad_tr), a.aciklama_tr));
+    (rec.simya_tarifleri || []).forEach(a => addSearch('alchemy', a.ad_tr, [enName(a.ad_tr), `${(a.malzemeler || []).length} malzeme`, `${a.adim_sayisi || 0} adım`].filter(Boolean).join(' · '), a.ad_tr, enName(a.ad_tr), (a.malzemeler || []).map(m => m.ad_tr).join(' '), a.kullanim_tr));
+    (rec.demircilik_tarifleri || []).forEach(a => addSearch('smithing', a.ad_tr, [enName(a.ad_tr), a.kategori].filter(Boolean).join(' · '), a.ad_tr, enName(a.ad_tr), (a.malzemeler || []).map(m => m.ad_tr).join(' '), (a.urunler || []).map(u => u.ad_tr).join(' ')));
+    const books = [...(rec.kitap_beceri_kosullari || []), ...(rec.kitap_odulleri || [])];
+    const seenB = new Set();
+    books.forEach(b => { if (!b.ad_tr || seenB.has(b.ad_tr)) return; seenB.add(b.ad_tr); addSearch('books', b.ad_tr, [enName(b.ad_tr), b.xp_kazanci ? '+' + b.xp_kazanci + ' XP' : ''].filter(Boolean).join(' · '), b.ad_tr, enName(b.ad_tr), b.aciklama_tr); });
+    (CORE.poi || []).forEach(p => addSearch('poi', `POI · ${p.poi_id || ''}`, [MAP_LABEL[p.level] || p.level, `${p.varlik_sayisi || 0} varlık`].filter(Boolean).join(' · '), p.poi_id, p.level));
+    (CORE.treasures || []).forEach(t => addSearch('treasures', t.name || t.class || 'Hazine', [MAP_LABEL[t.level] || t.level, t.class].filter(Boolean).join(' · '), t.name || t.class || '', t.class, t.editor_layer));
+    (CORE.treasureMaps || []).forEach(m => addSearch('treasure_maps', m.ad_tr, [enName(m.ad_tr), m.kategori].filter(Boolean).join(' · '), m.ad_tr, enName(m.ad_tr), m.aciklama_tr, (m.gorevler || []).join(' ')));
+    (CORE.treasureChests || []).forEach(c => addSearch('treasure_chests', c.ad || c.class || 'Sandık', [MAP_LABEL[c.harita] || c.harita, c.class].filter(Boolean).join(' · '), c.ad || c.class || '', c.class, c.layer));
+    (CORE.kurallar || []).forEach(c => addSearch('rules', c.konu || String(c), c.kanit ? 'XML kanıtı' : '', c.konu || String(c), c.kanit));
+  }
+
+  async function ensureSearchIndex() {
+    if (!SEARCH_INDEX.length) buildBaseIndex();
+    if (SEARCH_EXTRA) return;
+    SEARCH_EXTRA = true;
+    try { await ensureI18N(); buildBaseIndex(); render(); } catch {}
+    const files = [
+      'data/lazy/perks_buffs.json', 'data/lazy/items.json',
+      'data/lazy/inns.json', 'data/lazy/player_save_rooms.json',
+      'data/lazy/beds_save_capable.json', 'data/lazy/beds_sleep_only.json',
+      'data/lazy/world_npcs.json',
+    ];
+    for (const f of files) {
+      try {
+        await loadJSON(f);
+        buildBaseIndex();
+        const d = CACHE[f];
+        if (f.endsWith('perks_buffs.json')) {
+          (d.perkler || []).forEach(x => addSearch('perks', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad));
+          (d.bufflar || []).forEach(x => addSearch('buffs', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad, x.aciklama_tr));
+        } else if (f.endsWith('items.json')) {
+          (d.esyalar || []).forEach(x => addSearch('items', x.ad_tr || x.ad, [enName(x.ad_tr), x.kategori].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad, x.kategori));
+        } else if (f.endsWith('inns.json')) {
+          (d.hanlar || []).forEach(x => addSearch('inns', x.ad_tr || x.ad || x.kod || 'Han', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad_tr || x.ad || x.kod || '', x.kod));
+        } else if (f.endsWith('player_save_rooms.json')) {
+          (d.odalar || []).forEach(x => addSearch('save_rooms', x.ad_tr || x.ad || x.kod || 'Oda', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad_tr || x.ad || x.kod || '', x.kod));
+        } else if (f.endsWith('beds_save_capable.json')) {
+          (d.yataklar || []).forEach(x => addSearch('beds_save', x.ad_tr || x.ad || 'Kayıtlı Yatak', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
+        } else if (f.endsWith('beds_sleep_only.json')) {
+          (d.yataklar || []).forEach(x => addSearch('beds_sleep', x.ad_tr || x.ad || 'Sadece Uyku', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
+        } else if (f.endsWith('world_npcs.json')) {
+          (d.karakter_ui_adlari || []).forEach(x => addSearch('maps', x.ad_tr || x.ad, 'Karakter / NPC', x.ad_tr || x.ad, x.ad));
+        }
+        if (state.globalQuery.trim()) render();
+      } catch {}
+    }
+  }
+
+  function renderGlobalResults() {
+    const q = norm(state.globalQuery);
+    if (!q) return '';
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hits = SEARCH_INDEX.filter(e => terms.every(t => e.blob.includes(t)));
+    const groups = {};
+    hits.forEach(e => { (groups[e.view] = groups[e.view] || []).push(e); });
+    const cap = 160;
+    let shown = 0;
+    const body = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length).map(v => {
+      if (shown >= cap) return '';
+      const arr = groups[v].slice(0, Math.min(40, cap - shown));
+      shown += arr.length;
+      return `<div class="space-y-1.5">
+        <div class="flex items-center justify-between text-[10px] font-semibold text-amber-300"><span>${esc(SEARCH_LABELS[v] || v)}</span><span class="text-slate-500">${groups[v].length} sonuç</span></div>
+        ${arr.map(e => `<button type="button" data-result-view="${v}" data-result-term="${esc(e.match || e.title)}" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/50 px-3 py-2 flex items-center justify-between gap-2 text-left transition">
+          <span class="min-w-0"><span class="block text-xs font-semibold text-slate-100 truncate">${esc(e.title)}</span>${e.sub ? `<span class="block text-[10px] text-slate-500 truncate">${esc(e.sub)}</span>` : ''}</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+        </button>`).join('')}
+      </div>`;
+    }).join('');
+    return `<section id="global-results" class="rounded-2xl border border-amber-500/40 bg-[#151a24] p-4 space-y-2.5">
+      <div class="flex items-center justify-between text-[11px]">
+        <span class="font-semibold text-amber-300 inline-flex items-center gap-1.5"><i data-lucide="search" class="w-3.5 h-3.5"></i> Arama Sonuçları (${hits.length})</span>
+        <button type="button" data-clear-global class="text-[10px] text-slate-400 hover:text-slate-200">Temizle ✕</button>
+      </div>
+      ${body || '<div class="text-xs text-slate-400 text-center py-3">Eşleşen kayıt yok.</div>'}
+      ${hits.length > shown ? `<div class="text-[10px] text-slate-500 text-center pt-1">İlk ${shown} sonuç gösteriliyor — aramayı daralt.</div>` : ''}
+    </section>`;
+  }
+
   function toolbar(placeholder, filters = [], regions = []) {
     return `
-      <div class="rounded-2xl border border-slate-800 bg-[#151a24] p-3 space-y-2">
-        <div class="flex items-center gap-2">
-          <div class="relative flex-1">
-            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="inp-search" type="text" value="${esc(state.search)}" placeholder="${esc(placeholder)}" class="w-full pl-8 pr-3 py-2 rounded-xl bg-[#121620] border border-slate-800 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500/60" />
-          </div>
-          ${(state.view === 'quests' || state.view === 'achievements') ? `
-            <button id="btn-hidedone" type="button" class="px-2.5 py-2 rounded-xl border text-[11px] font-medium shrink-0 ${state.hideDone ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700/60' : 'bg-[#121620] text-slate-300 border-slate-800'}">
-              ${state.hideDone ? 'Biten Gizli' : 'Gizle'}
-            </button>` : ''}
-        </div>
-        ${(filters.length || regions.length) ? `
+      <div class="rounded-2xl border border-slate-800 bg-[#151a24] p-3">
+        ${(filters.length || regions.length || state.view === 'quests' || state.view === 'achievements') ? `
           <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
             ${filters.map(f => `<button data-filter-btn="${f.id}" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border ${state.filter === f.id ? 'bg-slate-100 text-slate-900 border-slate-200' : 'bg-slate-900/70 text-slate-300 border-slate-800'}">${esc(f.label)}</button>`).join('')}
             ${regions.map(r => `<button data-region-btn="${r.id}" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border ${state.region === r.id ? 'bg-sky-950/70 text-sky-200 border-sky-600/60' : 'bg-slate-900/70 text-slate-300 border-slate-800'}">${esc(r.label)}</button>`).join('')}
+            ${(state.view === 'quests' || state.view === 'achievements') ? `<button id="btn-hidedone" type="button" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium border ${state.hideDone ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700/60' : 'bg-slate-900/70 text-slate-300 border-slate-800'}">${state.hideDone ? 'Biten Gizli' : 'Gizle'}</button>` : ''}
           </div>` : ''}
       </div>
     `;
@@ -1428,6 +1530,7 @@
       let html = '';
       if (state.view === 'home') {
         html = renderHome();
+        if (state.globalQuery.trim()) html += renderGlobalResults();
         if (state.homeModule) {
           const ht = document.getElementById('hdr-title');
           const hs = document.getElementById('hdr-sub');
@@ -1570,13 +1673,34 @@
         saveState(); render();
       });
     });
-    const si = document.getElementById('inp-search');
-    if (si) {
-      si.addEventListener('input', () => {
-        state.search = si.value; state.page = 1;
-        clearTimeout(si._t); si._t = setTimeout(render, 180);
+    const gs = document.getElementById('global-search');
+    const gc = document.getElementById('global-search-clear');
+    if (gs && gc) {
+      gs.value = state.globalQuery;
+      gc.classList.toggle('hidden', !state.globalQuery);
+      gs.addEventListener('input', () => {
+        state.globalQuery = gs.value;
+        gc.classList.toggle('hidden', !state.globalQuery);
+        clearTimeout(gs._t);
+        gs._t = setTimeout(async () => {
+          if (state.globalQuery.trim()) {
+            state.view = 'home'; state.homeModule = null; state.page = 1;
+            await ensureSearchIndex();
+          }
+          render();
+        }, 180);
       });
+      const clearGlobal = () => {
+        gs.value = ''; state.globalQuery = ''; state.search = ''; state.homeModule = null; state.page = 1;
+        gc.classList.add('hidden');
+        render();
+      };
+      gc.addEventListener('click', clearGlobal);
+      document.querySelectorAll('[data-clear-global]').forEach(el => el.addEventListener('click', clearGlobal));
     }
+    document.querySelectorAll('[data-result-view]').forEach(el => {
+      el.addEventListener('click', () => nav(el.dataset.resultView, { inline: true, search: el.dataset.resultTerm }));
+    });
     const hd = document.getElementById('btn-hidedone');
     if (hd) hd.addEventListener('click', () => { state.hideDone = !state.hideDone; state.page = 1; render(); });
     const ex = document.getElementById('btn-export-backup');
