@@ -422,7 +422,7 @@
               </span>
               <div class="text-left min-w-0">
                 <div class="text-[10px] uppercase tracking-wide text-slate-400">Kaldığım Yerden Devam Et</div>
-                <div class="text-xs font-semibold text-slate-100 truncate">Sıra #${esc(nextQ.sira)} · ${esc(nextQ.kod || 'kodsuz')} · ${esc(nextQ.ad_tr || nextQ.ad_en)}</div>
+                <div class="text-xs font-semibold text-slate-100 truncate" title="Sıra #${esc(nextQ.sira)} · ${esc(nextQ.kod || 'kodsuz')} · ${esc(nextQ.ad_tr || nextQ.ad_en)}">Sıra #${esc(nextQ.sira)} · ${esc(nextQ.kod || 'kodsuz')} · ${esc(nextQ.ad_tr || nextQ.ad_en)}</div>
               </div>
             </div>
             <i data-lucide="arrow-right" class="w-4 h-4 text-amber-400 shrink-0"></i>
@@ -577,7 +577,7 @@
       shown += arr.length;
       return `<div class="space-y-1.5">
         <div class="flex items-center justify-between text-[10px] font-semibold text-amber-300"><span>${esc(SEARCH_LABELS[v] || v)}</span><span class="text-slate-500">${groups[v].length} sonuç</span></div>
-        ${arr.map(e => `<button type="button" data-result-view="${v}" data-result-term="${esc(e.match || e.title)}" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/50 px-3 py-2 flex items-center justify-between gap-2 text-left transition">
+        ${arr.map(e => `<button type="button" data-result-view="${v}" data-result-term="${esc(e.match || e.title)}" title="${esc(e.title)}${e.sub ? ' · ' + esc(e.sub) : ''}" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/50 px-3 py-2 flex items-center justify-between gap-2 text-left transition">
           <span class="min-w-0"><span class="block text-xs font-semibold text-slate-100 truncate">${esc(e.title)}</span>${e.sub ? `<span class="block text-[10px] text-slate-500 truncate">${esc(e.sub)}</span>` : ''}</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
         </button>`).join('')}
@@ -749,8 +749,8 @@
                 <i data-lucide="${q.tur === 'Ana görev' ? 'crown' : 'shield-half'}" class="w-5 h-5"></i>
               </span>
               <div class="min-w-0 flex-1">
-                <h1 class="text-base font-bold text-slate-50 leading-snug truncate">${esc(q.ad_tr || q.ad_en)}</h1>
-                <p class="text-[11px] text-slate-400 leading-snug mt-0.5 truncate">${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}</p>
+                <h1 class="text-base font-bold text-slate-50 leading-snug truncate" title="${esc(q.ad_tr || q.ad_en)}">${esc(q.ad_tr || q.ad_en)}</h1>
+                <p class="text-[11px] text-slate-400 leading-snug mt-0.5 truncate" title="${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}">${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}</p>
               </div>
               <button type="button" data-open-qpin="${esc(k)}" title="Görev pinlerini aç / kapat${qp && qp.toplam_entity_pin ? ` (${qp.toplam_entity_pin})` : ''}" aria-label="Görev pinleri"
                 class="h-7 w-7 shrink-0 rounded-lg ${qpOpen ? 'bg-rose-500/30 border border-rose-400/60 text-rose-100' : 'bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300'} flex items-center justify-center transition">
@@ -802,7 +802,7 @@
                 <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-amber-950/25 border border-amber-600/40 text-[11px]">
                   <div class="min-w-0 flex items-center gap-1.5">
                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-                    <span class="font-semibold text-slate-100 truncate">${esc(qp.ana_pin.name)}</span>
+                    <span class="font-semibold text-slate-100 truncate" title="${esc(qp.ana_pin.name)}">${esc(qp.ana_pin.name)}</span>
                     <span class="px-1.5 py-0.5 rounded border text-[9px] font-medium shrink-0 ${entityBadgeCls(qp.ana_pin.class)}">${esc(entityShortType(qp.ana_pin.class))}</span>
                   </div>
                   <span class="text-[10px] font-mono text-amber-200/80 shrink-0">${esc(fmtXYZ(qp.ana_pin.world_xyz))}</span>
@@ -819,7 +819,7 @@
                     <div class="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 text-[10px]">
                       <div class="min-w-0 flex items-center gap-1.5">
                         <span class="inline-block w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
-                        <span class="text-slate-200 truncate">${esc(ep.name)}</span>
+                        <span class="text-slate-200 truncate" title="${esc(ep.name)}">${esc(ep.name)}</span>
                         <span class="px-1 py-0.5 rounded border text-[9px] shrink-0 ${entityBadgeCls(ep.class)}">${esc(entityShortType(ep.class))}</span>
                       </div>
                       <span class="font-mono text-slate-400 shrink-0">${ep.world_xyz ? esc(fmtXYZ(ep.world_xyz.slice(0,2))) : ''}</span>
@@ -838,26 +838,26 @@
               <span class="inline-flex items-center gap-1"><i data-lucide="user" class="w-3 h-3 text-amber-400"></i> Veren NPC</span>
               ${isCrit ? `<span class="inline-flex items-center gap-0.5 px-1 py-px rounded bg-red-950/70 text-red-300 border border-red-800/60 text-[9px] font-medium normal-case"><i data-lucide="skull" class="w-2.5 h-2.5"></i> Risk</span>` : ''}
             </div>
-            <div class="text-xs font-medium text-slate-100 mt-0.5 leading-snug truncate">${esc(giver)}</div>
+            <div class="text-xs font-medium text-slate-100 mt-0.5 leading-snug truncate" title="${esc(giver)}">${esc(giver)}</div>
           </div>
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-2.5 py-2">
             <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-400">
               <i data-lucide="map-pin" class="w-3 h-3 text-emerald-400"></i> Başlangıç Mekânı
             </div>
-            <div class="text-xs font-medium text-emerald-300 mt-0.5 leading-snug truncate">${esc(q.mekan || q.bolge || '—')}</div>
+            <div class="text-xs font-medium text-emerald-300 mt-0.5 leading-snug truncate" title="${esc(q.mekan || q.bolge || '—')}">${esc(q.mekan || q.bolge || '—')}</div>
           </div>
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-2.5 py-2">
             <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-400">
               <i data-lucide="unlock" class="w-3 h-3 text-sky-400"></i> Erişim Kapısı
             </div>
-            <div class="text-xs font-medium text-slate-200 mt-0.5 leading-snug truncate">${esc(q.gate || 'Açık')}</div>
+            <div class="text-xs font-medium text-slate-200 mt-0.5 leading-snug truncate" title="${esc(q.gate || 'Açık')}">${esc(q.gate || 'Açık')}</div>
           </div>
           <div class="rounded-xl ${isTimed ? 'bg-orange-950/35 border border-orange-700/50' : 'bg-slate-900/70 border border-slate-800'} px-2.5 py-2">
             <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide ${isTimed ? 'text-orange-300' : 'text-slate-400'}">
               <i data-lucide="hourglass" class="w-3 h-3 ${isTimed ? 'text-orange-400' : ''}"></i> Süre Riski
             </div>
-            <div class="text-xs font-medium ${isTimed ? 'text-orange-200' : 'text-slate-200'} mt-0.5 leading-snug truncate">${esc(isTimed ? (q.tm_sure || 'Süre dolunca kapanır') : 'Süresiz')}</div>
-            ${isTimed && zsTimer.length ? `<div class="xml-extra text-[10px] text-orange-300/80 mt-0.5 truncate">XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı</div>` : ''}
+            <div class="text-xs font-medium ${isTimed ? 'text-orange-200' : 'text-slate-200'} mt-0.5 leading-snug truncate" title="${esc(isTimed ? (q.tm_sure || 'Süre dolunca kapanır') : 'Süresiz')}">${esc(isTimed ? (q.tm_sure || 'Süre dolunca kapanır') : 'Süresiz')}</div>
+            ${isTimed && zsTimer.length ? `<div class="xml-extra text-[10px] text-orange-300/80 mt-0.5 truncate" title="XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı">XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı</div>` : ''}
           </div>
         </div>
 
@@ -954,7 +954,7 @@
           <div class="px-4 pb-3 pt-2 text-[11px] text-slate-400 border-t border-slate-800/70 leading-relaxed space-y-1.5">
             ${nearby.length ? nearby.map(n => `
               <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/70 border border-slate-800">
-                <div class="min-w-0"><div class="text-slate-200 truncate">${esc(n.name)}</div><div class="text-[10px] text-slate-500">${esc(n.kind)} · ~${n.px} px</div></div>
+                <div class="min-w-0"><div class="text-slate-200 truncate" title="${esc(n.name)}">${esc(n.name)}</div><div class="text-[10px] text-slate-500">${esc(n.kind)} · ~${n.px} px</div></div>
                 <button type="button" data-focus-loc="${n.idx}" class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200 text-[10px]"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada Göster</button>
               </div>`).join('') : `<strong>${CORE.treasureChests.length} Stash/sandık</strong> ve <strong>${CORE.treasures.length} hazine</strong> noktasından bu görevin konumuna yakın olanlar (mesafesi ve pin bağlantısıyla) burada listelenecek.`}
           </div>
@@ -1035,7 +1035,7 @@
   function gHead(title, sub, color, icon) {
     return `<div class="px-4 py-2 border-b border-slate-800/80 bg-[#121620] flex items-center justify-between text-[11px] gap-2">
       <span class="font-semibold text-${color}-300 inline-flex items-center gap-1.5 shrink-0"><i data-lucide="${icon}" class="w-3.5 h-3.5"></i> ${title}</span>
-      <span class="text-slate-400 truncate">${sub}</span>
+      <span class="text-slate-400 truncate" title="${esc(sub)}">${sub}</span>
     </div>`;
   }
   function gChk(key, done) {
@@ -1134,7 +1134,7 @@
               <div class="grid grid-cols-2 gap-2 text-[11px]">
                 <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5">
                   <div class="text-[10px] text-slate-400">Tür</div>
-                  <div class="text-slate-200 font-medium truncate">${esc(t.class || 'Hazine')}</div>
+                  <div class="text-slate-200 font-medium truncate" title="${esc(t.class || 'Hazine')}">${esc(t.class || 'Hazine')}</div>
                 </div>
                 <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5">
                   <div class="text-[10px] text-slate-400">Koordinat</div>
@@ -1205,7 +1205,7 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-950/70 text-amber-200 border border-amber-600/60 shrink-0">Strict</span>
               </div>
               <div class="grid grid-cols-2 gap-2 text-[11px]">
-                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400">Tür</div><div class="text-slate-200 font-medium truncate">${esc(c.class || 'Hazine Sandığı')}</div></div>
+                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400">Tür</div><div class="text-slate-200 font-medium truncate" title="${esc(c.class || 'Hazine Sandığı')}">${esc(c.class || 'Hazine Sandığı')}</div></div>
                 <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400">Koordinat</div><div class="text-emerald-300 font-medium">Sınır içi doğrulandı</div></div>
               </div>
               ${c.xy ? `<button type="button" data-focus-loc="${idx}" class="act-btn w-full py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Haritada Pinle</button>` : ''}
@@ -1230,13 +1230,13 @@
               <div class="flex items-start gap-2.5">
                 ${gChk('stash:' + nm, done)}
                 <div class="min-w-0 flex-1">
-                  <h2 class="text-sm font-bold text-slate-50 leading-snug truncate">${esc(nm)}</h2>
+                  <h2 class="text-sm font-bold text-slate-50 leading-snug truncate" title="${esc(nm)}">${esc(nm)}</h2>
                   <p class="text-[11px] text-slate-400">${esc(MAP_LABEL[mid] || mid || '—')} • Dünya Stash/Nest</p>
                 </div>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-slate-300 border border-slate-700 shrink-0">Stash</span>
               </div>
               <div class="grid grid-cols-2 gap-2 text-[11px]">
-                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400">Tür</div><div class="text-slate-200 font-medium truncate">${esc(s.c || 'Stash')}</div></div>
+                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400">Tür</div><div class="text-slate-200 font-medium truncate" title="${esc(s.c || 'Stash')}">${esc(s.c || 'Stash')}</div></div>
                 <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400">Koordinat</div><div class="text-emerald-300 font-medium">${esc(fmtXYZ(w))}</div></div>
               </div>
               ${xy ? `<button type="button" data-focus-loc="${idx}" class="act-btn w-full py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Haritada Pinle</button>` : ''}
@@ -1257,7 +1257,7 @@
                 </div>
               </div>
               <div class="grid grid-cols-3 gap-1.5 text-[10px] text-center">
-                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Taban</div><div class="text-teal-200 font-medium truncate">${esc(a.taban_sivi || '—')}</div></div>
+                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Taban</div><div class="text-teal-200 font-medium truncate" title="${esc(a.taban_sivi || '—')}">${esc(a.taban_sivi || '—')}</div></div>
                 <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">XP</div><div class="text-slate-100 font-medium">${esc(a.xp_odul || 0)} XP</div></div>
                 <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Adım</div><div class="text-amber-200 font-medium">${esc(a.adim_sayisi || 0)} adım</div></div>
               </div>
@@ -1389,10 +1389,10 @@
           <article class="rounded-2xl border border-slate-800 border-l-4 border-l-emerald-500 bg-[#151a24] p-3.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2"><div class="text-sm font-semibold text-emerald-300">${esc(r.kod)}</div><span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-950/70 text-emerald-200 border border-emerald-700/60 shrink-0">${esc(MAP_LABEL[r.harita] || r.harita)}</span></div>
             <div class="flex items-center justify-between gap-2">
-              <div class="text-[11px] text-slate-400 font-mono truncate">XYZ: ${esc(fmtXYZ(r.w))}</div>
+              <div class="text-[11px] text-slate-400 font-mono truncate" title="XYZ: ${esc(fmtXYZ(r.w))}">XYZ: ${esc(fmtXYZ(r.w))}</div>
               ${r.xy ? `<button type="button" data-focus-loc="${idx}" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-[11px] font-medium transition"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada Göster</button>` : ''}
             </div>
-            <div class="text-[10px] text-slate-500 truncate">${esc(r.layer)}</div>
+            <div class="text-[10px] text-slate-500 truncate" title="${esc(r.layer)}">${esc(r.layer)}</div>
           </article>`;
         }, 'Oda ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'}]);
       } else if (state.view === 'inns') {
@@ -1404,10 +1404,10 @@
           <article class="rounded-2xl border border-slate-800 border-l-4 border-l-amber-500 bg-[#151a24] p-3.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2"><div class="text-sm font-semibold text-amber-300">${esc(r.kod)}</div><span class="px-2 py-0.5 rounded-full text-[10px] bg-amber-950/70 text-amber-200 border border-amber-700/60 shrink-0">${esc(MAP_LABEL[r.harita] || r.harita)}</span></div>
             <div class="flex items-center justify-between gap-2">
-              <div class="text-[11px] text-slate-400 font-mono truncate">XYZ: ${esc(fmtXYZ(r.w))}</div>
+              <div class="text-[11px] text-slate-400 font-mono truncate" title="XYZ: ${esc(fmtXYZ(r.w))}">XYZ: ${esc(fmtXYZ(r.w))}</div>
               ${r.xy ? `<button type="button" data-focus-loc="${idx}" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/40 text-orange-200 text-[11px] font-medium transition"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada Göster</button>` : ''}
             </div>
-            <div class="text-[10px] text-slate-500 truncate">${esc(r.layer)}</div>
+            <div class="text-[10px] text-slate-500 truncate" title="${esc(r.layer)}">${esc(r.layer)}</div>
           </article>`;
         }, 'Han ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'}]);
       } else if (state.view === 'beds_save' || state.view === 'beds_sleep') {
@@ -1419,9 +1419,9 @@
           const idx = window.__LOC_ITEMS.push({ mapId: r.harita, layerKey: isSave ? 'bedsSave' : 'bedsSleep', pin: { norm_xy: r.xy, world_xyz: r.w, name: r.ad, kind: isSave ? 'Kayıtlı Yatak' : 'Sadece Uyku', extra: r.layer, cls: isSave ? 'w-2 h-2 bg-sky-400' : 'w-2 h-2 bg-slate-400', jump: state.view, region: r.harita, query: r.ad } }) - 1;
           return `
           <article class="rounded-2xl border border-slate-800 border-l-4 ${isSave ? 'border-l-sky-500' : 'border-l-slate-600'} bg-[#151a24] p-3 space-y-1.5">
-            <div class="flex items-center justify-between gap-2"><div class="text-xs font-semibold text-slate-200 truncate">${esc(r.ad)}</div><span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 shrink-0">${esc(MAP_LABEL[r.harita] || r.harita)}</span></div>
+            <div class="flex items-center justify-between gap-2"><div class="text-xs font-semibold text-slate-200 truncate" title="${esc(r.ad)}">${esc(r.ad)}</div><span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 shrink-0">${esc(MAP_LABEL[r.harita] || r.harita)}</span></div>
             <div class="flex items-center justify-between gap-2">
-              <div class="text-[10px] text-slate-400 font-mono truncate">XYZ: ${esc(fmtXYZ(r.w))}</div>
+              <div class="text-[10px] text-slate-400 font-mono truncate" title="XYZ: ${esc(fmtXYZ(r.w))}">XYZ: ${esc(fmtXYZ(r.w))}</div>
               ${r.xy ? `<button type="button" data-focus-loc="${idx}" class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg ${isSave ? 'bg-sky-500/15 hover:bg-sky-500/25 border-sky-500/40 text-sky-200' : 'bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-200'} border text-[10px] font-medium transition"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada Göster</button>` : ''}
             </div>
           </article>`;
@@ -1429,7 +1429,7 @@
       } else if (state.view === 'items') {
         const d = await loadJSON('data/lazy/items.json');
         html = renderSimple('Eşya Kataloğu', `${d.esyalar.length} eşya`, d.esyalar, it => `
-          <article class="rounded-2xl border border-slate-800 bg-[#151a24] p-3 flex items-center justify-between gap-2"><div class="text-xs font-semibold text-slate-100 truncate">${esc(it.ad_tr || it.ad_en || it.name)}</div><span class="text-[10px] text-slate-400">${esc(it.kategori || '')}</span></article>`, 'Eşya ara...');
+          <article class="rounded-2xl border border-slate-800 bg-[#151a24] p-3 flex items-center justify-between gap-2"><div class="text-xs font-semibold text-slate-100 truncate" title="${esc(it.ad_tr || it.ad_en || it.name)}">${esc(it.ad_tr || it.ad_en || it.name)}</div><span class="text-[10px] text-slate-400">${esc(it.kategori || '')}</span></article>`, 'Eşya ara...');
       } else if (state.view === 'maps') {
         setHeader('Haritalar (Pinli)', 'Görev, POI, Hazine, Kayıtlı Oda, Han ve Yatak pinleri', true);
         const mid = mapState.mapId;
@@ -1759,7 +1759,68 @@
   });
   document.getElementById('btn-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+  function initLongPressTip() {
+    if (document.getElementById('longpress-tip')) return;
+    if (document.head) {
+      const css = document.createElement('style');
+      css.textContent = '[title],[data-tip]{-webkit-touch-callout:none}';
+      document.head.appendChild(css);
+    }
+    const tip = document.createElement('div');
+    tip.id = 'longpress-tip';
+    tip.setAttribute('role', 'tooltip');
+    Object.assign(tip.style, {
+      position: 'fixed', display: 'none', zIndex: '99999', pointerEvents: 'none',
+      maxWidth: 'min(86vw, 360px)', padding: '8px 10px', borderRadius: '10px',
+      background: '#0b1018', color: '#f1f5f9', border: '1px solid rgba(251,191,36,.65)',
+      boxShadow: '0 10px 30px rgba(0,0,0,.6)', fontSize: '12px', lineHeight: '1.45',
+      whiteSpace: 'normal', wordBreak: 'break-word'
+    });
+    if (document.body && document.body.appendChild) document.body.appendChild(tip);
+    let holdTimer = null, active = false, suppressClick = false, sx = 0, sy = 0;
+    const hide = () => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      if (active) { active = false; tip.style.display = 'none'; }
+    };
+    const show = (text, x, y) => {
+      tip.textContent = text;
+      tip.style.display = 'block';
+      active = true;
+      suppressClick = true;
+      const vw = window.innerWidth || 390, vh = window.innerHeight || 800;
+      const w = tip.offsetWidth > 0 ? tip.offsetWidth : Math.min(320, vw * 0.8);
+      const h = tip.offsetHeight > 0 ? tip.offsetHeight : 52;
+      const left = Math.max(8, Math.min(x + 12, vw - w - 8));
+      let top = y - h - 14;
+      if (top < 8) top = Math.min(y + 18, vh - h - 8);
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+    };
+    document.addEventListener('pointerdown', e => {
+      suppressClick = false;
+      if (e.pointerType === 'mouse') return;
+      const el = e.target && e.target.closest && e.target.closest('[data-tip], [title]');
+      const text = el ? ((el.dataset && el.dataset.tip) || el.getAttribute('title')) : '';
+      if (!text) { hide(); return; }
+      sx = e.clientX || 0; sy = e.clientY || 0;
+      hide();
+      holdTimer = setTimeout(() => show(text, sx, sy), 450);
+    }, true);
+    document.addEventListener('pointermove', e => {
+      if (holdTimer && Math.hypot((e.clientX || 0) - sx, (e.clientY || 0) - sy) > 10) hide();
+    }, true);
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'scroll'].forEach(ev =>
+      document.addEventListener(ev, hide, true));
+    document.addEventListener('click', e => {
+      if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; hide(); }
+    }, true);
+    document.addEventListener('contextmenu', e => {
+      if (active || holdTimer) { e.preventDefault(); hide(); }
+    }, true);
+  }
+
   async function init() {
+    initLongPressTip();
     applyToggles();
     try {
       const [q, a, r] = await Promise.all([
