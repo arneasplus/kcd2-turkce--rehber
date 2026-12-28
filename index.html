@@ -85,6 +85,7 @@
     view: 'home',
     homeModule: null,
     globalQuery: '',
+    openDetails: {},
     search: '',
     filter: 'all',
     region: 'all',
@@ -675,8 +676,10 @@
     const TOTAL_NPC_DEATHS = Object.values(LOG_MAP).reduce((n, v) => n + ((v && v.kritik_npc_olumu) || []).length, 0);
     window.__LOC_ITEMS = [];
 
+    const autoOpenDetail = !!norm(state.search) && list.length === 1;
     const cards = slice.map(q => {
       const k = qKey(q);
+      const detOpen = !!state.openDetails[k] || autoOpenDetail;
       const done = !!state.done[k];
       const enr = q.enr || ENR_MAP[norm(q.ad_tr)] || null;
       const zr = (enr && (enr.r || enr.rozetler)) || {};
@@ -732,7 +735,7 @@
           </div>
 
           <div class="px-4 py-3 space-y-2.5">
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2.5 cursor-pointer" data-open-details="${esc(k)}" title="Alt detay tablosunu aç / kapat">
               <button type="button" data-toggle="${esc(k)}" aria-label="Görevi tamamlandı işaretle"
                 class="h-7 w-7 shrink-0 rounded-lg ${done ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-slate-800 border border-slate-600 text-transparent hover:border-orange-400'} flex items-center justify-center shadow-sm transition">
                 <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
@@ -744,6 +747,7 @@
                 <h1 class="text-base font-bold text-slate-50 leading-snug truncate">${esc(q.ad_tr || q.ad_en)}</h1>
                 <p class="text-[11px] text-slate-400 leading-snug mt-0.5 truncate">${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}</p>
               </div>
+              <i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-500 shrink-0 transition-transform ${detOpen ? 'rotate-90' : ''}"></i>
             </div>
 
             <!-- Konum + Risk: mobilde tek satır, bitişik küçük dikdörtgenler -->
@@ -831,7 +835,7 @@
             <span class="absolute left-0 bottom-0 h-[3px] bg-emerald-400 transition-all duration-300" style="width:${stPct}%;"></span>
           </button>
           <button type="button" data-jump-journal="${esc(k)}" class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-200 text-xs font-medium transition">
-            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Günlük (${logTotal})
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Günlük (${logTotal}) ${detOpen ? '▴' : '▾'}
           </button>
         </div>
 
@@ -880,8 +884,8 @@
               </div>` : ''}` : '<div class="text-xs text-slate-400 py-2">Bu görev için harita koordinat pini yok (ara sahne / Prolog veya kodsuz).</div>'}
         </div>` : ''}
 
-        <!-- 6. Ek Çekmeceler -->
-        <div class="p-4 space-y-3">
+        <!-- 6. Ek Çekmeceler (varsayılan kapalı, tam genişlikte açılır) -->
+        <div id="details-${esc(k)}" class="${detOpen ? '' : 'hidden '}p-4 space-y-3 border-t border-slate-800/80">
           <!-- Sabit Görev Günlük Başlığı (6 Kategori, ayrı açılır menüler) -->
           <section id="journal-section-${esc(k)}" class="rounded-xl border border-slate-800 bg-[#11151f] p-3">
             <div class="flex items-center justify-between mb-2.5">
@@ -1615,9 +1619,20 @@
         toast('Katmanlı harita açık — pinlere dokunarak bilgi kartını gör.');
       });
     });
+    document.querySelectorAll('[data-open-details]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e && e.target && e.target.closest && e.target.closest('button')) return;
+        const k = el.dataset.openDetails;
+        if (state.openDetails[k]) delete state.openDetails[k]; else state.openDetails[k] = 1;
+        render();
+      });
+    });
     document.querySelectorAll('[data-open-steps]').forEach(el => {
       el.addEventListener('click', () => {
-        const d = document.getElementById('steps-drawer-' + el.dataset.openSteps);
+        const k = el.dataset.openSteps;
+        const box = document.getElementById('details-' + k);
+        if (box && box.classList.contains('hidden')) { state.openDetails[k] = 1; render(); }
+        const d = document.getElementById('steps-drawer-' + k);
         if (!d) return;
         d.open = !d.open;
         d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1632,7 +1647,14 @@
     });
     document.querySelectorAll('[data-jump-journal]').forEach(el => {
       el.addEventListener('click', () => {
-        const j = document.getElementById('journal-section-' + el.dataset.jumpJournal);
+        const k = el.dataset.jumpJournal;
+        const box = document.getElementById('details-' + k);
+        if (box && box.classList.contains('hidden')) {
+          state.openDetails[k] = 1; render();
+        } else if (box) {
+          delete state.openDetails[k]; render(); return;
+        }
+        const j = document.getElementById('journal-section-' + k);
         if (j) j.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
