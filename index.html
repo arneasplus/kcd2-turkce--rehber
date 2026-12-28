@@ -434,8 +434,11 @@
           <button type="button" data-nav="achievements" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-purple-950/60 text-purple-200 border border-purple-700/60 inline-flex items-center gap-1">
             <i data-lucide="trophy" class="w-3 h-3"></i> Başarımlar (${totalAch})
           </button>
-          <button type="button" data-nav="rules" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-800/90 text-slate-300 border border-slate-700">XML Kuralları (${CORE.kurallar.length})</button>
         </div>
+        <button type="button" data-nav="items" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-indigo-500/45 px-3 py-2 flex items-center justify-between text-xs transition">
+          <span class="inline-flex items-center gap-2 text-slate-200"><i data-lucide="package" class="w-4 h-4 text-indigo-400"></i> Eşya Kataloğu (Tümü)</span>
+          <span class="text-indigo-300 font-semibold">4.177</span>
+        </button>
       </section>
 
       <!-- 4. Rehber Bölümleri (10 kart — birebir 2 sütunlu ızgara) -->
@@ -498,9 +501,9 @@
             <div class="text-[10px] text-slate-500">Kayıt yok</div>
           </button>
         </div>
-        <button type="button" data-nav="items" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-indigo-500/45 px-3 py-2 flex items-center justify-between text-xs transition">
-          <span class="inline-flex items-center gap-2 text-slate-200"><i data-lucide="package" class="w-4 h-4 text-indigo-400"></i> Eşya Kataloğu (Tümü)</span>
-          <span class="text-indigo-300 font-semibold">4.177</span>
+        <button type="button" data-nav="rules" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-sky-500/45 px-3 py-2 flex items-center justify-between text-xs transition">
+          <span class="inline-flex items-center gap-2 text-slate-200"><i data-lucide="list-checks" class="w-4 h-4 text-sky-400"></i> XML Kanıtlı Kurallar</span>
+          <span class="text-sky-300 font-semibold">${CORE.kurallar.length}</span>
         </button>
       </section>
 
