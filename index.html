@@ -951,38 +951,100 @@ function renderOverview() {
   const st = APP_DATA.stats;
   const doneQ = APP_DATA.quests.filter(q => state.done[q.id]).length;
   const doneAch = APP_DATA.achievements.filter(a => state.done[a.id]).length;
+  const pctQ = st.quests ? Math.round((doneQ/st.quests)*100) : 0;
+  const pctAch = st.achievements ? Math.round((doneAch/st.achievements)*100) : 0;
+  const criticalCount = APP_DATA.quests.filter(q => (q.ezilenBy && q.ezilenBy.length) || (q.kapisi && q.kapisi.length) || q.ezerList && q.ezerList.length).length;
+  const timedCount = st.timed;
+  // next unfinished quest by order
+  const nextQ = APP_DATA.quests.slice().sort((a,b)=>(a.gp||9999)-(b.gp||9999)).find(q=>!state.done[q.id]) || APP_DATA.quests[0];
   const tiles = [
-    ['Görevler', `${doneQ} / ${st.quests}`, `${st.withSteps} görevde ${st.totalSteps} Türkçe adım`, 'quests'],
-    ['Süreli Görevler', `${st.timed}`, `${st.timedWithDur} görevde kanıtlı oyun içi süre`, 'timed'],
-    ['Eşya Kataloğu', `${st.items}`, `Tüm kategoriler (filtresiz)`, 'items'],
-    ['Demircilik & Simya', `${st.smithing} + ${st.alchemy}`, `Tüm demircilik ve simya tarifleri`, 'smithing'],
-    ['Kitaplar', `${st.books}`, `77 beceri + 16 XP ödülü`, 'books'],
-    ['Başarımlar', `${doneAch} / ${st.achievements}`, `${st.secretAch} gizli başarım spoiler korumalı`, 'achievements'],
-    ['Perkler', `${st.perks}`, `Tüm perkler (TR olmayanlar etiketli)`, 'perks'],
-    ['Kodeks Maddeleri', `${st.kodeks}`, `Perklerden ayrılmış kodeks başlıkları`, 'kodeks'],
-    ['Etkiler (Buff)', `${st.buffs}`, `Tüm bufflar (TR olmayanlar etiketli)`, 'buffs'],
-    ['Eğitmen & Dükkan', `${st.world}`, `78 eğitmen ve 171 dükkan`, 'world'],
-    ['NPC & Karakterler', `${st.npcs}`, `1.162 Skald + 147 UI + 92 meslek`, 'npcs'],
-    ['Rastgele Olaylar', `${st.events}`, `91 olay seti + 55 seçenek`, 'events'],
-    ['Haritalar (Pinli)', `4 harita`, `Trosky/Kuttenberg pinleri + yerleşim ikonları`, 'harita'],
-    ['Harita, Bölge & POI', `${st.maps}`, `Bölge, POI, lokasyon ve yerel haritalar`, 'maps'],
-    ['Suç, İpucu & Sistem', `${st.codex}`, `Suç, beceri, ipucu, itibar, ara sahne + 33 kademe`, 'codex'],
-    ['Ek Katmanlar & Kanıtlar', `107`, `Düzeltme 16 + Komşuluk 20 + Port 7 + Zamanlayıcı 33 + Diyalog/Kapanış/Medya 31`, 'ek'],
+    ['Görevler', `${doneQ} / ${st.quests}`, `${st.withSteps} görevde ${st.totalSteps} Türkçe adım`, 'quests', 'scroll-text'],
+    ['Süreli Görevler', `${st.timed}`, `${st.timedWithDur} görevde kanıtlı oyun içi süre`, 'timed', 'clock'],
+    ['Eşya Kataloğu', `${st.items}`, `Tüm kategoriler (filtresiz)`, 'items', 'package'],
+    ['Demircilik & Simya', `${st.smithing} + ${st.alchemy}`, `Tüm demircilik ve simya tarifleri`, 'smithing', 'hammer'],
+    ['Kitaplar', `${st.books}`, `77 beceri + 16 XP ödülü`, 'books', 'book-open'],
+    ['Başarımlar', `${doneAch} / ${st.achievements}`, `${st.secretAch} gizli başarım spoiler korumalı`, 'achievements', 'trophy'],
+    ['Perkler', `${st.perks}`, `Tüm perkler (TR olmayanlar etiketli)`, 'perks', 'sparkles'],
+    ['Kodeks Maddeleri', `${st.kodeks}`, `Perklerden ayrılmış kodeks başlıkları`, 'kodeks', 'library'],
+    ['Etkiler (Buff)', `${st.buffs}`, `Tüm bufflar (TR olmayanlar etiketli)`, 'buffs', 'flask-conical'],
+    ['Eğitmen & Dükkan', `${st.world}`, `78 eğitmen ve 171 dükkan`, 'world', 'store'],
+    ['NPC & Karakterler', `${st.npcs}`, `1.162 Skald + 147 UI + 92 meslek`, 'npcs', 'users'],
+    ['Rastgele Olaylar', `${st.events}`, `91 olay seti + 55 seçenek`, 'events', 'dice-5'],
+    ['Haritalar (Pinli)', `4 harita`, `Trosky/Kuttenberg pinleri + yerleşim ikonları`, 'harita', 'map'],
+    ['Harita, Bölge & POI', `${st.maps}`, `Bölge, POI, lokasyon ve yerel haritalar`, 'maps', 'map-pin'],
+    ['Suç, İpucu & Sistem', `${st.codex}`, `Suç, beceri, ipucu, itibar, ara sahne + 33 kademe`, 'codex', 'shield-alert'],
+    ['Ek Katmanlar & Kanıtlar', `107`, `Düzeltme 16 + Komşuluk 20 + Port 7 + Zamanlayıcı 33 + Diyalog/Kapanış/Medya 31`, 'ek', 'layers'],
   ];
   return `
-  <div class="space-y-5">
-    <div class="rounded-2xl border border-[#283042] bg-gradient-to-br from-[#161c28] to-[#11151d] p-5 sm:p-6">
-      <div class="flex flex-wrap items-center gap-2 mb-2">
-        <span class="pill pill-warn">v2.9.4 Tam Orijinal İkon İndeksi + 83 Başarım Logosu + 5.879 Görev Günlüğü + Sıfır Katmanlar</span>
-        <span class="pill pill-ok">${st.grandTotal.toLocaleString('tr-TR')} Toplam Kayıt</span>
-        <span class="pill">0 Gizli Eleme</span>
+  <div class="space-y-4">
+    <section class="rounded-2xl border border-slate-800 bg-[#151a24] overflow-hidden">
+      <div class="px-4 py-2 border-b border-slate-800/80 flex items-center justify-between text-[11px] bg-[#121620]">
+        <span class="font-semibold text-amber-300">KCD2 Türkçe Kontrol Rehberi</span>
+        <span class="text-slate-400">${st.grandTotal.toLocaleString('tr-TR')} Kayıt · 0 Eleme</span>
       </div>
-      <h1 class="text-xl sm:text-2xl font-bold text-[#eef1f6]">KCD2 Filtresiz Tam Arşiv &amp; Kontrol Merkezi</h1>
-      <p class="text-sm text-[#98a2b3] mt-1.5 max-w-3xl">
-        Oyun arşivi JSON modüllerindeki <strong class="text-[#eef1f6]">hiçbir kayıt elenmeden</strong> doğrudan tarandı. Türkçe adı bulunmayan, iç bayrak taşıyan veya debug olarak işaretli kayıtlar silinmek yerine şeffaf etiketlerle gösteriliyor.
-      </p>
-    </div>
-    <div class="rounded-xl border border-[#e25f57]/40 bg-[#141821] p-4 space-y-2">
+      <div class="p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="pill pill-warn">v2.9.4 Tam Orijinal İkon İndeksi + 83 Başarım Logosu + 5.879 Görev Günlüğü</span>
+          <span class="pill">Sıfır Katmanlar</span>
+        </div>
+        <div>
+          <div class="flex items-end justify-between gap-2 mb-1.5">
+            <div>
+              <h1 class="text-base sm:text-lg font-bold text-slate-50 leading-snug">Genel İlerleme</h1>
+              <p class="text-[11px] text-slate-400">Görev: <span class="text-slate-200 font-medium">${doneQ} / ${st.quests}</span> · Başarım: <span class="text-slate-200 font-medium">${doneAch} / ${st.achievements}</span></p>
+            </div>
+            <span class="text-lg font-bold text-emerald-400 leading-none">%${pctQ}</span>
+          </div>
+          <div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:${pctQ}%"></div></div>
+          <div class="mt-2.5 grid grid-cols-1 gap-2 rounded-xl bg-slate-900/65 border border-slate-800/80 p-2.5">
+            <div>
+              <div class="flex items-center justify-between text-[11px] mb-1"><span class="inline-flex items-center gap-1 text-amber-200 font-medium">O Yollardan Biz De Geçtik</span><span class="text-amber-300 font-semibold">${doneQ} / ${st.quests}</span></div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-amber-400" style="width:${pctQ}%"></div></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] mb-1"><span class="inline-flex items-center gap-1 text-purple-200 font-medium">Tüm Kupalar (Başarım)</span><span class="text-purple-300 font-semibold">${doneAch} / ${st.achievements}</span></div>
+              <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-purple-400" style="width:${pctAch}%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/70 px-2.5 py-2"><div class="text-[11px] font-semibold text-slate-100">Trosky</div><div class="text-[10px] text-slate-400 mt-0.5">68 POI · 122 hazine</div></div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/70 px-2.5 py-2"><div class="text-[11px] font-semibold text-slate-100">Kuttenberg</div><div class="text-[10px] text-slate-400 mt-0.5">45 POI · 276 hazine</div></div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/70 px-2.5 py-2"><div class="text-[11px] font-semibold text-slate-100">Klášter</div><div class="text-[10px] text-slate-400 mt-0.5">9 POI · 206 sandık</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-slate-800 bg-[#151a24] p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5">Dikkat Etmen Gerekenler</h2>
+        <span class="text-[10px] text-slate-400">Hızlı uyarılar</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="#sekme-timed" data-nav="timed" class="rounded-xl border border-orange-600/50 border-l-4 border-l-orange-500 bg-orange-950/30 hover:bg-orange-950/45 p-2.5 text-left transition block">
+          <div class="flex items-center justify-between text-orange-300"><span class="text-[11px] font-medium">Süreli</span><span class="text-base font-bold leading-none">${timedCount}</span></div>
+          <div class="text-xs font-semibold text-orange-200 mt-1.5">Süreli Görev</div>
+          <div class="text-[10px] text-orange-200/75 mt-0.5">Süre dolunca kapanır</div>
+        </a>
+        <a href="#sekme-route" data-nav="route" class="rounded-xl border border-red-600/50 border-l-4 border-l-red-500 bg-red-950/30 hover:bg-red-950/45 p-2.5 text-left transition block">
+          <div class="flex items-center justify-between text-red-300"><span class="text-[11px] font-medium">Kritik</span><span class="text-base font-bold leading-none">${criticalCount}</span></div>
+          <div class="text-xs font-semibold text-red-200 mt-1.5">Kritik / Ezilme</div>
+          <div class="text-[10px] text-red-200/75 mt-0.5">Önce yapılmalı</div>
+        </a>
+      </div>
+      ${nextQ ? `<button type="button" data-jump="${esc(nextQ.k||nextQ.id)}" class="w-full rounded-xl border border-slate-700/80 bg-slate-900/80 hover:bg-slate-800/80 px-3 py-2.5 flex items-center justify-between gap-2 transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-400">▶</span>
+          <div class="text-left min-w-0">
+            <div class="text-[10px] uppercase tracking-wide text-slate-400">Kaldığım Yerden Devam Et</div>
+            <div class="text-xs font-semibold text-slate-100 truncate">Sıra #${esc(nextQ.o||'—')} · Kod ${esc(nextQ.k||'—')} · ${esc(nextQ.tr||nextQ.en||'')}</div>
+          </div>
+        </div>
+        <span class="text-amber-400 shrink-0">→</span>
+      </button>` : ''}
+    </section>
+
+    <div class="rounded-xl border border-[#e25f57]/40 bg-[#151a24] p-4 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-sm font-bold text-[#ff9e97]">Kritik Ezilme / Önce Yapılacak Görev Kısayolları</h2>
         <a href="#sekme-route" data-nav="route" class="chip !rounded-lg !text-[#e0a94f]">Tüm Ezilme Haritası ▸</a>
@@ -996,14 +1058,21 @@ function renderOverview() {
         ${APP_DATA.quests.filter(q => (q.ezilenBy && q.ezilenBy.length) || (q.kapisi && q.kapisi.length)).map(q => `<button type="button" class="pill pill-timed cursor-pointer" data-jump="${esc(q.k)}">${esc(q.k)}</button>`).join('')}
       </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-      ${tiles.map(([t, v, s, go]) => `
-        <a href="#sekme-${go}" data-nav="${go}" class="block text-left rounded-xl border border-[#283042] bg-[#141821] hover:border-[#e0a94f]/60 p-4 transition-all">
-          <div class="text-xs text-[#98a2b3]">${esc(t)}</div>
-          <div class="text-2xl font-bold text-[#eef1f6] mt-1">${esc(v)}</div>
-          <div class="text-[11px] text-[#7c879b] mt-1">${esc(s)}</div>
+
+    <section class="rounded-2xl border border-slate-800 bg-[#151a24] p-4 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5">Rehber Bölümleri</h2>
+        <span class="text-[10px] text-slate-400">${tiles.length} bölüm</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        ${tiles.map(([t, v, s2, go]) => `
+        <a href="#sekme-${go}" data-nav="${go}" class="block text-left rounded-xl border border-slate-800 bg-slate-900/70 hover:border-amber-500/40 p-3 transition-all">
+          <div class="text-xs text-slate-300 font-medium">${esc(t)}</div>
+          <div class="text-lg font-bold text-slate-100 mt-1 leading-none">${esc(v)}</div>
+          <div class="text-[10px] text-slate-500 mt-1 leading-snug">${esc(s2)}</div>
         </a>`).join('')}
-    </div>
+      </div>
+    </section>
   </div>`;
 }
 
