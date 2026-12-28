@@ -287,7 +287,7 @@
     state.search = opts.search || '';
     state.filter = opts.filter || 'all';
     state.region = opts.region || 'all';
-    state.page = 1;
+    state.page = opts.page || 1;
     await render();
     if (opts.inline) document.getElementById('inline-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -551,7 +551,7 @@
       addSearch(v, SEARCH_LABELS[v], 'Rehber Bölümü', '', SEARCH_LABELS[v], SECTION_ALIASES[v] || '');
     });
     const rec = CORE.recipes || {};
-    (CORE.quests || []).forEach(q => addSearch('quests', `${q.sira ? '#' + q.sira + ' · ' : ''}${q.ad_tr || q.ad_en || q.kod}`, [q.kod, q.ad_en, q.bolge, q.mekan].filter(Boolean).join(' · '), q.ad_tr || q.kod, q.ad_en, q.kod, (q.npcler_tr || []).join(' ')));
+    (CORE.quests || []).forEach(q => { addSearch('quests', `${q.sira ? '#' + q.sira + ' · ' : ''}${q.ad_tr || q.ad_en || q.kod}`, [q.kod, q.ad_en, q.bolge, q.mekan].filter(Boolean).join(' · '), q.ad_tr || q.kod, q.ad_en, q.kod, (q.npcler_tr || []).join(' ')); if (SEARCH_INDEX.length) SEARCH_INDEX[SEARCH_INDEX.length - 1].key = qKey(q); });
     (CORE.achievements || []).forEach(a => addSearch('achievements', a.ad_tr, [enName(a.ad_tr), a.ui_name_key, `${a.ps5_puan ?? 0} PS5`].filter(Boolean).join(' · '), a.ad_tr || a.id, enName(a.ad_tr), a.aciklama_tr));
     (rec.simya_tarifleri || []).forEach(a => addSearch('alchemy', a.ad_tr, [enName(a.ad_tr), `${(a.malzemeler || []).length} malzeme`, `${a.adim_sayisi || 0} adım`].filter(Boolean).join(' · '), a.ad_tr, enName(a.ad_tr), (a.malzemeler || []).map(m => m.ad_tr).join(' '), a.kullanim_tr));
     (rec.demircilik_tarifleri || []).forEach(a => addSearch('smithing', a.ad_tr, [enName(a.ad_tr), a.kategori].filter(Boolean).join(' · '), a.ad_tr, enName(a.ad_tr), (a.malzemeler || []).map(m => m.ad_tr).join(' '), (a.urunler || []).map(u => u.ad_tr).join(' ')));
@@ -617,7 +617,7 @@
       shown += arr.length;
       return `<div class="space-y-1.5">
         <div class="flex items-center justify-between text-[10px] font-semibold text-amber-300"><span>${esc(SEARCH_LABELS[v] || v)}</span><span class="text-slate-500">${groups[v].length} sonuç</span></div>
-        ${arr.map(e => `<button type="button" data-result-view="${v}" data-result-term="${esc(e.match || e.title)}"${e.sub === 'Rehber Bölümü' ? ' data-result-section="1"' : ''} title="${esc(e.title)}${e.sub ? ' · ' + esc(e.sub) : ''}" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/50 px-3 py-2 flex items-center justify-between gap-2 text-left transition">
+        ${arr.map(e => `<button type="button" data-result-view="${v}" data-result-term="${esc(e.match || e.title)}"${e.sub === 'Rehber Bölümü' ? ' data-result-section="1"' : ''}${e.key ? ' data-result-quest="' + esc(e.key) + '"' : ''} title="${esc(e.title)}${e.sub ? ' · ' + esc(e.sub) : ''}" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/50 px-3 py-2 flex items-center justify-between gap-2 text-left transition">
           <span class="min-w-0"><span class="block text-xs font-semibold text-slate-100 truncate">${esc(e.title)}</span>${e.sub ? `<span class="block text-[10px] text-slate-500 truncate">${esc(e.sub)}</span>` : ''}</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
         </button>`).join('')}
@@ -1722,19 +1722,22 @@
       const sel = mapState.selected;
       if (sel && sel.jump) nav(sel.jump, { search: sel.query || '', region: sel.region || 'all' });
     });
+    const jumpToQuestCard = (code) => {
+      const card = document.getElementById('quest-card-' + code);
+      if (!card) return false;
+      if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (card.classList) {
+        card.classList.add('ring-2', 'ring-amber-400/80');
+        clearTimeout(window.__questHighlightTimer);
+        window.__questHighlightTimer = setTimeout(() => card.classList.remove('ring-2', 'ring-amber-400/80'), 2200);
+      }
+      return true;
+    };
     document.querySelectorAll('[data-jump-quest]').forEach(el => {
       el.addEventListener('click', () => {
         const code = el.dataset.jumpQuest;
         const tgt = CORE.quests.find(x => norm(x.kod || '') === norm(code) || qKey(x) === code);
-        if (!tgt) return;
-        const card = document.getElementById('quest-card-' + qKey(tgt));
-        if (!card) return;
-        if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (card.classList) {
-          card.classList.add('ring-2', 'ring-amber-400/80');
-          clearTimeout(window.__questHighlightTimer);
-          window.__questHighlightTimer = setTimeout(() => card.classList.remove('ring-2', 'ring-amber-400/80'), 2200);
-        }
+        if (tgt) jumpToQuestCard(qKey(tgt));
       });
     });
     document.querySelectorAll('[data-open-qpin]').forEach(el => {
@@ -1825,46 +1828,64 @@
     });
     const gs = document.getElementById('global-search');
     const gc = document.getElementById('global-search-clear');
+    const clearGlobal = () => {
+      if (!gs || !gc) return;
+      gs.value = ''; state.globalQuery = ''; state.search = ''; state.homeModule = null; state.page = 1;
+      gc.classList.add('hidden');
+      render();
+    };
     if (gs && gc) {
       gs.value = state.globalQuery;
       gc.classList.toggle('hidden', !state.globalQuery);
-      gs.addEventListener('input', () => {
-        state.globalQuery = gs.value;
-        gc.classList.toggle('hidden', !state.globalQuery);
-        clearTimeout(gs._t);
-        gs._t = setTimeout(async () => {
-          if (state.globalQuery.trim()) {
-            state.view = 'home'; state.homeModule = null; state.page = 1;
-            await ensureSearchIndex();
-          }
-          render();
-        }, 180);
-      });
-      const clearGlobal = () => {
-        gs.value = ''; state.globalQuery = ''; state.search = ''; state.homeModule = null; state.page = 1;
-        gc.classList.add('hidden');
-        render();
-      };
-      gc.addEventListener('click', clearGlobal);
-      document.querySelectorAll('[data-clear-global]').forEach(el => el.addEventListener('click', clearGlobal));
+      if (!gs._bound) {
+        gs._bound = true;
+        gs.addEventListener('input', () => {
+          state.globalQuery = gs.value;
+          gc.classList.toggle('hidden', !state.globalQuery);
+          clearTimeout(gs._t);
+          gs._t = setTimeout(async () => {
+            if (state.globalQuery.trim()) {
+              state.view = 'home'; state.homeModule = null; state.page = 1;
+              await ensureSearchIndex();
+            }
+            render();
+          }, 180);
+        });
+        gs.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' || !state.globalQuery.trim()) return;
+          const firstQuest = document.querySelector('#global-results [data-result-quest]');
+          if (firstQuest) { e.preventDefault(); firstQuest.click(); }
+        });
+        gc.addEventListener('click', clearGlobal);
+      }
     }
+    document.querySelectorAll('[data-clear-global]').forEach(el => el.addEventListener('click', clearGlobal));
     document.querySelectorAll('[data-result-view]').forEach(el => {
-      el.addEventListener('click', () => nav(el.dataset.resultView, { inline: true, search: el.dataset.resultSection ? '' : el.dataset.resultTerm }));
+      el.addEventListener('click', async () => {
+        const v = el.dataset.resultView, code = el.dataset.resultQuest;
+        if (v === 'quests' && code) {
+          const idx = CORE.quests.findIndex(x => qKey(x) === code);
+          if (idx < 0) return;
+          if (state.hideDone && state.done[code]) state.hideDone = false;
+          await nav('quests', { inline: true, search: '', filter: 'all', region: 'all', page: Math.floor(idx / state.perPage) + 1 });
+          jumpToQuestCard(code);
+        } else nav(v, { inline: true, search: el.dataset.resultSection ? '' : el.dataset.resultTerm });
+      });
     });
     const hd = document.getElementById('btn-hidedone');
-    if (hd) hd.addEventListener('click', () => { state.hideDone = !state.hideDone; state.page = 1; render(); });
+    if (hd && !hd._bound) { hd._bound = true; hd.addEventListener('click', () => { state.hideDone = !state.hideDone; state.page = 1; render(); }); }
     const ex = document.getElementById('btn-export-backup');
-    if (ex) ex.addEventListener('click', () => {
+    if (ex && !ex._bound) { ex._bound = true; ex.addEventListener('click', () => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify({ version:'3.0.0', done: state.done }, null, 2)], { type:'application/json' }));
       a.download = 'kcd2_ilerleme_v3.json'; a.click(); toast('Yedek indirildi');
-    });
+    }); }
     const im = document.getElementById('file-import-backup');
-    if (im) im.addEventListener('change', async (e) => {
+    if (im && !im._bound) { im._bound = true; im.addEventListener('change', async (e) => {
       const f = e.target.files[0]; if (!f) return;
       try { state.done = JSON.parse(await f.text()).done || {}; saveState(); render(); toast('Yedek yüklendi'); }
       catch { toast('Geçersiz JSON dosyası'); }
-    });
+    }); }
   }
 
   document.getElementById('btn-home').addEventListener('click', () => nav('home'));
