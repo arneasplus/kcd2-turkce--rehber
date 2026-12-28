@@ -75,6 +75,7 @@
   const STORE_KEY = 'kcd2_v3_progress';
   const state = {
     view: 'home',
+    homeModule: null,
     search: '',
     filter: 'all',
     region: 'all',
@@ -250,14 +251,20 @@
     lucide.createIcons();
   }
 
-  function nav(view, opts = {}) {
-    state.view = view;
+  async function nav(view, opts = {}) {
+    if (opts.inline && state.view === 'home') {
+      state.homeModule = view;
+    } else {
+      state.homeModule = null;
+      state.view = view;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
     state.search = opts.search || '';
     state.filter = opts.filter || 'all';
     state.region = opts.region || 'all';
     state.page = 1;
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    render();
+    await render();
+    if (opts.inline) document.getElementById('inline-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function renderHome() {
@@ -417,7 +424,7 @@
         <div class="p-4 space-y-2.5">
           <div class="grid grid-cols-2 gap-2">
             ${modules.map(m => `
-              <button type="button" data-nav="${m.id}" class="rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/45 p-3 text-left transition flex flex-col justify-between gap-2 min-h-[88px]">
+              <button type="button" data-nav="${m.id}" data-inline="1" class="rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/45 p-3 text-left transition flex flex-col justify-between gap-2 min-h-[88px]">
                 <div class="flex items-center justify-between gap-1">
                   <i data-lucide="${m.icon}" class="w-4 h-4 ${m.iconCls}"></i>
                   <span class="text-xs font-bold text-slate-100">${m.count}</span>
@@ -918,9 +925,7 @@
     return `<span class="h-10 w-10 shrink-0 rounded-xl bg-${color}-500/15 border border-${color}-500/35 text-${color}-300 flex items-center justify-center"><i data-lucide="${icon}" class="w-5 h-5"></i></span>`;
   }
 
-  async function render() {
-    const w = document.getElementById('preview-wrapper');
-    try {
+  async function renderBody() {
       let html = '';
       if (state.view === 'home') html = renderHome();
       else if (state.view === 'quests') html = await renderQuests();
@@ -1414,6 +1419,37 @@
             </div>
           </article>`;
       }
+      return html;
+  }
+
+  async function render() {
+    const w = document.getElementById('preview-wrapper');
+    try {
+      let html = '';
+      if (state.view === 'home') {
+        html = renderHome();
+        if (state.homeModule) {
+          const ht = document.getElementById('hdr-title');
+          const hs = document.getElementById('hdr-sub');
+          const hb = document.getElementById('btn-back');
+          const keep = [ht.textContent, hs.textContent, hb.classList.contains('hidden')];
+          const sec = state.homeModule;
+          state.view = sec;
+          const secHtml = await renderBody();
+          const secTitle = ht.textContent;
+          state.view = 'home';
+          ht.textContent = keep[0]; hs.textContent = keep[1]; hb.classList.toggle('hidden', keep[2]);
+          html += `<section id="inline-section" class="rounded-2xl border border-amber-500/40 bg-[#151a24] overflow-hidden">
+            <div class="px-4 py-2 border-b border-slate-800/80 bg-[#121620] flex items-center justify-between text-[11px] gap-2">
+              <span class="font-semibold text-amber-300 inline-flex items-center gap-1.5"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> ${esc(secTitle)} · Anasayfa İçi</span>
+              <button type="button" data-close-inline class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[10px]">Kapat ✕</button>
+            </div>
+            <div class="p-3 space-y-3">${secHtml}</div>
+          </section>`;
+        }
+      } else {
+        html = await renderBody();
+      }
       w.innerHTML = html;
       bindEvents();
       lucide.createIcons();
@@ -1503,7 +1539,13 @@
       });
     });
     document.querySelectorAll('[data-nav]').forEach(el => {
-      el.addEventListener('click', () => nav(el.dataset.nav, { filter: el.dataset.filter || 'all', region: el.dataset.region || 'all', search: el.dataset.search || '' }));
+      el.addEventListener('click', () => nav(el.dataset.nav, { filter: el.dataset.filter || 'all', region: el.dataset.region || 'all', search: el.dataset.search || '', inline: el.dataset.inline === '1' }));
+    });
+    document.querySelectorAll('[data-close-inline]').forEach(el => {
+      el.addEventListener('click', () => {
+        state.homeModule = null; state.search = ''; state.filter = 'all'; state.region = 'all'; state.page = 1;
+        render();
+      });
     });
     document.querySelectorAll('[data-filter-btn]').forEach(el => {
       el.addEventListener('click', () => { state.filter = el.dataset.filterBtn; state.page = 1; render(); });
