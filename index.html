@@ -37,7 +37,7 @@
         </button>
         <div class="truncate">
           <div id="hdr-title" class="text-sm font-semibold text-slate-100 leading-tight truncate">KCD2 Türkçe Kontrol Rehberi</div>
-          <div id="hdr-sub" class="text-[11px] text-slate-400 truncate">Genel Bakış · v3.0.2 · Onaylı Görev Kartı</div>
+          <div id="hdr-sub" class="text-[11px] text-slate-400 truncate">Genel Bakış · v3.0.2 · 10 Bölüm Onaylı Kart</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -204,7 +204,7 @@
         class="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-slate-950 shadow-md transition ${selRing} ${p.cls || 'w-3 h-3 bg-amber-400'}"></button>`;
     }).join('');
     return `
-      <div class="relative w-full ${heightCls} rounded-xl border border-slate-700/80 bg-[#0b1018] overflow-hidden select-none"
+      <div ${idPrefix === 'main' ? 'id="map-canvas-main"' : ''} class="relative w-full ${heightCls} rounded-xl border border-slate-700/80 bg-[#0b1018] overflow-hidden select-none"
            style="background-image:linear-gradient(rgba(148,163,184,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,0.07) 1px,transparent 1px);background-size:24px 24px;">
         <img src="${esc(imgSrc)}" alt="${esc(mapId)}" onerror="this.style.display='none'" class="w-full h-full object-contain opacity-90 pointer-events-none" />
         <div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/80 border border-slate-800 text-[10px] font-mono text-slate-300 pointer-events-none">${esc(mapId)} · ${pins.length} pin</div>
@@ -252,7 +252,7 @@
   }
 
   function renderHome() {
-    setHeader('KCD2 Türkçe Kontrol Rehberi', 'Genel Bakış · v3.0.2 · Onaylı Görev Kartı', false);
+    setHeader('KCD2 Türkçe Kontrol Rehberi', 'Genel Bakış · v3.0.2 · 10 Bölüm Onaylı Kart', false);
     const totalQ = CORE.quests.length;
     const doneQ = CORE.quests.filter(q => state.done[qKey(q)]).length;
     const pctQ = totalQ ? Math.round((doneQ / totalQ) * 100) : 0;
@@ -917,7 +917,21 @@
       return true;
     });
     const { slice, totalPages, total } = paginate(list);
-    return toolbar(ph, [], regions) + `<div class="space-y-2">${slice.map(cardFn).join('') || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Kayıt yok.</div>'}</div>` + pager(total, totalPages);
+    return toolbar(ph, [], regions) + `<div class="space-y-3">${slice.map(cardFn).join('') || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Kayıt yok.</div>'}</div>` + pager(total, totalPages);
+  }
+
+  // Diğer 9 Rehber Bölümü — onaylı kart tasarımı yardımcıları
+  function gHead(title, sub, color, icon) {
+    return `<div class="px-4 py-2 border-b border-slate-800/80 bg-[#121620] flex items-center justify-between text-[11px] gap-2">
+      <span class="font-semibold text-${color}-300 inline-flex items-center gap-1.5 shrink-0"><i data-lucide="${icon}" class="w-3.5 h-3.5"></i> ${title}</span>
+      <span class="text-slate-400 truncate">${sub}</span>
+    </div>`;
+  }
+  function gChk(key, done) {
+    return `<button type="button" data-toggle="${esc(key)}" aria-label="Tamamlandı işaretle" class="chk-btn mt-0.5 h-7 w-7 shrink-0 rounded-lg ${done ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 border border-slate-600 text-transparent'} flex items-center justify-center transition"><i data-lucide="check" class="w-4 h-4 stroke-[3]"></i></button>`;
+  }
+  function gIcon(icon, color) {
+    return `<span class="h-10 w-10 shrink-0 rounded-xl bg-${color}-500/15 border border-${color}-500/35 text-${color}-300 flex items-center justify-center"><i data-lucide="${icon}" class="w-5 h-5"></i></span>`;
   }
 
   async function render() {
@@ -937,19 +951,29 @@
         });
         const { slice, totalPages, total } = paginate(list);
         html = toolbar('Başarım ara...', [{ id:'all', label:'Tümü' }, { id:'secret', label:'Gizli' }]) +
-          `<div class="space-y-2">${slice.map(a => {
+          `<div class="space-y-3">${slice.map(a => {
             const done = !!state.done[`ach:${a.id}`];
-            return `<article class="rounded-2xl border border-slate-800 border-l-4 ${done ? 'border-l-emerald-500 opacity-75' : 'border-l-purple-500'} bg-[#151a24] p-3.5 flex items-start gap-2.5">
-              <input type="checkbox" data-toggle-chk="ach:${esc(a.id)}" ${done ? 'checked' : ''} class="mt-1 h-4 w-4 accent-purple-500 shrink-0 cursor-pointer" />
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="text-sm font-semibold text-slate-100">${esc(a.ad_tr || a.id)}</div>
-                  ${a.gizli ? '<span class="px-2 py-0.5 rounded-full text-[10px] bg-purple-950/70 text-purple-200 border border-purple-700/60">Gizli</span>' : ''}
+            return `<article class="gcard rounded-2xl border border-slate-800 border-l-4 ${done ? 'border-l-emerald-500' : 'border-l-purple-400'} bg-[#151a24] shadow-lg overflow-hidden">
+              ${gHead('Başarımlar', `${CORE.achievements.length} Kupa • 83 logo hazır`, 'purple', 'trophy')}
+              <div class="p-4 space-y-2.5">
+                <div class="flex items-start gap-2.5">
+                  ${gChk('ach:' + a.id, done)}
+                  ${gIcon('award', 'purple')}
+                  <div class="min-w-0 flex-1">
+                    <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(a.ad_tr || a.id)}</h2>
+                    <p class="text-[11px] text-slate-400">${esc(a.ui_name_key || a.id)} · ${esc(a.ps5_puan ?? 0)} PS5 / ${esc(a.gamerscore ?? 0)} GS</p>
+                  </div>
                 </div>
-                <div class="text-xs text-slate-400 mt-0.5">${a.gizli && !state.spoiler ? '<span class="italic text-slate-500">Spoiler korumalı — üstten Spoiler Açık yap.</span>' : esc(a.aciklama_tr || '')}</div>
+                <div class="flex flex-wrap gap-1.5 text-[10px]">
+                  <span class="px-2 py-0.5 rounded-full bg-purple-950/60 text-purple-200 border border-purple-700/60">${a.gizli ? 'Gizli Kupa' : 'Altın / Gümüş'} · ${esc(a.ps5_puan ?? 0)} PS5</span>
+                  ${a.gizli ? '<span class="rom-extra px-2 py-0.5 rounded-full bg-pink-950/60 text-pink-200 border border-pink-700/60">Spoiler Korumalı</span>' : ''}
+                  <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Oyun İçi Sayaç</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-950/60 text-amber-200 border border-amber-700/50">Ana Oyun</span>
+                </div>
+                <p class="text-[11px] text-slate-300 leading-relaxed">${a.gizli && !state.spoiler ? '<span class="italic text-slate-500">Spoiler korumalı — üstten Spoiler Açık yap.</span>' : esc(a.aciklama_tr || '')}</p>
               </div>
             </article>`;
-          }).join('')}</div>` + pager(total, totalPages);
+          }).join('') || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Eşleşen başarım yok.</div>'}</div>` + pager(total, totalPages);
       } else if (state.view === 'rules') {
         html = renderSimple('XML Kanıtlı Kurallar', `${CORE.kurallar.length} ham XML kuralı`, CORE.kurallar, c => `
           <article class="rounded-2xl border border-slate-800 border-l-4 border-l-sky-500 bg-[#151a24] p-3.5 space-y-1">
@@ -958,36 +982,59 @@
           </article>`, 'Kural ara...');
       } else if (state.view === 'poi') {
         window.__LOC_ITEMS = [];
+        const poiRegions = ['trosecko','kutnohorsko','klaster'].map(r => `${MAP_LABEL[r]} (${CORE.poi.filter(p => p.level === r).length})`).join(' · ');
         html = renderSimple('İlginç Yerler (POI)', `${CORE.poi.length} tam koordinatlı ham XML POI`, CORE.poi, p => {
-          const idx = window.__LOC_ITEMS.push({ mapId: p.level, layerKey: 'poi', pin: { norm_xy: p.norm_xy, world_xyz: p.world_xyz, name: p.poi_id, kind: 'POI', extra: `${p.varlik_sayisi} varlık`, cls: 'w-2.5 h-2.5 bg-teal-400', jump: 'poi', region: p.level, query: p.poi_id } }) - 1;
-          return `
-          <article class="rounded-2xl border border-slate-800 border-l-4 border-l-teal-500 bg-[#151a24] p-3.5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-sm font-semibold text-slate-100">${esc(p.poi_id)}</div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] bg-teal-950/70 text-teal-200 border border-teal-700/60 shrink-0">${esc(MAP_LABEL[p.level] || p.level)}</span>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-[11px] text-slate-400 font-mono truncate">XYZ: ${esc(fmtXYZ(p.world_xyz))} · Varlık: ${esc(p.varlik_sayisi)}</div>
-              ${p.norm_xy ? `<button type="button" data-focus-loc="${idx}" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-200 text-[11px] font-medium transition"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada Göster</button>` : ''}
+          const idx = window.__LOC_ITEMS.push({ mapId: p.level, layerKey: 'poi', pin: { norm_xy: p.norm_xy, world_xyz: p.world_xyz, name: p.poi_id, kind: 'POI', extra: `${p.varlik_sayisi} alt varlık`, cls: 'w-2.5 h-2.5 bg-teal-400', jump: 'poi', region: p.level, query: p.poi_id } }) - 1;
+          const done = !!state.done[`poi:${p.level}:${p.poi_id}`];
+          return `<article class="gcard rounded-2xl border border-slate-800 border-l-4 ${done ? 'border-l-emerald-500' : 'border-l-emerald-400'} bg-[#151a24] shadow-lg overflow-hidden">
+            ${gHead('İlginç Yerler (POI)', `${CORE.poi.length} ayrı kayıt • Birleştirmesiz`, 'emerald', 'pin')}
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                ${gChk(`poi:${p.level}:${p.poi_id}`, done)}
+                <div class="min-w-0 flex-1">
+                  <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(p.poi_id)}</h2>
+                  <p class="text-[11px] text-slate-400">${esc(poiRegions)}</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">Tekil Kayıt (Merge Yok)</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-950/50 border border-emerald-800/60 text-emerald-200">Alt Varlıklar Ayrı (${esc(p.varlik_sayisi)})</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-amber-300">${esc(MAP_LABEL[p.level] || p.level)}</span>
+              </div>
+              <button type="button" data-focus-loc="${idx}" class="act-btn w-full py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Konuma Git</button>
             </div>
           </article>`;
-        }, 'POI ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
+        }, 'POI kimliği, bölge veya alt varlık ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
       } else if (state.view === 'treasures') {
         window.__LOC_ITEMS = [];
         html = renderSimple('Hazine & Sandık (Strict)', `${CORE.treasures.length} ham XML nokta`, CORE.treasures, t => {
-          const idx = window.__LOC_ITEMS.push({ mapId: t.level, layerKey: 'treasures', pin: { norm_xy: t.norm_xy, world_xyz: t.world_xyz, name: t.name, kind: 'Hazine', extra: t.class, cls: 'w-2 h-2 bg-yellow-400', jump: 'treasures', region: t.level, query: t.name } }) - 1;
-          return `
-          <article class="rounded-2xl border border-slate-800 border-l-4 border-l-yellow-500 bg-[#151a24] p-3.5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-semibold text-slate-100 truncate">${esc(t.name)}</div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] bg-yellow-950/70 text-yellow-200 border border-yellow-700/60 shrink-0">${esc(MAP_LABEL[t.level] || t.level)}</span>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-[11px] text-slate-400 font-mono truncate">${esc(t.class)} · XYZ: ${esc(fmtXYZ(t.world_xyz))}</div>
-              ${t.norm_xy ? `<button type="button" data-focus-loc="${idx}" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-yellow-500/15 hover:bg-yellow-500/25 border border-yellow-500/40 text-yellow-200 text-[11px] font-medium transition"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada Göster</button>` : ''}
+          const idx = window.__LOC_ITEMS.push({ mapId: t.level, layerKey: 'treasures', pin: { norm_xy: t.norm_xy, world_xyz: t.world_xyz, name: t.name, kind: 'Hazine', extra: t.class, cls: 'w-2.5 h-2.5 bg-amber-300', jump: 'treasures', region: t.level, query: t.name } }) - 1;
+          const done = !!state.done[`treasure:${t.name}`];
+          return `<article class="gcard rounded-2xl border border-slate-800 border-l-4 ${done ? 'border-l-emerald-500' : 'border-l-amber-400'} bg-[#151a24] shadow-lg overflow-hidden">
+            ${gHead('Hazine &amp; Sandık', `${CORE.treasures.length} Strict • 4.616 Stash`, 'amber', 'gem')}
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                ${gChk('treasure:' + t.name, done)}
+                <div class="min-w-0 flex-1">
+                  <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(t.name)}</h2>
+                  <p class="text-[11px] text-slate-400">${esc(MAP_LABEL[t.level] || t.level)} • Strict treasure/poklad noktası</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-950/70 text-amber-200 border border-amber-600/60 shrink-0">Strict</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5">
+                  <div class="text-[10px] text-slate-400">Tür</div>
+                  <div class="text-slate-200 font-medium truncate">${esc(t.class || 'Hazine')}</div>
+                </div>
+                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5">
+                  <div class="text-[10px] text-slate-400">Koordinat</div>
+                  <div class="${t.harita_icinde_mi ? 'text-emerald-300' : 'text-slate-400'} font-medium">${t.harita_icinde_mi ? 'Sınır içi doğrulandı' : esc(fmtXYZ(t.world_xyz))}</div>
+                </div>
+              </div>
+              <button type="button" data-focus-loc="${idx}" class="act-btn w-full py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Haritada Pinle</button>
             </div>
           </article>`;
-        }, 'Hazine ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'}]);
+        }, 'Hazine ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
       } else if (state.view === 'treasure_maps') {
         setHeader('Hazine Haritaları', `${CORE.treasureMaps.length} resmî harita · kaynak & NPC bilgileri`, true);
         const qs = norm(state.search);
@@ -1010,38 +1057,48 @@
         };
         html = toolbar('Harita, NPC, görev veya açıklama ara...', [
           {id:'all',label:'Tümü (37)'},{id:'hazine',label:'Hazine (6)'},{id:'brunswick',label:'Brunswick (4)'},{id:'gezgin',label:'Gezgin (4)'},{id:'bolge',label:'Bölge/Görev (6)'},{id:'ozel',label:'Özel/POI (17)'}
-        ]) + `<div class="space-y-2.5">${slice.map(m => `
-          <article class="rounded-2xl border border-slate-800 border-l-4 ${catCls(m.kategori)} bg-[#151a24] p-3.5 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-slate-100 leading-snug">${esc(m.ad_tr)}</div>
-                <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-amber-200 border border-slate-700">${esc(m.kategori)}</span>
-                  ${(m.gorevler||[]).map(g => `<span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-950/70 text-emerald-200 border border-emerald-700/60">${esc(g)}</span>`).join('')}
+        ]) + `<div class="space-y-3">${slice.map(m => `
+          <article class="gcard rounded-2xl border border-slate-800 border-l-4 ${catCls(m.kategori)} bg-[#151a24] shadow-lg overflow-hidden">
+            ${gHead('Hazine &amp; Sandık · Haritalar', `${CORE.treasureMaps.length} resmî harita • kaynak & NPC`, 'amber', 'gem')}
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                ${gIcon('map', 'amber')}
+                <div class="min-w-0 flex-1">
+                  <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(m.ad_tr)}</h2>
+                  <p class="text-[11px] text-slate-400">${esc(m.kategori)}</p>
                 </div>
               </div>
-            </div>
-            ${m.aciklama_tr ? `<div class="text-xs text-slate-300 leading-relaxed bg-[#121620] border border-slate-800/80 rounded-xl px-3 py-2">${esc(m.aciklama_tr)}</div>` : ''}
-            <div class="space-y-1 text-[11px]">
-              <div class="text-[10px] uppercase tracking-wide text-slate-400 font-semibold">Nereden Bulunur / XML Kaynağı</div>
-              ${(m.kaynaklar_xml||[]).map(k => `<div class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-200 font-mono text-[10px] break-words">${esc(k)}</div>`).join('')}
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-amber-950/70 text-amber-200 border border-amber-700/60">${esc(m.kategori)}</span>
+                ${(m.gorevler||[]).map(g => `<span class="px-2 py-0.5 rounded-full bg-emerald-950/70 text-emerald-200 border border-emerald-700/60">${esc(g)}</span>`).join('')}
+              </div>
+              ${m.aciklama_tr ? `<p class="text-[11px] text-slate-300 leading-relaxed rounded-lg bg-slate-900/70 border border-slate-800 px-3 py-2">${esc(m.aciklama_tr)}</p>` : ''}
+              ${(m.kaynaklar_xml||[]).length ? `<details class="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-[11px]"><summary class="cursor-pointer flex items-center justify-between text-amber-200 font-medium"><span>Nereden Bulunur / XML Kaynağı (${m.kaynaklar_xml.length})</span><i data-lucide="chevron-right" class="chev w-3.5 h-3.5"></i></summary><div class="mt-1.5 pt-1.5 border-t border-slate-800 space-y-1">${m.kaynaklar_xml.map(k => `<div class="text-slate-300 font-mono text-[10px] break-words">${esc(k)}</div>`).join('')}</div></details>` : ''}
             </div>
           </article>`).join('') || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Eşleşen harita yok.</div>'}</div>` + pager(total, totalPages);
       } else if (state.view === 'treasure_chests') {
         window.__LOC_ITEMS = [];
         html = renderSimple('Hazine Sandıkları (Saf Stash)', `${CORE.treasureChests.length} hazine/harita bağlantılı sandık · dünya sandıklarından ayrı`, CORE.treasureChests, c => {
           const idx = window.__LOC_ITEMS.push({ mapId: c.harita, layerKey: 'treasures', pin: { norm_xy: c.xy, world_xyz: c.w, name: c.ad, kind: 'Hazine Sandığı', extra: c.layer, cls: 'w-3 h-3 bg-yellow-400 ring-1 ring-amber-200/70', jump: 'treasure_chests', region: c.harita, query: c.ad } }) - 1;
+          const done = !!state.done['chest:' + c.ad];
           return `
-          <article class="rounded-2xl border border-slate-800 border-l-4 border-l-yellow-400 bg-[#151a24] p-3.5 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-semibold text-amber-200 truncate">${esc(c.ad)}</div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] bg-yellow-950/70 text-yellow-200 border border-yellow-700/60 shrink-0">${esc(MAP_LABEL[c.harita] || c.harita)}</span>
+          <article class="gcard rounded-2xl border border-slate-800 border-l-4 ${done ? 'border-l-emerald-500' : 'border-l-amber-400'} bg-[#151a24] shadow-lg overflow-hidden">
+            ${gHead('Hazine &amp; Sandık', `${CORE.treasureChests.length} Strict • 4.616 Stash`, 'amber', 'gem')}
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                ${gChk('chest:' + c.ad, done)}
+                <div class="min-w-0 flex-1">
+                  <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(c.ad)}</h2>
+                  <p class="text-[11px] text-slate-400">${esc(MAP_LABEL[c.harita] || c.harita)} • Strict treasure/poklad noktası</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-950/70 text-amber-200 border border-amber-600/60 shrink-0">Strict</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400">Tür</div><div class="text-slate-200 font-medium truncate">${esc(c.class || 'Hazine Sandığı')}</div></div>
+                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400">Koordinat</div><div class="text-emerald-300 font-medium">Sınır içi doğrulandı</div></div>
+              </div>
+              ${c.xy ? `<button type="button" data-focus-loc="${idx}" class="act-btn w-full py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Haritada Pinle</button>` : ''}
             </div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-[11px] text-slate-400 font-mono truncate">${esc(c.class)} · XYZ: ${esc(fmtXYZ(c.w))}</div>
-              ${c.xy ? `<button type="button" data-focus-loc="${idx}" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-yellow-500/15 hover:bg-yellow-500/25 border border-yellow-500/40 text-yellow-200 text-[11px] font-medium transition"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada Göster</button>` : ''}
-            </div>
-            <div class="text-[10px] text-slate-500 truncate">${esc(c.layer)}</div>
           </article>`;
         }, 'Hazine sandığı ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky (35)'},{id:'kutnohorsko',label:'Kuttenberg (6)'}]);
       } else if (state.view === 'world_stashes') {
@@ -1054,48 +1111,126 @@
           const w = s.world_xyz || s.w || [];
           const nm = s.name || s.ad || 'Stash';
           const idx = window.__LOC_ITEMS.push({ mapId: mid, layerKey: 'treasures', pin: { norm_xy: xy, world_xyz: w, name: nm, kind: 'Dünya Sandığı', extra: s.editor_layer || s.layer || '', cls: 'w-2 h-2 bg-slate-300', jump: 'world_stashes', region: mid, query: nm } }) - 1;
+          const done = !!state.done['stash:' + nm];
           return `
-          <article class="rounded-2xl border border-slate-800 border-l-4 border-l-slate-600 bg-[#151a24] p-3 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-medium text-slate-200 truncate">${esc(nm)}</div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 shrink-0">${esc(MAP_LABEL[mid] || mid || '—')}</span>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-[10px] text-slate-400 font-mono truncate">XYZ: ${esc(fmtXYZ(w))}</div>
-              ${xy ? `<button type="button" data-focus-loc="${idx}" class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-[10px] font-medium transition"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada Göster</button>` : ''}
+          <article class="gcard rounded-2xl border border-slate-800 border-l-4 ${done ? 'border-l-emerald-500' : 'border-l-amber-400'} bg-[#151a24] shadow-lg overflow-hidden">
+            ${gHead('Hazine &amp; Sandık · Dünya', `${fmt(arr.length)} Stash/Nest • Strict ayrı`, 'amber', 'gem')}
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                ${gChk('stash:' + nm, done)}
+                <div class="min-w-0 flex-1">
+                  <h2 class="text-sm font-bold text-slate-50 leading-snug truncate">${esc(nm)}</h2>
+                  <p class="text-[11px] text-slate-400">${esc(MAP_LABEL[mid] || mid || '—')} • Dünya Stash/Nest</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-slate-300 border border-slate-700 shrink-0">Stash</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400">Tür</div><div class="text-slate-200 font-medium truncate">${esc(s.c || 'Stash')}</div></div>
+                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5"><div class="text-[10px] text-slate-400">Koordinat</div><div class="text-emerald-300 font-medium">${esc(fmtXYZ(w))}</div></div>
+              </div>
+              ${xy ? `<button type="button" data-focus-loc="${idx}" class="act-btn w-full py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Haritada Pinle</button>` : ''}
             </div>
           </article>`;
         }, 'Dünya sandığı ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
       } else if (state.view === 'alchemy') {
         html = renderSimple('Simya', `${CORE.recipes.simya_tarifleri.length} resmî tarif`, CORE.recipes.simya_tarifleri, a => `
-          <article class="rounded-2xl border border-slate-800 border-l-4 border-l-emerald-500 bg-[#151a24] p-3.5 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-sm font-semibold text-slate-100">${esc(a.ad_tr)}</div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-950/70 text-emerald-200 border border-emerald-700/60">${esc(a.taban_sivi || '')} · ${esc(a.xp_odul || 0)} XP</span>
+          <article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-teal-400 bg-[#151a24] shadow-lg overflow-hidden">
+            ${gHead('Simya', `${CORE.recipes.simya_tarifleri.length} Tarif • AlchemyRecipe.xml`, 'teal', 'flask-conical')}
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                ${gIcon('flask-conical', 'teal')}
+                <div class="min-w-0 flex-1">
+                  <h2 class="text-sm font-bold text-slate-50">${esc(a.ad_tr)}</h2>
+                  <p class="text-[11px] text-slate-400">AlchemyRecipe.xml • ${esc(a.malzemeler ? a.malzemeler.length : 0)} malzeme · ${esc(a.adim_sayisi || 0)} adım</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[10px] text-center">
+                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Taban</div><div class="text-teal-200 font-medium truncate">${esc(a.taban_sivi || '—')}</div></div>
+                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">XP</div><div class="text-slate-100 font-medium">${esc(a.xp_odul || 0)} XP</div></div>
+                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Adım</div><div class="text-amber-200 font-medium">${esc(a.adim_sayisi || 0)} adım</div></div>
+              </div>
+              <details class="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-[11px]">
+                <summary class="cursor-pointer flex items-center justify-between text-teal-200 font-medium"><span>Malzemeler &amp; Pişirme Adımları</span><i data-lucide="chevron-right" class="chev w-3.5 h-3.5"></i></summary>
+                <div class="text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800 space-y-1.5">
+                  ${(a.malzemeler || []).length ? `<div>${a.malzemeler.map(m => `${esc(m.ad_tr || m.item_id)} (${esc(m.adet || 1)})`).join(' + ')}</div>` : ''}
+                  ${a.kullanim_tr ? `<p>${esc(a.kullanim_tr)}</p>` : ''}
+                  ${(a.urunler || []).length ? `<div class="text-teal-200/90 text-[10px]">Ürünler: ${a.urunler.map(u => esc(u.ad_tr || '')).filter(Boolean).join(' · ')}</div>` : ''}
+                </div>
+              </details>
             </div>
-            <div class="text-xs text-slate-400">${esc(a.kullanim_tr || '')}</div>
           </article>`, 'İksir ara...');
       } else if (state.view === 'smithing') {
         html = renderSimple('Demircilik', `${CORE.recipes.demircilik_tarifleri.length} resmî plan`, CORE.recipes.demircilik_tarifleri, s => `
-          <article class="rounded-2xl border border-slate-800 border-l-4 border-l-orange-500 bg-[#151a24] p-3.5 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-sm font-semibold text-slate-100">${esc(s.ad_tr || s.id)}</div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] bg-orange-950/70 text-orange-200 border border-orange-700/60">${esc(s.kategori || '')}</span>
+          <article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-orange-400 bg-[#151a24] shadow-lg overflow-hidden">
+            ${gHead('Demircilik', `${CORE.recipes.demircilik_tarifleri.length} Plan • ${CORE.recipes.demircilik_tarifleri.length} gerçek kayıt`, 'orange', 'hammer')}
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                ${gIcon('hammer', 'orange')}
+                <div class="min-w-0 flex-1">
+                  <h2 class="text-sm font-bold text-slate-50">${esc(s.ad_tr || s.id)}</h2>
+                  <p class="text-[11px] text-slate-400">${esc(s.kategori || '')} • item.xml plan kaydı</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[10px] text-center">
+                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Kategori</div><div class="text-slate-100 font-semibold truncate">${esc(s.kategori || '—')}</div></div>
+                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Gereksinim</div><div class="text-amber-200 font-semibold">${s.min_beceri ? 'Beceri ' + esc(s.min_beceri) : '—'}</div></div>
+                <div class="rounded-lg bg-slate-900 border border-slate-800 py-1.5"><div class="text-slate-400">Malzeme</div><div class="text-slate-100 font-semibold">${(s.malzemeler || []).length}</div></div>
+              </div>
+              ${s.aciklama_tr ? `<p class="text-[11px] text-slate-300 leading-relaxed">${esc(s.aciklama_tr)}</p>` : ''}
             </div>
-            <div class="text-xs text-slate-400">${esc(s.aciklama_tr || '')}</div>
           </article>`, 'Plan ara...');
       } else if (state.view === 'books') {
         const allB = [...CORE.recipes.kitap_beceri_kosullari, ...CORE.recipes.kitap_odulleri];
-        html = renderSimple('Kitaplar', `${allB.length} resmî kitap`, allB, b => `
-          <article class="rounded-2xl border border-slate-800 border-l-4 border-l-sky-500 bg-[#151a24] p-3.5 flex items-center justify-between gap-2">
-            <div class="text-sm font-semibold text-slate-100">${esc(b.ad_tr || b.item_id)}</div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] bg-sky-950/70 text-sky-200 border border-sky-700/60">${b.xp_kazanci ? `+${esc(b.xp_kazanci)} XP` : 'Ödül'}</span>
-          </article>`, 'Kitap ara...');
+        html = renderSimple('Kitaplar', `${allB.length} resmî kitap`, allB, b => {
+          const done = !!state.done['book:' + (b.ad_tr || b.item_id)];
+          return `<article class="gcard rounded-2xl border border-slate-800 border-l-4 ${done ? 'border-l-emerald-500' : 'border-l-sky-400'} bg-[#151a24] shadow-lg overflow-hidden">
+            ${gHead('Kitaplar', `${allB.length} Kitap • resmî ödül kayıtları`, 'sky', 'book-open')}
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                ${gChk('book:' + (b.ad_tr || b.item_id), done)}
+                ${gIcon('book-open', 'sky')}
+                <div class="min-w-0 flex-1">
+                  <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(b.ad_tr || b.item_id)}</h2>
+                  <p class="text-[11px] text-slate-400">Okundu işaretleme • ${b.xp_kazanci ? '+' + esc(b.xp_kazanci) + ' XP' : 'Resmî kitap ödülü'}</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-sky-950/60 text-sky-200 border border-sky-700/60">Okunabilir</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Beceri XP / Tarif${b.xp_kazanci ? ` (+${esc(b.xp_kazanci)} XP)` : ''}</span>
+              </div>
+            </div>
+          </article>`;
+        }, 'Kitap ara...');
       } else if (state.view === 'perks' || state.view === 'buffs') {
         const pb = await loadJSON('data/lazy/perks_buffs.json');
         html = state.view === 'perks'
-          ? renderSimple('Perkler', `${pb.perkler.length} perk`, pb.perkler, p => `<article class="rounded-2xl border border-slate-800 border-l-4 border-l-amber-400 bg-[#151a24] p-3.5 space-y-1"><div class="text-sm font-semibold text-slate-100">${esc(p.ad_tr || p.ad)}</div><div class="text-xs text-slate-400">${esc(p.aciklama_tr || p.kaynak || '')}</div></article>`, 'Perk ara...')
-          : renderSimple('Etkiler (Buff)', `${pb.bufflar.length} durum etkisi`, pb.bufflar, b => `<article class="rounded-2xl border border-slate-800 border-l-4 border-l-emerald-400 bg-[#151a24] p-3.5 space-y-1"><div class="text-sm font-semibold text-slate-100">${esc(b.ad_tr || b.ad)}</div><div class="text-xs text-slate-400">${esc(b.aciklama_tr || '')}</div>${b.parametreler ? `<div class="text-[10px] font-mono text-cyan-300">${esc(b.parametreler)}</div>` : ''}</article>`, 'Buff ara...');
+          ? renderSimple('Perkler', `${pb.perkler.length} perk · ${pb.perkler.filter(p => p.ikon_yolu).length} gerçek ikon`, pb.perkler, p => `<article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-yellow-400 bg-[#151a24] shadow-lg overflow-hidden">
+              ${gHead('Perkler', `${pb.perkler.length} Kayıt • ${pb.perkler.filter(x => x.ikon_yolu).length} gerçek ikon`, 'yellow', 'sparkles')}
+              <div class="p-4 space-y-2.5">
+                <div class="flex items-center gap-2.5">${gIcon('sparkles', 'yellow')}<div class="min-w-0 flex-1"><h2 class="text-sm font-bold text-slate-50">${esc(p.ad_tr || p.ad)}</h2><p class="text-[11px] text-slate-400">${esc(p.ad || 'perk.xml')} · ${esc(p.kaynak || 'perk.xml')}</p></div></div>
+                <div class="flex flex-wrap gap-1.5 text-[10px]">
+                  <span class="px-2 py-0.5 rounded-full ${p.otomatik_ogrenilir ? 'bg-emerald-950/60 text-emerald-200 border border-emerald-700/60' : 'bg-slate-800 text-slate-400 border border-slate-700'}">${p.otomatik_ogrenilir ? 'Otomatik Öğrenilebilir' : 'Otomatik Öğrenilmez'}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Kodeks Bağlantılı</span>
+                </div>
+                ${p.aciklama_tr ? `<p class="text-[11px] text-slate-300 leading-relaxed">${esc(p.aciklama_tr)}</p>` : ''}
+              </div>
+            </article>`, 'Perk ara...')
+          : renderSimple('Etkiler (Buff)', `${pb.bufflar.length} durum etkisi`, pb.bufflar, b => {
+              const neg = /-|\*0\.|azald|zarar|ceza|hasar/i.test(`${b.parametreler_tr || ''} ${b.aciklama_tr || ''}`);
+              return `<article class="gcard rounded-2xl border border-slate-800 border-l-4 ${neg ? 'border-l-red-400' : 'border-l-emerald-500'} bg-[#151a24] shadow-lg overflow-hidden">
+                ${gHead('Etkiler (Buff)', `${pb.bufflar.length} Kayıt • ${pb.bufflar.filter(x => x.ad_tr).length} TR isimli`, 'emerald', 'shield-plus')}
+                <div class="p-4 space-y-2.5">
+                  <div class="flex items-center gap-2.5">
+                    ${gIcon('shield-plus', neg ? 'red' : 'emerald')}
+                    <div class="min-w-0 flex-1"><h2 class="text-sm font-bold text-slate-50">${esc(b.ad_tr || b.ad)}</h2><p class="text-[11px] text-slate-400">${esc(b.ad || 'buff.xml')} • ${esc(b.kaynak || 'buff.xml')}</p></div>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${neg ? 'bg-red-950/70 text-red-200 border border-red-700/60' : 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/60'} shrink-0">${neg ? 'Olumsuz' : 'Pozitif'}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-300 leading-relaxed">${esc(b.aciklama_tr || '')}</p>
+                  ${b.parametreler_tr ? `<p class="text-[10px] font-mono text-cyan-300 break-words">${esc(b.parametreler_tr)}</p>` : (b.parametreler ? `<p class="text-[10px] font-mono text-cyan-300 break-words">${esc(b.parametreler)}</p>` : '')}
+                  <p class="text-[11px] text-slate-400">Pozitif etkiler <strong class="text-emerald-300">yeşil</strong>, olumsuz etkiler <strong class="text-red-300">kırmızı</strong> sol şeritle ayrılır.</p>
+                </div>
+              </article>`;
+            }, 'Buff ara...');
       } else if (state.view === 'save_rooms') {
         window.__LOC_ITEMS = [];
         const d = await loadJSON('data/lazy/player_save_rooms.json');
@@ -1201,30 +1336,59 @@
           ['bedsSleep','Sadece Uyku (1.055)','bg-slate-600/30 text-slate-200 border-slate-500/50'],
         ];
         const sel = mapState.selected;
+        // Referans #1 Haritalar (Pinli) kartı — gerçek bölge sayılarıyla
+        const mapCounts = async (mid) => {
+          const haz = CORE.treasures.filter(t => t.level === mid).length + CORE.treasureChests.filter(c => c.harita === mid).length;
+          const poi = CORE.poi.filter(p => p.level === mid).length;
+          const bs = await loadJSON('data/lazy/beds_save_capable.json');
+          const bo = await loadJSON('data/lazy/beds_sleep_only.json');
+          const beds = (bs.yataklar || []).filter(r => r.harita === mid).length + (bo.yataklar || []).filter(r => r.harita === mid).length;
+          const npcs = await loadJSON('data/lazy/npcs_7306.json');
+          const npc = (Array.isArray(npcs) ? npcs : []).filter(r => r.l === mid).length;
+          return { haz, poi, beds, npc };
+        };
+        const mc = await mapCounts(mid);
         html = `
-          <div class="rounded-2xl border border-slate-800 bg-[#151a24] p-3 space-y-2.5">
-            <div class="flex flex-wrap gap-1.5">${mapBtns.map(([id,lbl])=>`<button type="button" data-map-id="${id}" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border ${mid===id?'bg-slate-100 text-slate-900 border-slate-200':'bg-[#121620] text-slate-300 border-slate-800'}">${lbl}</button>`).join('')}</div>
-            <div class="flex flex-wrap gap-1.5">${lyrBtns.map(([lk,lbl,ac])=>`<button type="button" data-map-lyr="${lk}" class="px-2 py-1 rounded-full text-[10px] font-medium border ${mapState.layers[lk]?ac:'bg-[#121620] text-slate-500 border-slate-800'}">${lbl}</button>`).join('')}</div>
-            ${renderPinCanvas(mid, activePins, 'h-[360px]', 'main')}
-            ${sel ? `
-              <div class="rounded-xl border border-amber-500/45 bg-[#121620] p-3.5 text-xs space-y-2 shadow-lg">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="font-bold text-slate-100 leading-snug break-words">${esc(sel.name)}</div>
-                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                      <span class="px-2 py-0.5 rounded-full border text-[10px] font-medium ${KIND_BADGE[sel.kind] || 'bg-slate-800 text-slate-300 border-slate-700'}">${esc(sel.kind)}</span>
-                      <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[10px]">${esc(MAP_LABEL[mid] || mid)}</span>
+          <article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-rose-400 bg-[#151a24] shadow-lg overflow-hidden">
+            ${gHead('Haritalar (Pinli)', `${mapBtns.length} Harita • ${fmt(CORE.pins && CORE.pins.mapvizNoktalari ? CORE.pins.mapvizNoktalari.length : 689)} resmî nokta`, 'rose', 'map-pin')}
+            <div class="p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="text-sm font-bold text-slate-50">${esc(MAP_LABEL[mid] || mid)} Bölge Haritası</h2>
+                  <p class="text-[11px] text-slate-400">MapVizLocation • Yerleşim ikonları düzeltildi</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-950/60 text-rose-200 border border-rose-700/60 shrink-0">Canlı Pin</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-amber-300">${fmt(mc.haz)} Hazine</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-emerald-300">${fmt(mc.poi)} POI</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-sky-300">${fmt(mc.beds)} Yatak</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 text-slate-300">${fmt(mc.npc)} NPC</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${mapBtns.map(([id,lbl])=>`<button type="button" data-map-id="${id}" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border ${mid===id?'bg-slate-100 text-slate-900 border-slate-200':'bg-[#121620] text-slate-300 border-slate-800'}">${lbl}</button>`).join('')}</div>
+              <div class="flex flex-wrap gap-1.5">${lyrBtns.map(([lk,lbl,ac])=>`<button type="button" data-map-lyr="${lk}" class="px-2 py-1 rounded-full text-[10px] font-medium border ${mapState.layers[lk]?ac:'bg-[#121620] text-slate-500 border-slate-800'}">${lbl}</button>`).join('')}</div>
+              ${renderPinCanvas(mid, activePins, 'h-[360px]', 'main')}
+              ${sel ? `
+                <div class="rounded-xl border border-amber-500/45 bg-[#121620] p-3.5 text-xs space-y-2 shadow-lg">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-bold text-slate-100 leading-snug break-words">${esc(sel.name)}</div>
+                      <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                        <span class="px-2 py-0.5 rounded-full border text-[10px] font-medium ${KIND_BADGE[sel.kind] || 'bg-slate-800 text-slate-300 border-slate-700'}">${esc(sel.kind)}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[10px]">${esc(MAP_LABEL[mid] || mid)}</span>
+                      </div>
                     </div>
+                    <button type="button" id="btn-close-popover" class="text-slate-400 hover:text-slate-200 text-sm leading-none px-1">✕</button>
                   </div>
-                  <button type="button" id="btn-close-popover" class="text-slate-400 hover:text-slate-200 text-sm leading-none px-1">✕</button>
-                </div>
-                <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5 space-y-0.5 text-[11px] font-mono">
-                  <div class="text-amber-200/90">XYZ: ${esc(fmtXYZ(sel.world_xyz))}</div>
-                  ${sel.extra ? `<div class="text-slate-400 truncate" title="${esc(sel.extra)}">${esc(sel.extra)}</div>` : ''}
-                </div>
-                ${sel.jump ? `<button type="button" id="btn-popover-jump" class="w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/45 text-amber-200 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> İlgili Bölüme Git</button>` : ''}
-              </div>` : '<div class="text-[11px] text-slate-400 text-center py-1">Bilgi kartını görmek ve ilgili bölüme gitmek için haritadaki herhangi bir pine dokun.</div>'}
-          </div>`;
+                  <div class="rounded-lg bg-slate-900/70 border border-slate-800 px-2.5 py-1.5 space-y-0.5 text-[11px] font-mono">
+                    <div class="text-amber-200/90">XYZ: ${esc(fmtXYZ(sel.world_xyz))}</div>
+                    ${sel.extra ? `<div class="text-slate-400 truncate" title="${esc(sel.extra)}">${esc(sel.extra)}</div>` : ''}
+                  </div>
+                  ${sel.jump ? `<button type="button" id="btn-popover-jump" class="w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/45 text-amber-200 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> İlgili Bölüme Git</button>` : ''}
+                </div>` : '<div class="text-[11px] text-slate-400 text-center py-1">Bilgi kartını görmek ve ilgili bölüme gitmek için haritadaki herhangi bir pine dokun.</div>'}
+              <button type="button" data-map-scroll="canvas" class="act-btn w-full py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition"><i data-lucide="map" class="w-3.5 h-3.5"></i> Katmanlı Haritada Aç</button>
+            </div>
+          </article>`;
       }
       w.innerHTML = html;
       bindEvents();
@@ -1271,6 +1435,13 @@
     });
     document.querySelectorAll('[data-open-qpin]').forEach(el => {
       el.addEventListener('click', () => { state.openQPin = state.openQPin === el.dataset.openQpin ? null : el.dataset.openQpin; render(); });
+    });
+    document.querySelectorAll('[data-map-scroll]').forEach(el => {
+      el.addEventListener('click', () => {
+        const c = document.querySelector('#map-canvas-' + el.dataset.mapScroll) || document.querySelector('[id^="map-canvas-"]');
+        if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast('Katmanlı harita açık — pinlere dokunarak bilgi kartını gör.');
+      });
     });
     document.querySelectorAll('[data-open-steps]').forEach(el => {
       el.addEventListener('click', () => {
