@@ -775,14 +775,14 @@
           ${(prevCodes.length || nextCodes.length) ? `
           <div class="text-[10px]">
             ${prevCodes.length ? `
-            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-rose-950/45">
-              <span class="inline-flex items-center gap-1 w-24 px-2 py-1.5 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="arrow-left-circle" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
-              ${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="inline-flex items-center px-2.5 py-1.5 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 bg-rose-950/45">
+              <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="arrow-left-circle" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
+              <div class="flex flex-nowrap items-stretch divide-x divide-slate-700/60">${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}</div>
             </div>` : ''}
             ${nextCodes.length ? `
-            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-emerald-950/45">
-              <span class="inline-flex items-center gap-1 w-24 px-2 py-1.5 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Bağlı</span>
-              ${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="inline-flex items-center px-2.5 py-1.5 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(nx.k || '')}</button>`).join('')}
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 bg-emerald-950/45">
+              <span class="inline-flex items-center gap-1 px-2 py-1 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Bağlı</span>
+              <div class="flex flex-nowrap items-stretch divide-x divide-slate-700/60">${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(nx.k || '')}</button>`).join('')}</div>
             </div>` : ''}
           </div>` : ''}
 
@@ -1628,27 +1628,17 @@
       if (sel && sel.jump) nav(sel.jump, { search: sel.query || '', region: sel.region || 'all' });
     });
     document.querySelectorAll('[data-jump-quest]').forEach(el => {
-      el.addEventListener('click', async () => {
+      el.addEventListener('click', () => {
         const code = el.dataset.jumpQuest;
         const tgt = CORE.quests.find(x => norm(x.kod || '') === norm(code) || qKey(x) === code);
         if (!tgt) return;
-        state.view = 'quests';
-        let card = document.getElementById('quest-card-' + qKey(tgt));
-        if (!card) {
-          state.search = ''; state.filter = 'all'; state.region = 'all';
-          state.hideDone = false; state.globalQuery = '';
-          const gi = CORE.quests.indexOf(tgt);
-          state.page = Math.floor(gi / state.perPage) + 1;
-          await render();
-          card = document.getElementById('quest-card-' + qKey(tgt));
-        }
-        if (card) {
-          if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          if (card.classList) {
-            card.classList.add('ring-2', 'ring-amber-400/80');
-            clearTimeout(window.__questHighlightTimer);
-            window.__questHighlightTimer = setTimeout(() => card.classList.remove('ring-2', 'ring-amber-400/80'), 2200);
-          }
+        const card = document.getElementById('quest-card-' + qKey(tgt));
+        if (!card) return;
+        if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (card.classList) {
+          card.classList.add('ring-2', 'ring-amber-400/80');
+          clearTimeout(window.__questHighlightTimer);
+          window.__questHighlightTimer = setTimeout(() => card.classList.remove('ring-2', 'ring-amber-400/80'), 2200);
         }
       });
     });
@@ -1805,10 +1795,10 @@
     tip.setAttribute('role', 'tooltip');
     Object.assign(tip.style, {
       position: 'fixed', display: 'none', zIndex: '99999', pointerEvents: 'none',
-      maxWidth: 'min(72vw, 240px)', padding: '7px 9px', userSelect: 'none',
+      maxWidth: 'min(60vw, 180px)', padding: '4px 6px', userSelect: 'none',
       background: '#121620', color: '#e2e8f0', border: '1px solid rgba(245,158,11,.5)',
-      borderLeft: '4px solid rgba(245,158,11,.95)', borderRadius: '8px',
-      boxShadow: '0 12px 32px rgba(0,0,0,.55)', fontSize: '11px', lineHeight: '1.4',
+      borderLeft: '3px solid rgba(245,158,11,.95)', borderRadius: '6px',
+      boxShadow: '0 8px 24px rgba(0,0,0,.55)', fontSize: '10px', lineHeight: '1.25',
       whiteSpace: 'normal', wordBreak: 'break-word'
     });
     if (document.body && document.body.appendChild) document.body.appendChild(tip);
@@ -1824,10 +1814,10 @@
       tip.style.display = 'block';
       active = true;
       const vw = window.innerWidth || 390, vh = window.innerHeight || 800;
-      const w = tip.offsetWidth > 0 ? tip.offsetWidth : Math.min(220, vw * 0.65);
-      const h = tip.offsetHeight > 0 ? tip.offsetHeight : 44;
+      const w = tip.offsetWidth > 0 ? tip.offsetWidth : Math.min(170, vw * 0.55);
+      const h = tip.offsetHeight > 0 ? tip.offsetHeight : 28;
       const left = Math.max(8, Math.min(x + 8, vw - w - 8));
-      let top = y - h - 14;
+      let top = y - h - 8;
       if (top < 8) top = Math.min(y + 18, vh - h - 8);
       tip.style.left = left + 'px';
       tip.style.top = top + 'px';
