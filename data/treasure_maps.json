@@ -1,0 +1,573 @@
+{
+  "surum": "3.0.1",
+  "kaynak": "Tables.pak (item.xml) + Turkish_xml.pak + scripts_all_extracted + levels_extracted",
+  "toplam": 37,
+  "haritalar": [
+    {
+      "id": "0f04ab4e-2b33-489d-8c4b-3f21a28c544b",
+      "xml_name": "map_bruncvik_01_uiname_HODL",
+      "ad_tr": "Brunswick'in haritası I",
+      "kategori": "Brunswick Zırh Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [
+        "Aslan Arması (U29)"
+      ],
+      "kaynaklar_xml": [
+        "Brunswick'in Zırhı görevi (prvni_cast_zbroje)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/trosecko/preorder_bonus/bruncvikovaZbroj/hibernated/hledani_soucasti_zbroje/prvni_cast_zbroje.xml"
+      ]
+    },
+    {
+      "id": "50838533-edc2-4be9-bb35-36c27559368a",
+      "xml_name": "map_bruncvik_02_uiname_nMMN",
+      "ad_tr": "Brunswick'in haritası II",
+      "kategori": "Brunswick Zırh Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Ahırdaki odanın anahtarı.",
+      "gorevler": [
+        "Aslan Arması (U29)"
+      ],
+      "kaynaklar_xml": [
+        "Brunswick'in Zırhı görevi (prvni_cast_zbroje)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/trosecko/preorder_bonus/bruncvikovaZbroj/hibernated/hledani_soucasti_zbroje/prvni_cast_zbroje.xml"
+      ]
+    },
+    {
+      "id": "d857eb43-206d-4a2d-bccf-10418f78ba6c",
+      "xml_name": "map_bruncvik_03_uiname_KQad",
+      "ad_tr": "Brunswick'in haritası III",
+      "kategori": "Brunswick Zırh Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Yazılı olmayan bir kural vardır. Şehirliler, asil gibi davranmaz ve kesinlikle iyi kamgarn yünü brokar kumaşa tercih eder. Ama ne olmuş yani? Paran varsa bunu göstermen gerekir, değil mi?",
+      "gorevler": [
+        "Aslan Arması (U29)"
+      ],
+      "kaynaklar_xml": [
+        "Brunswick'in Zırhı görevi (druha_cast_zbroje)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/trosecko/preorder_bonus/bruncvikovaZbroj/hibernated/hledani_soucasti_zbroje/druha_cast_zbroje.xml"
+      ]
+    },
+    {
+      "id": "5fe3931b-0b18-46b3-9053-eecaf5aa3c27",
+      "xml_name": "map_bruncvik_04_uiname_gCzL",
+      "ad_tr": "Brunswick'in haritası IV",
+      "kategori": "Brunswick Zırh Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Çiğ sığır dili, son derece yağsız bir et parçasıdır.",
+      "gorevler": [
+        "Aslan Arması (U29)"
+      ],
+      "kaynaklar_xml": [
+        "Brunswick'in Zırhı görevi (treti_cast_zbroje)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/trosecko/preorder_bonus/bruncvikovaZbroj/hibernated/hledani_soucasti_zbroje/treti_cast_zbroje.xml"
+      ]
+    },
+    {
+      "id": "b0af19a6-8dd2-4306-9fec-90cea54935de",
+      "xml_name": "kralovskeStribro_mapToSecretMint",
+      "ad_tr": "Gizli Darphane Haritası",
+      "kategori": "Bölge / Görev Plan Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [
+        "Via Argentum (M34)"
+      ],
+      "kaynaklar_xml": [
+        "Görev/Script: kutnohorsko/kralovskeStribro",
+        "Görev/Script: hute/vokrak",
+        "Görev/Script: running/quest_items"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/kutnohorsko/kralovskeStribro.xml",
+        "Scripts/Quests/Final/Barbora/kutnohorsko/kralovskeStribro/main_hibernable/hute/vokrak.xml",
+        "Scripts/Quests/Final/Barbora/kutnohorsko/kralovskeStribro/running/quest_items.xml"
+      ]
+    },
+    {
+      "id": "ff1994fb-a737-4e68-9dc4-7f1ca47a9168",
+      "xml_name": "andelStrazny_underground_map",
+      "ad_tr": "Kuttenberg yer altı haritası",
+      "kategori": "Bölge / Görev Plan Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [
+        "Çizgili Seçkinler (S50)",
+        "Usta Schindel'in oyuncakları (U66)"
+      ],
+      "kaynaklar_xml": [
+        "Görev/Script: prisaha_u_kostela/rozlouceni_s_franckem",
+        "Görev/Script: u66__andel_strazny/hibernace",
+        "Görev/Script: u66__andel_strazny/quest_itemy"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/kutnohorsko/sesivaniTonici/hibernace/prisaha_u_kostela/rozlouceni_s_franckem.xml",
+        "Scripts/Quests/Final/Barbora/kutnohorsko/u66__andel_strazny/hibernace.xml",
+        "Scripts/Quests/Final/Barbora/kutnohorsko/u66__andel_strazny/quest_itemy.xml"
+      ]
+    },
+    {
+      "id": "8c4dec01-9ab1-4049-afb0-22617e4aef59",
+      "xml_name": "kuttenberg_underground_map",
+      "ad_tr": "Madencilerin Yer Altı Haritası",
+      "kategori": "Bölge / Görev Plan Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "698912fd-ca7c-413d-8775-35c6700ee587",
+      "xml_name": "zachranaPtacka_malesovExterior",
+      "ad_tr": "Maleshov kale haritası",
+      "kategori": "Bölge / Görev Plan Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Keten alt tünik, kıyafetlerin temel bir parçası olarak hem zenginler hem de fakirler tarafından giyilir. Tabii iş başında bir zanaatkâr değilsen adap gereği yün dış kıyafet ile tamamlaman gerekir.",
+      "gorevler": [
+        "İzinsiz Ayrılmak (M35)"
+      ],
+      "kaynaklar_xml": [
+        "Görev/Script: zachranaptacka_library/constants"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/kutnohorsko/zachranaPtacka/zachranaptacka_library/constants.xml"
+      ]
+    },
+    {
+      "id": "bd5a9f14-f64b-45b5-865e-35fe5106ae30",
+      "xml_name": "zachranaPtacka_malesovInterior",
+      "ad_tr": "Maleshov kulesi haritası",
+      "kategori": "Bölge / Görev Plan Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [
+        "İzinsiz Ayrılmak (M35)"
+      ],
+      "kaynaklar_xml": [
+        "Görev/Script: zachranaptacka_library/constants"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/kutnohorsko/zachranaPtacka/zachranaptacka_library/constants.xml"
+      ]
+    },
+    {
+      "id": "956af166-1412-49ed-a678-14000c200f3b",
+      "xml_name": "ui_nm_poi_kostlivecVMocalech_map",
+      "ad_tr": "Zhelejov bataklığı haritası",
+      "kategori": "Bölge / Görev Plan Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Boyun düğmesi açık, kolları sıvanmış... Hayatın keyfini çıkarmayı bilen her soytarı, ceketini işte böyle giyer. Nice bakire ve evli kadın gizlice göz atar, sonra da kilisede vicdanını sorgular.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Dünya Nesnesi: inspector [Main/tkrc_krcak/_common] XYZ: 1564.172,2161.125,14.95286"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "6bdd6ed2-0de9-476a-94ea-e434215b4932",
+      "xml_name": "ui_nm_treasureHunter_map3",
+      "ad_tr": "Gezginin haritası I",
+      "kategori": "Gezgin Haritası",
+      "esya_tipi": "MiscItem",
+      "aciklama_tr": "Bu, Gök Tanrı'nın tüm pistlerinde kazandıktan sonra çıktı karşıma. Muazzam başarımın küçük bir nişanı olabilir mi acaba?",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "b182e5b9-db3f-4e21-af56-dddbd3429df5",
+      "xml_name": "ui_nm_treasureHunter_map1",
+      "ad_tr": "Gezginin haritası II",
+      "kategori": "Gezgin Haritası",
+      "esya_tipi": "MiscItem",
+      "aciklama_tr": "Uzun kollu kısaltılmış zincir zırhlı gömlek.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "b334b8ad-8ecf-4ff6-b951-39b7d28cc391",
+      "xml_name": "ui_nm_treasureHunter_map4",
+      "ad_tr": "Gezginin haritası III",
+      "kategori": "Gezgin Haritası",
+      "esya_tipi": "MiscItem",
+      "aciklama_tr": "Savaşçının boynunu ve omzunu koruyan geniş yakalı, kapitone başlık.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "be401ede-1550-449a-aae5-3c0a5ce705d5",
+      "xml_name": "ui_nm_treasureHunter_map2",
+      "ad_tr": "Gezginin haritası IV",
+      "kategori": "Gezgin Haritası",
+      "esya_tipi": "MiscItem",
+      "aciklama_tr": "Günlük ev ve tarla işleri için tasarlanmış olağan bir elbise. Önlük, ev kadınları veya hizmetçilerin alışılmış aksesuarıdır.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "0b54dfe4-7c6b-41bd-b6f5-6f079c98a14d",
+      "xml_name": "map_u49_mapakpokladu_bandit",
+      "ad_tr": "Haydudun hazine haritası",
+      "kategori": "Hazine Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [
+        "İşte Tam Burası (U49)"
+      ],
+      "kaynaklar_xml": [
+        "Hazineye Giden Harita görevi (mapy_po_questu)",
+        "Hazineye Giden Harita görevi (streamovani_hrobu_a_revive)",
+        "Hazineye Giden Harita görevi (tabor_treasurehunteru)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/kutnohorsko/mapaKPokladu/mapy_po_questu.xml",
+        "Scripts/Quests/Final/Barbora/kutnohorsko/mapaKPokladu/streamovani_hrobu_a_revive.xml",
+        "Scripts/Quests/Final/Barbora/kutnohorsko/mapaKPokladu/hibernace/tabor_treasurehunteru.xml"
+      ]
+    },
+    {
+      "id": "a8fe8e05-2024-44a3-8161-4b5fe3929ed9",
+      "xml_name": "treasurehunter_map1_uiname_ZJ69",
+      "ad_tr": "Hazine Haritası - Birinci",
+      "kategori": "Hazine Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Bu, alelade bir pantolon değildir. Bu, sahibinin saygın bir zanaatkâr olduğunu ve üstündeki yıpranmaların alın teriyle çalışmanın eseri olduğunu ifade eder.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Rastgele Yol Olayı — Hazine Avcısı NPC (treasure_hunter_1)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/random_events/pocestny/event_pocestny/pocestny/treasure_hunter/treasure_hunter_1.xml"
+      ]
+    },
+    {
+      "id": "8991005c-98ac-4847-8e7e-9548a8c16e0b",
+      "xml_name": "treasurehunter_map4_uiname_uEtw",
+      "ad_tr": "Hazine Haritası - Dördüncü",
+      "kategori": "Hazine Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Hem kesici hem de ezici darbelere dayanabilmesi için kare şekli verilmiş eski bir tür Alman göğüs zırhı. Son derece dayanıklıdır fakat bu nedenle oldukça ağırdır.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Rastgele Yol Olayı — Hazine Avcısı NPC (treasure_hunter_4)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/random_events/pocestny/event_pocestny/pocestny/treasure_hunter/treasure_hunter_4.xml"
+      ]
+    },
+    {
+      "id": "166273f0-9301-4a5c-9708-f4f93959a747",
+      "xml_name": "treasurehunter_map3_uiname_G2Jg",
+      "ad_tr": "Hazine Haritası - Üçüncü",
+      "kategori": "Hazine Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Rastgele Yol Olayı — Hazine Avcısı NPC (treasure_hunter_3)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/random_events/pocestny/event_pocestny/pocestny/treasure_hunter/treasure_hunter_3.xml"
+      ]
+    },
+    {
+      "id": "a98fb543-fa1d-4baa-9018-e758bab89958",
+      "xml_name": "treasurehunter_map2_uiname_JhU9",
+      "ad_tr": "Hazine Haritası - İkinci",
+      "kategori": "Hazine Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Kadınların başlıkları baş, göğüs ve omuzları kapatır. Soğuk havalara ve istenmeyen bakışlara karşı korur.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Rastgele Yol Olayı — Hazine Avcısı NPC (treasure_hunter_2)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/random_events/pocestny/event_pocestny/pocestny/treasure_hunter/treasure_hunter_2.xml"
+      ]
+    },
+    {
+      "id": "4f636944-e9d3-4bae-85b8-165b5a049486",
+      "xml_name": "map_u49_mapakpokladu",
+      "ad_tr": "Krizhan'ın hazine haritası",
+      "kategori": "Hazine Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Başarılı mısın, soylu ve zengin misin, yoksa öyle mi görünmek istiyorsun? Brokar astar senin için olmazsa olmaz.",
+      "gorevler": [
+        "İşte Tam Burası (U49)"
+      ],
+      "kaynaklar_xml": [
+        "Hazineye Giden Harita görevi (pohyb_mapy)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/kutnohorsko/mapaKPokladu/pohyb_mapy.xml"
+      ]
+    },
+    {
+      "id": "f4623b5a-e9eb-453e-b196-9ff789b1a9a0",
+      "xml_name": "ui_nm_poi_podseminstiDrevorubci_map",
+      "ad_tr": "Aşağı Semine oduncularının haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Günlük ev ve tarla işleri için tasarlanmış olağan bir elbise. Önlük, ev kadınları veya hizmetçilerin alışılmış aksesuarıdır.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "6f8f9e73-188e-4237-8d9b-10467f97b882",
+      "xml_name": "sedmStatecnychDva_borutsMap",
+      "ad_tr": "Bohuta'nın haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Sade, kapitone pantolon. Terzilik zanaatının uç noktası olmadığı belli. Tek başına veya zırhı pekiştirmek için alt yumuşak katman olarak giyilebilir.",
+      "gorevler": [
+        "Şeytan’ın Çetesi (M38)"
+      ],
+      "kaynaklar_xml": [
+        "Görev/Script: sedmStatecnych2/borutova_mapa",
+        "Görev/Script: s_borutem_u_hrobu/s_borutem_u_hrobu"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/kutnohorsko/sedmStatecnych2/borutova_mapa.xml",
+        "Scripts/Quests/Final/Barbora/kutnohorsko/sedmStatecnych2/h/napraveny_borut/s_borutem_u_hrobu/s_borutem_u_hrobu.xml"
+      ]
+    },
+    {
+      "id": "8ea0ebbc-fd34-49f2-a5e9-b1369e220d1c",
+      "xml_name": "poi_vodnik_treasureMap",
+      "ad_tr": "Boğulanın haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "bafd2e04-be8e-4c44-96bc-6294dd42fcc5",
+      "xml_name": "taboryUCesty_darkosTreasureMap",
+      "ad_tr": "Darko'nun haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Rastgele Yol Kampı — Düello / Darko NPC (darko)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/random_events/taboryUCesty/event_taboryUCesty/taboryUCesty/duel/darko.xml"
+      ]
+    },
+    {
+      "id": "0d28fa2c-c50f-4adf-ae13-aa919091eeba",
+      "xml_name": "nemcuvPoklad_mapStashLoot_2",
+      "ad_tr": "Eski sığınak haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Kokusu seni dehşete düşürür.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "a8b789d7-558a-40d6-8ea2-a1304e880dac",
+      "xml_name": "zakopanyZitrek_mysteriousMap",
+      "ad_tr": "Gizemli harita",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [
+        "Yadigâr (S55)"
+      ],
+      "kaynaklar_xml": [
+        "Görev/Script: zakopanyZitrek/quest_itemy",
+        "Görev/Script: zakopany_zitrek/konstanty"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/kutnohorsko/zakopanyZitrek/quest_itemy.xml",
+        "Scripts/Quests/Final/Barbora/kutnohorsko/zakopanyZitrek/zakopany_zitrek/konstanty.xml"
+      ]
+    },
+    {
+      "id": "3236e899-8d8f-43e6-8bf7-e5124e06a212",
+      "xml_name": "nemcuvPoklad_mapStashLoot_1",
+      "ad_tr": "Haydudun sığınak haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "b9317950-5255-4129-ab66-a231108f1293",
+      "xml_name": "zbranePanaSemina_vasekMap",
+      "ad_tr": "Irgat Ventza'nın haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Madenden çıkartılmış bir çuval dolusu gümüş cevheri hiç de dünyadaki en hafif şey değildir.",
+      "gorevler": [
+        "Yolculuk (S01)"
+      ],
+      "kaynaklar_xml": [
+        "Görev/Script: zbrane_pana_semina/konstanty__itemy"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/trosecko/zbranePanaSemina/zbrane_pana_semina/konstanty__itemy.xml"
+      ]
+    },
+    {
+      "id": "13123522-c6b1-44aa-93ac-b7ed3292238b",
+      "xml_name": "ui_nm_poi_opustenyLom_drenchedMap",
+      "ad_tr": "Islak harita",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "MiscItem",
+      "aciklama_tr": "Kalkanın kalıntıları. Ateş yakmak için kullanılabilir.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "b2418856-aa99-4d02-8c51-1261556b7b15",
+      "xml_name": "ui_nm_hunting_map_suchdol",
+      "ad_tr": "Kaçak avcının haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Hava ister güneşli, ister yağmurlu, ister karlı olsun, bu başlık seni asla yarı yolda bırakmaz. Adamın biri bu başlığı takarak ta Kudüs’e kadar gitmiş ve sonra, yaslı ailesi başlığı satıp onun için hoş bir cenaze düzenlemiş.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "00ec7e8d-4d4a-4365-97fe-5323d02bff49",
+      "xml_name": "poi_tretiKrizovatkaVPodzemi_smugglersMap",
+      "ad_tr": "Kaçakçının haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "fdee7fe7-2dd0-4ae1-8a50-e25ca7aa3a68",
+      "xml_name": "ui_nm_poi_troskovickyHrbitov_map",
+      "ad_tr": "Merhumdan geriye kalan harita",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Leydi Rosa'nın elinden gizlice yazılmış kısa öyküler içeren bir kitap. Son kısmı beraberce çalışmamızın ürünü.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "2ef04e80-e773-4120-b44a-7ff0715a97bb",
+      "xml_name": "ui_nm_poi_mnichovaSchovka_map",
+      "ad_tr": "Sedletz'deki sandıktan çıkan harita",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Orada bir toka, şurada bir toka…",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "f91c4738-fec3-4b1d-b70e-08d792119931",
+      "xml_name": "poi_nedostavenaChalupa_huntingSpotsMap",
+      "ad_tr": "Slatego yakınlarındaki av hayvanı haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Bu, basit bir kumaş parçası değil, madenci elbisesinin ve işçi geleneklerinin kutsal bir parçasıdır.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "84286824-882c-48a0-b261-e5ccea6929f6",
+      "xml_name": "ui_nm_poi_vyplavenyPoklad_map",
+      "ad_tr": "Vidlak haydutunun haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Trosky POI olayı (vyplaveny_poklad)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/trosecko/poi_trosecko/vyplaveny_poklad.xml"
+      ]
+    },
+    {
+      "id": "b646ea7d-3ba6-4f2c-8784-b736402b95bb",
+      "xml_name": "ui_nm_poi_skryseSPitim_map",
+      "ad_tr": "Vostatek'in evinde gizlenmiş harita",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "Köpek Bakımı üzerine bir beceri kitabı. Bu becerinin 5. seviyesinden sonra okunabilir.",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Tables.pak (item.xml) — dinamik/loot tablosu veya NPC envanteri"
+      ],
+      "script_dosyalari": []
+    },
+    {
+      "id": "a76e4c3b-a427-4afd-a27a-d4206f5c769c",
+      "xml_name": "poi_MapkaZlodeje_map",
+      "ad_tr": "Yakalanmış hırsızın haritası",
+      "kategori": "Özel / Sığınak / POI Haritası",
+      "esya_tipi": "Document",
+      "aciklama_tr": "",
+      "gorevler": [],
+      "kaynaklar_xml": [
+        "Trosky POI olayı (poi_trosecko)",
+        "Trosky POI olayı (mapkaDopadenehoZlodeje)"
+      ],
+      "script_dosyalari": [
+        "Scripts/Quests/Final/Barbora/trosecko/poi_trosecko.xml",
+        "Scripts/Quests/Final/Barbora/trosecko/poi_trosecko/mapkaDopadenehoZlodeje.xml"
+      ]
+    }
+  ]
+}

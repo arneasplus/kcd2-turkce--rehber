@@ -1,0 +1,674 @@
+{
+  "surum": "3.0.1",
+  "kaynak": "levels_extracted/*/objects_mission0.xml (yalnızca saf Stash / DestroStash / StashCorpse)",
+  "ozet": {
+    "toplam": 41,
+    "bolge": {
+      "trosecko": 35,
+      "kutnohorsko": 6
+    },
+    "sinif": {
+      "Stash": 40,
+      "StashCorpse": 1
+    },
+    "dunya_genel_stash_toplam": 3639
+  },
+  "sandiklar": [
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/sack_generic13_ef0bde4f-50a5-4024-b748-18661f77e756]",
+      "layer": "Main/tzda_zdar/poi_zlodeji/_common",
+      "w": [
+        1953.33,
+        1733.25,
+        76.17
+      ],
+      "xy": [
+        0.54952,
+        0.6119
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/sack_generic2_eba7e407-de1c-4562-a8f4-e571b1edd11a]",
+      "layer": "Main/tkrc_krcak/Poi_zakopanyPokladMrtveho/_common",
+      "w": [
+        1532.23,
+        2341.05,
+        34.56
+      ],
+      "xy": [
+        0.39073,
+        0.38271
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash1[poi/stashes/basketUnderwater4_4a866bdf-64cb-4b1d-ab97-5cca057cb776]",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1511.45,
+        2227.96,
+        14.61
+      ],
+      "xy": [
+        0.3829,
+        0.42535
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash1[poi/stashes/basketUnderwater3_507deab6-42b0-485c-9e5e-bffbf288bfb1]",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1461.94,
+        2298.52,
+        14.74
+      ],
+      "xy": [
+        0.36423,
+        0.39875
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash64",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1423.79,
+        2330.82,
+        14.65
+      ],
+      "xy": [
+        0.34984,
+        0.38657
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/sack_generic1_ce1f126f-7447-4956-ac8a-57d882efba33]",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1384.07,
+        2263.74,
+        40.84
+      ],
+      "xy": [
+        0.33487,
+        0.41186
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/sack_generic5_ca98d5bd-653b-4364-8045-509ad07ce9eb]",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1651.31,
+        2333.47,
+        41.2
+      ],
+      "xy": [
+        0.43564,
+        0.38557
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash2[Stash/fish_trap_sticks2_4c4f1cb8-c5aa-477c-9c2f-7d4dcab0b40f]",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1292.44,
+        2330.45,
+        13.98
+      ],
+      "xy": [
+        0.30032,
+        0.38671
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/sack_generic6_c2ba8d35-e394-45cc-a05f-c7084d7ec991]",
+      "layer": "Main/_quest/poi/skrysStarehoPytlaka",
+      "w": [
+        671.56,
+        1922.5,
+        32.58
+      ],
+      "xy": [
+        0.0662,
+        0.54054
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash1[poi/stashes/basketUnderwater2_0af17931-c7d2-4fc7-9923-d1117f856611]",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1319.82,
+        2310.44,
+        14.95
+      ],
+      "xy": [
+        0.31064,
+        0.39425
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "StashCorpse",
+      "ad": "StashCorpse1",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1209.19,
+        2477.9,
+        14.82
+      ],
+      "xy": [
+        0.26892,
+        0.33111
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash1[poi/stashes/basketUnderwater1_28011c7c-1180-488a-b3a0-555a6e57a74c]",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1420.44,
+        2334.79,
+        14.99
+      ],
+      "xy": [
+        0.34858,
+        0.38507
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "svatyne_lifeSavings",
+      "layer": "Main/tkrc_krcak/_common/svatyne_lifeSavings",
+      "w": [
+        1373.38,
+        2242.32,
+        41.47
+      ],
+      "xy": [
+        0.33084,
+        0.41994
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/sack_generic12_90e14078-f78e-4f1c-b700-9ad0fb51f086]",
+      "layer": "Main/tvez_vezicko/poi_Lovci_pokladu/_common",
+      "w": [
+        1292.24,
+        1965.75,
+        61.04
+      ],
+      "xy": [
+        0.30024,
+        0.52423
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash2[Stash/fish_trap_sticks9_eb9b6b03-4f34-48e7-9ed2-ff693f6d0062]",
+      "layer": "Main/tkrc_krcak/_enviro",
+      "w": [
+        1281.08,
+        2343.13,
+        14.24
+      ],
+      "xy": [
+        0.29603,
+        0.38193
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "tutorialTempStorage",
+      "layer": "Main/_quest/side/mlynaruvUcen/static",
+      "w": [
+        1127.12,
+        1408.82,
+        8.42
+      ],
+      "xy": [
+        0.23798,
+        0.73423
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash27",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1656.02,
+        2315.16,
+        38.08
+      ],
+      "xy": [
+        0.43741,
+        0.39247
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "lovciPokladu_stash",
+      "layer": "Main/tvez_vezicko/poi_Lovci_pokladu/_common",
+      "w": [
+        1284.68,
+        1976.97,
+        63.24
+      ],
+      "xy": [
+        0.29739,
+        0.52
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash1[poi/stashes/basketUnderwater7_d0d1fa46-2c37-4f97-8b93-1f70cf420d43]",
+      "layer": "Main/tkrc_krcak/_enviro",
+      "w": [
+        1282.36,
+        2339.83,
+        14.52
+      ],
+      "xy": [
+        0.29651,
+        0.38317
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "stash[Chest/chest42_3809b4ca-4f34-4540-b4d3-0ed417024e94]",
+      "layer": "Main/tvez_vezicko/poi_Lovci_pokladu/_common",
+      "w": [
+        1293.71,
+        1965.01,
+        60.99
+      ],
+      "xy": [
+        0.3008,
+        0.52451
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "stash[Chest/chest18_318a6093-c801-4000-b23b-eaa15425a679]",
+      "layer": "Main/tzda_zdar/poi_zlodeji/_common",
+      "w": [
+        1926.48,
+        1781.23,
+        72.57
+      ],
+      "xy": [
+        0.5394,
+        0.5938
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash65",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1321.91,
+        2310.27,
+        14.75
+      ],
+      "xy": [
+        0.31143,
+        0.39432
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/sack_generic16_47481577-f9e7-49a8-b873-eb027b17569a]",
+      "layer": "Main/tzda_zdar/poi_zlodeji/_common",
+      "w": [
+        1933.78,
+        1756.89,
+        73.14
+      ],
+      "xy": [
+        0.54215,
+        0.60298
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash2[Stash/fish_trap_sticks1_c8f8694c-d9c8-456c-b446-0eb876e6a596]",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1530.54,
+        2238.03,
+        14.19
+      ],
+      "xy": [
+        0.3901,
+        0.42156
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash20",
+      "layer": "Main/tkrc_krcak/Poi_zakopanyPokladMrtveho/_common",
+      "w": [
+        1532.43,
+        2341.39,
+        34.49
+      ],
+      "xy": [
+        0.39081,
+        0.38258
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/fish_trap_cage3_adc0baa9-5b7c-41f3-855e-cfee4aa8d6f6]",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1523.02,
+        2246.05,
+        14.55
+      ],
+      "xy": [
+        0.38726,
+        0.41853
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash25",
+      "layer": "Main/tkrc_krcak/_enviro",
+      "w": [
+        1279.1,
+        2328.58,
+        16.5
+      ],
+      "xy": [
+        0.29529,
+        0.38741
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "stash[Chest/chest17_6bf8e30a-033e-4124-9870-7ea6a68a32a9]",
+      "layer": "Main/tkrc_krcak/poi_malyTaborLapkuVeSkalach/_common",
+      "w": [
+        1577.96,
+        2367.54,
+        41.23
+      ],
+      "xy": [
+        0.40798,
+        0.37272
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/fish_trap_cage2_d4ba352a-ced5-4ee4-a5f6-042c5f569e91]",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1251.94,
+        2408.72,
+        14.25
+      ],
+      "xy": [
+        0.28504,
+        0.3572
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash63",
+      "layer": "Main/tkrc_krcak/_common",
+      "w": [
+        1412.41,
+        2344.71,
+        14.49
+      ],
+      "xy": [
+        0.34555,
+        0.38133
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/sack_generic6_37842a17-335b-41b3-be7f-fc3125ec4868]",
+      "layer": "Main/tvez_vezicko/poi_Lovci_pokladu/_enviro",
+      "w": [
+        1303.09,
+        1966.76,
+        60.77
+      ],
+      "xy": [
+        0.30433,
+        0.52385
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash44",
+      "layer": "Main/tkrc_krcak/_enviro",
+      "w": [
+        1590.1,
+        2130.9,
+        16.12
+      ],
+      "xy": [
+        0.41256,
+        0.46195
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash4[Stash/sack_generic3_14eb47af-a8d2-458e-9702-7525eef78504]",
+      "layer": "Main/tzda_zdar/poi_zlodeji/_enviro",
+      "w": [
+        1921.28,
+        1782.67,
+        72.3
+      ],
+      "xy": [
+        0.53744,
+        0.59326
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "Stash8[Stash/stash_pile_corner_a3_300045fe-291a-46d4-b775-921d0e3b12a5]",
+      "layer": "Main/tzda_zdar/poi_zlodeji/_enviro",
+      "w": [
+        1925.85,
+        1780.05,
+        72.58
+      ],
+      "xy": [
+        0.53916,
+        0.59425
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "trosecko",
+      "class": "Stash",
+      "ad": "stash[Chest/chest55_53e65c70-4ffa-4006-ba01-c6c8c18cd47e]",
+      "layer": "Main/tneb_nebakov/poi_mapkaDopadenehoZlodeje/_common",
+      "w": [
+        2192.1,
+        1329.46,
+        50.05
+      ],
+      "xy": [
+        0.63956,
+        0.76416
+      ],
+      "kaynak": "trose/trose/objects_mission0.xml"
+    },
+    {
+      "harita": "kutnohorsko",
+      "class": "Stash",
+      "ad": "mapaKPokladu_placeholderStash",
+      "layer": "Main/_quest/micro/mapaKPokladu/static",
+      "w": [
+        3788.16,
+        1154.63,
+        55.03
+      ],
+      "xy": [
+        0.84846,
+        0.25535
+      ],
+      "kaynak": "kutno/kutno/objects_mission0.xml"
+    },
+    {
+      "harita": "kutnohorsko",
+      "class": "Stash",
+      "ad": "stash[Chest/chest15_e3472c8a-1c88-41c4-b493-0ff2a7140fbb]",
+      "layer": "Main/klor_lorec/series_treasureHuntersCamp/default/_common",
+      "w": [
+        3755.36,
+        1106.91,
+        54.61
+      ],
+      "xy": [
+        0.85034,
+        0.26751
+      ],
+      "kaynak": "kutno/kutno/objects_mission0.xml"
+    },
+    {
+      "harita": "kutnohorsko",
+      "class": "Stash",
+      "ad": "zakopanyZitrek_treasureStash",
+      "layer": "Main/_quest/side/zakopanyZitrek/static",
+      "w": [
+        675.92,
+        1577.33,
+        161.73
+      ],
+      "xy": [
+        0.40324,
+        0.66184
+      ],
+      "kaynak": "kutno/kutno/objects_mission0.xml"
+    },
+    {
+      "harita": "kutnohorsko",
+      "class": "Stash",
+      "ad": "Stash15",
+      "layer": "Main/kpri_pritoky/poi_borutovaTruhla/_common",
+      "w": [
+        2068.12,
+        1924.9,
+        135.4
+      ],
+      "xy": [
+        0.53481,
+        0.39889
+      ],
+      "kaynak": "kutno/kutno/objects_mission0.xml"
+    },
+    {
+      "harita": "kutnohorsko",
+      "class": "Stash",
+      "ad": "Stash9[Stash/stash_pile_wall_a3_9600b797-f2aa-4eb5-bf2b-9808b8e062ea]",
+      "layer": "Main/klor_lorec/series_treasureHuntersCamp/default/_common",
+      "w": [
+        3782.96,
+        1147.92,
+        54.85
+      ],
+      "xy": [
+        0.84865,
+        0.25715
+      ],
+      "kaynak": "kutno/kutno/objects_mission0.xml"
+    },
+    {
+      "harita": "kutnohorsko",
+      "class": "Stash",
+      "ad": "stash[Chest/chest29_6894d4fb-e268-4277-9d82-35e228ef02e7]",
+      "layer": "Main/kpri_pritoky/poi_borutovaTruhla/_common",
+      "w": [
+        2102.48,
+        1344.35,
+        101.02
+      ],
+      "xy": [
+        0.61225,
+        0.48144
+      ],
+      "kaynak": "kutno/kutno/objects_mission0.xml"
+    }
+  ]
+}
