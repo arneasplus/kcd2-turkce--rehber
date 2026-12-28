@@ -84,6 +84,7 @@
   const state = {
     view: 'home',
     homeModule: null,
+    inlineMap: null,
     globalQuery: '',
     openDetails: {},
     search: '',
@@ -163,13 +164,26 @@
     mapState.mapId = mapId;
     if (layerKey && layerKey in mapState.layers) mapState.layers[layerKey] = true;
     mapState.selected = pinObj || null;
-    state.view = 'maps';
-    state.search = '';
-    state.filter = 'all';
-    state.region = 'all';
-    state.page = 1;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    render();
+    state.inlineMap = { mapId, layerKey, pin: pinObj || null };
+    render().then(() => {
+      document.getElementById('inline-map-drawer')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  function renderInlineMapDrawer() {
+    const im = state.inlineMap;
+    if (!im) return '';
+    const pin = im.pin ? { ...im.pin, cls: (im.pin.cls || 'w-3 h-3 bg-amber-400') + ' ring-4 ring-white/95 scale-150 z-30' } : null;
+    return `<section id="inline-map-drawer" class="rounded-2xl border border-amber-500/40 bg-[#151a24] overflow-hidden">
+      <div class="px-4 py-2 border-b border-slate-800/80 bg-[#121620] flex items-center justify-between text-[11px] gap-2">
+        <span class="font-semibold text-amber-300 inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${esc(MAP_LABEL[im.mapId] || im.mapId)} · Harita Önizleme</span>
+        <button type="button" data-close-map-drawer class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[10px]">Kapat ✕</button>
+      </div>
+      <div class="p-3 space-y-2">
+        ${renderPinCanvas(im.mapId, pin ? [pin] : [], 'h-64', 'inline-map')}
+        ${pin && pin.name ? `<div class="text-[11px] text-slate-200 truncate" title="${esc(pin.name)}">${esc(pin.name)}${pin.kind ? ' · ' + esc(pin.kind) : ''}</div>` : ''}
+      </div>
+    </section>`;
   }
   function entityBadgeCls(cls) {
     const c = String(cls || '').toLowerCase();
@@ -262,6 +276,7 @@
   }
 
   async function nav(view, opts = {}) {
+    state.inlineMap = null;
     if (opts.inline && state.view === 'home') {
       state.homeModule = view;
     } else {
@@ -1605,6 +1620,7 @@
       } else {
         html = await renderBody();
       }
+      html += renderInlineMapDrawer();
       w.innerHTML = html;
       bindEvents();
       if (openIdx.length && w.querySelectorAll) {
@@ -1701,6 +1717,9 @@
     });
     document.querySelectorAll('[data-nav]').forEach(el => {
       el.addEventListener('click', () => nav(el.dataset.nav, { filter: el.dataset.filter || 'all', region: el.dataset.region || 'all', search: el.dataset.search || '', inline: el.dataset.inline === '1' }));
+    });
+    document.querySelectorAll('[data-close-map-drawer]').forEach(el => {
+      el.addEventListener('click', () => { state.inlineMap = null; render(); });
     });
     document.querySelectorAll('[data-close-inline]').forEach(el => {
       el.addEventListener('click', () => {
