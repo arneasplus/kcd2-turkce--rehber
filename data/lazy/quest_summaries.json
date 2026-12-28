@@ -1,1210 +1,1411 @@
 {
  "surum": "3.0.2",
- "kaynak": "data/logs.json → basarili_tamamlanma (resmî Turkish_xml günlük metinleri, birebir alıntı)",
+ "kaynak": "Başarılı Tamamlanma günlüğü (resmî Turkish_xml) temelli tek cümlelik sade özet + ham XML next zinciri; kaynak günlük tam metni altta korunur",
  "toplam": 201,
  "ozetler": {
   "Q001": {
-   "ozet": "Tüm kuşatma merdivenlerini düşürmeyi başararak, Praglıların saldırısının can alıcı kısmını ortadan kaldırdık.",
+   "ozet": "Kuşatma merdivenlerini düşürerek Praglıların saldırısının can alıcı kısmını ortadan kaldırırsın; bu görev bitince M01 (Sakin Biniciler) açılır.",
+   "ham_ozet": "Kuşatma merdivenlerini düşürerek Praglıların saldırısının can alıcı kısmını ortadan kaldırırsın.",
    "kaynak": "Merdiveni devir!",
    "tam": "Tüm kuşatma merdivenlerini düşürmeyi başararak, Praglıların saldırısının can alıcı kısmını ortadan kaldırdık.",
    "durum": "Completed · Done"
   },
   "Q002": {
-   "ozet": "Hans ile birlikte kayalardan kaçabildik. Sonunda katillerden biri beni yakaladı ama neyse ki İt hayatımı kurtardı.",
+   "ozet": "Sör Hans'la birlikte kayalardan kaçıp katillerden birinin yakalamasından İt sayesinde kurtulursun; bu görev bitince M02 (Talih) açılır.",
+   "ham_ozet": "Sör Hans'la birlikte kayalardan kaçıp katillerden birinin yakalamasından İt sayesinde kurtulursun.",
    "kaynak": "Hayatta kal!",
    "tam": "Hans ile birlikte kayalardan kaçabildik. Sonunda katillerden biri beni yakaladı ama neyse ki İt hayatımı kurtardı. Fakat sonrasında sadık köpeğime ne oldu bilmiyorum...",
    "durum": "Completed · Done"
   },
   "Q003": {
-   "ozet": "İlacı Bozhena'ya verdim. Sör Hans'ı tedavi edip gereken bakımı sağlayacaktır.",
+   "ozet": "İlacı Bozhena'ya vererek Sör Hans'ın tedavisini ve gereken bakımını sağlarsın; bu görev bitince M03 (Laboratores) açılır.",
+   "ham_ozet": "İlacı Bozhena'ya vererek Sör Hans'ın tedavisini ve gereken bakımını sağlarsın.",
    "kaynak": "İksiri Bozhena'ya ver.",
    "tam": "İlacı Bozhena'ya verdim. Sör Hans'ı tedavi edip gereken bakımı sağlayacaktır.",
    "durum": "Completed · Done"
   },
   "Q004": {
-   "ozet": "Lord Semine'nin oğlu Olda'nın Troskowitz Valisi'nin kızı Agnes'le evlendiğini öğrendim. Davetli misafirler için büyük bir kutlama ama düğünle bağlantılı bir iş bulabilirsek, içeriye sızabiliriz.",
+   "ozet": "Semine'de Olda ile Agnes'in düğününü öğrenip davetsiz misafir olarak içeri sızmanın yolunu ararsın; bu görev bitince M05 (Düğünün Davetsiz Misafirleri), S15 (Husumet), S14 (İt) açılır.",
+   "ham_ozet": "Semine'de Olda ile Agnes'in düğününü öğrenip davetsiz misafir olarak içeri sızmanın yolunu ararsın.",
    "kaynak": "Semine düğünü hakkında daha fazla bilgi edin.",
    "tam": "Lord Semine'nin oğlu Olda'nın Troskowitz Valisi'nin kızı Agnes'le evlendiğini öğrendim. Davetli misafirler için büyük bir kutlama ama düğünle bağlantılı bir iş bulabilirsek, içeriye sızabiliriz.",
    "durum": "Completed · Done"
   },
   "Q005": {
-   "ozet": "Sınavı geçtim ve Radovan beni yamağı olarak işe aldı. Hatta odunluğun yanındaki bir odada uyumama izin verdi.",
+   "ozet": "Radovan'ın nalbantlık sınavını geçip yamağı olarak işe girer ve odunluğun yanında kalacak bir oda bulursun; bu görev bitince S02 (Münzevi) açılır.",
+   "ham_ozet": "Radovan'ın nalbantlık sınavını geçip yamağı olarak işe girer ve odunluğun yanında kalacak bir oda bulursun.",
    "kaynak": "Kendini nalbanda kanıtla.",
    "tam": "Uzun zamandır bir demirhaneye ayak basmamış olabilirim, ama neyse ki insan bazı şeyleri hiç unutmuyor. Sınavı geçtim ve Radovan beni yamağı olarak işe aldı. Hatta odunluğun yanındaki bir odada uyumama izin verdi.",
    "durum": "Completed · Done"
   },
   "Q006": {
-   "ozet": "Fakat at arabası nihayetinde bulundu. Görünüşe göre nalbantın yamakları Gules adında bir hırsız baron ile iş birliği yapıp at arabasını ona teslim etmişler.",
+   "ozet": "Kayıp at arabası nihayetinde bulunur; nalbantın yamakları hırsız baron Gules'le iş birliği yapıp arabayı ona teslim etmiştir; bu görev bitince S02 (Münzevi) açılır.",
+   "ham_ozet": "Kayıp at arabası nihayetinde bulunur; nalbantın yamakları hırsız baron Gules'le iş birliği yapıp arabayı ona teslim etmiştir.",
    "kaynak": "Kayıp at arabasına ne olduğunu öğren.",
    "tam": "At arabasını aramakla ilgilenmedim, bu yüzden Semine halkı beni görmekten memnun değil. Fakat at arabası nihayetinde bulundu. Görünüşe göre nalbantın yamakları Gules adında bir hırsız baron ile iş birliği yapıp at arabasını ona teslim etmişler. Lord Semine ve Budak at arabasını bulup suçluları cezalandırmış.",
    "durum": "Completed · Done"
   },
   "Q020": {
-   "ozet": "Her zamanki gibi yoğun geçti ama taraf tutmadan onları uzlaştırmayı başardım.",
+   "ozet": "Göçebelerin at ve parkur anlaşmazlığında taraf tutmadan onları uzlaştırırsın.",
+   "ham_ozet": "Göçebelerin at ve parkur anlaşmazlığında taraf tutmadan onları uzlaştırırsın.",
    "kaynak": "İki biniciyi de yargıla.",
    "tam": "Her iki biniciyle de konuştum. Her zamanki gibi yoğun geçti ama taraf tutmadan onları uzlaştırmayı başardım.",
    "durum": "Completed · CompleteAsNeutral"
   },
   "Q019": {
-   "ozet": "Voyvoda'nın aradığı geçiş iznini bulmayı başardım. Bir ağacın kovuğundaydı.",
+   "ozet": "Voyvoda'nın aradığı geçiş iznini bir ağacın kovuğunda bulursun; bu görev bitince U05 (Voyvoda'nın Laneti) açılır.",
+   "ham_ozet": "Voyvoda'nın aradığı geçiş iznini bir ağacın kovuğunda bulursun.",
    "kaynak": "Voyvoda'nın geçiş iznini al.",
    "tam": "Voyvoda'nın aradığı geçiş iznini bulmayı başardım. Bir ağacın kovuğundaydı.",
    "durum": "Completed · SafeConductFound_ByAccident"
   },
   "Q032": {
-   "ozet": "Her şeyi doğru yaptıysam süvari kılıcı, isabet ettiği herkesi lanetleme gücünü kazandı.",
+   "ozet": "Voyvoda'nın süvari kılıcını isabet ettiği herkesi lanetleyecek güçte tamamlarsın.",
+   "ham_ozet": "Voyvoda'nın süvari kılıcını isabet ettiği herkesi lanetleyecek güçte tamamlarsın.",
    "kaynak": "Süvari kılıcıyla bir köpeği öldür.",
    "tam": "Ritüel tamamlandı. Her şeyi doğru yaptıysam süvari kılıcı, isabet ettiği herkesi lanetleme gücünü kazandı.",
    "durum": "Completed · Done"
   },
   "Q028": {
-   "ozet": "Tachov halkı çamaşırlarını çayırlıkta kurutuyordu ve ben onları adamakıllı batırdım. Çok da mutlu olmadılar ama muhtemelen Olbram olacak.",
+   "ozet": "Olbram'ın iddiasıyla Tachov halkının çayırlıkta kuruttuğu çamaşırları batırarak 'kurbağalar' tarafının şakasını yaparsın; bu görev bitince S23 (Kurbağa ve Fare Savaşı) açılır.",
+   "ham_ozet": "Olbram'ın iddiasıyla Tachov halkının çayırlıkta kuruttuğu çamaşırları batırarak 'kurbağalar' tarafının şakasını yaparsın.",
    "kaynak": "Tachov güruhunun çamaşırlarını kirlet.",
    "tam": "Tachov halkı çamaşırlarını çayırlıkta kurutuyordu ve ben onları adamakıllı batırdım. Çok da mutlu olmadılar ama muhtemelen Olbram olacak.",
    "durum": "Completed · Done"
   },
   "Q027": {
-   "ozet": "Prochek, Zhelejovlu Olbram'ın ödüllü boğasını boyamamı istedi. Kolay olmadı ama tam da bunu yapmayı başardım.",
+   "ozet": "Prochek'in isteğiyle Zhelejovlu Olbram'ın ödüllü boğasını boyayarak 'fareler' tarafının şakasını yaparsın; bu görev bitince S23 (Kurbağa ve Fare Savaşı) açılır.",
+   "ham_ozet": "Prochek'in isteğiyle Zhelejovlu Olbram'ın ödüllü boğasını boyayarak 'fareler' tarafının şakasını yaparsın.",
    "kaynak": "Prochek’e işlerin nasıl gittiğini anlat.",
    "tam": "Prochek, Zhelejovlu Olbram'ın ödüllü boğasını boyamamı istedi. Kolay olmadı ama tam da bunu yapmayı başardım. Prochek Zhelejovlular'a bir oyun oynadığımıza sevindi.",
    "durum": "Completed · splnenoRadne"
   },
   "Q029": {
-   "ozet": "En azından herkes iyileşene kadar...",
+   "ozet": "Kurbağalar ile Fareler arasındaki kavga en azından herkes iyileşene kadar durur.",
+   "ham_ozet": "Kurbağalar ile Fareler arasındaki kavga en azından herkes iyileşene kadar durur.",
    "kaynak": "Prochek ile konuş",
    "tam": "Prachek, Zhelejovlular ile kavgalarının şimdilik durduğunu söyledi. En azından herkes iyileşene kadar...",
    "durum": "Completed · done1"
   },
   "Q007": {
-   "ozet": "Eski bir koyun ağılında siyah bir at ve eğer buldum. Bu, iki anlama gelebilir.",
+   "ozet": "Eski bir koyun ağılında siyah bir at ve eğer bulup koyun ağılındaki işaretin iki anlama geldiğini fark edersin; bu görev bitince M05 (Düğünün Davetsiz Misafirleri), M09 (Zafer İçin!), U02 (Günahkâr Bir Ruh) açılır.",
+   "ham_ozet": "Eski bir koyun ağılında siyah bir at ve eğer bulup koyun ağılındaki işaretin iki anlama geldiğini fark edersin.",
    "kaynak": "Apollonia'yı keşfet.",
    "tam": "Eski bir koyun ağılında siyah bir at ve eğer buldum. Bu, iki anlama gelebilir. Ya siyah atlı yakınlarda saklanıyor ya da biri onu öldürüp atını çaldı. Ama burada tek bir şey kesin: O adam şeytan değildi!",
    "durum": "Completed · Completed"
   },
   "Q008": {
-   "ozet": "Papaz Nicodemus beni derenin yanındaki açıklıkta bulunan uzlaşma haçına bir tövbe haccına gönderdi.",
+   "ozet": "Papaz Nicodemus'un gönderdiği tövbe haccı için derenin yanındaki açıklıktaki uzlaşma haçına gidersin; bu görev bitince U02 (Günahkâr Bir Ruh) açılır.",
+   "ham_ozet": "Papaz Nicodemus'un gönderdiği tövbe haccı için derenin yanındaki açıklıktaki uzlaşma haçına gidersin.",
    "kaynak": "Derenin yanındaki açıklıkta bulunan uzlaşma haçında dua et.",
    "tam": "Papaz Nicodemus beni derenin yanındaki açıklıkta bulunan uzlaşma haçına bir tövbe haccına gönderdi. Kaçak avcı Brezina, avlak bekçisi Vatzek’i burada öldürmüş ve cinayetten sonra İsa’nın yoluna dönünce bu haçı dikmiş. Haçta dua ettim ve onun gibi tövbe ettim.",
    "durum": "Completed · Done"
   },
   "Q009": {
-   "ozet": "Jan'ın naaşını buldum. Otuz yılın ardından, geriye sadece sararmış kemikler ve bir tutam kızıl saçı olan bir kafatası kalmış.",
+   "ozet": "Otuz yıl sonra Jan'ın naaşını bulursun; geriye sararmış kemikler ve kızıl saçlı bir kafatası kalmıştır.",
+   "ham_ozet": "Otuz yıl sonra Jan'ın naaşını bulursun; geriye sararmış kemikler ve kızıl saçlı bir kafatası kalmıştır.",
    "kaynak": "Ölü adamın mezarından naaşını al",
    "tam": "Jan'ın naaşını buldum. Otuz yılın ardından, geriye sadece sararmış kemikler ve bir tutam kızıl saçı olan bir kafatası kalmış. Tabut yok, adamı sadece bir kefene sarmışlar ve solucanlar hemen yemeye başlamış.",
    "durum": "Completed · Done"
   },
   "Q021": {
-   "ozet": "Göçebelerin at nallarının sırrını öğrenmeyi başardım. Sihirli bir tarafları yok ama özel çiviler takılmış.",
+   "ozet": "Göçebelerin at nallarının sırrını çözersin: sihir değil, özel çiviler takılmıştır.",
+   "ham_ozet": "Göçebelerin at nallarının sırrını çözersin: sihir değil, özel çiviler takılmıştır.",
    "kaynak": "Göçebe kampında at nalları bul.",
    "tam": "Göçebelerin at nallarının sırrını öğrenmeyi başardım. Sihirli bir tarafları yok ama özel çiviler takılmış. Bu at nallarından birkaç tane yapmak zor olmamalı.",
    "durum": "Completed · Completed"
   },
   "Q033": {
-   "ozet": "Zdenyek'in hikâyesinde geçen baltayı buldum. Fakat balta, geçen zamandan nasibini almış.",
+   "ozet": "Zdenyek'in anlattığı baltayı bulursun, ama yıllar içinde oldukça yıpranmıştır.",
+   "ham_ozet": "Zdenyek'in anlattığı baltayı bulursun, ama yıllar içinde oldukça yıpranmıştır.",
    "kaynak": "Hikâyede geçen baltayı bul.",
    "tam": "Zdenyek'in hikâyesinde geçen baltayı buldum. Fakat balta, geçen zamandan nasibini almış.",
    "durum": "Completed · DoneWithObjective"
   },
   "Q030": {
-   "ozet": "Taşkule Göleti'nin yanındaki berduş kampında şovmen Toraman ile tanıştım.",
+   "ozet": "Taşkule Göleti yanındaki berduş kampında şovmen Toraman ile tanışıp dövüş eğitimine başlarsın; bu görev bitince S28 (Dövüş Eğitimi II) açılır.",
+   "ham_ozet": "Taşkule Göleti yanındaki berduş kampında şovmen Toraman ile tanışıp dövüş eğitimine başlarsın.",
    "kaynak": "Gidip Toraman'ı gör.",
    "tam": "Taşkule Göleti'nin yanındaki berduş kampında şovmen Toraman ile tanıştım. Bu güçlü adam sırf eğlencesine bir arabanın, üzerinden geçmesine izin veriyor ve çıplak elleriyle at nallarını büküyormuş ama bunların dışında iyi kalpli bir adammış. Başıma gelenleri duyunca beni kılıç dövüşü konusunda eğitmeyi ve bana bazı yeni çarpışma hamleleri göstermeyi kabul etti.",
    "durum": "Completed · Completed"
   },
   "Q031": {
-   "ozet": "Onu yenmeyi başardım, şimdi dersimiz başlayabilir.",
+   "ozet": "Toraman'ı yenerek ikinci dövüş eğitiminin önünü açarsın.",
+   "ham_ozet": "Toraman'ı yenerek ikinci dövüş eğitiminin önünü açarsın.",
    "kaynak": "Toraman'ı düelloda yen.",
    "tam": "Toraman ustalık darbesini öğreteceğine söz verdi ama kendimi kanıtlamam için onu düelloda yenmem gerekiyor. Onu yenmeyi başardım, şimdi dersimiz başlayabilir.",
    "durum": "Completed · Completed"
   },
   "Q015": {
-   "ozet": "Uzun ve zor bir yolculuktan sonra İt'i bulmayı başardım. Ben onu ararken o bir kurt sürüsüne katılmış.",
+   "ozet": "Uzun ve zor bir aramanın ardından bir kurt sürüsüne katılmış olan İt'i bulursun; bu görev bitince S16 (Yardakçı), S26 (İstilacılar) açılır.",
+   "ham_ozet": "Uzun ve zor bir aramanın ardından bir kurt sürüsüne katılmış olan İt'i bulursun.",
    "kaynak": "İt’i bul!",
    "tam": "Uzun ve zor bir yolculuktan sonra İt'i bulmayı başardım. Ben onu ararken o bir kurt sürüsüne katılmış.",
    "durum": "Completed · Done"
   },
   "Q034": {
-   "ozet": "Siegfried’e eziyet eden kurtların izini sürüp onları öldürmeyi başardım.",
+   "ozet": "Siegfried'e eziyet eden kurtların izini sürüp onları öldürürsün.",
+   "ham_ozet": "Siegfried'e eziyet eden kurtların izini sürüp onları öldürürsün.",
    "kaynak": "Kurt sürüsünü öldür.",
    "tam": "Siegfried’e eziyet eden kurtların izini sürüp onları öldürmeyi başardım.",
    "durum": "Completed · Completed"
   },
   "Q035": {
-   "ozet": "Çoban Smoliek’e kayıp koyunlarından kulak getirdim. Ölü koyunları için ağladı ama onu dayak yemekten kurtardığım için sevindim.",
+   "ozet": "Çoban Smoliek'e kayıp koyunlarından kulak getirip onu dayaktan kurtarırsın, ama koyunları için yas tutar.",
+   "ham_ozet": "Çoban Smoliek'e kayıp koyunlarından kulak getirip onu dayaktan kurtarırsın, ama koyunları için yas tutar.",
    "kaynak": "Smoliek'e dön.",
    "tam": "Çoban Smoliek’e kayıp koyunlarından kulak getirdim. Ölü koyunları için ağladı ama onu dayak yemekten kurtardığım için sevindim.",
    "durum": "Completed · Completed"
   },
   "Q040": {
-   "ozet": "Patikanın yakınında, ormandaki açıklıkta otlanıyordu.",
+   "ozet": "Orman açıklığında otlayan kayıp koçu bulup ağıla geri götürürsün.",
+   "ham_ozet": "Orman açıklığında otlayan kayıp koçu bulup ağıla geri götürürsün.",
    "kaynak": "Kayıp koçu bul",
    "tam": "Koçu buldum. Patikanın yakınında, ormandaki açıklıkta otlanıyordu.",
    "durum": "Completed · Completed"
   },
   "Q041": {
-   "ozet": "Kampta ölü bir koyun buldum, yani onu öldüren kurt adamlar değil haydutlarmış.",
+   "ozet": "Kampta ölü bir koyun bulup katilin kurt adam değil haydutlar olduğunu anlarsın.",
+   "ham_ozet": "Kampta ölü bir koyun bulup katilin kurt adam değil haydutlar olduğunu anlarsın.",
    "kaynak": "Berduş kampını gez",
    "tam": "Kampta ölü bir koyun buldum, yani onu öldüren kurt adamlar değil haydutlarmış.",
    "durum": "Completed · Completed"
   },
   "Q016": {
-   "ozet": "Kamplarına kadar izlerini sürmeyi başardım.",
+   "ozet": "Yardakçıların kampına kadar izlerini sürersin; bu görev bitince A04 (Yırtıcı Kuş) açılır.",
+   "ham_ozet": "Yardakçıların kampına kadar izlerini sürersin.",
    "kaynak": "Vostatek'in atı Pepik'in izini bul.",
    "tam": "Avcının atı Pepik kaçak avcılar tarafından kamptan götürülmüş. Kamplarına kadar izlerini sürmeyi başardım.",
    "durum": "Completed · Done"
   },
   "Q017": {
-   "ozet": "Kampı aradım ve ölü geyik, kürkler ve kaçak avcılıkla elde edilen başka bir sürü şey buldum.",
+   "ozet": "Avcı kampını arayıp ölü geyik, kürkler ve kaçak avcılıkla elde edilmiş eşyaları bulursun.",
+   "ham_ozet": "Avcı kampını arayıp ölü geyik, kürkler ve kaçak avcılıkla elde edilmiş eşyaları bulursun.",
    "kaynak": "Kampta kaçak avcılıkla ilgili kanıt bul.",
    "tam": "Gerçekten kaçak avcılardı. Kampı aradım ve ölü geyik, kürkler ve kaçak avcılıkla elde edilen başka bir sürü şey buldum.",
    "durum": "Completed · Done"
   },
   "Q022": {
-   "ozet": "Belgeyi Troskowitz Belediye Binası'nda buldum.",
+   "ozet": "Materia Prima belgesini Troskowitz Belediye Binası'nda bulursun; bu görev bitince S10 (Yasak Meyve) açılır.",
+   "ham_ozet": "Materia Prima belgesini Troskowitz Belediye Binası'nda bulursun.",
    "kaynak": "Belgeyi Troskowitz Belediye Binası'ndan çal.",
    "tam": "Belgeyi Troskowitz Belediye Binası'nda buldum.",
    "durum": "Completed · Done"
   },
   "Q023": {
-   "ozet": "Güherçile arama kazılarında yerli halkın domuz ahırlarından fazlasını tahrip etmiş olan Bonnie ve Zinek’i arıyorlarmış. Şansıma, bu anlaşmazlığı şiddete başvurmadan hallettik.",
+   "ozet": "Güherçile kazılarında domuz ahırlarına zarar veren Bonnie ve Zinek ile şiddete başvurmadan anlaşmazlığı çözersin; bu görev bitince S11 (Opus Magnum) açılır.",
+   "ham_ozet": "Güherçile kazılarında domuz ahırlarına zarar veren Bonnie ve Zinek ile şiddete başvurmadan anlaşmazlığı çözersin.",
    "kaynak": "Ignatius'u ırgatlardan koru.",
    "tam": "At arabasına dönerken arabanın çevresinde saldırgan tavırlı üç adam gördüm. Güherçile arama kazılarında yerli halkın domuz ahırlarından fazlasını tahrip etmiş olan Bonnie ve Zinek’i arıyorlarmış. Şansıma, bu anlaşmazlığı şiddete başvurmadan hallettik. Nihayetinde, benim konuyla hiçbir alakam yoktu.",
    "durum": "Completed · DoneNonViolent"
   },
   "Q057": {
-   "ozet": "Tabii ki Tirol brokar kumaşından kırmızı bir elbise buldum.",
+   "ozet": "Simya çalışması için Tirol brokarından kırmızı bir elbise bulursun.",
+   "ham_ozet": "Simya çalışması için Tirol brokarından kırmızı bir elbise bulursun.",
    "kaynak": "Yoldaş için bir elbise bul.",
    "tam": "Hiçbir şeyi şansa bırakmak istemeyen Kreyzl, kâhyanın başını döndürmek için tam olarak nasıl bir elbise istediğini biliyor. Tabii ki Tirol brokar kumaşından kırmızı bir elbise buldum.",
    "durum": "Completed · Completed"
   },
   "Q036": {
-   "ozet": "Kreyzl, yardımcılarını hezimete uğratmamı beklemiyordu ama sonuçta memnun oldu. Çünkü artık beni Zhelejov meyhanesinde onun adına dövüşmeye gönderebilir.",
+   "ozet": "Kreyzl'in yardımcılarını yenerek Zhelejov meyhanesinde onun adına dövüşme hakkını kazanırsın.",
+   "ham_ozet": "Kreyzl'in yardımcılarını yenerek Zhelejov meyhanesinde onun adına dövüşme hakkını kazanırsın.",
    "kaynak": "Kreyzl ile galibiyetler hakkında konuş.",
    "tam": "Kreyzl, yardımcılarını hezimete uğratmamı beklemiyordu ama sonuçta memnun oldu. Çünkü artık beni Zhelejov meyhanesinde onun adına dövüşmeye gönderebilir.",
    "durum": "Completed · GotInfoAboutZelejov"
   },
   "Q037": {
-   "ozet": "Birazcık ikna çalışmasından sonra Dorothy’yi yumuşatmayı başardım ve Fiala’nın son bir kez dövüşmesi için izin aldım.",
+   "ozet": "Dorothy'yi ikna edip Fiala'nın son bir kez dövüşmesine izin alırsın.",
+   "ham_ozet": "Dorothy'yi ikna edip Fiala'nın son bir kez dövüşmesine izin alırsın.",
    "kaynak": "Berber Fiala’nın dövüşlere katılabildiğinden emin ol.",
    "tam": "Birazcık ikna çalışmasından sonra Dorothy’yi yumuşatmayı başardım ve Fiala’nın son bir kez dövüşmesi için izin aldım.",
    "durum": "Completed · ConvincedFialaWithPermission"
   },
   "Q038": {
-   "ozet": "Biraz uğraştırdı ama sonunda Barnaby’yi dövüşmeye ikna etmeyi başardım. Tek bir şansım var, bu yüzden elimden gelenin en iyisini yapmalıyım!",
+   "ozet": "Barnaby'yi dövüşmeye ikna ederek tek şansını en iyi şekilde değerlendirmeye hazırlanırsın.",
+   "ham_ozet": "Barnaby'yi dövüşmeye ikna ederek tek şansını en iyi şekilde değerlendirmeye hazırlanırsın.",
    "kaynak": "Otacı Barnaby’ye dövüş için meydan oku.",
    "tam": "Biraz uğraştırdı ama sonunda Barnaby’yi dövüşmeye ikna etmeyi başardım. Tek bir şansım var, bu yüzden elimden gelenin en iyisini yapmalıyım!",
    "durum": "Completed · Completed"
   },
   "Q024": {
-   "ozet": "Michael ve George'un hancıya olan borçlarını ödemeyi başardım, çünkü gerçek sanatçılar olarak, işçilik onlara göre değil…",
+   "ozet": "Michael ve George'un hancıya olan borçlarını ödeyerek ozanları kurtarırsın.",
+   "ham_ozet": "Michael ve George'un hancıya olan borçlarını ödeyerek ozanları kurtarırsın.",
    "kaynak": "Hancıya olan borcu kapat.",
    "tam": "Michael ve George'un hancıya olan borçlarını ödemeyi başardım, çünkü gerçek sanatçılar olarak, işçilik onlara göre değil…",
    "durum": "Completed · Done"
   },
   "Q011": {
-   "ozet": "Canker'in gürzünü Gules'e götürdüğümde onu kandırdım ve adamın öldüğüne inandırmayı başardım.",
+   "ozet": "Canker'in gürzünü Gules'e götürüp onu adamın öldüğüne inandırırsın; bu görev bitince U07b (Yakışıklı Charlie), M08 (Gerekli Kötülük) açılır.",
+   "ham_ozet": "Canker'in gürzünü Gules'e götürüp onu adamın öldüğüne inandırırsın.",
    "kaynak": "Gules Canker'in gürzünü getir.",
    "tam": "Canker'in gürzünü Gules'e götürdüğümde onu kandırdım ve adamın öldüğüne inandırmayı başardım.",
    "durum": "Completed · DeliveredItButBanditIsAlive"
   },
   "Q012": {
-   "ozet": "Gules'in şapkasını kanıt olarak Charlie'ye götürdüğümde onu kandırdım ve adamın icabına bakıldığına inandırmayı başardım.",
+   "ozet": "Gules'in şapkasını kanıt olarak Charlie'ye götürüp icabına bakıldığına inandırırsın; bu görev bitince U07c (Çene Johnny), M08 (Gerekli Kötülük) açılır.",
+   "ham_ozet": "Gules'in şapkasını kanıt olarak Charlie'ye götürüp icabına bakıldığına inandırırsın.",
    "kaynak": "Gules Charlie’nin şapkasını getir.",
    "tam": "Gules'in şapkasını kanıt olarak Charlie'ye götürdüğümde onu kandırdım ve adamın icabına bakıldığına inandırmayı başardım.",
    "durum": "Completed · DeliveredBanditAlive"
   },
   "Q013": {
-   "ozet": "Gules, Çene'yi, pusuya düştüğümüzde kamp kurduğumuz göletin yanındaki yere gönderdi. Arkada değerli herhangi bir şey bırakmışlar mı diye bakacaktı.",
+   "ozet": "Gules, Çene Johnny'yi göletin yanındaki pusu yerine geri gönderip geride değerli bir şey bırakılmadığını kontrol ettirir; bu görev bitince M05 (Düğünün Davetsiz Misafirleri), U07d (Casper), M08 (Gerekli Kötülük) açılır.",
+   "ham_ozet": "Gules, Çene Johnny'yi göletin yanındaki pusu yerine geri gönderip geride değerli bir şey bırakılmadığını kontrol ettirir.",
    "kaynak": "Çene Johnny’nin çetesini dağıt.",
    "tam": "Gules, Çene'yi, pusuya düştüğümüzde kamp kurduğumuz göletin yanındaki yere gönderdi. Arkada değerli herhangi bir şey bırakmışlar mı diye bakacaktı. Nihayetinde, Gules benden Çene'yi öldürmememi istedi. Adamı gerçekten önemsiyor gibi bir hâli vardı. Ondan böyle bir şey beklemezdim. Belki de bu yüzden Çene'nin canını bağışlamışımdır.",
    "durum": "Completed · LetTlamaGo"
   },
   "Q014": {
-   "ozet": "Nihayetinde, geriye sadece Casper'in yüzüğünü kanıt olarak Gules'e götürmek kalmıştı.",
+   "ozet": "Casper'in yüzüğünü kanıt olarak Gules'e götürerek işi tamamlarsın; bu görev bitince M08 (Gerekli Kötülük) açılır.",
+   "ham_ozet": "Casper'in yüzüğünü kanıt olarak Gules'e götürerek işi tamamlarsın.",
    "kaynak": "Casper'ın yüzüğünü Gules'e getir.",
    "tam": "Nihayetinde, geriye sadece Casper'in yüzüğünü kanıt olarak Gules'e götürmek kalmıştı.",
    "durum": "Completed · Delivered"
   },
   "Q010": {
-   "ozet": "Sonunda Bozhena’nın istediği intikamı almanın daha iyi olacağına karar verdim ve Jakesh’i öldürdüm.",
+   "ozet": "Bozhena'nın istediği intikamı alıp Jakesh'i öldürürsün; bu görev bitince M09 (Zafer İçin!), M12 (Hücum et) açılır.",
+   "ham_ozet": "Bozhena'nın istediği intikamı alıp Jakesh'i öldürürsün.",
    "kaynak": "Çiftçi Jakesh’i öldür.",
    "tam": "Sonunda Bozhena’nın istediği intikamı almanın daha iyi olacağına karar verdim ve Jakesh’i öldürdüm.",
    "durum": "Completed · Done"
   },
   "Q018": {
-   "ozet": "İçkileri buldum, şimdi hızlıca kampa dönmeliyim. Bu orman beni biraz tedirgin ediyor.",
+   "ozet": "İstilacıların içkilerini bulup ormandaki kampa geri dönersin; bu görev bitince M08 (Gerekli Kötülük), S25 (Miri Fajta), U03 (Atlar ve Parkurlar) açılır.",
+   "ham_ozet": "İstilacıların içkilerini bulup ormandaki kampa geri dönersin.",
    "kaynak": "Daha alkol bul.",
    "tam": "İçkileri buldum, şimdi hızlıca kampa dönmeliyim. Bu orman beni biraz tedirgin ediyor.",
    "durum": "Completed · BoozeAcquired"
   },
   "Q045": {
-   "ozet": "İlk rakibim genç Lord Semine'ydi ve zafer kazandım. Bakalım sırada kim var.",
+   "ozet": "Semine düğününde ilk rakibin genç Lord Semine olur ve düelloyu kazanırsın; bu görev bitince M06 (Çanlar Kimin İçin Çalıyor?) açılır.",
+   "ham_ozet": "Semine düğününde ilk rakibin genç Lord Semine olur ve düelloyu kazanırsın.",
    "kaynak": "Lord Semine'yi düelloya davet et.",
    "tam": "İlk rakibim genç Lord Semine'ydi ve zafer kazandım. Bakalım sırada kim var.",
    "durum": "Completed · Won"
   },
   "Q052": {
-   "ozet": "Kocakarı Kulesi’nin altındaki sarayda… tabii ki başka bir tuvalet daha buldum!",
+   "ozet": "Kocakarı Kulesi altındaki sarayda bir tuvalet daha bulursun; bu görev bitince M09 (Zafer İçin!) açılır.",
+   "ham_ozet": "Kocakarı Kulesi altındaki sarayda bir tuvalet daha bulursun.",
    "kaynak": "Nalbandın tarifine göre iblisleri bul.",
    "tam": "Nalbant, iblislerin saklandığı yerleri bildiğine yemin etti ama beni iki kere kalenin tuvaletlerine gönderdi. Üçüncü seferde ne mi oldu? Kocakarı Kulesi’nin altındaki sarayda… tabii ki başka bir tuvalet daha buldum!",
    "durum": "Completed · Nalezen3"
   },
   "Q046": {
-   "ozet": "Baltayı iyice bileyip Kolda'ya geri verdim, artık Sör Hans'ın darağacını daha kolay inşa edebilir... Niyetim bu değildi, ama babamın hep dediği gibi, kimse seni iyi bir şey yaptığın için cezalandırmaz.",
+   "ozet": "Baltayı iyice bileyip Kolda'ya geri verir; böylece Sör Hans'ın darağacını inşa etmek kolaylaşır; bu görev bitince M07 (Yine At Sırtında), S101 (Şüpheli Bir Durum) açılır.",
+   "ham_ozet": "Baltayı iyice bileyip Kolda'ya geri verir; böylece Sör Hans'ın darağacını inşa etmek kolaylaşır.",
    "kaynak": "Bileylenmiş baltayı Kolda'ya götür.",
    "tam": "Baltayı iyice bileyip Kolda'ya geri verdim, artık Sör Hans'ın darağacını daha kolay inşa edebilir... Niyetim bu değildi, ama babamın hep dediği gibi, kimse seni iyi bir şey yaptığın için cezalandırmaz. Veya öyle bir şey...",
    "durum": "Completed · Completed"
   },
   "Q044": {
-   "ozet": "Şanslıydım ve Brunswick’in göğüs zırhını tamamen tesadüf eseri buldum!",
+   "ozet": "Brunswick'in göğüs zırhını tamamen tesadüfen bulursun.",
+   "ham_ozet": "Brunswick'in göğüs zırhını tamamen tesadüfen bulursun.",
    "kaynak": "Eski iskeletin yakınlarında Brunswick'in zırhının bir parçasını bul.",
    "tam": "Şanslıydım ve Brunswick’in göğüs zırhını tamamen tesadüf eseri buldum!",
    "durum": "Completed · CompletedPredQuestem"
   },
   "Q047": {
-   "ozet": "Voyta'nın zarlarını ve fırçalarını ona geri verdim ve karşılığında o da kalkanıma bir resim yapmayı teklif etti.",
+   "ozet": "Voyta'nın zar ve fırçalarını geri verip karşılığında kalkanına resim yapma teklifi alırsın; bu görev bitince S102 (İlham Kaynağı) açılır.",
+   "ham_ozet": "Voyta'nın zar ve fırçalarını geri verip karşılığında kalkanına resim yapma teklifi alırsın.",
    "kaynak": "Ressamın eşyalarını geri ver.",
    "tam": "Voyta'nın zarlarını ve fırçalarını ona geri verdim ve karşılığında o da kalkanıma bir resim yapmayı teklif etti.",
    "durum": "Completed · ReturnedAll"
   },
   "Q048": {
-   "ozet": "Şansım biraz yaver giderse bunların birinde adamın resim yapmak istediği sunağın kalıntılarını bulurum.",
+   "ozet": "Voyta'nın önerdiği yerlerde ressamın tasvir etmek istediği sunağın kalıntılarını bulmayı umarsın; bu görev bitince S104 (Işık ve Gölge), S103 (Kanlı Portre) açılır.",
+   "ham_ozet": "Voyta'nın önerdiği yerlerde ressamın tasvir etmek istediği sunağın kalıntılarını bulmayı umarsın.",
    "kaynak": "Tavsiye almak için ressama dön.  ",
    "tam": "Voyta arayabileceğim birkaç yer önerdi. Şansım biraz yaver giderse bunların birinde adamın resim yapmak istediği sunağın kalıntılarını bulurum.",
    "durum": "Completed · Done"
   },
   "Q049": {
-   "ozet": "Sanırım kurbağalara yeterince zaman verdim.",
+   "ozet": "Siyah horozun yumurtasını bulup Zhelejov hanının altındaki kurbağa yuvasına yerleştirir ve kurbağaların işini beklersin.",
+   "ham_ozet": "Siyah horozun yumurtasını bulup Zhelejov hanının altındaki kurbağa yuvasına yerleştirir ve kurbağaların işini beklersin.",
    "kaynak": "Kurbağalar yumurtanın üstünde kuluçkaya yatana kadar bekle.",
    "tam": "Sanırım kurbağalara yeterince zaman verdim.",
    "durum": "Completed · Done"
   },
   "Q050": {
-   "ozet": "Kanlı Burkhard'ı öldürdüm ve artık bölge nihayet biraz daha huzurlu olur diye umuyorum. Ancak Troskowitz Valisi Thrush'tan ödülümü alabilmek için kanıt olarak Burkhard'ın miğferini ona götürmem lazım.",
+   "ozet": "Kanlı Burkhard'ı öldürüp bölgeye huzur getirir, ödül için miğferini Vali Thrush'a götürürsün.",
+   "ham_ozet": "Kanlı Burkhard'ı öldürüp bölgeye huzur getirir, ödül için miğferini Vali Thrush'a götürürsün.",
    "kaynak": "Burkhard'ı öldür.",
    "tam": "Kanlı Burkhard'ı öldürdüm ve artık bölge nihayet biraz daha huzurlu olur diye umuyorum. Ancak Troskowitz Valisi Thrush'tan ödülümü alabilmek için kanıt olarak Burkhard'ın miğferini ona götürmem lazım.",
    "durum": "Completed · BanditKilled"
   },
   "Q051": {
-   "ozet": "Capon ve ben, von Bergow'un istediği gibi Nebakov'da mesajı ilettik ve sonra Trosky'e dönmeyi başardık. Lord von Bergow tatmin oldu ve bu iş bitti.",
+   "ozet": "Capon'la Nebakov'da von Bergow'un mesajını iletip Trosky'ye dönersin ve Lord von Bergow'u tatmin edersin; bu görev bitince M08 (Gerekli Kötülük), U01 (Trosky İblisleri), S11 (Opus Magnum) açılır.",
+   "ham_ozet": "Capon'la Nebakov'da von Bergow'un mesajını iletip Trosky'ye dönersin ve Lord von Bergow'u tatmin edersin.",
    "kaynak": "Geri döndüğünüzü duyurmak için Capon'la Lord von Bergow'a git.",
    "tam": "Capon ve ben, von Bergow'un istediği gibi Nebakov'da mesajı ilettik ve sonra Trosky'e dönmeyi başardık. Lord von Bergow tatmin oldu ve bu iş bitti.",
    "durum": "Completed · ZjistenoHovno"
   },
   "Q053": {
-   "ozet": "Hashek ve adamlarını öldürdük ve artık herhangi birisinin bugün Semine'de ne olduğu konusunda konuşması tehdidi kalmadı. Ama Trosky'de von Burgow'a ne diyeceğiz bakalım.",
+   "ozet": "Hashek ve adamlarını öldürerek Semine'de olan biteni kimsenin anlatamayacağı duruma getirirsin; bu görev bitince M09 (Zafer İçin!) açılır.",
+   "ham_ozet": "Hashek ve adamlarını öldürerek Semine'de olan biteni kimsenin anlatamayacağı duruma getirirsin.",
    "kaynak": "Hashek'in adamlarından kurtul.",
    "tam": "Hashek ve adamlarını öldürdük ve artık herhangi birisinin bugün Semine'de ne olduğu konusunda konuşması tehdidi kalmadı. Ama Trosky'de von Burgow'a ne diyeceğiz bakalım.",
    "durum": "Completed · Done"
   },
   "Q054": {
-   "ozet": "Ocaktaki sandıkta oldukça iyi bir kılıç ve işe yarar ekipmanlar buldum.",
+   "ozet": "Ocaktaki sandıkta iyi bir kılıç ve işe yarar ekipman bulursun; bu görev bitince M10 (Tanrı'nın Elçisi) açılır.",
+   "ham_ozet": "Ocaktaki sandıkta iyi bir kılıç ve işe yarar ekipman bulursun.",
    "kaynak": "Zırhı sandıktan al.",
    "tam": "Ocaktaki sandıkta oldukça iyi bir kılıç ve işe yarar ekipmanlar buldum.",
    "durum": "Completed · Done"
   },
   "Q055": {
-   "ozet": "Kalenin kontrolünü ele geçirmek isteyen tüm adamları öldürmeyi başardık. Umarım esirlerle ilgili pazarlık artık daha kolay olur.",
+   "ozet": "Kalenin kontrolünü ele geçirmek isteyen adamları yenip esir pazarlığının önünü açarsın; bu görev bitince M11 (Tanrı'nın Parmağı) açılır.",
+   "ham_ozet": "Kalenin kontrolünü ele geçirmek isteyen adamları yenip esir pazarlığının önünü açarsın.",
    "kaynak": "Asileri mağlup et ve Nebakov'u savun!",
    "tam": "O ikisinin serbest bırakılmasını görüşemeden önce bir isyan çıktı. Kalenin kontrolünü ele geçirmek isteyen tüm adamları öldürmeyi başardık. Umarım esirlerle ilgili pazarlık artık daha kolay olur.",
    "durum": "Completed · Done"
   },
   "Q056": {
-   "ozet": "Tüm yaralıları ziyaret edip özenle ilaçlarını verdim. Klara'yı görmeye geri gittiğimde onun kadar kanla kaplanmamıştım.",
+   "ozet": "Tüm yaralıları ziyaret edip ilaçlarını vererek Klara'nın yanına dönersin; bu görev bitince M12 (Hücum et), S11 (Opus Magnum) açılır.",
+   "ham_ozet": "Tüm yaralıları ziyaret edip ilaçlarını vererek Klara'nın yanına dönersin.",
    "kaynak": "Klara'ya geri dön.",
    "tam": "Tüm yaralıları ziyaret edip özenle ilaçlarını verdim. Klara'yı görmeye geri gittiğimde onun kadar kanla kaplanmamıştım. İnsanlara yardım etme konusundaki kararlılığına hayran kaldım. Yaralılar için gerçek bir merhamet meleğiydi.",
    "durum": "Completed · Completed"
   },
   "Q058": {
-   "ozet": "Mika'yı buldum ama bu sorunlarımızın sonu değil! Askerler yolu kapatmış, bu yüzden at arabası ve diğer müttefikler Apollonia kenarında durdu.",
+   "ozet": "Mika'yı bulursun; ancak askerler yolu kapattığı için araba ve müttefikler Apollonia kenarında kalır; bu görev bitince M31 (Kılıç ve Tüy Kalem) açılır.",
+   "ham_ozet": "Mika'yı bulursun; ancak askerler yolu kapattığı için araba ve müttefikler Apollonia kenarında kalır.",
    "kaynak": "Mika'yı çöz.",
    "tam": "Mika'yı buldum ama bu sorunlarımızın sonu değil! Askerler yolu kapatmış, bu yüzden at arabası ve diğer müttefikler Apollonia kenarında durdu. Şafağa kadar onlara yetişip ne olduğunu anlatmazsam, gidecekler!",
    "durum": "Completed · Completed"
   },
   "Q174": {
-   "ozet": "Hâlimden bağımsız olarak muhafızın işini çabucak bitirdim. Dövüş idmanı yapmakla gerçek deneyim sahibi olmak arasında fark var ve yerel garnizonun deneyimi açıkca eksik.",
+   "ozet": "Muhafızı çabucak alt ederek yerel garnizonun deneyimsizliğini görürsün; bu görev bitince M32 (Şeytan'ı An), S34 (Yıldırımtaşı), S42 (Kötü Şöhret) açılır.",
+   "ham_ozet": "Muhafızı çabucak alt ederek yerel garnizonun deneyimsizliğini görürsün.",
    "kaynak": "Muhafız ile düello yap.",
    "tam": "Kazanmayı başardım! Hâlimden bağımsız olarak muhafızın işini çabucak bitirdim. Dövüş idmanı yapmakla gerçek deneyim sahibi olmak arasında fark var ve yerel garnizonun deneyimi açıkca eksik.",
    "durum": "Completed · PlayerWon"
   },
   "Q068": {
-   "ozet": "Bunun için bir çözüm buldum ve rençper olarak işe girdim.",
+   "ozet": "Soruna bir çözüm bulup rençper olarak işe girersin.",
+   "ham_ozet": "Soruna bir çözüm bulup rençper olarak işe girersin.",
    "kaynak": "Bağda işe gir.",
    "tam": "Elimi kolumu sallaya sallaya bağda gezemem, bunu yapanların ellerini kesiyorlar. Bunun için bir çözüm buldum ve rençper olarak işe girdim.",
    "durum": "Completed · Completed"
   },
   "Q069": {
-   "ozet": "Matthias’ı düelloda yenmeyi başardım.",
+   "ozet": "Matthias'ı düelloda yenerek çekiç ve kerpeten ustalığını kanıtlarsın.",
+   "ham_ozet": "Matthias'ı düelloda yenerek çekiç ve kerpeten ustalığını kanıtlarsın.",
    "kaynak": "Matthias’ı düelloda yen.",
    "tam": "Matthias’ı düelloda yenmeyi başardım. Zafer benim oldu!",
    "durum": "Completed · PlayerWon"
   },
   "Q060": {
-   "ozet": "Benesh ve adamları bir kasa altın isteyecektir ama onlara güvenebilirim.",
+   "ozet": "Laszlo Farkas'ı bulup esir şövalye Suchotleskyli Peter'ın öldüğünü ortaya çıkarırsın; bu görev bitince M45 (Oratores) açılır.",
+   "ham_ozet": "Laszlo Farkas'ı bulup esir şövalye Suchotleskyli Peter'ın öldüğünü ortaya çıkarırsın.",
    "kaynak": "Takviye kuvvet: Mesolesli paralı askerler.",
    "tam": "Benesh ve adamları bir kasa altın isteyecektir ama onlara güvenebilirim.",
    "durum": "Completed · ArrangedReinforcement"
   },
   "Q178": {
-   "ozet": "Kuru Şeytan’ı kurtarmayı ve mutlak ölümüne engel olmayı başardık. Kritik bir noktadan vuruldu ama küfür savurma hızına bakılırsa çok ölümcül bir yara değildi.",
+   "ozet": "Kuru Şeytan'ı kurtarıp ölümcül yarasına rağmen hayatta kalmasını sağlarsın; bu görev bitince M33 (Yeraltı Dünyasına), M38 (Şeytan’ın Çetesi), S51 (Fakirler için Ziyafet) açılır.",
+   "ham_ozet": "Kuru Şeytan'ı kurtarıp ölümcül yarasına rağmen hayatta kalmasını sağlarsın.",
    "kaynak": "Kuru Şeytan’ı kurtar!",
    "tam": "Kuru Şeytan’ı kurtarmayı ve mutlak ölümüne engel olmayı başardık. Kritik bir noktadan vuruldu ama küfür savurma hızına bakılırsa çok ölümcül bir yara değildi.",
    "durum": "Completed · Done"
   },
   "Q083": {
-   "ozet": "Deriyi avcı Dobrosh'a verdim. O da deriyi kanunen Pisekli Peter'a verecektir.",
+   "ozet": "Beyaz erkek karacanın derisini avcı Dobrosh'a teslim edersin; o da yasal olarak Pisekli Peter'a verecektir.",
+   "ham_ozet": "Beyaz erkek karacanın derisini avcı Dobrosh'a teslim edersin; o da yasal olarak Pisekli Peter'a verecektir.",
    "kaynak": "Beyaz erkek karacanın derisini avcıya götür.",
    "tam": "Deriyi avcı Dobrosh'a verdim. O da deriyi kanunen Pisekli Peter'a verecektir.",
    "durum": "Completed · Done"
   },
   "Q081": {
-   "ozet": "Basan’ı kendi yöntemlerimle hallettim, parayı onunla paylaşmayı düşünmüyorum.",
+   "ozet": "Basan'ı kendi yöntemlerinle halledip parayı onunla paylaşmazsın.",
+   "ham_ozet": "Basan'ı kendi yöntemlerinle halledip parayı onunla paylaşmazsın.",
    "kaynak": "Basan ile para meselelerini çöz.",
    "tam": "Basan’ı kendi yöntemlerimle hallettim, parayı onunla paylaşmayı düşünmüyorum.",
    "durum": "Completed · done2"
   },
   "Q072": {
-   "ozet": "Nihayet yaşlı piçi buldum! Keşiş falan değilmiş, benimle kafa bulan aşağılık bir berduşmuş!",
+   "ozet": "Aradığın kişinin keşiş değil, seninle kafa bulan bir berduş olduğunu ortaya çıkarırsın.",
+   "ham_ozet": "Aradığın kişinin keşiş değil, seninle kafa bulan bir berduş olduğunu ortaya çıkarırsın.",
    "kaynak": "Morticius kardeşi bul. ",
    "tam": "Nihayet yaşlı piçi buldum! Keşiş falan değilmiş, benimle kafa bulan aşağılık bir berduşmuş! Çabalarım neredeyse karşılıksız kalacaktı ama en azından bu dünyada ardımda bir şey bıraktım. Güzelce düzenlenmiş kemik yığınları.",
    "durum": "Completed · MorticiusNalezen"
   },
   "Q061": {
-   "ozet": "Belgeyi Geldstück'e verdim, karşılığında bir torba groşen aldım. Tam da istediğim gibi!",
+   "ozet": "Belgeyi Geldstück'e verip karşılığında bir torba groşen alırsın; bu görev bitince M45 (Oratores) açılır.",
+   "ham_ozet": "Belgeyi Geldstück'e verip karşılığında bir torba groşen alırsın.",
    "kaynak": "Belgeyi hancıya götür.",
    "tam": "Belgeyi Geldstück'e verdim, karşılığında bir torba groşen aldım. Tam da istediğim gibi!",
    "durum": "Completed · Done"
   },
   "Q065": {
-   "ozet": "Chakan adlı bir Kumanın Katherine’i gözüne kestirdiğini öğrendim.",
+   "ozet": "Kuman Chakan'ın Katherine'i gözüne kestirdiğini öğrenirsin; bu görev bitince M44a (Aslanın İni) açılır.",
+   "ham_ozet": "Kuman Chakan'ın Katherine'i gözüne kestirdiğini öğrenirsin.",
    "kaynak": "Katherine'in sapığının kim olduğunu bul.",
    "tam": "Chakan adlı bir Kumanın Katherine’i gözüne kestirdiğini öğrendim.",
    "durum": "Completed · StalkerIdentified"
   },
   "Q080": {
-   "ozet": "Şair William’ın katil olduğu konusunda anlaşmaya varsak da onu öldürmeye içim el vermedi. Bu vicdani yükünü başkası üstlensin!",
+   "ozet": "Şair William'ın katil olduğu konusunda anlaşsan da onu öldürmeye kıyamaz ve vicdani yükü başkasına bırakırsın; bu görev bitince M44a (Aslanın İni) açılır.",
+   "ham_ozet": "Şair William'ın katil olduğu konusunda anlaşsan da onu öldürmeye kıyamaz ve vicdani yükü başkasına bırakırsın.",
    "kaynak": "William'ın icabına bak.",
    "tam": "Şair William’ın katil olduğu konusunda anlaşmaya varsak da onu öldürmeye içim el vermedi. Bu vicdani yükünü başkası üstlensin!",
    "durum": "Completed · ColdFeet"
   },
   "Q182": {
-   "ozet": "Aynı taraftayız; Samuel, Sigismund'un casuslarının birkaç kez suikast girişiminde bulunduğu Liechtenstein'ı koruyor. Bir sürü soru sorarak, tam da Liechtenstein'a zarar vermek isteyen biri gibi algılandım.",
+   "ozet": "Samuel'in Sigismund'un casuslarına karşı Liechtenstein'ı koruduğunu öğrenir, sorularınla tam da ona zarar vermek isteyen biri gibi algılanırsın; bu görev bitince S35 (Son Not), M34 (Via Argentum) açılır.",
+   "ham_ozet": "Samuel'in Sigismund'un casuslarına karşı Liechtenstein'ı koruduğunu öğrenir, sorularınla tam da ona zarar vermek isteyen biri gibi algılanırsın.",
    "kaynak": "Yahudi karşıtlarının toplantısına sız.",
    "tam": "Aynı taraftayız; Samuel, Sigismund'un casuslarının birkaç kez suikast girişiminde bulunduğu Liechtenstein'ı koruyor. Bir sürü soru sorarak, tam da Liechtenstein'a zarar vermek isteyen biri gibi algılandım.",
    "durum": "Completed · AttendedMeeting"
   },
   "Q070": {
-   "ozet": "Onu bulmayı ve konuşturmayı başardım. Maalesef işler o kadar da basit değil.",
+   "ozet": "Usta Schindel'i bulup konuşturursun, ama iş sandığından daha karışıktır.",
+   "ham_ozet": "Usta Schindel'i bulup konuşturursun, ama iş sandığından daha karışıktır.",
    "kaynak": "Keçipostu ile konuş.",
    "tam": "Arama konusunu bana emanet eden hamam sahibi eşyaları Keçipostu'nun aldığını varsaymakta haklıydı. Onu bulmayı ve konuşturmayı başardım. Maalesef işler o kadar da basit değil.",
    "durum": "Completed · Completed"
   },
   "Q088": {
-   "ozet": "Hancı Zdeslav bana güzel bir ödül verdi ve Kuttenberg’deki mezarlıkta dövüşmeye ikna edebileceğim biri olduğundan bahsetti.",
+   "ozet": "Hancı Zdeslav'dan ödül alır ve Kuttenberg mezarlığında dövüşecek bir rakip önerisiyle ayrılırsın.",
+   "ham_ozet": "Hancı Zdeslav'dan ödül alır ve Kuttenberg mezarlığında dövüşecek bir rakip önerisiyle ayrılırsın.",
    "kaynak": "Zdeslav’a dön",
    "tam": "Bölgedeki tüm ziyaretçileri yendim! Hancı Zdeslav bana güzel bir ödül verdi ve Kuttenberg’deki mezarlıkta dövüşmeye ikna edebileceğim biri olduğundan bahsetti. Şaka mı yapıyordu yoksa geceleri cesetler mezarından mı kalkıyor bilmiyorum ama bir ara mutlaka oraya gidip bir bakmalıyım.",
    "durum": "Completed · RewardReceivedWithInfoAboutChampion"
   },
   "Q089": {
-   "ozet": "Thomlin zaferimden dolayı bana bir ödül verdi ve gücümü diğer dövüşçülere karşı nerede test edebileceğimi söyledi.",
+   "ozet": "Thomlin zaferin için ödül verip gücünü diğer dövüşçülere karşı nerede sınayacağını söyler.",
+   "ham_ozet": "Thomlin zaferin için ödül verip gücünü diğer dövüşçülere karşı nerede sınayacağını söyler.",
    "kaynak": "Thomlin’in yanına dön.",
    "tam": "Thomlin zaferimden dolayı bana bir ödül verdi ve gücümü diğer dövüşçülere karşı nerede test edebileceğimi söyledi.",
    "durum": "Completed · RewardReceivedWithInfoAboutOtherArenas"
   },
   "Q087": {
-   "ozet": "Sevgili muhtemelen tekrar kaybetmekten çok mutlu değildi ama belki artık adam olup hakkını savunur.",
+   "ozet": "Sevgilinin tekrar kaybetmekten mutlu olmayacağını düşünerek hakkını savunmaya karar verirsin.",
+   "ham_ozet": "Sevgilinin tekrar kaybetmekten mutlu olmayacağını düşünerek hakkını savunmaya karar verirsin.",
    "kaynak": "Sevgili ile konuş.",
    "tam": "Sevgili muhtemelen tekrar kaybetmekten çok mutlu değildi ama belki artık adam olup hakkını savunur.",
    "durum": "Completed · DiscussedHenrysVictory"
   },
   "Q090": {
-   "ozet": "Üç zafer, yani üç yığın groşen kazandım. Görmek istediğim de bu işte.",
+   "ozet": "Üç dövüşü kazanıp üç yığın groşen alırsın; bu görev bitince A38 (Tabuttaki Çivi) açılır.",
+   "ham_ozet": "Üç dövüşü kazanıp üç yığın groşen alırsın.",
    "kaynak": "Ödülünü Golyat’tan al.",
    "tam": "Üç zafer, yani üç yığın groşen kazandım. Görmek istediğim de bu işte.",
    "durum": "Completed · Completed"
   },
   "Q091": {
-   "ozet": "Frantishek'in en hayat dolu yılları zaten geride kalmış ama o yılları yâd etmeyi seviyor. Umarım kazanırım yoksa hizmetleri için uygun hâle geleceğim.",
+   "ozet": "Frantishek'in en hayat dolu yıllarını yâd eder, dövüşü kazanmayı umarsın.",
+   "ham_ozet": "Frantishek'in en hayat dolu yıllarını yâd eder, dövüşü kazanmayı umarsın.",
    "kaynak": "Mezarcı frantishek’i gece dövüşüne davet et.",
    "tam": "Frantishek'in en hayat dolu yılları zaten geride kalmış ama o yılları yâd etmeyi seviyor. Umarım kazanırım yoksa hizmetleri için uygun hâle geleceğim.",
    "durum": "Completed · Completed"
   },
   "Q077": {
-   "ozet": "Umarım kazanın içinde çözünür yoksa Voyta’nın kafasının içindeki seslerden daha fazlasını iyileştirmesi gerekir.",
+   "ozet": "Nehir incisini alırsın; tuhaf istiridyenin ürettiği bu inciyi kazanda çözmeyi umarsın, yoksa Voyta'nın kafasındaki seslerle daha fazla uğraşması gerekir; bu görev bitince S138 (Açılış) açılır.",
+   "ham_ozet": "Nehir incisini alırsın; tuhaf istiridyenin ürettiği bu inciyi kazanda çözmeyi umarsın, yoksa Voyta'nın kafasındaki seslerle daha fazla uğraşması gerekir.",
    "kaynak": "Nehir incisi bul.",
    "tam": "Nehir incisini aldım. Bu kadar tuhaf bir istiridyenin böyle güzel bir şey üretebileceğini kim tahmin edebilir ki? Umarım kazanın içinde çözünür yoksa Voyta’nın kafasının içindeki seslerden daha fazlasını iyileştirmesi gerekir.",
    "durum": "Completed · Done"
   },
   "Q078": {
-   "ozet": "Chrudosh’u kurtardım. Hiç kimse haydut kampında iple bağlanmış olarak kalmamalı.",
+   "ozet": "Chrudosh'u haydut kampından kurtarıp iple bağlı bırakılmasına engel olursun.",
+   "ham_ozet": "Chrudosh'u haydut kampından kurtarıp iple bağlı bırakılmasına engel olursun.",
    "kaynak": "Chrudosh’u kurtar.",
    "tam": "Chrudosh’u kurtardım. Hiç kimse haydut kampında iple bağlanmış olarak kalmamalı.",
    "durum": "Completed · Done"
   },
   "Q184": {
-   "ozet": "Volkmar’ı Grund'da, ahırın yanındaki, Tanrı bilir nereden gelen parayla geçenlerde satın aldığı büyük bir evde buldum. Üstünü aradım ve eşyalarının arasında gizli darphaneye giden yolu gösteren bir harita buldum!",
+   "ozet": "Volkmar'ı Grund'daki evinde bulup eşyaları arasında gizli darphaneye giden haritayı çıkarırsın; bu görev bitince M35 (İzinsiz Ayrılmak) açılır.",
+   "ham_ozet": "Volkmar'ı Grund'daki evinde bulup eşyaları arasında gizli darphaneye giden haritayı çıkarırsın.",
    "kaynak": "Volkmar'ı bul.",
    "tam": "Volkmar’ı Grund'da, ahırın yanındaki, Tanrı bilir nereden gelen parayla geçenlerde satın aldığı büyük bir evde buldum. Üstünü aradım ve eşyalarının arasında gizli darphaneye giden yolu gösteren bir harita buldum!",
    "durum": "Completed · Pickpocketed"
   },
   "Q185": {
-   "ozet": "Planı değiştirmek zorunda kaldım. Nihayetinde birkaç at çalıp kaçmayı başardık.",
+   "ozet": "Planı değiştirip birkaç at çalarak kaçmayı başarırsın; bu görev bitince M37a (Kralın Oyunu), U35 (Attila) açılır.",
+   "ham_ozet": "Planı değiştirip birkaç at çalarak kaçmayı başarırsın.",
    "kaynak": "Maleshov'dan Hans Capon ile kaç!",
    "tam": "Hans, gizli geçidi kullanıp kaçmayı reddettiği için işler biraz karıştı. Planı değiştirmek zorunda kaldım. Nihayetinde birkaç at çalıp kaçmayı başardık. Fakat kaledekiler, ortadan kaybolduğumuzu çoktan fark etmişler. Yine de ana kapıdan kaçtık ve Maleshov Kalesi’ni arkamızda bıraktık.",
    "durum": "Completed · DonePoplach"
   },
   "Q187": {
-   "ozet": "Hatta Christopher, Haman Alder’i ikna etmemize yardımcı olmayı teklif etti; şansa bak ki o aile dostlarıymış.",
+   "ozet": "Christopher, Haman Alder'i ikna etmene yardım etmeyi teklif eder; iki aile dostudur; bu görev bitince M37b (Ziyafet) açılır.",
+   "ham_ozet": "Christopher, Haman Alder'i ikna etmene yardım etmeyi teklif eder; iki aile dostudur.",
    "kaynak": "Christopher ile konuş.",
    "tam": "Başta anlaşamamalarına rağmen, Godwin ve Christopher birbirlerini anladıklarını fark ettiler. Hatta Christopher, Haman Alder’i ikna etmemize yardımcı olmayı teklif etti; şansa bak ki o aile dostlarıymış.",
    "durum": "Completed · Talked"
   },
   "Q188": {
-   "ozet": "Yine de bizim için zor kazanılmış bir zafer oldu. Martin Oderin, Kunzlin Ruthard ve diğerleri yakalandı, birçoğu ise savaşta can verdi.",
+   "ozet": "Martin Oderin, Kunzlin Ruthard ve diğerleri yakalanır, birçoğu savaşta can verir; zor kazanılmış bir zaferdir; bu görev bitince M38 (Şeytan’ın Çetesi), M42 (Toplu Göç) açılır.",
+   "ham_ozet": "Martin Oderin, Kunzlin Ruthard ve diğerleri yakalanır, birçoğu savaşta can verir; zor kazanılmış bir zaferdir.",
    "kaynak": "Ne olduğunu öğren.",
    "tam": "Savaşın ardından Godwin ile olanlar hakkında nihayet konuşabildim. Von Bergow’un saldırısını beklemiyorduk ama onun adamları da kalede bu kadar asker olmasını beklemiyordu. Yine de bizim için zor kazanılmış bir zafer oldu. Martin Oderin, Kunzlin Ruthard ve diğerleri yakalandı, birçoğu ise savaşta can verdi.",
    "durum": "Completed · spokeWithBohuta_krystofAlive"
   },
   "Q153": {
-   "ozet": "Tahsilatçı’yı buldum ama onu öldürmedim. Kitabı aldım ve Suchdol’daki yüzbaşıya geri götürdüm.",
+   "ozet": "Tahsilatçıyı bulup öldürmeden kitabı alır ve Suchdol'daki yüzbaşıya geri götürürsün.",
+   "ham_ozet": "Tahsilatçıyı bulup öldürmeden kitabı alır ve Suchdol'daki yüzbaşıya geri götürürsün.",
    "kaynak": "“Tahsilatçı” Matthew olarak bilinen haydudu yakala.",
    "tam": "Tahsilatçı’yı buldum ama onu öldürmedim. Kitabı aldım ve Suchdol’daki yüzbaşıya geri götürdüm. Tahsilatçı’nın hâlâ hayatta olmasından pek memnun olmadı ama vadedilen ödülden beni mahrum bırakmadı.",
    "durum": "Completed · SpokeWithCaptainAboutNotDeadBandit"
   },
   "Q189": {
-   "ozet": "Köylüyü özenle iyileştirdim, bu yüzden Janosh’un gitmesine izin vereceğine inanıyorum.",
+   "ozet": "Yaralı köylüyü özenle iyileştirerek Janosh'un gitmesine izin vereceğine inanırsın; bu görev bitince M42 (Toplu Göç) açılır.",
+   "ham_ozet": "Yaralı köylüyü özenle iyileştirerek Janosh'un gitmesine izin vereceğine inanırsın.",
    "kaynak": "Loyza’yı iyileştir.",
    "tam": "Köylüyü özenle iyileştirdim, bu yüzden Janosh’un gitmesine izin vereceğine inanıyorum.",
    "durum": "Completed · CuredWell"
   },
   "Q079": {
-   "ozet": "Değirmenin etrafına bakındım ama değirmenciyi ahırın oralarda buldum. Yanında bir muhafız vardı.",
+   "ozet": "Değirmenin çevresine bakıp değirmenciyi ahır yakınında bir muhafızla bulursun; bu görev bitince S36 (Beşinci Emir) açılır.",
+   "ham_ozet": "Değirmenin çevresine bakıp değirmenciyi ahır yakınında bir muhafızla bulursun.",
    "kaynak": "Değirmencinin karısına dön.",
    "tam": "Değirmenin etrafına bakındım ama değirmenciyi ahırın oralarda buldum. Tek başına değildi. Yanında bir muhafız vardı.",
    "durum": "Completed · Done"
   },
   "Q093": {
-   "ozet": "Beceremeyeceğimden endişelenmiştim. Şansıma adamı devirmeyi başardım.",
+   "ozet": "Endişelendiğin hâlde adamı devirmeyi başarırsın.",
+   "ham_ozet": "Endişelendiğin hâlde adamı devirmeyi başarırsın.",
    "kaynak": "Latsek'i bir şekilde bayıltmaya çalış.",
    "tam": "Uf! Beceremeyeceğimden endişelenmiştim. Şansıma adamı devirmeyi başardım.",
    "durum": "Completed · Done"
   },
   "Q084": {
-   "ozet": "Nihayetinde Krizhan ile anlaşmaya vardık ve paramı geri aldım. Bir dahaki sefere daha dikkatli olmalıyım.",
+   "ozet": "Krizhan ile anlaşmaya varıp paranı geri alırsın.",
+   "ham_ozet": "Krizhan ile anlaşmaya varıp paranı geri alırsın.",
    "kaynak": "Krizhan ile haritanın gerçek olup olmadığını konuş.",
    "tam": "Nihayetinde Krizhan ile anlaşmaya vardık ve paramı geri aldım. Bir dahaki sefere daha dikkatli olmalıyım. Zaman kötü, insanlar ise güvenilmez.",
    "durum": "Completed · KrizanVraciPenize"
   },
   "Q082": {
-   "ozet": "Otter’le birlikte onları kovmayı başardık.",
+   "ozet": "Kan ve cesetlerin ormandan çektiği kurt sürüsünü Otter'le birlikte kovmayı başarırsın.",
+   "ham_ozet": "Kan ve cesetlerin ormandan çektiği kurt sürüsünü Otter'le birlikte kovmayı başarırsın.",
    "kaynak": "Otter’in kurtları kovmasına yardım et!",
    "tam": "Tüm bu cesetler ve kan, ormandan bir kurt sürüsünü buraya çekti. Otter’le birlikte onları kovmayı başardık.",
    "durum": "Completed · Done"
   },
   "Q100": {
-   "ozet": "Becerikli bir nalbant olduğumu kanıtladım.",
+   "ozet": "Nalbantlık becerini kanıtlayıp lonca görevini tamamlarsın; bu görev bitince A201b (Nalbandın Vazifesi), A201d (Nalbandın Vazifesi), A201e (Nalbandın Vazifesi) açılır.",
+   "ham_ozet": "Nalbantlık becerini kanıtlayıp lonca görevini tamamlarsın.",
    "kaynak": "Siparişteki ürünü döv.",
    "tam": "Becerikli bir nalbant olduğumu kanıtladım.",
    "durum": "Completed · Done"
   },
   "Q101": {
-   "ozet": "Adamı arayıp artık kaçamayacağı bir yerde buldum. Zavallı herif o kadar korkuyordu ki yumruklar savurarak üzerime geldi ve mecburen kendimi savundum.",
+   "ozet": "Adamı kaçamayacağı yerde bulur; korkup saldırınca kendini savunmak zorunda kalırsın.",
+   "ham_ozet": "Adamı kaçamayacağı yerde bulur; korkup saldırınca kendini savunmak zorunda kalırsın.",
    "kaynak": "Zavallı adamın dişini çıkar.",
    "tam": "Adamı arayıp artık kaçamayacağı bir yerde buldum. Zavallı herif o kadar korkuyordu ki yumruklar savurarak üzerime geldi ve mecburen kendimi savundum. Tam yerine oturan bir iki yumruk sadece sinirine değil, ağrıyan dişine de iyi geldi anlaşılan.",
    "durum": "Completed · Done"
   },
   "Q102": {
-   "ozet": "Ben onun önünde bir şey döverken o sürekli yorumlarda bulunarak benim çırağımmış gibi davrandı. Kendimi biraz tuhaf hissettim ama en azından paramı aldım.",
+   "ozet": "Sahte çırağın sürekli yorum yapmasına rağmen demir dövüp parasını alırsın.",
+   "ham_ozet": "Sahte çırağın sürekli yorum yapmasına rağmen demir dövüp parasını alırsın.",
    "kaynak": "İlgi gösteren adama nalbantlık becerini göster.",
    "tam": "Ben onun önünde bir şey döverken o sürekli yorumlarda bulunarak benim çırağımmış gibi davrandı. Kendimi biraz tuhaf hissettim ama en azından paramı aldım.",
    "durum": "Completed · Completed"
   },
   "Q103": {
-   "ozet": "Çok fena sarhoşken elimden geldiğince demir dövmeye çalıştım. Tüm şartlar düşünülecek olursa, bu işi kıvırdım ve sahte çırağım bunun için bana para ödedi.",
+   "ozet": "Aşırı sarhoşken çizimdeki efsanevi kılıcı dövmeyi kıvırıp sahte çırağından para alırsın.",
+   "ham_ozet": "Aşırı sarhoşken çizimdeki efsanevi kılıcı dövmeyi kıvırıp sahte çırağından para alırsın.",
    "kaynak": "İzleyiciye sarhoşken nasıl demir dövdüğünü göster.",
    "tam": "Çok fena sarhoşken elimden geldiğince demir dövmeye çalıştım. Tüm şartlar düşünülecek olursa, bu işi kıvırdım ve sahte çırağım bunun için bana para ödedi.",
    "durum": "Completed · Completed"
   },
   "Q104": {
-   "ozet": "Dövme işi bitince beni bir sürpriz bekliyormuş.",
+   "ozet": "Dövme işi bittiğinde seni bir sürpriz bekler.",
+   "ham_ozet": "Dövme işi bittiğinde seni bir sürpriz bekler.",
    "kaynak": "Çizimdeki efsanevi kılıcı döv.",
    "tam": "Dövme işi bitince beni bir sürpriz bekliyormuş.",
    "durum": "Completed · Completed"
   },
   "Q105": {
-   "ozet": "Dövme işi bitince beni bir sürpriz bekliyormuş.",
+   "ozet": "Dövme işini bitirdiğinde seni bir sürpriz bekler.",
+   "ham_ozet": "Dövme işini bitirdiğinde seni bir sürpriz bekler.",
    "kaynak": "Çizimdeki efsanevi kılıcı döv.",
    "tam": "Dövme işi bitince beni bir sürpriz bekliyormuş.",
    "durum": "Completed · Completed"
   },
   "Q106": {
-   "ozet": "Dövme işi bitince beni bir sürpriz bekliyormuş.",
+   "ozet": "Dövme işini bitirdiğinde seni bir sürpriz bekler.",
+   "ham_ozet": "Dövme işini bitirdiğinde seni bir sürpriz bekler.",
    "kaynak": "Taslaktaki efsanevi kılıcı döv.",
    "tam": "Dövme işi bitince beni bir sürpriz bekliyormuş.",
    "durum": "Completed · Completed"
   },
   "Q107": {
-   "ozet": "Dövme işi bitince beni bir sürpriz bekliyormuş.",
+   "ozet": "Dövme işini bitirdiğinde seni bir sürpriz bekler.",
+   "ham_ozet": "Dövme işini bitirdiğinde seni bir sürpriz bekler.",
    "kaynak": "Açıklamaya göre efsanevi bir balta döv.",
    "tam": "Dövme işi bitince beni bir sürpriz bekliyormuş.",
    "durum": "Completed · Completed"
   },
   "Q108": {
-   "ozet": "Kayıp anahtarı Azizler Meyhanesi ile meydan arasındaki ara sokakta buldum.",
+   "ozet": "Kayıp anahtarı Azizler Meyhanesi ile meydan arasındaki ara sokakta bulursun.",
+   "ham_ozet": "Kayıp anahtarı Azizler Meyhanesi ile meydan arasındaki ara sokakta bulursun.",
    "kaynak": "Sandık anahtarını bul.",
    "tam": "Kayıp anahtarı Azizler Meyhanesi ile meydan arasındaki ara sokakta buldum.",
    "durum": "Completed · Done"
   },
   "Q115": {
-   "ozet": "Ben de bunları geri almayı başardım.",
+   "ozet": "Alınan eşyaları geri almayı başarırsın.",
+   "ham_ozet": "Alınan eşyaları geri almayı başarırsın.",
    "kaynak": "Çalınan belgeleri geri al",
    "tam": "Beni bir güvenlik konusu için çağırmış. Bir araba Prag yolunda pusuya düşürülmüş ve arabadaki önemli lonca sözleşmeleri çalınmış. Ben de bunları geri almayı başardım.",
    "durum": "Completed · Done"
   },
   "Q120": {
-   "ozet": "Daha önce gördüğüm bir arbalet buldum. Yapanın işaretine bakılırsa Barbora Taş Ocağı’ndan hakem Kuzgun’a ait olabilir.",
+   "ozet": "Daha önce gördüğün arbaleti bulursun; yapım işaretine göre Barbora Taş Ocağı'ndan hakem Kuzgun'a ait olabilir.",
+   "ham_ozet": "Daha önce gördüğün arbaleti bulursun; yapım işaretine göre Barbora Taş Ocağı'ndan hakem Kuzgun'a ait olabilir.",
    "kaynak": "Eski: Kuzgun’un Arbaletini Geri Al",
    "tam": "Daha önce gördüğüm bir arbalet buldum. Yapanın işaretine bakılırsa Barbora Taş Ocağı’ndan hakem Kuzgun’a ait olabilir. Arbaleti ona geri vermem lazım.",
    "durum": "Completed · PlayerObjective"
   },
   "Q123": {
-   "ozet": "Kalfa Bruno beni Barbara taş ocağında bulunan ve marangoz Kuzgun tarafından işletilen yeni bir atış alanına götürdü. Orada usta kasap Matthew Hock ile tanıştık.",
+   "ozet": "Kalfa Bruno seni Barbora taş ocağındaki yeni atış alanına götürüp usta kasap Matthew Hock ile tanıştırır.",
+   "ham_ozet": "Kalfa Bruno seni Barbora taş ocağındaki yeni atış alanına götürüp usta kasap Matthew Hock ile tanıştırır.",
    "kaynak": "Hedefi vur",
    "tam": "Kalfa Bruno beni Barbara taş ocağında bulunan ve marangoz Kuzgun tarafından işletilen yeni bir atış alanına götürdü. Orada usta kasap Matthew Hock ile tanıştık. Önce biraz şişindi ama sonunda her şey tatlıya bağlandı.",
    "durum": "Completed · Done"
   },
   "Q121": {
-   "ozet": "Kuzgun, Barbora taş ocağındaki atış alanında belaya çatmış. Bir grup eşkıya, onu orada gafil avlamış ve ona zorluk çıkarmış.",
+   "ozet": "Eşkıyaların Barbora taş ocağındaki atış alanında gafil avladığı Kuzgun'a yardım etmek için yola çıkarsın.",
+   "ham_ozet": "Eşkıyaların Barbora taş ocağındaki atış alanında gafil avladığı Kuzgun'a yardım etmek için yola çıkarsın.",
    "kaynak": "Saldırganları uzaklaştır!",
    "tam": "Kuzgun, Barbora taş ocağındaki atış alanında belaya çatmış. Bir grup eşkıya, onu orada gafil avlamış ve ona zorluk çıkarmış. Mesele neyle ilgili hiç bilmiyorum ama o hainler hak ettiğini buldu.",
    "durum": "Completed · Completed"
   },
   "Q092": {
-   "ozet": "Onun talimatlarını izleyerek mirası ormanın yakınlarındaki ters dönmüş bir el arabasının yanında buldum ve toprağı kazıp çıkardım.",
+   "ozet": "Verilen talimatları izleyip mirası orman yakınındaki ters dönmüş el arabasının yanından toprağa kazıp çıkarırsın.",
+   "ham_ozet": "Verilen talimatları izleyip mirası orman yakınındaki ters dönmüş el arabasının yanından toprağa kazıp çıkarırsın.",
    "kaynak": "Mesoles’te hazineyi bul.",
    "tam": "Svatava, aile mirasını Mesoles’in neresinde bulabileceğimi anlattı ve kendisine getirmemi istedi. Onun talimatlarını izleyerek mirası ormanın yakınlarındaki ters dönmüş bir el arabasının yanında buldum ve toprağı kazıp çıkardım.",
    "durum": "Completed · Done"
   },
   "Q125": {
-   "ozet": "Rozeti almayı başardım.",
+   "ozet": "Usta ile oyununda rozeti almayı başarırsın.",
+   "ham_ozet": "Usta ile oyununda rozeti almayı başarırsın.",
    "kaynak": "Rozeti al.",
    "tam": "Zar oyuncularından biri, başka bir oyuncudaki nadir bir rozeti almak için yardım istedi. Rozeti almayı başardım.",
    "durum": "Completed · Completed"
   },
   "Q126": {
-   "ozet": "Zar oyuncularından biri az önce zarını çaldırdı.",
+   "ozet": "Zarını çaldıran hırsızı ormanda saklanırken bulup yakalarsın.",
+   "ham_ozet": "Zarını çaldıran hırsızı ormanda saklanırken bulup yakalarsın.",
    "kaynak": "Hırsızı yakala!",
    "tam": "Zar oyuncularından biri az önce zarını çaldırdı. Hırsızı yakaladım.",
    "durum": "Completed · Done"
   },
   "Q127": {
-   "ozet": "Sonra zavallı karısı geldi ve o da oynamak istedi. O ikisi çok çılgın bir çift.",
+   "ozet": "Zar oyununa katılan karı-kocanın birlikte oynamasına tanık olursun.",
+   "ham_ozet": "Zar oyununa katılan karı-kocanın birlikte oynamasına tanık olursun.",
    "kaynak": "Sarhoş adamın karısıyla zar oyna.",
    "tam": "Sonra zavallı karısı geldi ve o da oynamak istedi. Ben de izin verdim. O ikisi çok çılgın bir çift.",
    "durum": "Completed · Done"
   },
   "Q128": {
-   "ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynadım.",
+   "ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynarsın.",
+   "ham_ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynarsın.",
    "kaynak": "Zar oyna.",
    "tam": "Kuttenberg Nalbantlar Loncası şerefine zar oynadım.",
    "durum": "Completed · Done"
   },
   "Q129": {
-   "ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynadım.",
+   "ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynarsın.",
+   "ham_ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynarsın.",
    "kaynak": "Zar oyna.",
    "tam": "Kuttenberg Nalbantlar Loncası şerefine zar oynadım.",
    "durum": "Completed · Done"
   },
   "Q130": {
-   "ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynadım.",
+   "ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynarsın.",
+   "ham_ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynarsın.",
    "kaynak": "Zar oyna.",
    "tam": "Kuttenberg Nalbantlar Loncası şerefine zar oynadım.",
    "durum": "Completed · Done"
   },
   "Q131": {
-   "ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynadım.",
+   "ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynarsın.",
+   "ham_ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynarsın.",
    "kaynak": "Zar oyna.",
    "tam": "Kuttenberg Nalbantlar Loncası şerefine zar oynadım.",
    "durum": "Completed · Done"
   },
   "Q124": {
-   "ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynadım.",
+   "ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynarsın.",
+   "ham_ozet": "Kuttenberg Nalbantlar Loncası şerefine zar oynarsın.",
    "kaynak": "Zar oyna.",
    "tam": "Kuttenberg Nalbantlar Loncası şerefine zar oynadım.",
    "durum": "Completed · Done"
   },
   "Q132": {
-   "ozet": "Kuttenberg habercisi Fridusch Kumel’in demirhaneye uğradığını söylediler. Muhtemelen turnuvayla ilgili yardıma ihtiyacı vardır.",
+   "ozet": "Kuttenberg habercisi Fridusch Kumel'in turnuvaya kaynak aradığını öğrenip ona para verirsin.",
+   "ham_ozet": "Kuttenberg habercisi Fridusch Kumel'in turnuvaya kaynak aradığını öğrenip ona para verirsin.",
    "kaynak": "Fridusch Kumel ile konuş",
    "tam": "Kuttenberg habercisi Fridusch Kumel’in demirhaneye uğradığını söylediler. Muhtemelen turnuvayla ilgili yardıma ihtiyacı vardır. Gidip onunla görüştüm, Kuttenberg Turnuvası için kaynak aradığını söyledi. Ben de para verdim. Böyle itibarlı bir etkinlikle bağlantım olması hem demirhanem hem de lonca için mutlaka faydalı olur.",
    "durum": "Completed · InitialDone"
   },
   "Q133": {
-   "ozet": "Gidip Kuttenberg terzisi Tuchmacher'i gördüm ve adam bana gerçekten müthiş bir cübbe yaptı. Şimdi onu giyerken turnuvayı kazanmam gerekiyor.",
+   "ozet": "Terzi Tuchmacher'e gidip turnuva için gerçekten müthiş bir cübbe yaptırırsın.",
+   "ham_ozet": "Terzi Tuchmacher'e gidip turnuva için gerçekten müthiş bir cübbe yaptırırsın.",
    "kaynak": "Gidip terziye bir cübbe yaptır",
    "tam": "Gidip Kuttenberg terzisi Tuchmacher'i gördüm ve adam bana gerçekten müthiş bir cübbe yaptı. Şimdi onu giyerken turnuvayı kazanmam gerekiyor.",
    "durum": "Completed · Done"
   },
   "Q134": {
-   "ozet": "Demirhanemin cübbesini giyerek tüm turnuvayı kazandım ve hem ödül hem de nalbant itibarı benim oldu.",
+   "ozet": "Demirhanenin cübbesini giyerek tüm turnuvayı kazanır, hem ödülü hem nalbant itibarını alırsın.",
+   "ham_ozet": "Demirhanenin cübbesini giyerek tüm turnuvayı kazanır, hem ödülü hem nalbant itibarını alırsın.",
    "kaynak": "Demirhanenin cübbesini giyerken turnuvayı kazan",
    "tam": "Zafer! Demirhanemin cübbesini giyerek tüm turnuvayı kazandım ve hem ödül hem de nalbant itibarı benim oldu.",
    "durum": "Completed · Done"
   },
   "Q135": {
-   "ozet": "İyi bir Hristiyan, komşularına yardım etmeli. Ayrıca demirhaneme de faydası olur.",
+   "ozet": "İyi bir Hristiyan olarak komşularına yardım edip demirhanene fayda sağlarsın; bu görev bitince A207a (Hassas Teslimat), A207b (Sadaka), A207c (Sadaka) açılır.",
+   "ham_ozet": "İyi bir Hristiyan olarak komşularına yardım edip demirhanene fayda sağlarsın.",
    "kaynak": "İyi bir amaç için katkıda bulun.",
    "tam": "İyi bir Hristiyan, komşularına yardım etmeli. Ayrıca demirhaneme de faydası olur.",
    "durum": "Completed · Done"
   },
   "Q136": {
-   "ozet": "Peder Francis’i görmeye gittim ve ona yumurtaları verdim.",
+   "ozet": "Peder Francis'i görüp yumurtaları ona teslim edersin.",
+   "ham_ozet": "Peder Francis'i görüp yumurtaları ona teslim edersin.",
    "kaynak": "Yumurta sepetini Aziz James Kilisesi’nin rahibine teslim et.",
    "tam": "Peder Francis’i görmeye gittim ve ona yumurtaları verdim.",
    "durum": "Completed · Done"
   },
   "Q137": {
-   "ozet": "İyi bir Hristiyan, komşularına yardım etmelidir ve bu, demirhanem için de faydalı olur.",
+   "ozet": "Komşularına sadaka vererek hem iyi bir Hristiyanlık görevi yapar hem demirhanene fayda sağlarsın.",
+   "ham_ozet": "Komşularına sadaka vererek hem iyi bir Hristiyanlık görevi yapar hem demirhanene fayda sağlarsın.",
    "kaynak": "İyi bir amaç için katkıda bulun.",
    "tam": "İyi bir Hristiyan, komşularına yardım etmelidir ve bu, demirhanem için de faydalı olur.",
    "durum": "Completed · Done"
   },
   "Q139": {
-   "ozet": "İyi bir Hristiyan, komşularına yardım etmeli. Ayrıca demirhaneme de faydası olur.",
+   "ozet": "Komşularına yardım edip demirhanenin çıkarını gözetirsin.",
+   "ham_ozet": "Komşularına yardım edip demirhanenin çıkarını gözetirsin.",
    "kaynak": "İyi bir amaç için katkıda bulun.",
    "tam": "İyi bir Hristiyan, komşularına yardım etmeli. Ayrıca demirhaneme de faydası olur.",
    "durum": "Completed · Done"
   },
   "Q154": {
-   "ozet": "Çok şık bir yol olmayabilir ama Sör Valentine’ın mezarına giden yolu buldum.",
+   "ozet": "Sör Valentine'ın mezarına giden yolu, pek şık olmayan bir yoldan da olsa bulursun.",
+   "ham_ozet": "Sör Valentine'ın mezarına giden yolu, pek şık olmayan bir yoldan da olsa bulursun.",
    "kaynak": "Tapınak mezarlığına gir.",
    "tam": "Çok şık bir yol olmayabilir ama Sör Valentine’ın mezarına giden yolu buldum.",
    "durum": "Completed · FellIn"
   },
   "Q145": {
-   "ozet": "Belli ki Adam rakibinden kurtulmak istedi, ama başarılı olamadı.",
+   "ozet": "Adamın rakibinden kurtulmaya çalıştığını, ama başarılı olamadığını görürsün; bu görev bitince S42 (Kötü Şöhret) açılır.",
+   "ham_ozet": "Adamın rakibinden kurtulmaya çalıştığını, ama başarılı olamadığını görürsün.",
    "kaynak": "Konsey üyesinin kararını dinle.",
    "tam": "Betty, konsey üyesine hamamı gezdirdi ve konsey üyesi memnun kaldı. Hatta denetimin, Adam’ın fikri olduğunu söyledi. Belli ki Adam rakibinden kurtulmak istedi, ama başarılı olamadı.",
    "durum": "Completed · Done"
   },
   "Q176": {
-   "ozet": "Dövüşüp kazanmaya söz verdim, bunu başardım da. Umarım Tuchmacher sözünü tutar.",
+   "ozet": "Dövüşü kazanarak Tuchmacher'in sözünü tutmasını beklersin.",
+   "ham_ozet": "Dövüşü kazanarak Tuchmacher'in sözünü tutmasını beklersin.",
    "kaynak": "Düelloyu Tuchmacher adına kazan.",
    "tam": "Dövüşüp kazanmaya söz verdim, bunu başardım da. Umarım Tuchmacher sözünü tutar. Bunu ona hatırlatmalıyım.",
    "durum": "Completed · Complete"
   },
   "Q073": {
-   "ozet": "Voyta'ya, Bellissimo'yu ikna etmeyi başardığımı söyledim.",
+   "ozet": "Bellissimo'yu ikna ettiğini Voyta'ya bildirirsin; bu görev bitince S132 (Şeref Lekesi), S140 (Murat İnsandan) açılır.",
+   "ham_ozet": "Bellissimo'yu ikna ettiğini Voyta'ya bildirirsin.",
    "kaynak": "Voyta'ya, Bellissimo'nun icabına baktığını söyle.  ",
    "tam": "Voyta'ya, Bellissimo'yu ikna etmeyi başardığımı söyledim.",
    "durum": "Completed · CompletedFallback"
   },
   "Q074": {
-   "ozet": "Hoş mavi lapis lazuliyi ressama teslim ettim. Çabalarımı takdir etti ve taşı mavi pigment oluşturmak için kullanmayı planlıyor.",
+   "ozet": "Lapis lazuliyi ressama teslim edersin; taşı mavi pigment yapmak için kullanmayı planlar.",
+   "ham_ozet": "Lapis lazuliyi ressama teslim edersin; taşı mavi pigment yapmak için kullanmayı planlar.",
    "kaynak": "Ressamın ödülünü teslim et.",
    "tam": "Hoş mavi lapis lazuliyi ressama teslim ettim. Çabalarımı takdir etti ve taşı mavi pigment oluşturmak için kullanmayı planlıyor.",
    "durum": "Completed · Completed"
   },
   "Q179": {
-   "ozet": "Şişeyi buldum ama onu Muşta veya başkasına satmak benim elimde. Ya da belki de kaliteli İtalyan şarabının keyfini bizzat çıkartırım.",
+   "ozet": "Şişeyi bulursun; onu Muşta'ya satmak, başkasına vermek ya da kendin içmek senin elindedir; bu görev bitince S60 (Hırsızların Kodu) açılır.",
+   "ham_ozet": "Şişeyi bulursun; onu Muşta'ya satmak, başkasına vermek ya da kendin içmek senin elindedir.",
    "kaynak": "Depodan şarabı çal.",
    "tam": "Muşta, Wycliffe'in öğretilerinden ziyade tam dolu bir cüzdana inanıyor. Onun için Sigismund'un deposundan pahalı bir şişe şarap çalarak birkaç groşen kazanabileceğimi söyledi. Şişeyi buldum ama onu Muşta veya başkasına satmak benim elimde. Ya da belki de kaliteli İtalyan şarabının keyfini bizzat çıkartırım.",
    "durum": "Completed · Completed"
   },
   "Q085": {
-   "ozet": "Mezarcının evinde her türden tuhaf şey buldum ama ölü madencinin mührü orada değildi.",
+   "ozet": "Mezarcının evinde tuhaf eşyalar bulsan da ölü madencinin mührü orada değildir; bu görev bitince U55 (Alman'ın Hazinesi) açılır.",
+   "ham_ozet": "Mezarcının evinde tuhaf eşyalar bulsan da ölü madencinin mührü orada değildir.",
    "kaynak": "Mezarcının evini aramayı dene.",
    "tam": "Mezarcının evinde her türden tuhaf şey buldum ama ölü madencinin mührü orada değildi.",
    "durum": "Completed · Completed"
   },
   "Q086": {
-   "ozet": "Çok fazla bir şey değil ama yine de peşinde olduğum her şeyi buldum. Görünüşe göre, Beikovetz Azizler'e para zulalamış olsa bile onu uzun zaman önce meyhanesine harcamış.",
+   "ozet": "Alman'ın aradığı her şeyi bulursun; Beikovetz parayı uzun zaman önce meyhanesinde harcamıştır.",
+   "ham_ozet": "Alman'ın aradığı her şeyi bulursun; Beikovetz parayı uzun zaman önce meyhanesinde harcamıştır.",
    "kaynak": "Hazineyi bul.",
    "tam": "Çok fazla bir şey değil ama yine de peşinde olduğum her şeyi buldum. Görünüşe göre, Beikovetz Azizler'e para zulalamış olsa bile onu uzun zaman önce meyhanesine harcamış.",
    "durum": "Completed · Done"
   },
   "Q075": {
-   "ozet": "Sığınağa ve etrafına bir baktım ve Voyta’ya sormam gereken birkaç şey buldum. Beni buraya onları bulmaya göndermiş olabilir mi?",
+   "ozet": "Sığınağı ve çevresini inceleyip Voyta'ya sormak için birkaç nokta belirlersin; bu görev bitince S141 (Takdir Tanrı'dan) açılır.",
+   "ham_ozet": "Sığınağı ve çevresini inceleyip Voyta'ya sormak için birkaç nokta belirlersin.",
    "kaynak": "Sığınağı ve etrafını araştır.",
    "tam": "Sığınağa ve etrafına bir baktım ve Voyta’ya sormam gereken birkaç şey buldum. Beni buraya onları bulmaya göndermiş olabilir mi? Burada bulduğum deliden de bahsetmeliyim.",
    "durum": "Completed · Done"
   },
   "Q076": {
-   "ozet": "Üç gövdeli ağacı ve Voyta'nın onun altındaki mezarını buldum.",
+   "ozet": "Üç gövdeli ağacı ve Voyta'nın altındaki mezarını bulursun; bu görev bitince S133 (Kötülüğün Kaynağı) açılır.",
+   "ham_ozet": "Üç gövdeli ağacı ve Voyta'nın altındaki mezarını bulursun.",
    "kaynak": "Mesoles yakınlarında üç gövdeli ağacın yanındaki mezarı bul.",
    "tam": "Üç gövdeli ağacı ve Voyta'nın onun altındaki mezarını buldum.",
    "durum": "Completed · Done"
   },
   "Q180": {
-   "ozet": "Üzerinde bir sürü sembol ve deyiş bulunan bir parşömen buldum. Sembollerin anlamıyla ilişkili olmalı.",
+   "ozet": "Üzerinde semboller ve deyişler bulunan, hırsızların koduyla ilgili bir parşömen bulursun.",
+   "ham_ozet": "Üzerinde semboller ve deyişler bulunan, hırsızların koduyla ilgili bir parşömen bulursun.",
    "kaynak": "Sığınağı ara ve hırsızların sembollerini bul.",
    "tam": "Üzerinde bir sürü sembol ve deyiş bulunan bir parşömen buldum. Sembollerin anlamıyla ilişkili olmalı.",
    "durum": "Completed · Done"
   },
   "Q059": {
-   "ozet": "Chenyek'i öldürdüm, tıpkı Muşta'nın istediği gibi. Gidip ödülümü alabilirim.",
+   "ozet": "Muşta'nın istediği gibi Chenyek'i öldürüp ödülünü almaya hak kazanırsın; bu görev bitince U65 (Vatandaşlık Görevi), S56 (Fidye) açılır.",
+   "ham_ozet": "Muşta'nın istediği gibi Chenyek'i öldürüp ödülünü almaya hak kazanırsın.",
    "kaynak": "Chenyek'i bul ve öldür.",
    "tam": "Chenyek'i öldürdüm, tıpkı Muşta'nın istediği gibi. Gidip ödülümü alabilirim.",
    "durum": "Completed · CenekDone"
   },
   "Q155": {
-   "ozet": "Kuttenberg icra memuruyla Lonca hakkında konuştum. Bana kendisi için çalışmamı ve şüpheli faaliyetleri rapor etmeye devam etmemi teklif etti.",
+   "ozet": "Kuttenberg icra memuruyla lonca hakkında konuşur; seni kendisi için çalışmaya ve şüpheli faaliyetleri raporlamaya davet eder; bu görev bitince S51 (Fakirler için Ziyafet) açılır.",
+   "ham_ozet": "Kuttenberg icra memuruyla lonca hakkında konuşur; seni kendisi için çalışmaya ve şüpheli faaliyetleri raporlamaya davet eder.",
    "kaynak": "Lonca’yı valiye ihbar et.",
    "tam": "Kuttenberg icra memuruyla Lonca hakkında konuştum. Bana kendisi için çalışmamı ve şüpheli faaliyetleri rapor etmeye devam etmemi teklif etti.",
    "durum": "Completed · Reported"
   },
   "Q168": {
-   "ozet": "Pasha, onu sihirli ok ile kutsamamı, yani onu başından okla vurmamı istedi. Bunu asla yapmayacağıma karar verdim, intihar bu resmen.",
+   "ozet": "Pasha'nın sihirli okla kendisini vurma isteğini reddedersin; bu intihar olurdu; bu görev bitince U48 (Çürümüş bir şeyler…) açılır.",
+   "ham_ozet": "Pasha'nın sihirli okla kendisini vurma isteğini reddedersin; bu intihar olurdu.",
    "kaynak": "Sihirli okla Pasha'yı kutsa.",
    "tam": "Pasha, onu sihirli ok ile kutsamamı, yani onu başından okla vurmamı istedi. Bunu asla yapmayacağıma karar verdim, intihar bu resmen. Onu, canını almayarak kutsamaya karar verdim. Sihirli ok olmadan da hayatta harika işler yapabilir. Maalesef, Pasha ve diğer haydutlar benimle aynı fikirde değildi ve beni öldürmeye çalıştılar. Bazı batıl inançlar gerçekten kötü olabiliyor.",
    "durum": "Completed · DoneDidNotShot"
   },
   "Q170": {
-   "ozet": "Yumurtacı’nın üzerinde pek bir şey yoktu ama oldukça akılda kalıcı bir şapka buldum. Bu yeterli bir kanıt olacaktır.",
+   "ozet": "Yumurtacı'nın üzerinde pek bir şey bulamasan da akılda kalıcı şapkasını kanıt olarak alırsın.",
+   "ham_ozet": "Yumurtacı'nın üzerinde pek bir şey bulamasan da akılda kalıcı şapkasını kanıt olarak alırsın.",
    "kaynak": "Yumurtacı’nın öldüğüne dair bir kanıt bul.",
    "tam": "Yumurtacı’nın üzerinde pek bir şey yoktu ama oldukça akılda kalıcı bir şapka buldum. Bu yeterli bir kanıt olacaktır.",
    "durum": "Completed · Completed"
   },
   "Q190": {
-   "ozet": "Katillerle dolu siperlerden bizi tavşanlar gibi avlıyorlardı, yağmacılar evleri soyuyordu ve evin bahçesindeki insanları öldürüyordu…",
+   "ozet": "Katillerle dolu siperlerden avlanır, yağmacıların evleri soyması ve bahçedeki insanları öldürmesi arasında kaleden kaçarsın; bu görev bitince A30 (Kuttenberg Turnuvası), M44a (Aslanın İni) açılır.",
+   "ham_ozet": "Katillerle dolu siperlerden avlanır, yağmacıların evleri soyması ve bahçedeki insanları öldürmesi arasında kaleden kaçarsın.",
    "kaynak": "Arka bahçeden kaç!",
    "tam": "Kaçış korkunçtu. Katillerle dolu siperlerden bizi tavşanlar gibi avlıyorlardı, yağmacılar evleri soyuyordu ve evin bahçesindeki insanları öldürüyordu…",
    "durum": "Completed · Done"
   },
   "Q063": {
-   "ozet": "Willow'dan, Fowl'un bizden sakladığı iki ineği olduğunu öğrendim. Neticede onları köyün yakınındaki ormanda buldum.",
+   "ozet": "Willow'dan Fowl'un iki ineğini sakladığını öğrenip onları köy yakınındaki ormanda bulursun.",
+   "ham_ozet": "Willow'dan Fowl'un iki ineğini sakladığını öğrenip onları köy yakınındaki ormanda bulursun.",
    "kaynak": "Saklanmış inekleri bul.",
    "tam": "Willow'dan, Fowl'un bizden sakladığı iki ineği olduğunu öğrendim. Neticede onları köyün yakınındaki ormanda buldum.",
    "durum": "Completed · CowsFound"
   },
   "Q064": {
-   "ozet": "Şansım yaver gitti ve meseleyi sessizce hallettim. Bazen hançer kılıçtan üstün gelir.",
+   "ozet": "Meseleyi sessizce, hançerle halledersin; bu görev bitince M44a (Aslanın İni) açılır.",
+   "ham_ozet": "Meseleyi sessizce, hançerle halledersin.",
    "kaynak": "Alarmı çaldırma!",
    "tam": "Şansım yaver gitti ve meseleyi sessizce hallettim. Bazen hançer kılıçtan üstün gelir.",
    "durum": "Completed · Completed"
   },
   "Q191": {
-   "ozet": "Sandığı ve onun içinde, Katz’ın geri almaya çok istekli olduğu fermanı buldum.",
+   "ozet": "Katz'ın geri almak istediği fermanın da içinde olduğu sandığı bulursun; bu görev bitince M44b (Şeytanla Dans) açılır.",
+   "ham_ozet": "Katz'ın geri almak istediği fermanın da içinde olduğu sandığı bulursun.",
    "kaynak": "Kayıp fermanı bul.",
    "tam": "Sandığı ve onun içinde, Katz’ın geri almaya çok istekli olduğu fermanı buldum.",
    "durum": "Completed · Done"
   },
   "Q192": {
-   "ozet": "Talih yüzümüze güldü ve Maleshov kalesinin savunucuları neticede teslim oldu. Kraliyet kâhyasını esir aldık ve Rosa Ruthard'ı kurtardık.",
+   "ozet": "Maleshov kalesinin savunucuları teslim olur; kraliyet kâhyasını esir alıp Rosa Ruthard'ı kurtarırsın; bu görev bitince M45 (Oratores) açılır.",
+   "ham_ozet": "Maleshov kalesinin savunucuları teslim olur; kraliyet kâhyasını esir alıp Rosa Ruthard'ı kurtarırsın.",
    "kaynak": "Kulede von Bergow'u mağlup et",
    "tam": "Talih yüzümüze güldü ve Maleshov kalesinin savunucuları neticede teslim oldu. Kraliyet kâhyasını esir aldık ve Rosa Ruthard'ı kurtardık.",
    "durum": "Completed · Done"
   },
   "Q193": {
-   "ozet": "Kardinali işbirliğine ikna etmeli, sonra maiyeti rolü yapıp bir mucize için dua etmeliyiz.",
+   "ozet": "Kardinali işbirliğine ikna edip maiyeti gibi davranarak bir mucize için dua etmeyi planlarsın; bu görev bitince M46 (İtalyan İşi) açılır.",
+   "ham_ozet": "Kardinali işbirliğine ikna edip maiyeti gibi davranarak bir mucize için dua etmeyi planlarsın.",
    "kaynak": "Zizka'ya rapor ver.",
    "tam": "Kardinal Pozzo'nun karşılama töreni ve onunla birlikte İtalyan Sarayı'na tek girme şansımız da hızla yaklaşıyor. Kardinali işbirliğine ikna etmeli, sonra maiyeti rolü yapıp bir mucize için dua etmeliyiz.",
    "durum": "Completed · Done"
   },
   "Q062": {
-   "ozet": "Kitap tamamlanmış olabilir ama Rosa'ya bu konuda ne düşündüğümü anlatma fırsatı bulamadım. Bir sonraki karşılaşmamızda ona her şeyi anlatacağım.",
+   "ozet": "Rosa'nın kitabını tamamlarsın ama düşüncelerini ona anlatma fırsatı bulamaz; bir sonraki karşılaşmada söyleyeceksin; bu görev bitince M31 (Kılıç ve Tüy Kalem) açılır.",
+   "ham_ozet": "Rosa'nın kitabını tamamlarsın ama düşüncelerini ona anlatma fırsatı bulamaz; bir sonraki karşılaşmada söyleyeceksin.",
    "kaynak": "Leydi Rosa’nın kitabı tamamlamasına yardım et.",
    "tam": "Kitap tamamlanmış olabilir ama Rosa'ya bu konuda ne düşündüğümü anlatma fırsatı bulamadım. Bir sonraki karşılaşmamızda ona her şeyi anlatacağım.",
    "durum": "Completed · ThoughtsNotShared"
   },
   "Q169": {
-   "ozet": "Çuval yerinde ve haydutlar bana pek aldırış etmiyorlar.",
+   "ozet": "Çuval yerinde durur, haydutlar sana pek aldırış etmez.",
+   "ham_ozet": "Çuval yerinde durur, haydutlar sana pek aldırış etmez.",
    "kaynak": "Çuvalı işaretli alana bırak.",
    "tam": "Şimdilik iyi gidiyor. Çuval yerinde ve haydutlar bana pek aldırış etmiyorlar.",
    "durum": "Completed · Completed"
   },
   "Q097": {
-   "ozet": "Madeni hatıra parasını geri almayı başardım.",
+   "ozet": "Madeni hatıra parayı geri almayı başarırsın; bu görev bitince S34 (Yıldırımtaşı) açılır.",
+   "ham_ozet": "Madeni hatıra parayı geri almayı başarırsın.",
    "kaynak": "Madeni hatıra parasını al.",
    "tam": "Madeni hatıra parasını geri almayı başardım.",
    "durum": "Completed · Completed"
   },
   "Q098": {
-   "ozet": "Her ne kadar hemen onunla beni kesmeye çalışsa da, iyi para ödedi.",
+   "ozet": "Cellat seninle kesişmeye çalışsa de iyi para ödeyerek işini görürsün.",
+   "ham_ozet": "Cellat seninle kesişmeye çalışsa de iyi para ödeyerek işini görürsün.",
    "kaynak": "Kılıcı Heinz'a götür.",
    "tam": "Heinz yeni cellat kılıcını çok beğendi. Her ne kadar hemen onunla beni kesmeye çalışsa da, iyi para ödedi.",
    "durum": "Completed · MecOdevzdan"
   },
   "Q146": {
-   "ozet": "Bütün eşyaları bulmayı başardım.",
+   "ozet": "Aradığın bütün eşyaları bulursun, ama Pavel'in onları kendisi için istediği ortaya çıkar ve sen vermeyi reddedersin.",
+   "ham_ozet": "Aradığın bütün eşyaları bulursun, ama Pavel'in onları kendisi için istediği ortaya çıkar ve sen vermeyi reddedersin.",
    "kaynak": "Çalıntı eşyaları Pavel’e ver.",
    "tam": "Bütün eşyaları bulmayı başardım. Ama onları Pavel’e vermeye kalktığımda onları aslında kendi için istediği ortaya çıktı, eşyaları satıp parasıyla Kuttenberg’te çırak olmayı planlıyormuş.&lt;br&gt;Eşyaları ona vermeyi reddettiğimde kaçıp gitti, muhafızlara hırsızlık yaptığımı söylemiş.",
    "durum": "Completed · PavelExposedButReportedCrime"
   },
   "Q149": {
-   "ozet": "Sonunda Pavel’i buldum. Kuttenberg kunduracılarından birine çıraklık yapıyordu.",
+   "ozet": "Pavel'i bulursun; Kuttenberg'de bir kunduracıya çıraklık yapmaktadır.",
+   "ham_ozet": "Pavel'i bulursun; Kuttenberg'de bir kunduracıya çıraklık yapmaktadır.",
    "kaynak": "Pavel'i bul.",
    "tam": "Sonunda Pavel’i buldum. Kuttenberg kunduracılarından birine çıraklık yapıyordu.",
    "durum": "Completed · Completed"
   },
   "Q175": {
-   "ozet": "Nihayet yıldırımtaşını bulup taşı ilk bulmuş olan Thomlin'e verdim. Doğru olanı yaptığımı hissettim.",
+   "ozet": "Yıldırımtaşını bulup ilk sahibi Thomlin'e geri vererek doğru olanı yaparsın.",
+   "ham_ozet": "Yıldırımtaşını bulup ilk sahibi Thomlin'e geri vererek doğru olanı yaparsın.",
    "kaynak": "Yıldırımtaşını Thomlin’e geri ver.",
    "tam": "Nihayet yıldırımtaşını bulup taşı ilk bulmuş olan Thomlin'e verdim. Doğru olanı yaptığımı hissettim.",
    "durum": "Completed · Completed"
   },
   "Q150": {
-   "ozet": "Suchdollu Peter ortadan kayboldu ve Mlada onun, bir Hristiyan'ın işleyebileceği en büyük günaha kalkışmasından dolayı dehşete kapılmıştı. Bu aşamada yıldırımtaşı artık bir işe yaramayacağı için onu bana verdi.",
+   "ozet": "Suchdollu Peter'ın işlediği büyük günah karşısında dehşete kapılan Mlada, işe yaramayan yıldırımtaşını sana verir; bu görev bitince S34 (Yıldırımtaşı) açılır.",
+   "ham_ozet": "Suchdollu Peter'ın işlediği büyük günah karşısında dehşete kapılan Mlada, işe yaramayan yıldırımtaşını sana verir.",
    "kaynak": "Mlada ile kocası hakkında konuş.",
    "tam": "Ne yazık ki, korktuğum şey gerçek oldu. Suchdollu Peter ortadan kayboldu ve Mlada onun, bir Hristiyan'ın işleyebileceği en büyük günaha kalkışmasından dolayı dehşete kapılmıştı. Bu aşamada yıldırımtaşı artık bir işe yaramayacağı için onu bana verdi.",
    "durum": "Completed · NotCuredWithSTone"
   },
   "Q148": {
-   "ozet": "Zaten şansım yeterince kötü gitmiyormuş gibi bir de askerin öldüğünü öğrendim. Bana hiçbir şey anlatamayacak.",
+   "ozet": "Askerin öldüğünü öğrenirsin; artık sana hiçbir şey anlatamaz.",
+   "ham_ozet": "Askerin öldüğünü öğrenirsin; artık sana hiçbir şey anlatamaz.",
    "kaynak": "Sigismund’un kampında Victoria’yı sor.",
    "tam": "Nalbant, Victoria'nın tedarik birliğinden bir askerle düzenli olarak buluştuğunu söyledi. Zaten şansım yeterince kötü gitmiyormuş gibi bir de askerin öldüğünü öğrendim. Bana hiçbir şey anlatamayacak. Nalbant, çifte kumruların, kampın arkasındaki ormanda buluştuğunu da söyledi. En azından gidip oraya bir bakabilirim.",
    "durum": "Completed · BlacksmithToldPlayerAboutDeadSoldier"
   },
   "Q147": {
-   "ozet": "Onu yenersem Jezhek'in atını ve eşyalarını geri alacağım.",
+   "ozet": "Zavish'in meydan okumasını kabul edip onu yenerek Jezhek'in atını ve eşyalarını geri alma şansını elde edersin.",
+   "ham_ozet": "Zavish'in meydan okumasını kabul edip onu yenerek Jezhek'in atını ve eşyalarını geri alma şansını elde edersin.",
    "kaynak": "Garbowlu Zavish'in meydan okumasını kabul et.",
    "tam": "Zavish'in meydan okumasını kabul ettim. Onu yenersem Jezhek'in atını ve eşyalarını geri alacağım.",
    "durum": "Completed · Completed"
   },
   "Q151": {
-   "ozet": "O kadar umursadıkları sandığı bulmayı başardım ama içinde kıymetli bir şey var gibi görünmüyor. Kutsal resimlerle süslenmiş.",
+   "ozet": "Umursadıkları sandığı bulursun ama içinde değerli bir şey yok, yalnızca kutsal resimler var; bu görev bitince S33 (Savaşçılar) açılır.",
+   "ham_ozet": "Umursadıkları sandığı bulursun ama içinde değerli bir şey yok, yalnızca kutsal resimler var.",
    "kaynak": "Çalınan sandığı bul.",
    "tam": "O kadar umursadıkları sandığı bulmayı başardım ama içinde kıymetli bir şey var gibi görünmüyor. Kutsal resimlerle süslenmiş. Tuhaf…",
    "durum": "Completed · Naseltruhlicku"
   },
   "Q113": {
-   "ozet": "Adil bir düello oldu ve sonucun hiçbir önemi yok. Ne de olsa gururumuz ve onurumuz için dövüştük.",
+   "ozet": "Onurları ve gururları için adil bir düello yaparsın; sonucun önemi yoktur.",
+   "ham_ozet": "Onurları ve gururları için adil bir düello yaparsın; sonucun önemi yoktur.",
    "kaynak": "Dostça düelloyu kazanmaya çalış.",
    "tam": "Adil bir düello oldu ve sonucun hiçbir önemi yok. Ne de olsa gururumuz ve onurumuz için dövüştük.",
    "durum": "Completed · Done"
   },
   "Q122": {
-   "ozet": "Şu ana dek iki kez saldırıya uğradığı için insanlar taş ocağındaki atış alanına gitmeye korkuyor. Bu nedenle, marangoz Kuzgun’u ziyaret ettim ve ondan bir sır öğrendim.",
+   "ozet": "Atış alanına iki saldırı düzenlendiği için insanlar oraya gitmeye çekinir; marangoz Kuzgun'dan bir sır öğrenirsin.",
+   "ham_ozet": "Atış alanına iki saldırı düzenlendiği için insanlar oraya gitmeye çekinir; marangoz Kuzgun'dan bir sır öğrenirsin.",
    "kaynak": "Kuzgun ile konuş",
    "tam": "Şu ana dek iki kez saldırıya uğradığı için insanlar taş ocağındaki atış alanına gitmeye korkuyor. Bu nedenle, marangoz Kuzgun’u ziyaret ettim ve ondan bir sır öğrendim. Abisiyle birlikte bir marangoz atölyesi açmak istediklerini ama hiç paraları olmadığını söyledi. Bu yüzden, adi hırsızlığa başlamışlar ve sonunda küçük bir çete kurmuşlar. Maalesef, cinayet işlemekten hiç çekinmeyen Koniash adında kaçak bir keşiş kışın onlara katılınca her şey kötüye gitmiş. Bu durum Kuzgun’un hoşuna gitmediği için, biriktirdikleri parayı alıp kasabaya gitmiş ve orada bir atölye açmış. Daha sonra borcunu abisine dürüstçe ödemiş ama Vali, Brada’yı Kurt Kayası’nda tutuklayınca para kaybolmuş.",
    "durum": "Completed · Completed"
   },
   "Q183": {
-   "ozet": "Ne kadar dürüst davranmayı çalıştığımı anlamadı ve beni cezalandırdı!",
+   "ozet": "Kvyetoslav'ın mektubunu yazmaya yardım ederken işverenlerinin seni öldürmeye karar verdiğini fark edip dövüşle kurtulursun.",
+   "ham_ozet": "Kvyetoslav'ın mektubunu yazmaya yardım ederken işverenlerinin seni öldürmeye karar verdiğini fark edip dövüşle kurtulursun.",
    "kaynak": "Madencileri Vali'ye teslim et.",
    "tam": "Kuttenberg valisi delirmiş olmalı. Ne kadar dürüst davranmayı çalıştığımı anlamadı ve beni cezalandırdı!",
    "durum": "Completed · HenryGoToJail"
   },
   "Q094": {
-   "ozet": "Bir süreliğine onu kaybettim ama tekrar almayı başardım.",
+   "ozet": "Bir süre onu kaybetsen de tekrar almayı başarırsın.",
+   "ham_ozet": "Bir süre onu kaybetsen de tekrar almayı başarırsın.",
    "kaynak": "Saatin mekanizmasını geri al.",
    "tam": "Bir süreliğine onu kaybettim ama tekrar almayı başardım.",
    "durum": "Completed · Done"
   },
   "Q095": {
-   "ozet": "Kayıp kalfayı uzun ormanın ucunda, oduncuların kampından uzakta saklanırken buldum.",
+   "ozet": "Kayıp kalfayı Uzun Orman'ın ucunda, oduncuların kampından uzakta saklanırken bulursun.",
+   "ham_ozet": "Kayıp kalfayı Uzun Orman'ın ucunda, oduncuların kampından uzakta saklanırken bulursun.",
    "kaynak": "Pushko'yu bul.",
    "tam": "Kayıp kalfayı uzun ormanın ucunda, oduncuların kampından uzakta saklanırken buldum. Eldris'in atı Bentley'i oduncularla zar oynarken kaybettiğini ve onu geri almak için adamlara pek de akıllıca olmayan bir tuzak kurmak üzere olduğunu itiraf etti.",
    "durum": "Completed · Completed"
   },
   "Q159": {
-   "ozet": "Temizlik yaparken dağınıklığın içinde ilginç bir şey buldum. Üzerinde babam Martin’in işaretini taşıyan bir tür taslak!",
+   "ozet": "Demirhaneyi temizlerken üzerinde baban Martin'in işaretini taşıyan ilginç bir taslak bulursun; bu görev bitince A201a (Magdalena'nın Baltası), A205a (Üstat ile Oyun) açılır.",
+   "ham_ozet": "Demirhaneyi temizlerken üzerinde baban Martin'in işaretini taşıyan ilginç bir taslak bulursun.",
    "kaynak": "Magdalena'ya bulduğun taslağı anlat.",
    "tam": "Temizlik yaparken dağınıklığın içinde ilginç bir şey buldum. Üzerinde babam Martin’in işaretini taşıyan bir tür taslak! Magdalena'ya bu taslağı sordum. Kocası Shkoda’nın Martin ve adını hatırlayamadığı başka bir kalfayla birlikte, günümüzde hâlâ varlığını sürdüren Kuttenberg astronomi saatini onarmayı denediğini söyledi. Buna çok şaşırdım. Belki daha sonra diğer lonca ustalarından onların planları hakkında daha fazla bilgi edinirim.",
    "durum": "Completed · Done"
   },
   "Q160": {
-   "ozet": "Onardığım baltayı Magdalena'ya verdim. Böylece Kuttenberg demirhanesindeki ilk siparişimi tamamlamış oldum ve sıradakini almak için heyecanlıyım.",
+   "ozet": "Onardığım baltayı Magdalena'ya verip Kuttenberg demirhanesindeki ilk siparişini tamamlarsın.",
+   "ham_ozet": "Onardığım baltayı Magdalena'ya verip Kuttenberg demirhanesindeki ilk siparişini tamamlarsın.",
    "kaynak": "Magdalena'ya baltayı ver.",
    "tam": "Onardığım baltayı Magdalena'ya verdim. Çok memnun oldu. Böylece Kuttenberg demirhanesindeki ilk siparişimi tamamlamış oldum ve sıradakini almak için heyecanlıyım.",
    "durum": "Completed · Done"
   },
   "Q109": {
-   "ozet": "Antrenman yaptık ve hatta bundan birkaç groşen kazandım. Kısa günün kârı budur işte.",
+   "ozet": "Antrenman dövüşü yapıp birkaç groşen kazanırsın; bu görev bitince A202a (Dostça Dövüş), A202b (Dostça Dövüş), A202c (Dostça Dövüş) açılır.",
+   "ham_ozet": "Antrenman dövüşü yapıp birkaç groşen kazanırsın.",
    "kaynak": "Antrenman yap",
    "tam": "Antrenman yaptık ve hatta bundan birkaç groşen kazandım. Kısa günün kârı budur işte.",
    "durum": "Completed · Done"
   },
   "Q110": {
-   "ozet": "Bana hakaret ederek hemen düelloyu daha da kızıştırdı ama bunun ona faydası olmadı, hak ettiği ezici yenilgiyi yaşattım ona.",
+   "ozet": "Sana hakaret eden rakibe ezici bir yenilgi yaşatırsın.",
+   "ham_ozet": "Sana hakaret eden rakibe ezici bir yenilgi yaşatırsın.",
    "kaynak": "Dostça bir düelloda dövüş!",
    "tam": "Bana hakaret ederek hemen düelloyu daha da kızıştırdı ama bunun ona faydası olmadı, hak ettiği ezici yenilgiyi yaşattım ona.",
    "durum": "Completed · PlayerWon"
   },
   "Q111": {
-   "ozet": "Dövüşler tek bir güçlü yumrukla sona erebiliyor.",
+   "ozet": "Dövüşün tek güçlü bir yumrukla bitebileceğini görürsün.",
+   "ham_ozet": "Dövüşün tek güçlü bir yumrukla bitebileceğini görürsün.",
    "kaynak": "Irgatla dövüş.",
    "tam": "Eee, kaybettim. Dövüşler tek bir güçlü yumrukla sona erebiliyor.",
    "durum": "Completed · PlayerWon"
   },
   "Q112": {
-   "ozet": "Bir haydut çetesi kervana saldırmış ve işlerini çoktan bitirmiş!",
+   "ozet": "Bir haydut çetesi kervana saldırıp işini çoktan bitirmiştir.",
+   "ham_ozet": "Bir haydut çetesi kervana saldırıp işini çoktan bitirmiştir.",
    "kaynak": "Kadınla birlikte saldırı yerine git!",
    "tam": "Hay anasını! Bir haydut çetesi kervana saldırmış ve işlerini çoktan bitirmiş!",
    "durum": "Completed · Done"
   },
   "Q114": {
-   "ozet": "Danemark Değirmeni’ne giden yol boyunca uzanan Vrchlitz Nehri’nin vadisini araştırdım.",
+   "ozet": "Danemark Değirmeni'ne giden yol boyunca Vrchlitz Nehri vadisini araştırırsın.",
+   "ham_ozet": "Danemark Değirmeni'ne giden yol boyunca Vrchlitz Nehri vadisini araştırırsın.",
    "kaynak": "Bölgeyi araştır",
    "tam": "Danemark Değirmeni’ne giden yol boyunca uzanan Vrchlitz Nehri’nin vadisini araştırdım.",
    "durum": "Completed · Completed"
   },
   "Q116": {
-   "ozet": "Haritadan yeri buldum ve oraya gittiğimde haklı olduğumu fark ettim. Johan Lasnius gerçekten de eşyalarının bir kısmını buraya saklamıştı.",
+   "ozet": "Haritadaki yere gidip Johan Lasnius'un eşyalarının bir kısmını oraya sakladığını doğrularsın.",
+   "ham_ozet": "Haritadaki yere gidip Johan Lasnius'un eşyalarının bir kısmını oraya sakladığını doğrularsın.",
    "kaynak": "Bilmeceyi çöz",
    "tam": "Haritadan yeri buldum ve oraya gittiğimde haklı olduğumu fark ettim. Johan Lasnius gerçekten de eşyalarının bir kısmını buraya saklamıştı. Bushek Usta’ya vereceği nadir malzemelerin yanı sıra birkaç ilginç çizim ve simya kitabı da buldum.",
    "durum": "Completed · Done"
   },
   "Q117": {
-   "ozet": "Ölen bir haydudun üzerinde işaretli bir harita buldum. Beni, çalınan mallara götürmesini umuyorum.",
+   "ozet": "Ölü bir haydudun üzerinde çalınan mallara götüren işaretli bir harita bulursun.",
+   "ham_ozet": "Ölü bir haydudun üzerinde çalınan mallara götüren işaretli bir harita bulursun.",
    "kaynak": "Başka ipucu bul  ",
    "tam": "Ölen bir haydudun üzerinde işaretli bir harita buldum. Beni, çalınan mallara götürmesini umuyorum.",
    "durum": "Completed · Completed"
   },
   "Q161": {
-   "ozet": "Magdalena beni diğer lonca üstatlarıyla aramı iyi tutma amacıyla Brodlu Üstat Boris ile zar oynamaya gönderdi.",
+   "ozet": "Magdalena seni lonca üstatlarıyla ilişkileri iyi tutmak için Brodlu Üstat Boris'le zar oynamaya gönderir.",
+   "ham_ozet": "Magdalena seni lonca üstatlarıyla ilişkileri iyi tutmak için Brodlu Üstat Boris'le zar oynamaya gönderir.",
    "kaynak": "Boris ile zar oyna.",
    "tam": "Magdalena beni diğer lonca üstatlarıyla aramı iyi tutma amacıyla Brodlu Üstat Boris ile zar oynamaya gönderdi. Oyundan sonra Boris bana gidip diğer yerel işletmelerde de oynayarak loncanın itibarına katkıda bulunmamı önerdi.",
    "durum": "Completed · Done"
   },
   "Q140": {
-   "ozet": "Gerekli olan şeyi Köstebek'e verdim. Gerisi ona ve Paçavracı'ya kalmış.",
+   "ozet": "Gerekli olanı Köstebek'e teslim edersin; gerisini o ve Paçavracı halledecektir.",
+   "ham_ozet": "Gerekli olanı Köstebek'e teslim edersin; gerisini o ve Paçavracı halledecektir.",
    "kaynak": "Eşyayı teslim et",
    "tam": "Gerekli olan şeyi Köstebek'e verdim. Gerisi ona ve Paçavracı'ya kalmış.",
    "durum": "Completed · Completed"
   },
   "Q141": {
-   "ozet": "Şansıma, her şeyi bulmayı başardım ve hancı Köstebek'e götürdüm. Gerisini o halletti.",
+   "ozet": "Her şeyi bulup hancı Köstebek'e götürürsün, gerisini o halleder.",
+   "ham_ozet": "Her şeyi bulup hancı Köstebek'e götürürsün, gerisini o halleder.",
    "kaynak": "Eşyaları Köstebek'e götür",
    "tam": "Şansıma, her şeyi bulmayı başardım ve hancı Köstebek'e götürdüm. Gerisini o halletti. Yaşadığı talihsizliğin suçlusu Damian mıydı bilmiyorum ama çizimlerine bakınca, İtalyan Sarayı'ndaki o yeni heykeller tamamlanmasaydı çok yazık olurdu diyebilirim.",
    "durum": "Completed · Completed"
   },
   "Q142": {
-   "ozet": "Ama sonra öyle bir vicdan azabı çekmiş ki, sahte bir belge hazırlamış. Bunu Pschitoky kalesindeki gerçek parşömenle değiştirmeyi ustaca başardım.",
+   "ozet": "Pschitoky kalesindeki gerçek parşömeni kullanarak sahte belgeyi ustaca değiştirirsin.",
+   "ham_ozet": "Pschitoky kalesindeki gerçek parşömeni kullanarak sahte belgeyi ustaca değiştirirsin.",
    "kaynak": "Kaledeki belgeyi değiştir",
    "tam": "Ağır bir günahın baskısıyla ruhu daralan bir rahip Paçavracı'ya geldi. Ölüm döşeğindeyken mülkünü madencilerin dul eşlerine ve yetim çocuklarına bırakan varlıklı bir mevtanın son vasiyetini yerine getirmemiş. Rahip, açgözlü bir mirasçının ona rüşvet vermesine izin vermiş. Ama sonra öyle bir vicdan azabı çekmiş ki, sahte bir belge hazırlamış. Bunu Pschitoky kalesindeki gerçek parşömenle değiştirmeyi ustaca başardım.",
    "durum": "Completed · Done"
   },
   "Q096": {
-   "ozet": "Yemek sırasında, bu iki uyumsuz “sanatçı\" ortak bir projede işbirliği yapsın diye iyi anlaşmaları için elimden geleni yaptım.",
+   "ozet": "Yemek sırasında iki uyumsuz sanatçının ortak projede anlaşması için elinden geleni yaparsın.",
+   "ham_ozet": "Yemek sırasında iki uyumsuz sanatçının ortak projede anlaşması için elinden geleni yaparsın.",
    "kaynak": "Volf ile Fabrizio'ya git.",
    "tam": "Fabrizio'ya gittik ve bize orada İtalyan usulü leziz bir akşam yemeği servis ettiler. Yemek sırasında, bu iki uyumsuz “sanatçı\" ortak bir projede işbirliği yapsın diye iyi anlaşmaları için elimden geleni yaptım.",
    "durum": "Completed · Completed"
   },
   "Q118": {
-   "ozet": "Küçük ve süslü bir hançer bulup Lonca Ustası Eichner’e götürdüm. Morali çok iyi değildi, anlaşılabilir bir durum.",
+   "ozet": "Küçük, süslü bir hançer bulup Lonca Ustası Eichner'e götürürsün.",
+   "ham_ozet": "Küçük, süslü bir hançer bulup Lonca Ustası Eichner'e götürürsün.",
    "kaynak": "Kanıtı Klaus’a götür",
    "tam": "Küçük ve süslü bir hançer bulup Lonca Ustası Eichner’e götürdüm. Morali çok iyi değildi, anlaşılabilir bir durum. Kardeşi istediğini aldı ama ailesinin itibarını riske attı. Bağdaki buluşmamızı bir duyan olsaydı sadece loncayı değil kendi geleceğini de ciddi şekilde tehlike atmış olurdu. Usta, her şeyi kendime saklamamı istedi. Bunun karşılığında bana borçlu oldu ve galiba gerçek bir dost kazandım.",
    "durum": "Completed · Done"
   },
   "Q143": {
-   "ozet": "Çalınan belgeler hakkındaki bilgileri şantajcılardan zor kullanarak almaya karar verdim. Kolay olmadı ama nihayetinde kuş gibi öttüler ve onları kısa süre önce kime sattıklarını söylediler.",
+   "ozet": "Çalınan belgelerle ilgili bilgiyi şantajcılardan zorla alıp kime sattıklarını öğrenirsin.",
+   "ham_ozet": "Çalınan belgelerle ilgili bilgiyi şantajcılardan zorla alıp kime sattıklarını öğrenirsin.",
    "kaynak": "Belgeleri onlardan döverek al  ",
    "tam": "Çalınan belgeler hakkındaki bilgileri şantajcılardan zor kullanarak almaya karar verdim. Kolay olmadı ama nihayetinde kuş gibi öttüler ve onları kısa süre önce kime sattıklarını söylediler.",
    "durum": "Completed · Done"
   },
   "Q156": {
-   "ozet": "Orman yolunun yakınına gizlenmiş bir tüccar arabası buldum, tüccar Hensel'in cesedi de yakınındaydı.",
+   "ozet": "Orman yolunun yakınında gizlenmiş tüccar arabasını ve tüccar Hensel'in cesedini bulursun; bu görev bitince S50 (Çizgili Seçkinler) açılır.",
+   "ham_ozet": "Orman yolunun yakınında gizlenmiş tüccar arabasını ve tüccar Hensel'in cesedini bulursun.",
    "kaynak": "Tüccar Hensel'i bul.",
    "tam": "Bir pusu kurulduğuna dair şüphelerim doğru çıktı. Orman yolunun yakınına gizlenmiş bir tüccar arabası buldum, tüccar Hensel'in cesedi de yakınındaydı.",
    "durum": "Completed · DoneHenslInspected"
   },
   "Q099": {
-   "ozet": "Değirmencinin oğlu Vashek’in intikamını aldım. Danemark’a bela olan o sefil heriflerin kara ruhları, cehennemin kapısında bekliyor.",
+   "ozet": "Değirmencinin oğlu Vashek'in intikamını alıp Danemark'a bela olanları cezalandırırsın.",
+   "ham_ozet": "Değirmencinin oğlu Vashek'in intikamını alıp Danemark'a bela olanları cezalandırırsın.",
    "kaynak": "Danemark'taki haydutların icabına bak.",
    "tam": "Değirmencinin oğlu Vashek’in intikamını aldım. Danemark’a bela olan o sefil heriflerin kara ruhları, cehennemin kapısında bekliyor.",
    "durum": "Completed · Done"
   },
   "Q157": {
-   "ozet": "Kuttenberg’deki Tess için taze gül bulmak gerçekten kolay iş değilmiş. Bu madencilik kasabasında, açan çiçeklerle dolu bahçeler yok ama Kunduracılar Mahallesi’nde saklı bir bahçe bulup birkaç çiçek topladım.",
+   "ozet": "Kuttenberg'de Tess için Kunduracılar Mahallesi'ndeki saklı bahçeden taze gül toplarsın; bu görev bitince U52 (Hedef Atışı) açılır.",
+   "ham_ozet": "Kuttenberg'de Tess için Kunduracılar Mahallesi'ndeki saklı bahçeden taze gül toplarsın.",
    "kaynak": "Tess için çiçek topla.",
    "tam": "Kuttenberg’deki Tess için taze gül bulmak gerçekten kolay iş değilmiş. Bu madencilik kasabasında, açan çiçeklerle dolu bahçeler yok ama Kunduracılar Mahallesi’nde saklı bir bahçe bulup birkaç çiçek topladım.",
    "durum": "Completed · Completed"
   },
   "Q158": {
-   "ozet": "Anton ve Tess’in romantik randevusu, madencilerin şampiyon atıcısı için hüsranla sonuçlanmış! Anton, Usta Linhart’tan kaçarken kolunu sakatlamış ve atıcılık yarışmasına katılamamış.",
+   "ozet": "Anton, Usta Linhart'tan kaçarken kolunu sakatlayıp atıcılık yarışmasına katılamaz; Tess ile randevusu hüsranla biter.",
+   "ham_ozet": "Anton, Usta Linhart'tan kaçarken kolunu sakatlayıp atıcılık yarışmasına katılamaz; Tess ile randevusu hüsranla biter.",
    "kaynak": "Vlach'la sabah erken konuş.",
    "tam": "Ustabaşı Vlach, bu sabah oldukça tedirgindi. Anton ve Tess’in romantik randevusu, madencilerin şampiyon atıcısı için hüsranla sonuçlanmış! Anton, Usta Linhart’tan kaçarken kolunu sakatlamış ve atıcılık yarışmasına katılamamış.",
    "durum": "Completed · Completed"
   },
   "Q152": {
-   "ozet": "Lord Posy, çarpışma alanı incelemesini tamamladıktan sonra izi takip etmeye başladı. Kumanların izini sığınaklarına kadar takip ettik.",
+   "ozet": "Lord Posy ile Kumanların izini sığınaklarına kadar sürersin.",
+   "ham_ozet": "Lord Posy ile Kumanların izini sığınaklarına kadar sürersin.",
    "kaynak": "Posy ile Kumanların izini takip et.",
    "tam": "Lord Posy, çarpışma alanı incelemesini tamamladıktan sonra izi takip etmeye başladı. Kumanların izini sığınaklarına kadar takip ettik.",
    "durum": "Completed · Completed"
   },
   "Q186": {
-   "ozet": "Görünüşe göre atı henüz satmamış veya daha da kötüsü yememişler! Gerçekten de güzel bir hayvan.",
+   "ozet": "Attila'nın atını henüz satmadıkları ya da yemedikleri ortaya çıkar; hayvan sağlamdır.",
+   "ham_ozet": "Attila'nın atını henüz satmadıkları ya da yemedikleri ortaya çıkar; hayvan sağlamdır.",
    "kaynak": "Ata bin.",
    "tam": "Görünüşe göre atı henüz satmamış veya daha da kötüsü yememişler! Gerçekten de güzel bir hayvan. Onu kaybetmek yazık olur.",
    "durum": "Completed · Completed"
   },
   "Q166": {
-   "ozet": "Ejderha kemiklerini Gerhart’a teslim etti. Çok memnun kaldı ve vaat ettiği ödülü verdi.",
+   "ozet": "Ejderha kemiklerini Gerhart'a teslim edersin; memnun kalıp vaat ettiği ödülü verir.",
+   "ham_ozet": "Ejderha kemiklerini Gerhart'a teslim edersin; memnun kalıp vaat ettiği ödülü verir.",
    "kaynak": "Kemikleri Gerhard'a götür.",
    "tam": "Ejderha kemiklerini Gerhart’a teslim etti. Çok memnun kaldı ve vaat ettiği ödülü verdi. Umarım istediğini yapmadığım için başrahip ve Sedletz manastırıyla ters düşmeyiz. Ama ödül o kadar büyüktü ki buna değerdi.",
    "durum": "Completed · Done"
   },
   "Q194": {
-   "ozet": "Saldırganlar merdivenler kullanarak surlara tırmanmaya çalışıyordu. Ama onlardan kurtulmayı başardık.",
+   "ozet": "Surlara merdivenlerle tırmanmaya çalışan saldırganları püskürtürsün; bu görev bitince M47 (Civitas Pragensis) açılır.",
+   "ham_ozet": "Surlara merdivenlerle tırmanmaya çalışan saldırganları püskürtürsün.",
    "kaynak": "Merdivenlerden kurtul.",
    "tam": "Saldırganlar merdivenler kullanarak surlara tırmanmaya çalışıyordu. Ama onlardan kurtulmayı başardık.",
    "durum": "Completed · Completed"
   },
   "Q195": {
-   "ozet": "Acı bira bardaklarımızı, acı zaferimizin şerefine kaldırdık.",
+   "ozet": "Acı bira bardaklarını acı zaferin şerefine kaldırırsın; bu görev bitince M48a (İşte başlıyor) açılır.",
+   "ham_ozet": "Acı bira bardaklarını acı zaferin şerefine kaldırırsın.",
    "kaynak": "Diğerleriyle otur.",
    "tam": "Bira içmek için Şeytan, Katherine, Sam ve Lord Pisek ile birlikte oturduk. Acı bira bardaklarımızı, acı zaferimizin şerefine kaldırdık.",
    "durum": "Completed · Done"
   },
   "Q196": {
-   "ozet": "Gece saldırıları esnasında Praglıların kazıklı çitin üzerine çıkmak için kullandıkları merdivenleri aşağı atmayı başardık.",
+   "ozet": "Gece saldırılarında Praglıların kazıklı çite tırmanmak için kullandığı merdivenleri aşağı atarsın; bu görev bitince M48b (Kuşatma Altında) açılır.",
+   "ham_ozet": "Gece saldırılarında Praglıların kazıklı çite tırmanmak için kullandığı merdivenleri aşağı atarsın.",
    "kaynak": "Düşürülen merdivenler:",
    "tam": "Gece saldırıları esnasında Praglıların kazıklı çitin üzerine çıkmak için kullandıkları merdivenleri aşağı atmayı başardık.",
    "durum": "Completed · Completed"
   },
   "Q197": {
-   "ozet": "Kalede, cephane yapmak için yeniden dövülebilecek yeterince hurda metal buldum.",
+   "ozet": "Kalede yeniden dövülüp cephane yapılabilecek yeterince hurda metal bulursun; bu görev bitince M48c (Açlık ve Sefalet) açılır.",
+   "ham_ozet": "Kalede yeniden dövülüp cephane yapılabilecek yeterince hurda metal bulursun.",
    "kaynak": "Kalede, cephane yapmak için kullanılabilecek küçük hurda metal parçaları bul.",
    "tam": "Kalede, cephane yapmak için yeniden dövülebilecek yeterince hurda metal buldum.",
    "durum": "Completed · Completed"
   },
   "Q198": {
-   "ozet": "İşgal edilmiş kulenin içindeki tüm düşmanları yok ettik. Kule bir kez daha bizim.",
+   "ozet": "İşgal edilmiş kuledeki tüm düşmanları yok edip kuleyi geri alırsın; bu görev bitince M49 (Hesaplaşma) açılır.",
+   "ham_ozet": "İşgal edilmiş kuledeki tüm düşmanları yok edip kuleyi geri alırsın.",
    "kaynak": "Kuledeki ve duvardaki düşmanları yok et!",
    "tam": "İşgal edilmiş kulenin içindeki tüm düşmanları yok ettik. Kule bir kez daha bizim.",
    "durum": "Completed · Completed"
   },
   "Q199": {
-   "ozet": "Kampı araştırdım ve onun tutulduğu binayı buldum. Orada yalnız değildi!",
+   "ozet": "Kampı araştırıp hedefin tutulduğu binayı bulursun; adam orada yalnız değildir; bu görev bitince M50 (Son Dua) açılır.",
+   "ham_ozet": "Kampı araştırıp hedefin tutulduğu binayı bulursun; adam orada yalnız değildir.",
    "kaynak": "Kampta Sam’i bul",
    "tam": "Onu yüzüstü bırakamadım! Kampı araştırdım ve onun tutulduğu binayı buldum. Orada yalnız değildi! O hain Brabant da onunla birlikteydi! Memnuniyetle onun icabına bakardım ama hemen Sam’e ulaşmam gerekiyor.",
    "durum": "Completed · Done"
   },
   "Q200": {
-   "ozet": "Tüm kuşatma merdivenlerini düşürmeyi başararak, Praglıların saldırısının can alıcı kısmını ortadan kaldırdık.",
+   "ozet": "Tüm kuşatma merdivenlerini düşürerek Praglıların saldırısının can alıcı kısmını ortadan kaldırırsın; bu görev bitince M51 (Kıyamet Günü) açılır.",
+   "ham_ozet": "Tüm kuşatma merdivenlerini düşürerek Praglıların saldırısının can alıcı kısmını ortadan kaldırırsın.",
    "kaynak": "Merdiveni devir!",
    "tam": "Tüm kuşatma merdivenlerini düşürmeyi başararak, Praglıların saldırısının can alıcı kısmını ortadan kaldırdık.",
    "durum": "Completed · Done"
   },
   "Q201": {
-   "ozet": "Onu kampta ölü buldum, belli ki yaraları yüzünden ölmüş. Ailemin katiline son bir kez baktım ve hikâyemizi burada noktaladım.",
+   "ozet": "Ailemin katilini kampta ölü bulup hikâyeyi noktalarsın.",
+   "ham_ozet": "Ailemin katilini kampta ölü bulup hikâyeyi noktalarsın.",
    "kaynak": "Kampta Markvart von Aulitz’i bul.",
    "tam": "Markvart von Aulitz’e ne olduğunu öğrenmeye çalıştım. Onu kampta ölü buldum, belli ki yaraları yüzünden ölmüş. Ailemin katiline son bir kez baktım ve hikâyemizi burada noktaladım.",
    "durum": "Completed · Completed"
   },
   "Q181": {
-   "ozet": "Kuru Şeytan bana ustalık darbesini öğreteceğine söz verdi. Bir kılıç ustasının öğrenebileceği en zor yöntem olan bu üstün tekniği nasıl gerçekleştireceğimi bana adım adım öğretti.",
+   "ozet": "Kuru Şeytan, kılıç ustasının öğrenebileceği en zor teknik olan ustalık darbesini adım adım öğretir.",
+   "ham_ozet": "Kuru Şeytan, kılıç ustasının öğrenebileceği en zor teknik olan ustalık darbesini adım adım öğretir.",
    "kaynak": "Kuru Şeytan ile ustalık darbesini öğren",
    "tam": "Kuru Şeytan bana ustalık darbesini öğreteceğine söz verdi. Bir kılıç ustasının öğrenebileceği en zor yöntem olan bu üstün tekniği nasıl gerçekleştireceğimi bana adım adım öğretti.",
    "durum": "Completed · Completed"
   },
   "Q203": {
-   "ozet": "Serbest dövüş disiplininde ezip geçtim ve ustalığımı kanıtladım. Ödülümü bile almadım.",
+   "ozet": "Kuttenberg turnuvasında serbest dövüş disiplinini ezip geçip ustalığını kanıtlarsın, ödülünü bile almadan.",
+   "ham_ozet": "Kuttenberg turnuvasında serbest dövüş disiplinini ezip geçip ustalığını kanıtlarsın, ödülünü bile almadan.",
    "kaynak": "Serbest dövüş disiplininden kazandığın ödülü al.",
    "tam": "Serbest dövüş disiplininde ezip geçtim ve ustalığımı kanıtladım. Ödülümü bile almadım. Böylece dövüşlere altın için değil şan ve heyecan için katıldığımı herkes bilecek.",
    "durum": "Completed · Completed"
   },
   "Q163": {
-   "ozet": "Oldukça ilgilendi ve liderleri o olduğu için konuyu kasap Emmeram'a anlatmamı söyledi. Fakat sonunda Emmeram’a hiçbir şey anlatmamaya karar verdim.",
+   "ozet": "Kunduracı Linhart'a tuzak planını anlatır, kasap Emmeram'a anlatmaya niyetlenirken sonunda ona hiçbir şey söylememeye karar verirsin; bu görev bitince A30 (Kuttenberg Turnuvası), U43 (Kardeşliğin İşareti), U63a (Vasiyet) açılır.",
+   "ham_ozet": "Kunduracı Linhart'a tuzak planını anlatır, kasap Emmeram'a anlatmaya niyetlenirken sonunda ona hiçbir şey söylememeye karar verirsin.",
    "kaynak": "Menhard’ın planını Emmeram’a bildir.",
    "tam": "Kunduracı Linhart'a Menhard ve Arne'nin onlara tuzak kurmaya çalıştığını anlattım. Oldukça ilgilendi ve liderleri o olduğu için konuyu kasap Emmeram'a anlatmamı söyledi. Fakat sonunda Emmeram’a hiçbir şey anlatmamaya karar verdim.",
    "durum": "Completed · ZradaDomluvena"
   },
   "Q164": {
-   "ozet": "Sonraki sefer beni kandırmaya çalışmadan önce bir kez daha düşünür.",
+   "ozet": "Seni bir daha kandırmaya çalışmadan önce düşünecek duruma gelir.",
+   "ham_ozet": "Seni bir daha kandırmaya çalışmadan önce düşünecek duruma gelir.",
    "kaynak": "Emmeram'ı döv.",
    "tam": "Emmeram'ı biraz tokatladım. Sonraki sefer beni kandırmaya çalışmadan önce bir kez daha düşünür.",
    "durum": "Completed · Done"
   },
   "Q165": {
-   "ozet": "Radmil ile yaptığımız anlaşmaya uymadım ve onu patakladım. Herhâlde bana kızacaktır ama şanım her şeyden önce gelir.",
+   "ozet": "Radmil ile yaptığın anlaşmaya uymayıp onu pataklarsın; şanın her şeyden önce gelir.",
+   "ham_ozet": "Radmil ile yaptığın anlaşmaya uymayıp onu pataklarsın; şanın her şeyden önce gelir.",
    "kaynak": "Anlaşmayı boz ve Radmil’i yen.",
    "tam": "Radmil ile yaptığımız anlaşmaya uymadım ve onu patakladım. Herhâlde bana kızacaktır ama şanım her şeyden önce gelir.",
    "durum": "Completed · CompletedPlayerWon"
   },
   "Q177": {
-   "ozet": "Sedletz Manastırı’na kadar Albich’e eşlik etme konusunu kendisiyle konuştum.",
+   "ozet": "Albich ile Sedletz Manastırı'na kadar eşlik etme konusunu kendisiyle görüşürsün.",
+   "ham_ozet": "Albich ile Sedletz Manastırı'na kadar eşlik etme konusunu kendisiyle görüşürsün.",
    "kaynak": "Uniczow’lu Albich ile konuş.  ",
    "tam": "Sedletz Manastırı’na kadar Albich’e eşlik etme konusunu kendisiyle konuştum.",
    "durum": "Completed · CompletedWithoutAngryPatient"
   },
   "Q144": {
-   "ozet": "Onun haklı olduğuna inandığım için köylülerle olan çatışmada ona yardım etmeye karar verdim. Şiddeti engellemeyi başaramadık belki, ama Taras öfkeli kalabalık tarafından linç edilmeyi kesinlikle hak etmiyordu.",
+   "ozet": "Taras'ın haklı olduğuna inanıp köylülerle çatışmada ona yardım edersin; linçi önleyemesen de onun ölmesini engellersin.",
+   "ham_ozet": "Taras'ın haklı olduğuna inanıp köylülerle çatışmada ona yardım edersin; linçi önleyemesen de onun ölmesini engellersin.",
    "kaynak": "Taras'a yardım et!",
    "tam": "Madendeki gizemli şövalye, madeni korumak için ettiği yeminle oraya bağlanmış olan Taras Mura. Onun haklı olduğuna inandığım için köylülerle olan çatışmada ona yardım etmeye karar verdim. Şiddeti engellemeyi başaramadık belki, ama Taras öfkeli kalabalık tarafından linç edilmeyi kesinlikle hak etmiyordu.",
    "durum": "Completed · Done"
   },
   "Q138": {
-   "ozet": "İyi bir hristiyan, komşularına yardım etmelidir ve bu, demirhanem için de faydalı olacak.",
+   "ozet": "İyi bir Hristiyan olarak komşularına yardım edip demirhanene de fayda sağlarsın.",
+   "ham_ozet": "İyi bir Hristiyan olarak komşularına yardım edip demirhanene de fayda sağlarsın.",
    "kaynak": "İyi bir amaç için bağış yap.",
    "tam": "İyi bir hristiyan, komşularına yardım etmelidir ve bu, demirhanem için de faydalı olacak.",
    "durum": "Completed · Done"
   },
   "Q213": {
-   "ozet": "Gönlü pek el vermedi ama ondan bir miktar ekstra yiyecek almayı başardım.",
+   "ozet": "Kilerci Julian'dan ekstra yiyecek almayı başarıp revirin birkaç gün daha dayanmasını sağlarsın.",
+   "ham_ozet": "Kilerci Julian'dan ekstra yiyecek almayı başarıp revirin birkaç gün daha dayanmasını sağlarsın.",
    "kaynak": "Gözlüğü kilerciye geri götür.",
    "tam": "Gözlüğü kilerciye geri verdim. Gönlü pek el vermedi ama ondan bir miktar ekstra yiyecek almayı başardım.",
    "durum": "Completed · PlayerReturnedSpectacles"
   },
   "Q214": {
-   "ozet": "“Gül Bahçesi” adında bir kitap buldum. Okuması kolay bir şeye benziyor.",
+   "ozet": "'Gül Bahçesi' adında, okuması kolay bir kitap bulursun.",
+   "ham_ozet": "'Gül Bahçesi' adında, okuması kolay bir kitap bulursun.",
    "kaynak": "Kütüphaneyi ara.",
    "tam": "“Gül Bahçesi” adında bir kitap buldum. Okuması kolay bir şeye benziyor.",
    "durum": "Completed · Completed"
   },
   "Q204": {
-   "ozet": "Ernest’i ölü buldum.",
+   "ozet": "Albich'le revire gidip hastaları muayene ederken Prachatitz'li Zacharias ile karşılaşırsın; manastırda Ernest'i ölü bulursun; bu görev bitince S303 (Sessiz Tanıklar) açılır.",
+   "ham_ozet": "Albich'le revire gidip hastaları muayene ederken Prachatitz'li Zacharias ile karşılaşırsın; manastırda Ernest'i ölü bulursun.",
    "kaynak": "Kardeş Ernest’i kontrol et.",
    "tam": "Vojtiech, Ernest’i kontrol etmek istedi ama onun yerine ben gittim. Ernest’i ölü buldum.",
    "durum": "Completed · Done"
   },
   "Q205": {
-   "ozet": "Kendimi savunurken ustabaşıyı öldürdüm. Deli gibi saçmalıyordu ve “Boleslav Bavor” adını tekrarlayıp durdu.",
+   "ozet": "Kendini savunurken 'Boleslav Bavor' adını tekrarlayan ustabaşıyı öldürürsün; bu görev bitince S304 (Toza Dönmeyeceksin), S305 (Arayan Belasını da Bulur Mevlasını da), U304 (Son Dilek) açılır.",
+   "ham_ozet": "Kendini savunurken 'Boleslav Bavor' adını tekrarlayan ustabaşıyı öldürürsün.",
    "kaynak": "Kendini savun!",
    "tam": "Kendimi savunurken ustabaşıyı öldürdüm. Deli gibi saçmalıyordu ve “Boleslav Bavor” adını tekrarlayıp durdu.",
    "durum": "Completed · Done"
   },
   "Q206": {
-   "ozet": "Joachim kurtulamadı ama ondan birkaç kelime duymayı başardım. Tanrı onu yapmaya zorladıkları şey için onu affetsin.",
+   "ozet": "Joachim kurtulamaz ama ölmeden önce ondan birkaç kelime duyarsın.",
+   "ham_ozet": "Joachim kurtulamaz ama ölmeden önce ondan birkaç kelime duyarsın.",
    "kaynak": "Otacı ile konuş.",
    "tam": "Joachim kurtulamadı ama ondan birkaç kelime duymayı başardım. Tanrı onu yapmaya zorladıkları şey için onu affetsin.",
    "durum": "Completed · Completed"
   },
   "Q207": {
-   "ozet": "Başrahip yapmış olduğumuz anlaşmaya bağlı kalarak, Usta Albich'in yaşamı karşılığında Zacharias'la takas etmek için kutsal emanetin bende kalmasına izin verdi.",
+   "ozet": "Başrahip, Usta Albich'in hayatı karşılığında Zacharias'la takas yapılması koşuluyla kutsal emanetin sende kalmasına izin verir.",
+   "ham_ozet": "Başrahip, Usta Albich'in hayatı karşılığında Zacharias'la takas yapılması koşuluyla kutsal emanetin sende kalmasına izin verir.",
    "kaynak": "Başrahip karşısında eylemlerini savun.",
    "tam": "Daha sonra Ludolf'un adamları tarafından gözaltına alınıp eylemlerimi açıklamak üzere başrahibin karşısına çıkarıldım. Başrahip yapmış olduğumuz anlaşmaya bağlı kalarak, Usta Albich'in yaşamı karşılığında Zacharias'la takas etmek için kutsal emanetin bende kalmasına izin verdi.",
    "durum": "Completed · S306_RelicKept_AgreedBefore"
   },
   "Q211": {
-   "ozet": "Artık maskeyi yapmak için uygun ipi buldum.",
+   "ozet": "Maskeyi yapmak için uygun ipi bulursun.",
+   "ham_ozet": "Maskeyi yapmak için uygun ipi bulursun.",
    "kaynak": "Biraz ip bul.",
    "tam": "Artık maskeyi yapmak için uygun ipi buldum.",
    "durum": "Completed · PlayerHasIt"
   },
   "Q212": {
-   "ozet": "Söz verdiğim nane ve adaçayını Kardeş Crispin'e götürdüm ve bu sayede biraz sakinleşip benimle konuşmaya daha istekli oldu.",
+   "ozet": "Söz verdiğin nane ve adaçayını Kardeş Crispin'e götürüp onu biraz sakinleştirirsin.",
+   "ham_ozet": "Söz verdiğin nane ve adaçayını Kardeş Crispin'e götürüp onu biraz sakinleştirirsin.",
    "kaynak": "Şifalı bitkileri kütüphaneciye götür.",
    "tam": "Söz verdiğim nane ve adaçayını Kardeş Crispin'e götürdüm ve bu sayede biraz sakinleşip benimle konuşmaya daha istekli oldu.",
    "durum": "Completed · DeliveredThings"
   },
   "Q208": {
-   "ozet": "Hemen benden Constantine'i odasına geri dönmeye ikna etmemi istedi. Biraz uğraşmam gerekti ama onu ikna etmeyi başardım.",
+   "ozet": "Constantine'i odasına geri dönmeye ikna edersin.",
+   "ham_ozet": "Constantine'i odasına geri dönmeye ikna edersin.",
    "kaynak": "Constantine'i geri dönmeye ikna et.",
    "tam": "Constantine'i bulduğumu duyunca Athanasius'un içi pek rahat etmedi. Hemen benden Constantine'i odasına geri dönmeye ikna etmemi istedi. Biraz uğraşmam gerekti ama onu ikna etmeyi başardım. Athanasius'un artık onun için endişelenmesine gerek yok.",
    "durum": "Completed · DoneWithReturn"
   },
   "Q209": {
-   "ozet": "Kral Wenceslas'ın sağlığına ilişkin kayıtları buldum.",
+   "ozet": "Kral Wenceslas'ın sağlığına ilişkin kayıtları bulursun.",
+   "ham_ozet": "Kral Wenceslas'ın sağlığına ilişkin kayıtları bulursun.",
    "kaynak": "Kral Wenceslas'ın tıbbi kayıtlarını bul.",
    "tam": "Buldum! Kral Wenceslas'ın sağlığına ilişkin kayıtları buldum.",
    "durum": "Completed · Completed"
   },
   "Q162": {
-   "ozet": "Zavish ve Damian'la olan dövüşüm beni bekliyor.",
+   "ozet": "Zavish ve Damian'la yapacağın dövüş seni bekler.",
+   "ham_ozet": "Zavish ve Damian'la yapacağın dövüş seni bekler.",
    "kaynak": "Hem Zavish’e hem de Damian'a karşı tekrar dövüşebilirsin.",
    "tam": "Zavish ve Damian'la olan dövüşüm beni bekliyor.",
    "durum": "Completed · Completed"
   },
   "Q171": {
-   "ozet": "Rahip beni, iki vali arasında bir damla kan dökülmeden çözülmüş bir arazi anlaşmazlığının anısına Suchdol ile Raborsch arasında dikilmiş bir anma haçına doğru tövbe haccına gönderdi.",
+   "ozet": "İki vali arasında kansız çözülmüş arazi anlaşmazlığının anısına Suchdol ile Raborsch arasındaki anma haçına tövbe haccına gidersin.",
+   "ham_ozet": "İki vali arasında kansız çözülmüş arazi anlaşmazlığının anısına Suchdol ile Raborsch arasındaki anma haçına tövbe haccına gidersin.",
    "kaynak": "Suchdol ve Raborsch arasındaki uzlaşma haçında dua et.",
    "tam": "Rahip beni, iki vali arasında bir damla kan dökülmeden çözülmüş bir arazi anlaşmazlığının anısına Suchdol ile Raborsch arasında dikilmiş bir anma haçına doğru tövbe haccına gönderdi. Her anlaşmazlığın ardından kan dökülmesi şart değil. Orada dua edip tövbe ederken bunu hatırladım.",
    "durum": "Completed · Done"
   },
   "Q172": {
-   "ozet": "Zil çalınca yaptığımız iş bitti ve gidip yevmiyemi alıp biraz dinlenebilirim. Ve ihtiyacım yoksa aşk olsun!",
+   "ozet": "Manastır üzüm bağında bakıcı Jerome'in gözetiminde bir gün dürüstçe çalışıp yevmiyeni alırsın.",
+   "ham_ozet": "Manastır üzüm bağında bakıcı Jerome'in gözetiminde bir gün dürüstçe çalışıp yevmiyeni alırsın.",
    "kaynak": "Manastır üzüm bağında çalış.",
    "tam": "Bugün dürüstçe çalıştım. Zil çalınca yaptığımız iş bitti ve gidip yevmiyemi alıp biraz dinlenebilirim. Ve ihtiyacım yoksa aşk olsun!",
    "durum": "Completed · Done"
