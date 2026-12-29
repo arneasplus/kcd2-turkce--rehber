@@ -1,5 +1,5 @@
 /* KCD2 Türkçe Kontrol Rehberi — çevrimdışı önbellek (v3.0.2) */
-const VER = '3.0.3';
+const VER = '3.0.4';
 const CORE = `kcd2-core-${VER}`;
 const DATA = `kcd2-data-${VER}`;
 const ASSETS = `kcd2-assets-${VER}`;
@@ -156,7 +156,8 @@ self.addEventListener('fetch', e => {
   const basePath = new URL('.', scope).pathname;
   if (!u.pathname.startsWith(basePath)) return;
   const path = u.pathname.slice(basePath.length);
-  const cacheKey = new Request(path + u.search, { method: 'GET' });
+  // ?v= / ?cb= yalnızca ağ tazeliği içindir; önbellek anahtarında yoksayılır → precache ile birebir eşleşir
+  const cacheKey = new Request(path, { method: 'GET' });
 
   // Sayfa: ağ öncelikli, çevrimdışında önbellek
   if (path === '' || path === 'index.html') {

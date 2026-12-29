@@ -2157,6 +2157,8 @@
       render();
     };
     if (gs && gc) {
+      // Çubuğa dokunulur dokunulmaz ek indeksi (333 KB gzip) arka planda çek: ilk aramada ağ beklemesi olmaz
+      gs.addEventListener('focus', () => { ensureSearchIndex().catch(() => {}); }, { once: true });
       const scSel = document.getElementById('search-scope');
       const scBtn = document.getElementById('scope-btn');
       const scMenu = document.getElementById('scope-menu');
