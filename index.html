@@ -12,12 +12,15 @@
     details > summary::-webkit-details-marker { display: none; }
     details[open] .chev { transform: rotate(90deg); }
     .chev { transition: transform 0.18s ease; }
+    picture.contents > source { display: none; } /* <source> flex öğesi olup gap boşluğu yaratmasın */
     /* Kapalı görev kartı: sol 28 px tam yükseklikli checkbox şeridi; 4 px durum çizgisiyle katmanlı görünüm */
-    .quest-rail { position: absolute; top: 0; bottom: 0; left: 0; width: 28px; display: flex; align-items: center; justify-content: center; background: transparent; border-right: 1px solid rgba(148,163,184,.18); transition: background .18s ease, border-color .18s ease; }
+    .quest-rail { position: absolute; top: 0; bottom: 0; left: 0; width: 28px; display: flex; align-items: center; justify-content: center; background: #121620; border-right: 1px solid rgba(148,163,184,.18); transition: background .18s ease, border-color .18s ease; }
     .quest-rail:hover { background: rgba(16,185,129,.10); border-right-color: rgba(16,185,129,.35); }
     .quest-rail.is-done { background: rgba(6,78,59,.72); border-right-color: rgba(16,185,129,.45); }
     .quest-rail.is-done:hover { background: rgba(6,78,59,.92); }
-    .quest-rail-pad { padding-left: 32px; padding-right: 12px; }
+    /* Satırlar seçim şeridinin sağ çizgisinden 0 boşlukla başlar; üst satırın alt çizgisi şerit altına sarkmaz */
+    .quest-rail-pad { margin-left: 28px; padding-right: 12px; }
+    .quest-rail-pad-tight { margin-left: 28px; }
     .phone-frame { max-width: 412px; margin: 0 auto; }
     .wide-frame { max-width: 820px; margin: 0 auto; }
     body.xml-off .xml-extra { display: none !important; }
@@ -1075,7 +1078,7 @@
 
           <!-- Konum + Risk: kart çizgilerine 0-0 hizalı, bitişik dikdörtgenler -->
           ${(q.bolge || q.mekan || isTimed || isCrit) ? `
-          <div class="flex flex-nowrap items-stretch overflow-x-auto quest-rail-pad border-t border-slate-700/80 divide-x divide-slate-700/60 bg-[#121620]/50">
+          <div class="flex flex-nowrap items-stretch overflow-x-auto quest-rail-pad-tight border-t border-slate-700/80 divide-x divide-slate-700/60 bg-[#121620]/50">
             ${q.bolge ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-slate-800/80 text-slate-200 shrink-0">${REGION_ICON[q.harita_id] ? `${withWebP(REGION_ICON[q.harita_id], `<img src="${esc(REGION_ICON[q.harita_id])}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-3.5 w-3.5 object-contain rounded-sm shrink-0" />`)}` : '<i data-lucide="map" class="w-2.5 h-2.5 text-slate-300 shrink-0"></i>'} ${esc(q.bolge)}</span>` : ''}
             ${q.mekan ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-emerald-950/60 text-emerald-200 shrink-0"><i data-lucide="castle" class="w-2.5 h-2.5 text-emerald-400 shrink-0"></i> ${esc(q.mekan)}</span>` : ''}
             ${isTimed ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-orange-950/80 text-orange-300 shrink-0"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli${q.tm_sure ? ' · '+esc(q.tm_sure) : ''}</span>` : ''}
@@ -1101,7 +1104,7 @@
 
           <!-- Ham XML zinciri: görev adının altında, Bitir (kırmızı) üst satır / Bağlı (yeşil) alt satır, 0-0 -->
           ${(prevCodes.length || nextCodes.length) ? `
-          <div class="text-[10px] quest-rail-pad">
+          <div class="text-[10px] quest-rail-pad-tight">
             ${prevCodes.length ? `
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-rose-950/45">
               <span class="inline-flex items-center justify-end gap-1 w-[62px] px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="circle-arrow-left" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
