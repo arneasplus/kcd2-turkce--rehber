@@ -124,6 +124,7 @@
     filter: 'all',
     region: 'all',
     hideDone: false,
+    poiTab: 'yerler',
     spoiler: false,
     showXml: true,
     wide: true,
@@ -324,6 +325,7 @@
     state.filter = opts.filter || 'all';
     state.region = opts.region || 'all';
     state.page = opts.page || 1;
+    if (view === 'poi') state.poiTab = opts.tab || 'yerler';
     await render();
     if (opts.inline) document.getElementById('inline-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -638,6 +640,8 @@
           } else if (f.endsWith('beds_sleep_only.json')) {
             (d.yataklar || []).forEach(x => addSearch('beds_sleep', x.ad_tr || x.ad || 'Sadece Uyku', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
           } else if (f.endsWith('world_npcs.json')) {
+            CORE.poiTipleri = d.poi_tipleri || [];
+            (d.poi_tipleri || []).forEach(t => addSearch('poi', t.etiket_tr || t.ad, [t.ad, `mark_type: ${t.mark_type ?? ''}`, `Keşif: ${t.kesif_mesafesi ?? ''}`].filter(Boolean).join(' · '), t.ad, t.ad, t.etiket_tr, t.ikon));
             (d.karakter_ui_adlari || []).forEach(x => addSearch('maps', x.ad_tr || x.ad, 'Karakter / NPC', x.ad_tr || x.ad, x.ad));
           }
           if (state.globalQuery.trim() && !state.homeModule) render();
@@ -786,6 +790,11 @@
     if (gc) gc.classList.add('hidden');
     state.hideDone = false;
     await nav(view, { inline: true, search: '', filter: 'all', region: 'all', page: 1 });
+    if (view === 'poi') {
+      const ns = [opts.filter, opts.quest, opts.key, opts.title].filter(Boolean).map(norm);
+      const want = (CORE.poiTipleri || []).some(t => ns.includes(norm(t.ad)) || ns.includes(norm(t.etiket_tr))) ? 'tipler' : 'yerler';
+      if (state.poiTab !== want) { state.poiTab = want; await render(); }
+    }
     if (opts.section) return false;
     const needles = [opts.filter, opts.quest, opts.key, opts.title].filter(Boolean);
     const questCode = view === 'quests' ? (opts.quest || opts.key || '') : '';
@@ -1245,6 +1254,32 @@
     ]) + `<div class="space-y-3">${cards || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Eşleşen görev yok.</div>'}</div>` + pager(total, totalPages);
   }
 
+  function poiTabs() {
+    const tt = state.poiTab === 'tipler';
+    const btn = (id, label) => `<button type="button" data-poi-tab="${id}" class="px-3 py-1.5 rounded-full text-[11px] font-medium border ${(tt ? id === 'tipler' : id === 'yerler') ? 'bg-emerald-500/20 text-emerald-200 border-emerald-500/50' : 'bg-slate-900/70 text-slate-300 border-slate-800'}">${label}</button>`;
+    return `<div class="flex flex-wrap items-center gap-1.5 mb-3">${btn('yerler', `Konumlu İlginç Yerler (${CORE.poi.length})`)}${btn('tipler', `POİ Tipleri & İkonları (${(CORE.poiTipleri || []).length})`)}</div>`;
+  }
+  function renderPoiTypes() {
+    const arr = CORE.poiTipleri || [];
+    setHeader('İlginç Yer Tipleri (POI)', `${arr.length} ham XML poi_type • ${new Set(arr.map(t => t.ikon)).size} orijinal ikon`, true);
+    const qs = norm(state.search);
+    const list = arr.filter(t => !qs || norm([t.etiket_tr, t.ad, t.mark_type, t.kesif_mesafesi, t.ikon].join(' ')).includes(qs));
+    const { slice, totalPages, total } = paginate(list);
+    return poiTabs() + toolbar('POİ tipi ara...', [], []) + `<div class="grid gap-3 sm:grid-cols-2">${slice.map(t => `
+      <article class="gcard rounded-2xl border border-slate-800 bg-[#151a24] p-3.5 flex items-start gap-3">
+        <img src="${esc(t.ikon || POI_PIN)}" alt="" loading="lazy" decoding="async" class="w-8 h-8 object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" />
+        <div class="min-w-0 flex-1 space-y-1">
+          <h2 class="text-xs font-bold text-slate-50 leading-snug">${esc(t.etiket_tr || t.ad)}</h2>
+          <div class="text-[10px] font-mono text-emerald-300/90 truncate" title="${esc(t.ad)}">${esc(t.ad)}</div>
+          <div class="flex flex-wrap gap-1.5 text-[10px]">
+            <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">mark_type: ${esc(t.mark_type ?? '—')}</span>
+            <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Keşif: ${esc(t.kesif_mesafesi ?? '—')}</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-950/50 border border-emerald-800/60 text-emerald-200">Ham XML</span>
+          </div>
+        </div>
+      </article>`).join('') || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Kayıt yok.</div>'}</div>` + pager(total, totalPages);
+  }
+
   function renderSimple(title, sub, arr, cardFn, ph, regions = []) {
     setHeader(title, sub, true);
     const qs = norm(state.search);
@@ -1368,8 +1403,9 @@
           </article>`, 'Kural ara...');
       } else if (state.view === 'poi') {
         window.__LOC_ITEMS = [];
+        if (state.poiTab === 'tipler') html = renderPoiTypes(); else {
         const poiRegions = ['trosecko','kutnohorsko','klaster'].map(r => `${MAP_LABEL[r]} (${CORE.poi.filter(p => p.level === r).length})`).join(' · ');
-        html = renderSimple('İlginç Yerler (POI)', `${CORE.poi.length} tam koordinatlı ham XML POI`, CORE.poi, p => {
+        html = poiTabs() + renderSimple('İlginç Yerler (POI)', `${CORE.poi.length} tam koordinatlı ham XML POI`, CORE.poi, p => {
           const idx = window.__LOC_ITEMS.push({ mapId: p.level, layerKey: 'poi', pin: { norm_xy: p.norm_xy, world_xyz: p.world_xyz, name: p.poi_id, kind: 'POI', extra: `${p.varlik_sayisi} alt varlık`, ik: POI_PIN, ikCls: 'h-4 w-4', cls: 'w-2.5 h-2.5 bg-teal-400', jump: 'poi', region: p.level, query: p.poi_id } }) - 1;
           const done = !!state.done[`poi:${p.level}:${p.poi_id}`];
           return `<article class="gcard rounded-2xl border border-slate-800 border-l-4 ${done ? 'border-l-emerald-500' : 'border-l-emerald-400'} bg-[#151a24] shadow-lg overflow-hidden">
@@ -1378,8 +1414,13 @@
               <div class="flex items-start gap-2.5">
                 ${gChk(`poi:${p.level}:${p.poi_id}`, done)}
                 <div class="min-w-0 flex-1">
-                  <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(p.poi_id)}</h2>
-                  <p class="text-[11px] text-slate-400">${esc(poiRegions)}</p>
+                  <div class="flex items-start gap-2">
+                    <img src="${esc(p.ikon || POI_PIN)}" alt="" loading="lazy" decoding="async" class="w-6 h-6 object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" />
+                    <div class="min-w-0">
+                      <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(p.poi_id)}</h2>
+                      <p class="text-[11px] text-slate-400">${esc(poiRegions)}</p>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div class="flex flex-wrap gap-1.5 text-[10px]">
@@ -1390,7 +1431,7 @@
               <button type="button" data-focus-loc="${idx}" class="act-btn w-full py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Konuma Git</button>
             </div>
           </article>`;
-        }, 'POI kimliği, bölge veya alt varlık ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
+        }, 'POI kimliği, bölge veya alt varlık ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]); }
       } else if (state.view === 'treasures') {
         window.__LOC_ITEMS = [];
         html = renderSimple('Hazine & Sandık (Strict)', `${CORE.treasures.length} ham XML nokta`, CORE.treasures, t => {
@@ -1960,6 +2001,9 @@
         state.homeModule = null; state.search = ''; state.filter = 'all'; state.region = 'all'; state.page = 1;
         render();
       });
+    });
+    document.querySelectorAll('[data-poi-tab]').forEach(el => {
+      el.addEventListener('click', () => { state.poiTab = el.dataset.poiTab; state.page = 1; render(); });
     });
     document.querySelectorAll('[data-filter-btn]').forEach(el => {
       el.addEventListener('click', () => { state.filter = el.dataset.filterBtn; state.page = 1; render(); });
