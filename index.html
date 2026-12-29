@@ -266,12 +266,12 @@
       const isSel = sel && sel.name === p.name && sel.kind === p.kind && (!sel.world_xyz || !p.world_xyz || String(sel.world_xyz[0]) === String(p.world_xyz[0]));
       const selRing = isSel ? 'ring-4 ring-white/95 scale-150 z-30 animate-pulse' : 'hover:scale-150 hover:z-20';
       const visual = p.ik
-        ? `<img src="${esc(p.ik)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-5 w-5 object-contain pointer-events-none transition ${selRing}" />`
+        ? `<img src="${esc(p.ik)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="${p.ikCls || 'h-6 w-6'} object-contain pointer-events-none drop-shadow-[0_1px_2px_rgba(0,0,0,0.95)] transition ${isSel ? 'scale-125 z-30 drop-shadow-[0_0_5px_rgba(255,210,122,0.9)]' : ''}" />`
         : `<span class="block rounded-full border border-slate-950 shadow-md transition ${selRing} ${p.cls || 'w-3 h-3 bg-amber-400'}"></span>`;
       return `<button type="button" data-pin-idx="${idx}" data-pin-prefix="${idPrefix}"
         style="left:${left.toFixed(2)}%;top:${top.toFixed(2)}%;"
         title="${esc(p.label || p.name || '')}"
-        class="absolute -translate-x-1/2 -translate-y-1/2 ${p.ik && !selRing.includes('scale-150') ? 'hover:scale-150 hover:z-20 transition' : ''}">${visual}</button>`;
+        class="absolute transition ${p.ik ? '-translate-x-1/2 -translate-y-full hover:scale-125 hover:z-20' : '-translate-x-1/2 -translate-y-1/2'}">${visual}</button>`;
     }).join('');
     return `
       <div ${idPrefix === 'main' ? 'id="map-canvas-main"' : ''} class="relative w-full ${heightCls} rounded-xl border border-slate-700/80 bg-[#0b1018] overflow-hidden select-none"
@@ -602,7 +602,9 @@
     (CORE.kurallar || []).forEach(c => addSearch('rules', c.konu || String(c), c.kanit ? 'XML kanıtı' : '', c.konu || String(c)));
   }
 
-  let ACH_LOGO = {}, QUESTION_BY_CODE = {};
+  const GAME_PIN = 'icons/map/checkpoint_icon.png';      // ham XML orijinal toplu iğne (eski sürüm GAME_PIN)
+  const POI_PIN = 'icons/map/generalPoi_icon.png';       // ham XML ilginç bölge iğnesi
+  let ACH_LOGO = {};
   let SEARCH_EXTRA_PROMISE = null;
   async function ensureSearchIndex() {
     if (!SEARCH_INDEX.length) buildBaseIndex();
@@ -935,7 +937,7 @@
       const qp = getQuestPin(q);
       const qpOpen = state.openQPin === k;
       const qpList = [];
-      if (qp && qp.ana_pin) qpList.push({ ...qp.ana_pin, label: `ANA: ${qp.ana_pin.name}`, ik: questShield(q), cls: 'w-4 h-4 bg-amber-400 ring-2 ring-amber-300/60 z-10' });
+      if (qp && qp.ana_pin) qpList.push({ ...qp.ana_pin, label: `ANA: ${qp.ana_pin.name}`, ik: GAME_PIN, cls: 'w-4 h-4 bg-amber-400 ring-2 ring-amber-300/60 z-10' });
       if (qp && qp.ek_pinler) qp.ek_pinler.slice(0, 12).forEach(ep => qpList.push({ ...ep, label: ep.name, cls: 'w-2.5 h-2.5 bg-sky-400' }));
 
       // Gerçek yakın sandık / hazine (görev ana pinine göre, aynı harita)
@@ -1368,7 +1370,7 @@
         window.__LOC_ITEMS = [];
         const poiRegions = ['trosecko','kutnohorsko','klaster'].map(r => `${MAP_LABEL[r]} (${CORE.poi.filter(p => p.level === r).length})`).join(' · ');
         html = renderSimple('İlginç Yerler (POI)', `${CORE.poi.length} tam koordinatlı ham XML POI`, CORE.poi, p => {
-          const idx = window.__LOC_ITEMS.push({ mapId: p.level, layerKey: 'poi', pin: { norm_xy: p.norm_xy, world_xyz: p.world_xyz, name: p.poi_id, kind: 'POI', extra: `${p.varlik_sayisi} alt varlık`, ik: 'icons/map/generalPoi_icon.png', cls: 'w-2.5 h-2.5 bg-teal-400', jump: 'poi', region: p.level, query: p.poi_id } }) - 1;
+          const idx = window.__LOC_ITEMS.push({ mapId: p.level, layerKey: 'poi', pin: { norm_xy: p.norm_xy, world_xyz: p.world_xyz, name: p.poi_id, kind: 'POI', extra: `${p.varlik_sayisi} alt varlık`, ik: POI_PIN, ikCls: 'h-4 w-4', cls: 'w-2.5 h-2.5 bg-teal-400', jump: 'poi', region: p.level, query: p.poi_id } }) - 1;
           const done = !!state.done[`poi:${p.level}:${p.poi_id}`];
           return `<article class="gcard rounded-2xl border border-slate-800 border-l-4 ${done ? 'border-l-emerald-500' : 'border-l-emerald-400'} bg-[#151a24] shadow-lg overflow-hidden">
             ${gHead('İlginç Yerler (POI)', `${CORE.poi.length} ayrı kayıt • Birleştirmesiz`, 'emerald', 'pin')}
@@ -1710,7 +1712,7 @@
         if (mapState.layers.quests && CORE.pins && CORE.pins.byOrder) {
           Object.values(CORE.pins.byOrder).forEach(v => {
             if (v.harita_id === mid && v.ana_pin && v.ana_pin.norm_xy) {
-              activePins.push({ norm_xy: v.ana_pin.norm_xy, world_xyz: v.ana_pin.world_xyz, name: `#${v.gorev_kodu} ${v.gorev_adi_tr}`, kind: 'Görev', extra: `${v.ana_pin.name || ''}${v.ana_pin.class ? ' · ' + entityShortType(v.ana_pin.class) : ''}`, ik: questShield(QUESTION_BY_CODE[v.gorev_kodu] || { kod: v.gorev_kodu }), cls: 'w-3.5 h-3.5 bg-amber-400 z-10', jump: 'quests', query: v.gorev_kodu || v.gorev_adi_tr, region: 'all' });
+              activePins.push({ norm_xy: v.ana_pin.norm_xy, world_xyz: v.ana_pin.world_xyz, name: `#${v.gorev_kodu} ${v.gorev_adi_tr}`, kind: 'Görev', extra: `${v.ana_pin.name || ''}${v.ana_pin.class ? ' · ' + entityShortType(v.ana_pin.class) : ''}`, ik: GAME_PIN, cls: 'w-3.5 h-3.5 bg-amber-400 z-10', jump: 'quests', query: v.gorev_kodu || v.gorev_adi_tr, region: 'all' });
             }
           });
         }
@@ -1729,10 +1731,10 @@
           (inns.hanlar || []).filter(r => r.harita === mid && r.xy).forEach(r => activePins.push({ norm_xy: r.xy, world_xyz: r.w, name: r.kod, kind: 'Han', extra: r.layer, cls: 'w-2.5 h-2.5 bg-orange-400', jump: 'inns', query: r.kod, region: r.harita }));
         }
         if (mapState.layers.trainers && CORE.pins && CORE.pins.egitmenPinleri) {
-          CORE.pins.egitmenPinleri.filter(t => t.koordinat && t.koordinat.level === mid && t.koordinat.norm_xy).forEach(t => activePins.push({ norm_xy: t.koordinat.norm_xy, world_xyz: t.koordinat.world_xyz, name: t.ad || t.kaynak_notu || 'Eğitmen', kind: 'Eğitmen', extra: t.kaynak_notu || '', ik: 'icons/map/skillTeacher_icon.png', cls: 'w-2.5 h-2.5 bg-purple-400', jump: null, query: '', region: mid }));
+          CORE.pins.egitmenPinleri.filter(t => t.koordinat && t.koordinat.level === mid && t.koordinat.norm_xy).forEach(t => activePins.push({ norm_xy: t.koordinat.norm_xy, world_xyz: t.koordinat.world_xyz, name: t.ad || t.kaynak_notu || 'Eğitmen', kind: 'Eğitmen', extra: t.kaynak_notu || '', cls: 'w-2.5 h-2.5 bg-purple-400', jump: null, query: '', region: mid }));
         }
         if (mapState.layers.shops && CORE.pins && CORE.pins.shopPinleri) {
-          CORE.pins.shopPinleri.filter(t => t.level === mid && t.norm_xy).forEach(t => activePins.push({ norm_xy: t.norm_xy, world_xyz: t.world_xyz, name: t.name, kind: 'Dükkan', extra: t.editor_layer || '', ik: 'icons/map/shop_icon.png', cls: 'w-2.5 h-2.5 bg-slate-300', jump: null, query: '', region: mid }));
+          CORE.pins.shopPinleri.filter(t => t.level === mid && t.norm_xy).forEach(t => activePins.push({ norm_xy: t.norm_xy, world_xyz: t.world_xyz, name: t.name, kind: 'Dükkan', extra: t.editor_layer || '', cls: 'w-2.5 h-2.5 bg-slate-300', jump: null, query: '', region: mid }));
         }
         if (mapState.layers.bedsSave) {
           const bs = await loadJSON('data/lazy/beds_save_capable.json');
@@ -1881,6 +1883,7 @@
             name: `#${qp.gorev_kodu} ${qp.gorev_adi_tr}`,
             kind: 'Görev',
             extra: `${qp.ana_pin.name || ''}${qp.ana_pin.class ? ' · ' + entityShortType(qp.ana_pin.class) : ''}`,
+            ik: GAME_PIN,
             cls: 'w-3.5 h-3.5 bg-amber-400 z-10',
             jump: 'quests',
             query: qp.gorev_kodu || qp.gorev_adi_tr,
@@ -2255,8 +2258,6 @@
         loadJSON('data/maps_meta.json'),
         loadJSON('data/pins.json'),
       ]);
-      QUESTION_BY_CODE = {};
-      (q.gorevler || []).forEach(x => { if (x.kod) QUESTION_BY_CODE[x.kod] = x; });
       ACH_LOGO = {};
       (a.eslesmeler || []).forEach(e => { if (e.ui_name_key && e.logo) ACH_LOGO[e.ui_name_key] = e.logo; });
       CORE = { quests: q.gorevler || [], kurallar: q.xml_kanitli_kurallar || [], achievements: a.basarimlar || [], recipes: r, poi: p.ilginc_yerler || [], treasures: t.hazine_noktalari || [], treasureMaps: tm.haritalar || [], treasureChests: tc.sandiklar || [], mapsMeta: m, pins: pn };
