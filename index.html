@@ -579,17 +579,17 @@
     });
     const rec = CORE.recipes || {};
     (CORE.quests || []).forEach(q => { addSearch('quests', `${q.sira ? '#' + q.sira + ' · ' : ''}${q.ad_tr || q.ad_en || q.kod}`, [q.kod, q.ad_en, q.bolge, q.mekan].filter(Boolean).join(' · '), q.ad_tr || q.kod, q.ad_en, q.kod, (q.npcler_tr || []).join(' ')); if (SEARCH_INDEX.length) SEARCH_INDEX[SEARCH_INDEX.length - 1].key = qKey(q); });
-    (CORE.achievements || []).forEach(a => addSearch('achievements', a.ad_tr, [enName(a.ad_tr), a.ui_name_key, `${a.ps5_puan ?? 0} PS5`].filter(Boolean).join(' · '), a.ad_tr || a.id, enName(a.ad_tr), a.aciklama_tr));
-    (rec.simya_tarifleri || []).forEach(a => addSearch('alchemy', a.ad_tr, [enName(a.ad_tr), `${(a.malzemeler || []).length} malzeme`, `${a.adim_sayisi || 0} adım`].filter(Boolean).join(' · '), a.ad_tr, enName(a.ad_tr), (a.malzemeler || []).map(m => m.ad_tr).join(' '), a.kullanim_tr));
+    (CORE.achievements || []).forEach(a => addSearch('achievements', a.ad_tr, [enName(a.ad_tr), a.ui_name_key, `${a.ps5_puan ?? 0} PS5`].filter(Boolean).join(' · '), a.ad_tr || a.id, enName(a.ad_tr)));
+    (rec.simya_tarifleri || []).forEach(a => addSearch('alchemy', a.ad_tr, [enName(a.ad_tr), `${(a.malzemeler || []).length} malzeme`, `${a.adim_sayisi || 0} adım`].filter(Boolean).join(' · '), a.ad_tr, enName(a.ad_tr), (a.malzemeler || []).map(m => m.ad_tr).join(' ')));
     (rec.demircilik_tarifleri || []).forEach(a => addSearch('smithing', a.ad_tr, [enName(a.ad_tr), a.kategori].filter(Boolean).join(' · '), a.ad_tr, enName(a.ad_tr), (a.malzemeler || []).map(m => m.ad_tr).join(' '), (a.urunler || []).map(u => u.ad_tr).join(' ')));
     const books = [...(rec.kitap_beceri_kosullari || []), ...(rec.kitap_odulleri || [])];
     const seenB = new Set();
-    books.forEach(b => { if (!b.ad_tr || seenB.has(b.ad_tr)) return; seenB.add(b.ad_tr); addSearch('books', b.ad_tr, [enName(b.ad_tr), b.xp_kazanci ? '+' + b.xp_kazanci + ' XP' : ''].filter(Boolean).join(' · '), b.ad_tr, enName(b.ad_tr), b.aciklama_tr); });
+    books.forEach(b => { if (!b.ad_tr || seenB.has(b.ad_tr)) return; seenB.add(b.ad_tr); addSearch('books', b.ad_tr, [enName(b.ad_tr), b.xp_kazanci ? '+' + b.xp_kazanci + ' XP' : ''].filter(Boolean).join(' · '), b.ad_tr, enName(b.ad_tr)); });
     (CORE.poi || []).forEach(p => addSearch('poi', `POI · ${p.poi_id || ''}`, [MAP_LABEL[p.level] || p.level, `${p.varlik_sayisi || 0} varlık`].filter(Boolean).join(' · '), p.poi_id, p.level));
     (CORE.treasures || []).forEach(t => addSearch('treasures', t.name || t.class || 'Hazine', [MAP_LABEL[t.level] || t.level, t.class].filter(Boolean).join(' · '), t.name || t.class || '', t.class, t.editor_layer));
     (CORE.treasureMaps || []).forEach(m => addSearch('treasure_maps', m.ad_tr, [enName(m.ad_tr), m.kategori].filter(Boolean).join(' · '), m.ad_tr, enName(m.ad_tr), m.aciklama_tr, (m.gorevler || []).join(' ')));
     (CORE.treasureChests || []).forEach(c => addSearch('treasure_chests', c.ad || c.class || 'Sandık', [MAP_LABEL[c.harita] || c.harita, c.class].filter(Boolean).join(' · '), c.ad || c.class || '', c.class, c.layer));
-    (CORE.kurallar || []).forEach(c => addSearch('rules', c.konu || String(c), c.kanit ? 'XML kanıtı' : '', c.konu || String(c), c.kanit));
+    (CORE.kurallar || []).forEach(c => addSearch('rules', c.konu || String(c), c.kanit ? 'XML kanıtı' : '', c.konu || String(c)));
   }
 
   let SEARCH_EXTRA_PROMISE = null;
@@ -613,7 +613,7 @@
           const d = CACHE[f];
           if (f.endsWith('perks_buffs.json')) {
             (d.perkler || []).forEach(x => addSearch('perks', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad));
-            (d.bufflar || []).forEach(x => addSearch('buffs', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad, x.aciklama_tr));
+            (d.bufflar || []).forEach(x => addSearch('buffs', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad));
           } else if (f.endsWith('items.json')) {
             (d.esyalar || []).forEach(x => addSearch('items', x.ad_tr || x.ad, [enName(x.ad_tr), x.kategori].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad, x.kategori));
           } else if (f.endsWith('inns.json')) {
@@ -902,10 +902,9 @@
     const TOTAL_NPC_DEATHS = Object.values(LOG_MAP).reduce((n, v) => n + ((v && v.kritik_npc_olumu) || []).length, 0);
     window.__LOC_ITEMS = [];
 
-    const autoOpenDetail = !!norm(state.search) && list.length === 1;
     const cards = slice.map(q => {
       const k = qKey(q);
-      const detOpen = !!state.openDetails[k] || autoOpenDetail;
+      const detOpen = !!state.openDetails[k];
       const done = !!state.done[k];
       const enr = q.enr || ENR_MAP[norm(q.ad_tr)] || null;
       const zr = (enr && (enr.r || enr.rozetler)) || {};
