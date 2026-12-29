@@ -273,7 +273,7 @@
     return `
       <div ${idPrefix === 'main' ? 'id="map-canvas-main"' : ''} class="relative w-full ${heightCls} rounded-xl border border-slate-700/80 bg-[#0b1018] overflow-hidden select-none"
            style="background-image:linear-gradient(rgba(148,163,184,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,0.07) 1px,transparent 1px);background-size:24px 24px;">
-        <img src="${esc(imgSrc)}" alt="${esc(mapId)}" onerror="this.style.display='none'" class="w-full h-full object-contain opacity-90 pointer-events-none" />
+        <img src="${esc(imgSrc)}" alt="${esc(mapId)}" loading="lazy" decoding="async" onerror="this.style.display='none'" class="w-full h-full object-contain opacity-90 pointer-events-none" />
         <div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/80 border border-slate-800 text-[10px] font-mono text-slate-300 pointer-events-none">${esc(mapId)} · ${pins.length} pin</div>
         ${dots}
       </div>`;
@@ -599,6 +599,7 @@
     (CORE.kurallar || []).forEach(c => addSearch('rules', c.konu || String(c), c.kanit ? 'XML kanıtı' : '', c.konu || String(c)));
   }
 
+  let ACH_LOGO = {};
   let SEARCH_EXTRA_PROMISE = null;
   async function ensureSearchIndex() {
     if (!SEARCH_INDEX.length) buildBaseIndex();
@@ -979,7 +980,7 @@
           <!-- Konum + Risk: kart çizgilerine 0-0 hizalı, bitişik dikdörtgenler -->
           ${(q.bolge || q.mekan || isTimed || isCrit) ? `
           <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-700/80 divide-x divide-slate-700/60 bg-[#121620]/50">
-            ${q.bolge ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-slate-800/80 text-slate-200 shrink-0"><i data-lucide="map" class="w-2.5 h-2.5 text-slate-300 shrink-0"></i> ${esc(q.bolge)}</span>` : ''}
+            ${q.bolge ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-slate-800/80 text-slate-200 shrink-0">${REGION_ICON[q.harita_id] ? `<img src="${esc(REGION_ICON[q.harita_id])}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-3.5 w-3.5 object-contain rounded-sm shrink-0" />` : '<i data-lucide="map" class="w-2.5 h-2.5 text-slate-300 shrink-0"></i>'} ${esc(q.bolge)}</span>` : ''}
             ${q.mekan ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-emerald-950/60 text-emerald-200 shrink-0"><i data-lucide="castle" class="w-2.5 h-2.5 text-emerald-400 shrink-0"></i> ${esc(q.mekan)}</span>` : ''}
             ${isTimed ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-orange-950/80 text-orange-300 shrink-0"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli${q.tm_sure ? ' · '+esc(q.tm_sure) : ''}</span>` : ''}
             ${isCrit ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-red-950/80 text-red-200 shrink-0"><i data-lucide="alert-triangle" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</span>` : ''}
@@ -1297,6 +1298,16 @@
   function gIcon(icon, color) {
     return `<span class="h-10 w-10 shrink-0 rounded-xl bg-${color}-500/15 border border-${color}-500/35 text-${color}-300 flex items-center justify-center"><i data-lucide="${icon}" class="w-5 h-5"></i></span>`;
   }
+  // Yalnızca ham XML icon_id ↔ orijinal PNG birebir eşleşmesi varsa gerçek ikon; yoksa tek arayüz sembolü (asla ikisi birden)
+  function gRealIcon(path, icon, color, size = 'h-10 w-10') {
+    return path
+      ? `<img src="${esc(path)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="${size} shrink-0 rounded-xl border border-${color}-500/35 bg-slate-900 object-contain p-0.5" />`
+      : gIcon(icon, color);
+  }
+  function gMiniIcon(path) {
+    return path ? `<img src="${esc(path)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="inline-block h-3.5 w-3.5 mr-0.5 align-[-2px] object-contain" />` : '';
+  }
+  const REGION_ICON = { kutnohorsko: 'icons/locations/kutna_hora_icon.png', trosecko: 'icons/locations/trosky_icon.png' };
 
   async function renderBody() {
       let html = '';
@@ -1321,7 +1332,7 @@
               <div class="p-4 space-y-2.5">
                 <div class="flex items-start gap-2.5">
                   ${gChk('ach:' + a.id, done)}
-                  ${gIcon('award', 'purple')}
+                  ${gRealIcon(ACH_LOGO[a.ui_name_key], 'award', 'purple')}
                   <div class="min-w-0 flex-1">
                     <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(a.ad_tr || a.id)}</h2>
                     <p class="text-[11px] text-slate-400">${enName(a.ad_tr) ? `<span class="text-slate-500">${esc(enName(a.ad_tr))}</span> · ` : ''}${esc(a.ui_name_key || a.id)} · ${esc(a.ps5_puan ?? 0)} PS5 / ${esc(a.gamerscore ?? 0)} GS</p>
@@ -1503,7 +1514,7 @@
             ${gHead('Simya', `${CORE.recipes.simya_tarifleri.length} Tarif • AlchemyRecipe.xml`, 'teal', 'flask-conical')}
             <div class="p-4 space-y-2.5">
               <div class="flex items-center gap-2.5">
-                ${gIcon('flask-conical', 'teal')}
+                ${gRealIcon(a.ikon_yolu, 'flask-conical', 'teal')}
                 <div class="min-w-0 flex-1">
                   <h2 class="text-sm font-bold text-slate-50">${esc(a.ad_tr)}</h2>
                   <p class="text-[11px] text-slate-400">${enName(a.ad_tr) ? `<span class="text-slate-500">${esc(enName(a.ad_tr))}</span> · ` : ''}AlchemyRecipe.xml • ${esc(a.malzemeler ? a.malzemeler.length : 0)} malzeme · ${esc(a.adim_sayisi || 0)} adım</p>
@@ -1517,7 +1528,7 @@
               <details class="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-[11px]" open>
                 <summary class="cursor-pointer flex items-center justify-between text-teal-200 font-medium"><span>Malzemeler &amp; Pişirme Adımları (${(a.adimlar || []).length} adım)</span><i data-lucide="chevron-right" class="chev w-3.5 h-3.5"></i></summary>
                 <div class="text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800 space-y-2">
-                  <div class="text-[10px] text-teal-200/90 font-medium">${(a.malzemeler || []).map(m => `${esc(m.ad_tr || m.item_id)}${enTag(m.ad_tr)} (${esc(m.adet || 1)})`).join(' + ') || 'Malzeme kaydı yok'}</div>
+                  <div class="text-[10px] text-teal-200/90 font-medium">${(a.malzemeler || []).map(m => `${gMiniIcon(m.ikon_yolu)}${esc(m.ad_tr || m.item_id)}${enTag(m.ad_tr)} (${esc(m.adet || 1)})`).join(' + ') || 'Malzeme kaydı yok'}</div>
                   ${a.kullanim_tr ? `<p class="text-slate-300 leading-relaxed">${esc(a.kullanim_tr)}</p>` : ''}
                   <ol class="space-y-1.5">
                     ${simyaAdimlari(a, UI18N.steps).map(st => {
@@ -1531,7 +1542,7 @@
                       </li>`;
                     }).join('')}
                   </ol>
-                  ${(a.urunler || []).length ? `<div class="text-teal-200/90 text-[10px] pt-1 border-t border-slate-800">Ürünler: ${a.urunler.map(u => `${esc(u.ad_tr || '')}${enTag(u.ad_tr)}`).filter(Boolean).join(' · ')}</div>` : ''}
+                  ${(a.urunler || []).length ? `<div class="text-teal-200/90 text-[10px] pt-1 border-t border-slate-800">Ürünler: ${a.urunler.map(u => `${gMiniIcon(u.ikon_yolu)}${esc(u.ad_tr || '')}${enTag(u.ad_tr)}`).filter(Boolean).join(' · ')}</div>` : ''}
                 </div>
               </details>
             </div>
@@ -1554,8 +1565,7 @@
             ${gHead('Demircilik', `${CORE.recipes.demircilik_tarifleri.length} Plan • ${CORE.recipes.demircilik_tarifleri.filter(x => (x.urunler || []).some(u => ITEM_MAP[u.item_id])).length} item.xml istatistikli`, 'orange', 'hammer')}
             <div class="p-4 space-y-2.5">
               <div class="flex items-center gap-2.5">
-                ${gIcon('hammer', 'orange')}
-                ${hasIcon ? `<img src="${esc(item.ikon_yolu)}" alt="${esc(item.ad_tr || '')}" onerror="this.style.display='none'" class="h-10 w-10 shrink-0 rounded-xl border border-orange-500/35 bg-slate-900 object-contain p-0.5" />` : ''}
+                ${gRealIcon(s.ikon_yolu || (hasIcon ? item.ikon_yolu : null), 'hammer', 'orange')}
                 <div class="min-w-0 flex-1">
                   <h2 class="text-sm font-bold text-slate-50">${esc(s.ad_tr || s.id)}</h2>
                   <p class="text-[11px] text-slate-400">${enName(s.ad_tr) ? `<span class="text-slate-500">${esc(enName(s.ad_tr))}</span> · ` : ''}${item && enName(item.ad_tr) ? `<span class="text-slate-500">${esc(enName(item.ad_tr))}</span> · ` : ''}${hasIcon ? 'Gerçek eşya ikonu • item.xml istatistik önizleme' : 'item.xml istatistik eşleşmesi yok'} • ${esc(s.kategori || '')}</p>
@@ -1569,9 +1579,9 @@
               <details class="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-[11px]" open>
                 <summary class="cursor-pointer flex items-center justify-between text-orange-200 font-medium"><span>Malzemeler &amp; Ürünler (${mats.length} malzeme · ${prods.length} ürün)</span><i data-lucide="chevron-right" class="chev w-3.5 h-3.5"></i></summary>
                 <div class="text-slate-300 mt-1.5 pt-1.5 border-t border-slate-800 space-y-1.5">
-                  <div class="text-[10px] text-orange-200/90 font-medium">${mats.length ? mats.map(m => `${esc(m.ad_tr || m.item_id)}${enTag(m.ad_tr)} (${esc(m.adet || 1)})`).join(' + ') : 'Malzeme kaydı yok'}</div>
+                  <div class="text-[10px] text-orange-200/90 font-medium">${mats.length ? mats.map(m => `${gMiniIcon(m.ikon_yolu)}${esc(m.ad_tr || m.item_id)}${enTag(m.ad_tr)} (${esc(m.adet || 1)})`).join(' + ') : 'Malzeme kaydı yok'}</div>
                   ${s.aciklama_tr ? `<p class="text-slate-300 leading-relaxed">${esc(s.aciklama_tr)}</p>` : ''}
-                  ${prods.length ? `<div class="text-[10px] text-amber-200/90 pt-1 border-t border-slate-800">Ürünler: ${prods.map(u => `${esc(u.ad_tr || u.item_id)}${enTag(u.ad_tr)}${u.min_kalite ? ' (kalite ≥ ' + esc(u.min_kalite) + ')' : ''}`).join(' · ')}</div>` : ''}
+                  ${prods.length ? `<div class="text-[10px] text-amber-200/90 pt-1 border-t border-slate-800">Ürünler: ${prods.map(u => `${gMiniIcon(u.ikon_yolu)}${esc(u.ad_tr || u.item_id)}${enTag(u.ad_tr)}${u.min_kalite ? ' (kalite ≥ ' + esc(u.min_kalite) + ')' : ''}`).join(' · ')}</div>` : ''}
                   ${item && item.ozellikler ? `<div class="text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800">item.xml: ${Object.entries(st).filter(([k]) => /Attack|Defense|MaxStatus|StrReq|AgiReq|Price|Weight/.test(k)).map(([k,v]) => `${k}=${esc(v)}`).join(' · ')}</div>` : ''}
                   ${s.kaynak_anomali ? `<div class="text-[10px] text-rose-300/90 pt-1 border-t border-rose-900/40">Kaynak uyarısı: ${esc(s.kaynak_anomali.aciklama || '')}</div>` : ''}
                 </div>
@@ -1589,7 +1599,7 @@
             <div class="p-4 space-y-2.5">
               <div class="flex items-start gap-2.5">
                 ${gChk('book:' + (b.ad_tr || b.item_id), done)}
-                ${gIcon('book-open', 'sky')}
+                ${gRealIcon(b.ikon_yolu, 'book-open', 'sky')}
                 <div class="min-w-0 flex-1">
                   <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(b.ad_tr || b.item_id)}</h2>
                   <p class="text-[11px] text-slate-400">${enName(b.ad_tr) ? `<span class="text-slate-500">${esc(enName(b.ad_tr))}</span> · ` : ''}Okundu işaretleme • ${b.xp_kazanci ? '+' + esc(b.xp_kazanci) + ' XP' : 'Resmî kitap ödülü'}</p>
@@ -1609,7 +1619,7 @@
           ? renderSimple('Perkler', `${pb.perkler.length} perk · ${pb.perkler.filter(p => p.ikon_yolu).length} gerçek ikon`, pb.perkler, p => `<article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-yellow-400 bg-[#151a24] shadow-lg overflow-hidden">
               ${gHead('Perkler', `${pb.perkler.length} Kayıt • ${pb.perkler.filter(x => x.ikon_yolu).length} gerçek ikon`, 'yellow', 'sparkles')}
               <div class="p-4 space-y-2.5">
-                <div class="flex items-center gap-2.5">${gIcon('sparkles', 'yellow')}<div class="min-w-0 flex-1"><h2 class="text-sm font-bold text-slate-50">${esc(p.ad_tr || p.ad)}</h2><p class="text-[11px] text-slate-400">${enName(p.ad_tr) ? `<span class="text-slate-500">${esc(enName(p.ad_tr))}</span> · ` : ''}${esc(p.ad || 'perk.xml')} · ${esc(p.kaynak || 'perk.xml')}</p></div></div>
+                <div class="flex items-center gap-2.5">${gRealIcon(p.ikon_yolu, 'sparkles', 'yellow')}<div class="min-w-0 flex-1"><h2 class="text-sm font-bold text-slate-50">${esc(p.ad_tr || p.ad)}</h2><p class="text-[11px] text-slate-400">${enName(p.ad_tr) ? `<span class="text-slate-500">${esc(enName(p.ad_tr))}</span> · ` : ''}${esc(p.ad || 'perk.xml')} · ${esc(p.kaynak || 'perk.xml')}</p></div></div>
                 <div class="flex flex-wrap gap-1.5 text-[10px]">
                   <span class="px-2 py-0.5 rounded-full ${p.otomatik_ogrenilir ? 'bg-emerald-950/60 text-emerald-200 border border-emerald-700/60' : 'bg-slate-800 text-slate-400 border border-slate-700'}">${p.otomatik_ogrenilir ? 'Otomatik Öğrenilebilir' : 'Otomatik Öğrenilmez'}</span>
                   <span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Kodeks Bağlantılı</span>
@@ -1623,7 +1633,7 @@
                 ${gHead('Etkiler (Buff)', `${pb.bufflar.length} Kayıt • ${pb.bufflar.filter(x => x.ad_tr).length} TR isimli`, 'emerald', 'shield-plus')}
                 <div class="p-4 space-y-2.5">
                   <div class="flex items-center gap-2.5">
-                    ${gIcon('shield-plus', neg ? 'red' : 'emerald')}
+                    ${gRealIcon(b.ikon_yolu, 'shield-plus', neg ? 'red' : 'emerald')}
                     <div class="min-w-0 flex-1"><h2 class="text-sm font-bold text-slate-50">${esc(b.ad_tr || b.ad)}</h2><p class="text-[11px] text-slate-400">${enName(b.ad_tr) ? `<span class="text-slate-500">${esc(enName(b.ad_tr))}</span> · ` : ''}${esc(b.ad || 'buff.xml')} • ${esc(b.kaynak || 'buff.xml')}</p></div>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${neg ? 'bg-red-950/70 text-red-200 border border-red-700/60' : 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/60'} shrink-0">${neg ? 'Olumsuz' : 'Pozitif'}</span>
                   </div>
@@ -2231,6 +2241,8 @@
         loadJSON('data/maps_meta.json'),
         loadJSON('data/pins.json'),
       ]);
+      ACH_LOGO = {};
+      (a.eslesmeler || []).forEach(e => { if (e.ui_name_key && e.logo) ACH_LOGO[e.ui_name_key] = e.logo; });
       CORE = { quests: q.gorevler || [], kurallar: q.xml_kanitli_kurallar || [], achievements: a.basarimlar || [], recipes: r, poi: p.ilginc_yerler || [], treasures: t.hazine_noktalari || [], treasureMaps: tm.haritalar || [], treasureChests: tc.sandiklar || [], mapsMeta: m, pins: pn };
       render();
     } catch (e) {
