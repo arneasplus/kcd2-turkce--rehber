@@ -58,7 +58,7 @@
     <div class="max-w-4xl mx-auto px-4 pb-2.5">
       <div class="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#151a24] px-2 py-1.5 focus-within:border-amber-500/70 transition">
         <div class="relative shrink-0">
-          <select id="search-scope" aria-label="Arama kapsamı" class="appearance-none bg-transparent pl-1 pr-4 py-1 text-[11px] font-semibold text-amber-300 focus:outline-none cursor-pointer max-w-[8.5rem]">
+          <select id="search-scope" aria-label="Arama kapsamı" class="hidden">
             <option value="all">Tümü</option>
             <option value="quests">Görevler</option>
             <option value="smithing">Demircilik</option>
@@ -79,7 +79,14 @@
             <option value="beds_sleep">Uyku Yatağı</option>
             <option value="dice">Zarlar</option>
           </select>
-          <span class="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-[9px] text-amber-300">▼</span>
+          <button id="scope-btn" type="button" aria-label="Arama kapsamı" aria-expanded="false"
+            class="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-amber-300 hover:bg-slate-800/80 transition">
+            <span id="scope-label">Tümü</span>
+            <i data-lucide="chevron-down" class="w-3 h-3"></i>
+          </button>
+          <div id="scope-menu" class="hidden absolute left-0 top-[calc(100%+6px)] z-50 w-64 max-h-72 overflow-y-auto rounded-xl border border-amber-500/40 bg-[#151a24] p-1.5 shadow-2xl">
+            <div class="grid grid-cols-2 gap-1" id="scope-options"></div>
+          </div>
         </div>
         <span class="w-px h-5 bg-slate-700 shrink-0"></span>
         <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0 pointer-events-none"></i>
@@ -955,10 +962,10 @@
         <!-- 1. Üst Meta Satırı + Başlık + Rozetler -->
         <div class="border-b border-slate-800/80">
           <div class="px-4 py-1.5 border-b border-slate-800/80 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-none bg-[#121620]">
-            <span class="inline-flex items-center gap-0">
+            <span class="inline-flex items-center gap-1.5">
               <button type="button" data-toggle="${esc(k)}" aria-label="Görevi tamamlandı işaretle" title="Görevi tamamlandı işaretle / kaldır"
-                class="h-4 w-4 shrink-0 rounded-[2px] ${done ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-slate-800 border border-slate-600 text-transparent hover:border-orange-400'} inline-flex items-center justify-center transition">
-                <i data-lucide="check" class="w-2.5 h-2.5 stroke-[3]"></i>
+                class="h-5 w-5 shrink-0 rounded-[3px] ${done ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-slate-800 border border-slate-600 text-transparent hover:border-orange-400'} inline-flex items-center justify-center transition">
+                <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
               </button>
               <span class="font-semibold text-amber-300">Sıra #${esc(q.sira ?? '?')}</span>
             </span>
@@ -2014,7 +2021,54 @@
     };
     if (gs && gc) {
       const scSel = document.getElementById('search-scope');
-      if (scSel) { scSel.value = state.searchScope || 'all'; if (!scSel._bound) { scSel._bound = true; scSel.addEventListener('change', () => { const token=(gs._searchToken=(gs._searchToken||0)+1); clearTimeout(gs._t); applyGlobalSearch(token); }); } }
+      const scBtn = document.getElementById('scope-btn');
+      const scMenu = document.getElementById('scope-menu');
+      const scLabel = document.getElementById('scope-label');
+      const scOpts = document.getElementById('scope-options');
+      const scopeLabels = {};
+      if (scSel) Array.from(scSel.options || []).forEach(o => { scopeLabels[o.value] = o.textContent; });
+      const syncScopeUI = () => {
+        if (!scSel) return;
+        const v = scSel.value || 'all';
+        if (scLabel) scLabel.textContent = scopeLabels[v] || v;
+        if (scOpts && scOpts.querySelectorAll) Array.from(scOpts.querySelectorAll('[data-scope]')).forEach(x => {
+          const on = x.dataset.scope === v;
+          x.className = 'w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-medium transition ' + (on ? 'bg-amber-500/20 text-amber-200' : 'text-slate-200 hover:bg-slate-800');
+        });
+      };
+      if (scSel && scOpts && !scOpts._built) {
+        scOpts._built = true;
+        scOpts.innerHTML = Object.keys(scopeLabels).map(v =>
+          `<button type="button" data-scope="${v}" class="w-full text-left px-2.5 py-2 rounded-lg text-[11px] font-medium text-slate-200 hover:bg-slate-800 transition">${esc(scopeLabels[v])}</button>`
+        ).join('');
+        Array.from(scOpts.querySelectorAll('[data-scope]')).forEach(b => b.addEventListener('click', () => {
+          scSel.value = b.dataset.scope;
+          state.searchScope = b.dataset.scope;
+          syncScopeUI();
+          scMenu.classList.add('hidden');
+          scBtn.setAttribute('aria-expanded', 'false');
+          const token = (gs._searchToken = (gs._searchToken || 0) + 1);
+          clearTimeout(gs._t);
+          applyGlobalSearch(token);
+        }));
+      }
+      if (scBtn && scMenu && !scBtn._bound) {
+        scBtn._bound = true;
+        scBtn.addEventListener('click', (e) => {
+          if (e && e.stopPropagation) e.stopPropagation();
+          syncScopeUI();
+          const open = scMenu.classList.contains('hidden');
+          scMenu.classList.toggle('hidden', !open);
+          scBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+          if (!scMenu.classList.contains('hidden') && e.target && (!scMenu.contains || !scMenu.contains(e.target)) && (!scBtn.contains || !scBtn.contains(e.target))) {
+            scMenu.classList.add('hidden');
+            scBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      if (scSel) { scSel.value = state.searchScope || 'all'; syncScopeUI(); if (!scSel._bound) { scSel._bound = true; scSel.addEventListener('change', () => { syncScopeUI(); const token=(gs._searchToken=(gs._searchToken||0)+1); clearTimeout(gs._t); applyGlobalSearch(token); }); } }
       gs.value = state.globalQuery;
       gc.classList.toggle('hidden', !state.globalQuery);
       if (!gs._bound) {
