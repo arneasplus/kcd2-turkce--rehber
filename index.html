@@ -742,9 +742,11 @@
       // Görev kodu için yalnızca gerçek kart kimliği kabul edilir; başka kartın Bitir/Bağlı zincirindeki kod yanıltmasın
       return blocks.findIndex(b => b.includes('id="quest-card-' + questCode + '"'));
     }
+    const dec = t => String(t || '').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+      .replace(/&(quot|apos|amp|lt|gt);/g, (_, e) => ({ quot:'"', apos:"'", amp:'&', lt:'<', gt:'>' }[e]));
     const hay = blocks.map(b => {
-      const attrs = [...b.matchAll(/title="([^"]*)"/g)].map(m => m[1]).join(' ');
-      return norm(b.replace(/<[^>]+>/g, ' ') + ' ' + attrs);
+      const attrs = [...b.matchAll(/title="([^"]*)"/g)].map(m => dec(m[1])).join(' ');
+      return norm(dec(b.replace(/<[^>]+>/g, ' ')) + ' ' + attrs);
     });
     const ns = [...new Set((needles || []).map(norm).filter(Boolean))].sort((a,b) => b.length - a.length);
     for (const n of ns) {
@@ -763,23 +765,34 @@
     const sc = document.getElementById('search-scope');
     const gc = document.getElementById('global-search-clear');
     if (gs) { clearTimeout(gs._t); gs._searchToken = (gs._searchToken || 0) + 1; }
-    // Eski hızlı mantık: kapsamı hedef bölüme al + tam adı değil KESİN arama anahtarını (kod / ad) yaz
-    // Böylece ilgili listede tek ilgili kayıt çıkar; "#3.3 · ..." gibi birleşik başlıkla boş sonuç olmaz.
-    const term = opts.section ? '' : String(opts.filter || opts.quest || opts.key || opts.title || '').trim();
+    // Arama kutusuna başlık/kod yazılmaz: hedef bölümün TAM LİSTESİ açılır, ilgili kayda kaydır + işaretle
     if (sc) sc.value = view;
     state.searchScope = view;
-    state.globalQuery = term;
-    if (gs) gs.value = term;
-    if (gc) gc.classList.toggle('hidden', !term);
+    state.globalQuery = '';
+    if (gs) gs.value = '';
+    if (gc) gc.classList.add('hidden');
     state.hideDone = false;
-    await nav(view, { inline: true, search: term, filter: 'all', region: 'all', page: 1 });
-    const host = document.getElementById('inline-section') || document.getElementById('preview-wrapper');
-    const html = host ? host.innerHTML : '';
-    const cards = host && host.querySelectorAll ? Array.from(host.querySelectorAll('article')) : [];
+    await nav(view, { inline: true, search: '', filter: 'all', region: 'all', page: 1 });
+    if (opts.section) return false;
+    const needles = [opts.filter, opts.quest, opts.key, opts.title].filter(Boolean);
     const questCode = view === 'quests' ? (opts.quest || opts.key || '') : '';
-    const idx = matchExactCard(html, [opts.filter, opts.quest, opts.key, opts.title].filter(Boolean), questCode);
-    if (idx >= 0 && cards[idx]) highlightCard(cards[idx]);
-    return idx >= 0;
+    for (let guard = 0; guard < 260; guard++) {
+      const wrapper = document.getElementById('preview-wrapper');
+      const sec = document.getElementById('inline-section');
+      const host = (sec && sec.innerHTML) ? sec : (wrapper || sec);
+      const html = host ? host.innerHTML : '';
+      const cards = (sec && sec.querySelectorAll && sec.querySelectorAll('article').length)
+        ? Array.from(sec.querySelectorAll('article'))
+        : (wrapper && wrapper.querySelectorAll ? Array.from(wrapper.querySelectorAll('article')) : []);
+      const idx = matchExactCard(html, needles, questCode);
+      if (idx >= 0 && cards[idx]) { highlightCard(cards[idx]); return true; }
+      const m = [...html.matchAll(/>(\d+)\s*\/\s*(\d+)\s*\(([\d.]+)\)<\/span>/g)].pop();
+      const totalPages = m ? Number(m[2]) : 1;
+      if (!m || state.page >= totalPages) break;
+      state.page += 1;
+      await render();
+    }
+    return false;
   }
 
   async function jumpToQuestCard(code, allowPageChange = false) {
