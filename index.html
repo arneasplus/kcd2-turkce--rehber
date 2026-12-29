@@ -1390,11 +1390,11 @@
     return 'icons/map/quest_side_blue_icon.png';
   }
 
-  async function renderBody() {
+  async function renderBody(view = state.view) {
       let html = '';
-      if (state.view === 'home') html = renderHome();
-      else if (state.view === 'quests') html = await renderQuests();
-      else if (state.view === 'achievements') {
+      if (view === 'home') html = renderHome();
+      else if (view === 'quests') html = await renderQuests();
+      else if (view === 'achievements') {
         await ensureI18N();
         setHeader('Başarımlar', `${CORE.achievements.length} başarım · 83 logo`, true);
         const qs = norm(state.search);
@@ -1429,13 +1429,13 @@
               </div>
             </article>`;
           }).join('') || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Eşleşen başarım yok.</div>'}</div>` + pager(total, totalPages);
-      } else if (state.view === 'rules') {
+      } else if (view === 'rules') {
         html = renderSimple('XML Kanıtlı Kurallar', `${CORE.kurallar.length} ham XML kuralı`, CORE.kurallar, c => `
           <article class="rounded-2xl border border-slate-800 border-l-4 border-l-sky-500 bg-[#151a24] p-3.5 space-y-1">
             <div class="text-xs font-semibold text-sky-300">${esc(c.konu)}</div>
             <div class="text-[11px] text-slate-400 font-mono leading-relaxed">${esc(c.kanit)}</div>
           </article>`, 'Kural ara...');
-      } else if (state.view === 'poi') {
+      } else if (view === 'poi') {
         window.__LOC_ITEMS = [];
         if (state.poiTab === 'tipler') {
           if (!CORE.poiTipleri) { const wd = await loadJSON(SEARCH_EXTRA_ROWS); CORE.poiTipleri = wd.poi_tipleri || []; }
@@ -1469,7 +1469,7 @@
             </div>
           </article>`;
         }, 'POI kimliği, bölge veya alt varlık ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]); }
-      } else if (state.view === 'treasures') {
+      } else if (view === 'treasures') {
         window.__LOC_ITEMS = [];
         html = renderSimple('Hazine & Sandık (Strict)', `${CORE.treasures.length} ham XML nokta`, CORE.treasures, t => {
           const idx = window.__LOC_ITEMS.push({ mapId: t.level, layerKey: 'treasures', pin: { norm_xy: t.norm_xy, world_xyz: t.world_xyz, name: t.name, kind: 'Hazine', extra: t.class, cls: 'w-2.5 h-2.5 bg-amber-300', jump: 'treasures', region: t.level, query: t.name } }) - 1;
@@ -1499,7 +1499,7 @@
             </div>
           </article>`;
         }, 'Hazine ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
-      } else if (state.view === 'treasure_maps') {
+      } else if (view === 'treasure_maps') {
         await ensureI18N();
         setHeader('Hazine Haritaları', `${CORE.treasureMaps.length} resmî harita · kaynak & NPC bilgileri`, true);
         const qs = norm(state.search);
@@ -1541,7 +1541,7 @@
               ${(m.kaynaklar_xml||[]).length ? `<details class="rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-[11px]"><summary class="cursor-pointer flex items-center justify-between text-amber-200 font-medium"><span>Nereden Bulunur / XML Kaynağı (${m.kaynaklar_xml.length})</span><i data-lucide="chevron-right" class="chev w-3.5 h-3.5"></i></summary><div class="mt-1.5 pt-1.5 border-t border-slate-800 space-y-1">${m.kaynaklar_xml.map(k => `<div class="text-slate-300 font-mono text-[10px] break-words">${esc(k)}</div>`).join('')}</div></details>` : ''}
             </div>
           </article>`).join('') || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Eşleşen harita yok.</div>'}</div>` + pager(total, totalPages);
-      } else if (state.view === 'treasure_chests') {
+      } else if (view === 'treasure_chests') {
         window.__LOC_ITEMS = [];
         html = renderSimple('Hazine Sandıkları (Saf Stash)', `${CORE.treasureChests.length} hazine/harita bağlantılı sandık · dünya sandıklarından ayrı`, CORE.treasureChests, c => {
           const idx = window.__LOC_ITEMS.push({ mapId: c.harita, layerKey: 'treasures', pin: { norm_xy: c.xy, world_xyz: c.w, name: c.ad, kind: 'Hazine Sandığı', extra: c.layer, cls: 'w-3 h-3 bg-yellow-400 ring-1 ring-amber-200/70', jump: 'treasure_chests', region: c.harita, query: c.ad } }) - 1;
@@ -1566,7 +1566,7 @@
             </div>
           </article>`;
         }, 'Hazine sandığı ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky (35)'},{id:'kutnohorsko',label:'Kuttenberg (6)'}]);
-      } else if (state.view === 'world_stashes') {
+      } else if (view === 'world_stashes') {
         window.__LOC_ITEMS = [];
         const d = await loadJSON('data/lazy/stash_4616.json');
         const arr = Array.isArray(d) ? d : (d.kayitlar || d.stashlar || Object.values(d).find(v => Array.isArray(v)) || []);
@@ -1597,7 +1597,7 @@
             </div>
           </article>`;
         }, 'Dünya sandığı ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
-      } else if (state.view === 'alchemy') {
+      } else if (view === 'alchemy') {
         await ensureI18N();
         html = renderSimple('Simya', `${CORE.recipes.simya_tarifleri.length} resmî tarif`, CORE.recipes.simya_tarifleri, a => `
           <article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-teal-400 bg-[#151a24] shadow-lg overflow-hidden">
@@ -1637,7 +1637,7 @@
               </details>
             </div>
           </article>`, 'İksir ara...');
-      } else if (state.view === 'smithing') {
+      } else if (view === 'smithing') {
         await ensureI18N();
         const itemD = await loadJSON('data/lazy/items.json');
         const ITEM_MAP = {};
@@ -1679,7 +1679,7 @@
             </div>
           </article>`;
         }, 'Plan ara...');
-      } else if (state.view === 'books') {
+      } else if (view === 'books') {
         await ensureI18N();
         const allB = [...CORE.recipes.kitap_beceri_kosullari, ...CORE.recipes.kitap_odulleri];
         html = renderSimple('Kitaplar', `${allB.length} resmî kitap`, allB, b => {
@@ -1702,10 +1702,10 @@
             </div>
           </article>`;
         }, 'Kitap ara...');
-      } else if (state.view === 'perks' || state.view === 'buffs') {
+      } else if (view === 'perks' || view === 'buffs') {
         await ensureI18N();
         const pb = await loadJSON('data/lazy/perks_buffs.json');
-        html = state.view === 'perks'
+        html = view === 'perks'
           ? renderSimple('Perkler', `${pb.perkler.length} perk · ${pb.perkler.filter(p => p.ikon_yolu).length} gerçek ikon`, pb.perkler, p => `<article class="gcard rounded-2xl border border-slate-800 border-l-4 border-l-yellow-400 bg-[#151a24] shadow-lg overflow-hidden">
               ${gHead('Perkler', `${pb.perkler.length} Kayıt • ${pb.perkler.filter(x => x.ikon_yolu).length} gerçek ikon`, 'yellow', 'sparkles')}
               <div class="p-4 space-y-2.5">
@@ -1733,7 +1733,7 @@
                 </div>
               </article>`;
             }, 'Buff ara...');
-      } else if (state.view === 'save_rooms') {
+      } else if (view === 'save_rooms') {
         window.__LOC_ITEMS = [];
         const d = await loadJSON('data/lazy/player_save_rooms.json');
         html = renderSimple("Henry Özel / Kayıtlı Odalar", `${d.toplam} rentRoom / OneNight odası`, d.odalar, r => {
@@ -1748,7 +1748,7 @@
             <div class="text-[10px] text-slate-500 truncate" title="${esc(r.layer)}">${esc(r.layer)}</div>
           </article>`;
         }, 'Oda ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'}]);
-      } else if (state.view === 'inns') {
+      } else if (view === 'inns') {
         window.__LOC_ITEMS = [];
         const d = await loadJSON('data/lazy/inns.json');
         html = renderSimple('Hanlar & Tavernalar', `${d.toplam} han konumu`, d.hanlar, r => {
@@ -1763,13 +1763,13 @@
             <div class="text-[10px] text-slate-500 truncate" title="${esc(r.layer)}">${esc(r.layer)}</div>
           </article>`;
         }, 'Han ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'}]);
-      } else if (state.view === 'beds_save' || state.view === 'beds_sleep') {
+      } else if (view === 'beds_save' || view === 'beds_sleep') {
         window.__LOC_ITEMS = [];
-        const isSave = state.view === 'beds_save';
+        const isSave = view === 'beds_save';
         const fn = isSave ? 'beds_save_capable.json' : 'beds_sleep_only.json';
         const d = await loadJSON(`data/lazy/${fn}`);
         html = renderSimple(isSave ? 'Kayıtlı Yataklar (Uyu + Kaydet)' : 'Sadece Uyku Yatakları', `${d.toplam} saf BedTrigger`, d.yataklar, r => {
-          const idx = window.__LOC_ITEMS.push({ mapId: r.harita, layerKey: isSave ? 'bedsSave' : 'bedsSleep', pin: { norm_xy: r.xy, world_xyz: r.w, name: r.ad, kind: isSave ? 'Kayıtlı Yatak' : 'Sadece Uyku', extra: r.layer, cls: isSave ? 'w-2 h-2 bg-sky-400' : 'w-2 h-2 bg-slate-400', jump: state.view, region: r.harita, query: r.ad } }) - 1;
+          const idx = window.__LOC_ITEMS.push({ mapId: r.harita, layerKey: isSave ? 'bedsSave' : 'bedsSleep', pin: { norm_xy: r.xy, world_xyz: r.w, name: r.ad, kind: isSave ? 'Kayıtlı Yatak' : 'Sadece Uyku', extra: r.layer, cls: isSave ? 'w-2 h-2 bg-sky-400' : 'w-2 h-2 bg-slate-400', jump: view, region: r.harita, query: r.ad } }) - 1;
           return `
           <article class="rounded-2xl border border-slate-800 border-l-4 ${isSave ? 'border-l-sky-500' : 'border-l-slate-600'} bg-[#151a24] p-3 space-y-1.5">
             <div class="flex items-center justify-between gap-2"><div class="text-xs font-semibold text-slate-200 truncate" title="${esc(r.ad)}">${esc(r.ad)}</div><span class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 text-slate-300 shrink-0">${esc(MAP_LABEL[r.harita] || r.harita)}</span></div>
@@ -1779,11 +1779,11 @@
             </div>
           </article>`;
         }, 'Yatak ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
-      } else if (state.view === 'items') {
+      } else if (view === 'items') {
         const d = await loadJSON('data/lazy/items.json');
         html = renderSimple('Eşya Kataloğu', `${d.esyalar.length} eşya`, d.esyalar, it => `
           <article class="rounded-2xl border border-slate-800 bg-[#151a24] p-3 flex items-center justify-between gap-2"><div class="text-xs font-semibold text-slate-100 truncate" title="${esc(it.ad_tr || it.ad_en || it.name)}">${esc(it.ad_tr || it.ad_en || it.name)}</div><span class="text-[10px] text-slate-400">${esc(it.kategori || '')}</span></article>`, 'Eşya ara...');
-      } else if (state.view === 'maps') {
+      } else if (view === 'maps') {
         await ensureMapData();
         setHeader('Haritalar (Pinli)', 'Görev, POI, Hazine, Kayıtlı Oda, Han ve Yatak pinleri', true);
         const mid = mapState.mapId;
@@ -1918,16 +1918,14 @@
           const hb = document.getElementById('btn-back');
           const keep = [ht.textContent, hs.textContent, hb.classList.contains('hidden')];
           const sec = state.homeModule;
-          state.view = sec;
           let secHtml = '';
           INLINE_RENDER = true;
-          try { secHtml = await renderBody(); } finally { INLINE_RENDER = false; }
+          try { secHtml = await renderBody(sec); } finally { INLINE_RENDER = false; }
           if (seq !== RENDER_SEQ) {
             ht.textContent = keep[0]; hs.textContent = keep[1]; hb.classList.toggle('hidden', keep[2]);
             return;
           }
           const secTitle = ht.textContent;
-          state.view = 'home';
           ht.textContent = keep[0]; hs.textContent = keep[1]; hb.classList.toggle('hidden', keep[2]);
           html += `<section id="inline-section" class="rounded-2xl border border-amber-500/40 bg-[#151a24] overflow-hidden">
             <div class="px-4 py-2 border-b border-slate-800/80 bg-[#121620] flex items-center justify-between text-[11px] gap-2">
