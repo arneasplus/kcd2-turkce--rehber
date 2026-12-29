@@ -308,10 +308,11 @@
 
   function qKey(q) { return q.kod || `S${q.sira}`; }
 
+  let INLINE_RENDER = false;
   function setHeader(title, sub, showBack) {
     document.getElementById('hdr-title').textContent = title;
     document.getElementById('hdr-sub').textContent = sub;
-    document.getElementById('btn-back').classList.toggle('hidden', !showBack);
+    if (!INLINE_RENDER) document.getElementById('btn-back').classList.toggle('hidden', !showBack);
   }
 
   function applyToggles() {
@@ -975,7 +976,7 @@
   async function renderQuests() {
     // 3 ek veri paralel ve arka planda; ilk görev listesi 7 çekirdek JSON ile anında boyanır
     if (!ENR_MAP || !LOG_MAP || !SUMMARIES) {
-      ensureExtras().then(() => { if (state.view === 'quests') render(); }).catch(() => {});
+      ensureExtras().then(() => { if (state.view === 'quests' && !state.homeModule) render(); }).catch(() => {});
     }
     setHeader('Görevler', `${CORE.quests.length} görev · 2.170 adım · 205 XML günlük`, true);
     const qs = norm(state.search);
@@ -1009,7 +1010,7 @@
       const zo = (enr && (enr.o || enr.odul_sinyalleri)) || {};
       const zs = (enr && (enr.h || enr.ham_sayilar)) || {};
       const zsTimer = (enr && (enr.zs || enr.zamanlayici_saat_ornekleri)) || [];
-      const log = LOG_MAP[q.id] || null;
+      const log = LOG_MAP ? (LOG_MAP[q.id] || null) : null;
       const isTimed = !!q.tm || !!zr.zamanlayici || /süre|time/i.test(q.risk_etiket || '');
       const isCrit = !!q.missable || (q.ezer_list || []).length > 0 || (q.ezilen_by || []).length > 0 || (q.kapisi || []).length > 0;
       const borderCls = done ? 'border-l-emerald-500' : (isCrit ? 'border-l-red-500' : (isTimed ? 'border-l-orange-500' : (q.tur === 'Ana görev' ? 'border-l-amber-500' : 'border-l-sky-500')));
@@ -1897,8 +1898,10 @@
   }
 
   let LAST_RENDER_KEY = '';
+  let RENDER_SEQ = 0;
 
   async function render() {
+    const seq = ++RENDER_SEQ;
     const w = document.getElementById('preview-wrapper');
     const rk = JSON.stringify([state.view, state.homeModule, state.search, state.filter, state.region, state.page]);
     const openIdx = rk === LAST_RENDER_KEY && w.querySelectorAll
@@ -1916,7 +1919,13 @@
           const keep = [ht.textContent, hs.textContent, hb.classList.contains('hidden')];
           const sec = state.homeModule;
           state.view = sec;
-          const secHtml = await renderBody();
+          let secHtml = '';
+          INLINE_RENDER = true;
+          try { secHtml = await renderBody(); } finally { INLINE_RENDER = false; }
+          if (seq !== RENDER_SEQ) {
+            ht.textContent = keep[0]; hs.textContent = keep[1]; hb.classList.toggle('hidden', keep[2]);
+            return;
+          }
           const secTitle = ht.textContent;
           state.view = 'home';
           ht.textContent = keep[0]; hs.textContent = keep[1]; hb.classList.toggle('hidden', keep[2]);
@@ -1930,8 +1939,10 @@
         }
       } else {
         html = await renderBody();
+        if (seq !== RENDER_SEQ) return;
       }
       html += renderInlineMapDrawer();
+      if (seq !== RENDER_SEQ) return;
       w.innerHTML = html;
       bindEvents();
       if (openIdx.length && w.querySelectorAll) {
