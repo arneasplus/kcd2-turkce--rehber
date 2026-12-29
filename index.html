@@ -217,7 +217,7 @@
         <button type="button" data-close-map-drawer class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[10px]">Kapat ✕</button>
       </div>
       <div class="p-3 space-y-2">
-        ${renderPinCanvas(im.mapId, pin ? [pin] : [], 'h-64', 'inline-map')}
+        ${renderPinCanvas(im.mapId, pin ? [pin] : [], 'h-64', 'inline-map', true)}
         ${pin && pin.name ? `<div class="text-[11px] text-slate-200 truncate" title="${esc(pin.name)}">${esc(pin.name)}${pin.kind ? ' · ' + esc(pin.kind) : ''}</div>` : ''}
       </div>
     </section>`;
@@ -245,7 +245,7 @@
   async function ensureI18N() {
     if (UI18N) return UI18N;
     if (!I18N_PROMISE) {
-      I18N_PROMISE = loadJSON('data/lazy/i18n_ui.json').then(d => {
+      I18N_PROMISE = loadJSON('data/lazy/i18n_short.json').then(d => {
         UI18N = { steps: d.steps || {}, en: d.en_by_tr || {} };
         refreshSearchIndex();   // İngilizce adlar indekse eklenir (ek ağ isteği yok)
         return UI18N;
@@ -279,8 +279,8 @@
     return found || direct || null;
   }
 
-  function renderPinCanvas(mapId, pins, heightCls = 'h-64', idPrefix = 'map') {
-    const imgSrc = `maps/${mapId}.webp`;
+  function renderPinCanvas(mapId, pins, heightCls = 'h-64', idPrefix = 'map', useThumb = false) {
+    const imgSrc = `maps/${useThumb ? 'thumb_' : ''}${mapId}.webp`; // küçük çekmecelerde 1024px önizleme, oran aynı → pin kalibrasyonu korunur
     const sel = idPrefix === 'main' ? mapState.selected : null;
     const dots = pins.map((p, idx) => {
       const xy = p.norm_xy || p.xy;
@@ -846,20 +846,15 @@
     `;
   }
 
-  async function ensureExtras() {
-    if (!ENR_MAP) {
-      const e = await loadJSON('data/enrichment.json');
+  function ensureExtras() {
+    const jobs = [];
+    if (!ENR_MAP) jobs.push(loadJSON('data/enrichment.json').then(e => {
       ENR_MAP = {};
       (e.gorevler || []).forEach(x => { if (x.gorev_adi_tr) ENR_MAP[norm(x.gorev_adi_tr)] = x; });
-    }
-    if (!LOG_MAP) {
-      const l = await loadJSON('data/logs.json');
-      LOG_MAP = l.by_id || {};
-    }
-    if (!SUMMARIES) {
-      const sm = await loadJSON('data/lazy/quest_summaries.json');
-      SUMMARIES = sm.ozetler || {};
-    }
+    }));
+    if (!LOG_MAP) jobs.push(loadJSON('data/logs.json').then(l => { LOG_MAP = l.by_id || {}; }));
+    if (!SUMMARIES) jobs.push(loadJSON('data/lazy/quest_summaries.json').then(sm => { SUMMARIES = sm.ozetler || {}; }));
+    return Promise.all(jobs);
   }
 
   const LOG_CATS = [
@@ -870,6 +865,15 @@
     ['atlanan_adim_veya_alternatif', 'Atlanan / Alternatif', 'text-sky-200 bg-sky-950/60 border-sky-700/50'],
     ['baslangic_ve_guncelleme', 'Başlangıç & Güncelleme', 'text-slate-300 bg-slate-800/70 border-slate-700'],
   ];
+
+  const LOG_GROUPS = [
+    { key:'basarili_tamamlanma', label:'Başarılı / Tamamlanan', pill:'bg-emerald-950 text-emerald-300 border border-emerald-700/60', wrap:'border-t border-slate-800/60 first:border-t-0', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300', ttl:'text-emerald-300 font-medium', meta:'text-[10px] text-slate-500 ml-1', p:'mt-0.5' },
+    { key:'basarisiz_tamamlama', label:'Başarısız Tamamlama', pill:'bg-red-950 text-red-200 border border-red-600/70', wrap:'border-t border-red-900/50 first:border-t-0 bg-red-950/15', sum:'text-red-300', body:'px-3 pb-2.5 pt-1 text-[11px] text-red-100/90 space-y-1', ttl:'font-medium text-red-200', meta:'text-[10px] text-red-400/90 ml-1', p:'' },
+    { key:'kritik_npc_olumu', label:'Kritik — NPC Ölümü', pill:'bg-red-950/80 text-red-300/90 border border-red-800/60', wrap:'border-t border-red-900/40 first:border-t-0', sum:'text-red-300/80', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-400', ttl:'font-medium text-red-300', meta:'text-[10px] text-red-400/90 ml-1', p:'' },
+    { key:'kritik_sure_veya_basarisizlik', label:'Kritik — Süre / Başarısızlık', pill:'bg-orange-950 text-orange-200 border border-orange-700/70', wrap:'border-t border-orange-900/50 first:border-t-0 bg-orange-950/15', sum:'text-orange-300', body:'px-3 pb-2.5 pt-1 text-[11px] text-orange-100/90 space-y-1', ttl:'font-medium text-orange-200', meta:'text-[10px] text-orange-400/90 ml-1', p:'' },
+    { key:'atlanan_adim_veya_alternatif', label:'Atlanan Adım / Alternatif Yol', pill:'bg-slate-800 text-slate-300 border border-slate-700', wrap:'border-t border-slate-800/60 first:border-t-0', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300 space-y-1 border-t border-slate-800/70', ttl:'font-medium text-slate-200', meta:'text-[10px] text-slate-500 ml-1', p:'' },
+  ];
+  const TOTAL_NPC_DEATHS = Object.values(LOG_MAP || {}).reduce((n, v) => n + ((v && v.kritik_npc_olumu) || []).length, 0);
 
   const LOG_STATE = {
     None:      { tr: 'Başlangıç',  cls: 'bg-slate-800/90 text-slate-400 border-slate-700/70' },
@@ -904,8 +908,75 @@
     }).join('');
   }
 
+
+  // Görev günlüğü ve adım çekmeceleri yalnızca kullanıcı açtığında üretilir (ilk DOM belirgin biçimde hafifler)
+  function buildQuestDrawer(kind, k) {
+    const q = QUEST_BY_KEY.get(k);
+    if (!q) return '<div class="px-4 py-3 text-xs text-slate-500">Görev verisi yükleniyor…</div>';
+    const log = LOG_MAP ? (LOG_MAP[q.id] || null) : null;
+    if (kind === 'journal') {
+      const logTotal = log ? LOG_GROUPS.reduce((acc, g) => acc + ((log[g.key] || []).length), 0) + ((log.baslangic_ve_guncelleme || []).length) : 0;
+      const title = '<span class="text-xs font-semibold text-amber-300 inline-flex items-center gap-1.5"><i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> Görev Günlük (' + logTotal + ')</span>';
+      const head = document.getElementById('journal-title-' + k);
+      if (head) head.innerHTML = title;
+      return `
+            ${LOG_GROUPS.map((g, gi) => {
+              const items = (log && log[g.key]) || [];
+              const emptyMsg = g.key === 'kritik_npc_olumu'
+                ? `Bu görevde kritik NPC ölümü kaydı yok (tüm oyunda ${TOTAL_NPC_DEATHS} kayıt).`
+                : `Bu görevde ${g.label.toLocaleLowerCase('tr-TR')} kaydı yok.`;
+              return `<details ${g.key === 'basarisiz_tamamlama' && items.length ? 'open' : ''} class="${g.wrap}">
+                <summary class="px-2 py-2 cursor-pointer flex items-center justify-between hover:brightness-110">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${g.pill}">${g.label} (${items.length})</span>
+                  <i data-lucide="chevron-right" class="chev w-4 h-4 ${g.sum}"></i>
+                </summary>
+                <div class="${g.body}">
+                  ${items.length ? items.map(it => {
+                    const ttl = Array.isArray(it) ? (it[0] || '') : (it.hedef_adi_tr || it.hedef_kodu || '');
+                    const dsc = Array.isArray(it) ? (it[1] || '') : (it.metin_tr || it.durum || '');
+                    const meta = Array.isArray(it) ? [it[2], it[3]].filter(Boolean).join(' · ') : '';
+                    return `<div><div class="${g.ttl}">${esc(ttl)}${meta ? `<span class="${g.meta}">${esc(meta)}</span>` : ''}</div>${dsc ? `<p class="${g.p}">${esc(dsc)}</p>` : ''}</div>`;
+                  }).join('') : emptyMsg}
+                </div>
+              </details>`;
+            }).join('')}
+          </div>`;
+    }
+    const { byTitle: stepLogs, extra: extraStepLogs } = splitStepLogs(q.st || [], log && log.baslangic_ve_guncelleme);
+    const steps = q.st || [];
+    const stDone = steps.filter(s => state.done[`${k}:s${s.s}`]).length;
+    const stPct = steps.length ? Math.round((stDone / steps.length) * 100) : 0;
+    return `
+            ${steps.length ? `<ul class="space-y-1.5">${steps.map(s => {
+              const sk = `${k}:s${s.s}`;
+              const sd = !!state.done[sk];
+              const lines = renderStepLogLines(stepLogs.get(s.t) || []);
+              return `<li>
+                <div class="flex items-start gap-2 leading-snug">
+                  <input type="checkbox" data-toggle-chk="${esc(sk)}" ${sd ? 'checked' : ''} class="mt-0.5 h-3.5 w-3.5 accent-emerald-500 shrink-0 cursor-pointer" />
+                  <span class="${sd ? 'line-through text-slate-500' : 'text-slate-200'}"><span class="text-slate-500 font-mono text-[10px] mr-1">${esc(s.s)}.</span>${esc(s.t)}${s.opt ? ' <span class="text-[10px] text-sky-400">(opsiyonel)</span>' : ''}</span>
+                </div>
+                ${lines}
+              </li>`;
+            }).join('')}</ul>` : 'Bu görev için adım kaydı yok.'}
+            ${extraStepLogs.length ? `<details class="mt-2 pt-2 border-t border-slate-800/70">
+              <summary class="cursor-pointer text-[10px] font-medium text-slate-400 hover:text-slate-200">Günlüğe Özel Ek Kayıtlar (${extraStepLogs.length})</summary>
+              <div class="mt-1.5 space-y-1.5">${extraStepLogs.map(r => {
+                const m = LOG_STATE[r.st] || LOG_STATE.None;
+                return `<div>
+                  <div class="text-[10px] font-medium text-slate-300" title="${esc(r.ttl)}">${esc(r.ttl)} <span class="px-1 py-0.5 rounded border text-[9px] ml-1 ${m.cls}" title="${esc(r.raw && r.raw !== 'None' ? r.st + ' · ' + r.raw : r.st)}">${esc(m.tr)}</span></div>
+                  <div class="mt-0.5 ml-2 pl-2 border-l border-slate-700/70 text-[10px] leading-snug text-slate-400" title="${esc(r.dsc)}">${esc(r.dsc)}</div>
+                </div>`;
+              }).join('')}</div>
+            </details>` : ''}
+          </div>`;
+  }
+
   async function renderQuests() {
-    await ensureExtras();
+    // 3 ek veri paralel ve arka planda; ilk görev listesi 7 çekirdek JSON ile anında boyanır
+    if (!ENR_MAP || !LOG_MAP || !SUMMARIES) {
+      ensureExtras().then(() => { if (state.view === 'quests') render(); }).catch(() => {});
+    }
     setHeader('Görevler', `${CORE.quests.length} görev · 2.170 adım · 205 XML günlük`, true);
     const qs = norm(state.search);
     const CODE_NAME = {};
@@ -926,21 +997,14 @@
     const { slice, totalPages, total } = paginate(list);
 
     // Referans #3.2 Yolculuk kartı — birebir bölüm/renk/sınıf düzeni, gerçek veriye bağlı
-    const LOG_GROUPS = [
-      { key:'basarili_tamamlanma', label:'Başarılı / Tamamlanan', pill:'bg-emerald-950 text-emerald-300 border border-emerald-700/60', wrap:'border-t border-slate-800/60 first:border-t-0', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300', ttl:'text-emerald-300 font-medium', meta:'text-[10px] text-slate-500 ml-1', p:'mt-0.5' },
-      { key:'basarisiz_tamamlama', label:'Başarısız Tamamlama', pill:'bg-red-950 text-red-200 border border-red-600/70', wrap:'border-t border-red-900/50 first:border-t-0 bg-red-950/15', sum:'text-red-300', body:'px-3 pb-2.5 pt-1 text-[11px] text-red-100/90 space-y-1', ttl:'font-medium text-red-200', meta:'text-[10px] text-red-400/90 ml-1', p:'' },
-      { key:'kritik_npc_olumu', label:'Kritik — NPC Ölümü', pill:'bg-red-950/80 text-red-300/90 border border-red-800/60', wrap:'border-t border-red-900/40 first:border-t-0', sum:'text-red-300/80', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-400', ttl:'font-medium text-red-300', meta:'text-[10px] text-red-400/90 ml-1', p:'' },
-      { key:'kritik_sure_veya_basarisizlik', label:'Kritik — Süre / Başarısızlık', pill:'bg-orange-950 text-orange-200 border border-orange-700/70', wrap:'border-t border-orange-900/50 first:border-t-0 bg-orange-950/15', sum:'text-orange-300', body:'px-3 pb-2.5 pt-1 text-[11px] text-orange-100/90 space-y-1', ttl:'font-medium text-orange-200', meta:'text-[10px] text-orange-400/90 ml-1', p:'' },
-      { key:'atlanan_adim_veya_alternatif', label:'Atlanan Adım / Alternatif Yol', pill:'bg-slate-800 text-slate-300 border border-slate-700', wrap:'border-t border-slate-800/60 first:border-t-0', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300 space-y-1 border-t border-slate-800/70', ttl:'font-medium text-slate-200', meta:'text-[10px] text-slate-500 ml-1', p:'' },
-    ];
-    const TOTAL_NPC_DEATHS = Object.values(LOG_MAP).reduce((n, v) => n + ((v && v.kritik_npc_olumu) || []).length, 0);
+  QUEST_BY_KEY = new Map(slice.map(q => [qKey(q), q]));
     window.__LOC_ITEMS = [];
 
     const cards = slice.map(q => {
       const k = qKey(q);
       const detOpen = !!state.openDetails[k];
       const done = !!state.done[k];
-      const enr = q.enr || ENR_MAP[norm(q.ad_tr)] || null;
+      const enr = q.enr || (ENR_MAP ? ENR_MAP[norm(q.ad_tr)] : null) || null;
       const zr = (enr && (enr.r || enr.rozetler)) || {};
       const zo = (enr && (enr.o || enr.odul_sinyalleri)) || {};
       const zs = (enr && (enr.h || enr.ham_sayilar)) || {};
@@ -1056,7 +1120,7 @@
             </div>
           </div>
           ${qp && qp.harita_id && qpList.length ? `
-            ${renderPinCanvas(qp.harita_id, qpList, 'h-56', 'qp-' + k)}
+            ${renderPinCanvas(qp.harita_id, qpList, 'h-56', 'qp-' + k, true)}
             ${qp.ana_pin ? `
               <div class="space-y-1">
                 <div class="text-[10px] font-semibold uppercase tracking-wide text-amber-300/90">Veren / Ana Pin</div>
@@ -1162,65 +1226,21 @@
 
 
         <!-- 5. Görev Günlük (kart çizgilerine birleşik, aşağı açılır) -->
-        <details id="journal-section-${esc(k)}" class="border-t border-slate-800/80">
+        <details id="journal-section-${esc(k)}" data-lazy-drawer="1" class="border-t border-slate-800/80">
           <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-slate-800/40">
-            <span class="text-xs font-semibold text-amber-300 inline-flex items-center gap-1.5"><i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> Görev Günlük (${logTotal})</span>
+            <span id="journal-title-${esc(k)}" class="text-xs font-semibold text-amber-300 inline-flex items-center gap-1.5"><i data-lucide="scroll-text" class="w-3.5 h-3.5"></i> Görev Günlük (${logTotal})</span>
             <span class="inline-flex items-center gap-2"><span class="text-[10px] text-slate-500">Adım anlatıları Rehber Adımları'nda</span><i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-400"></i></span>
           </summary>
-          <div class="px-4 pb-2 border-t border-slate-800/70">
-            ${LOG_GROUPS.map((g, gi) => {
-              const items = (log && log[g.key]) || [];
-              const emptyMsg = g.key === 'kritik_npc_olumu'
-                ? `Bu görevde kritik NPC ölümü kaydı yok (tüm oyunda ${TOTAL_NPC_DEATHS} kayıt).`
-                : `Bu görevde ${g.label.toLocaleLowerCase('tr-TR')} kaydı yok.`;
-              return `<details ${g.key === 'basarisiz_tamamlama' && items.length ? 'open' : ''} class="${g.wrap}">
-                <summary class="px-2 py-2 cursor-pointer flex items-center justify-between hover:brightness-110">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${g.pill}">${g.label} (${items.length})</span>
-                  <i data-lucide="chevron-right" class="chev w-4 h-4 ${g.sum}"></i>
-                </summary>
-                <div class="${g.body}">
-                  ${items.length ? items.map(it => {
-                    const ttl = Array.isArray(it) ? (it[0] || '') : (it.hedef_adi_tr || it.hedef_kodu || '');
-                    const dsc = Array.isArray(it) ? (it[1] || '') : (it.metin_tr || it.durum || '');
-                    const meta = Array.isArray(it) ? [it[2], it[3]].filter(Boolean).join(' · ') : '';
-                    return `<div><div class="${g.ttl}">${esc(ttl)}${meta ? `<span class="${g.meta}">${esc(meta)}</span>` : ''}</div>${dsc ? `<p class="${g.p}">${esc(dsc)}</p>` : ''}</div>`;
-                  }).join('') : emptyMsg}
-                </div>
-              </details>`;
-            }).join('')}
-          </div>
+          <div class="px-4 pb-2 border-t border-slate-800/70" data-qdrawer-kind="journal" data-qdrawer-key="${esc(k)}"></div>
         </details>
 
         <!-- 6. Rehber Adımları (kart çizgilerine birleşik, aşağı açılır) -->
-        <details id="steps-drawer-${esc(k)}" class="border-t border-slate-800/80">
+        <details id="steps-drawer-${esc(k)}" data-lazy-drawer="1" class="border-t border-slate-800/80">
           <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-slate-800/40">
             <span class="text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-emerald-400"></i> Rehber Adımları (${stDone}/${steps.length})</span>
             <span class="inline-flex items-center gap-2">${steps.length ? `<span class="text-[10px] text-emerald-400">${stPct}%</span>` : ''}<i data-lucide="chevron-right" class="chev w-4 h-4 text-slate-400"></i></span>
           </summary>
-          <div class="px-4 pb-3 pt-2 text-[11px] text-slate-300 border-t border-slate-800/70">
-            ${steps.length ? `<ul class="space-y-1.5">${steps.map(s => {
-              const sk = `${k}:s${s.s}`;
-              const sd = !!state.done[sk];
-              const lines = renderStepLogLines(stepLogs.get(s.t) || []);
-              return `<li>
-                <div class="flex items-start gap-2 leading-snug">
-                  <input type="checkbox" data-toggle-chk="${esc(sk)}" ${sd ? 'checked' : ''} class="mt-0.5 h-3.5 w-3.5 accent-emerald-500 shrink-0 cursor-pointer" />
-                  <span class="${sd ? 'line-through text-slate-500' : 'text-slate-200'}"><span class="text-slate-500 font-mono text-[10px] mr-1">${esc(s.s)}.</span>${esc(s.t)}${s.opt ? ' <span class="text-[10px] text-sky-400">(opsiyonel)</span>' : ''}</span>
-                </div>
-                ${lines}
-              </li>`;
-            }).join('')}</ul>` : 'Bu görev için adım kaydı yok.'}
-            ${extraStepLogs.length ? `<details class="mt-2 pt-2 border-t border-slate-800/70">
-              <summary class="cursor-pointer text-[10px] font-medium text-slate-400 hover:text-slate-200">Günlüğe Özel Ek Kayıtlar (${extraStepLogs.length})</summary>
-              <div class="mt-1.5 space-y-1.5">${extraStepLogs.map(r => {
-                const m = LOG_STATE[r.st] || LOG_STATE.None;
-                return `<div>
-                  <div class="text-[10px] font-medium text-slate-300" title="${esc(r.ttl)}">${esc(r.ttl)} <span class="px-1 py-0.5 rounded border text-[9px] ml-1 ${m.cls}" title="${esc(r.raw && r.raw !== 'None' ? r.st + ' · ' + r.raw : r.st)}">${esc(m.tr)}</span></div>
-                  <div class="mt-0.5 ml-2 pl-2 border-l border-slate-700/70 text-[10px] leading-snug text-slate-400" title="${esc(r.dsc)}">${esc(r.dsc)}</div>
-                </div>`;
-              }).join('')}</div>
-            </details>` : ''}
-          </div>
+          <div class="px-4 pb-3 pt-2 text-[11px] text-slate-300 border-t border-slate-800/70" data-qdrawer-kind="steps" data-qdrawer-key="${esc(k)}"></div>
         </details>
 
         <!-- 7. Yol Üstü Sandık / Hazine (aynı kart çizgisi) -->
@@ -1826,12 +1846,9 @@
         const mapCounts = async (mid) => {
           const haz = CORE.treasures.filter(t => t.level === mid).length + CORE.treasureChests.filter(c => c.harita === mid).length;
           const poi = CORE.poi.filter(p => p.level === mid).length;
-          const bs = await loadJSON('data/lazy/beds_save_capable.json');
-          const bo = await loadJSON('data/lazy/beds_sleep_only.json');
-          const beds = (bs.yataklar || []).filter(r => r.harita === mid).length + (bo.yataklar || []).filter(r => r.harita === mid).length;
-          const npcs = await loadJSON('data/lazy/npcs_7306.json');
-          const npc = (Array.isArray(npcs) ? npcs : []).filter(r => r.l === mid).length;
-          return { haz, poi, beds, npc };
+          // Yalnızca 3 bölge sayısı için 1,13 MB NPC + 430 KB yatak verisi indirilmez
+          const c = await loadJSON('data/lazy/map_counts.json');
+          return { haz, poi, beds: (c.beds && c.beds[mid]) || 0, npc: (c.npc && c.npc[mid]) || 0 };
         };
         const mc = await mapCounts(mid);
         html = `
@@ -1927,7 +1944,50 @@
     }
   }
 
+  function bindCheckboxes(root) {
+  (root.querySelectorAll ? root.querySelectorAll('[data-toggle-chk]') : []).forEach(el => {
+    el.addEventListener('change', () => {
+      const k = el.dataset.toggleChk;
+      if (el.checked) state.done[k] = 1; else delete state.done[k];
+      saveState();
+      const li = el.closest && el.closest('li');
+      if (li) {
+        const txt = li.querySelector && li.querySelector('span');
+        if (txt) txt.className = el.checked ? 'line-through text-slate-500' : 'text-slate-200';
+      }
+      const dr = el.closest && el.closest('details');
+      if (dr && dr.querySelectorAll) {
+        const boxes = dr.querySelectorAll('[data-toggle-chk]');
+        const done = Array.from(boxes).filter(b => b.checked).length;
+        const sum = dr.querySelector && dr.querySelector('summary');
+        if (sum) {
+          const spans = sum.querySelectorAll ? Array.from(sum.querySelectorAll('span')) : [];
+          const lbl = spans[0];
+          if (lbl) lbl.innerHTML = '<i data-lucide="list-checks" class="w-3.5 h-3.5 text-emerald-400"></i> Rehber Adımları (' + done + '/' + boxes.length + ')';
+          const pct = spans.find(sp => sp.textContent.includes('%'));
+          if (pct) pct.textContent = boxes.length ? Math.round(done / boxes.length * 100) + '%' : '';
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+    });
+  });
+  }
+
   function bindEvents() {
+    // Tembel görev çekmeceleri: ilk açılışta günlük/adım HTML'i üretilir
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      const sum = t && t.closest && t.closest('details[data-lazy-drawer] > summary');
+      if (!sum) return;
+      const det = sum.parentElement;
+      if (det.dataset.loaded) return;
+      const body = det.querySelector('[data-qdrawer-kind]');
+      if (!body) return;
+      det.dataset.loaded = '1';
+      body.innerHTML = buildQuestDrawer(body.dataset.qdrawerKind, body.dataset.qdrawerKey);
+      bindCheckboxes(det);
+      if (window.lucide) lucide.createIcons();
+    });
     document.querySelectorAll('[data-qpin-focus]').forEach(el => {
       el.addEventListener('click', async () => {
         await ensureMapData();
@@ -2043,32 +2103,7 @@
         saveState(); render();
       });
     });
-    document.querySelectorAll('[data-toggle-chk]').forEach(el => {
-      el.addEventListener('change', () => {
-        const k = el.dataset.toggleChk;
-        if (el.checked) state.done[k] = 1; else delete state.done[k];
-        saveState();
-        const li = el.closest && el.closest('li');
-        if (li) {
-          const txt = li.querySelector && li.querySelector('span');
-          if (txt) txt.className = el.checked ? 'line-through text-slate-500' : 'text-slate-200';
-        }
-        const dr = el.closest && el.closest('details');
-        if (dr && dr.querySelectorAll) {
-          const boxes = dr.querySelectorAll('[data-toggle-chk]');
-          const done = Array.from(boxes).filter(b => b.checked).length;
-          const sum = dr.querySelector && dr.querySelector('summary');
-          if (sum) {
-            const spans = sum.querySelectorAll ? Array.from(sum.querySelectorAll('span')) : [];
-            const lbl = spans[0];
-            if (lbl) lbl.innerHTML = '<i data-lucide="list-checks" class="w-3.5 h-3.5 text-emerald-400"></i> Rehber Adımları (' + done + '/' + boxes.length + ')';
-            const pct = spans.find(sp => sp.textContent.includes('%'));
-            if (pct) pct.textContent = boxes.length ? Math.round(done / boxes.length * 100) + '%' : '';
-          }
-          if (window.lucide) lucide.createIcons();
-        }
-      });
-    });
+    bindCheckboxes(document);
     const gs = document.getElementById('global-search');
     const gc = document.getElementById('global-search-clear');
     const clearGlobal = async () => {
