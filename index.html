@@ -650,7 +650,7 @@
       return `<div class="space-y-1.5">
         <div class="flex items-center justify-between text-[10px] font-semibold text-amber-300"><span>${esc(SEARCH_LABELS[v] || v)}</span><span class="text-slate-500">${groups[v].length} sonuç</span></div>
         ${arr.map(e => {
-          const filterTerm = (v === 'quests' && e.key && e.sub !== 'Rehber Bölümü') ? e.key : (e.title || e.key || '');
+          const filterTerm = (v === 'quests' && e.key && e.sub !== 'Rehber Bölümü') ? e.key : (e.match || e.title || e.key || '');
           return `<button type="button" data-result-view="${v}" data-result-filter="${esc(filterTerm)}" data-result-title="${esc(e.title)}"${e.sub === 'Rehber Bölümü' ? ' data-result-section="1"' : ''}${e.key ? ' data-result-key="' + esc(e.key) + '"' : ''}${v === 'quests' && e.sub !== 'Rehber Bölümü' && e.key ? ' data-result-quest="' + esc(e.key) + '"' : ''} title="${esc(e.title)}${e.sub ? ' · ' + esc(e.sub) : ''}" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/50 px-3 py-2 flex items-center justify-between gap-2 text-left transition">
             <span class="min-w-0"><span class="block text-xs font-semibold text-slate-100 truncate">${esc(e.title)}</span>${e.sub ? `<span class="block text-[10px] text-slate-500 truncate">${esc(e.sub)}</span>` : ''}</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
@@ -763,34 +763,23 @@
     const sc = document.getElementById('search-scope');
     const gc = document.getElementById('global-search-clear');
     if (gs) { clearTimeout(gs._t); gs._searchToken = (gs._searchToken || 0) + 1; }
-    // Sonuç tıklayınca arama kutusuna başlık yazılmaz; kapsam hedef bölüme geçer ve tam liste açılır
+    // Eski hızlı mantık: kapsamı hedef bölüme al + tam adı değil KESİN arama anahtarını (kod / ad) yaz
+    // Böylece ilgili listede tek ilgili kayıt çıkar; "#3.3 · ..." gibi birleşik başlıkla boş sonuç olmaz.
+    const term = opts.section ? '' : String(opts.filter || opts.quest || opts.key || opts.title || '').trim();
     if (sc) sc.value = view;
     state.searchScope = view;
-    state.globalQuery = '';
-    if (gs) gs.value = '';
-    if (gc) gc.classList.add('hidden');
+    state.globalQuery = term;
+    if (gs) gs.value = term;
+    if (gc) gc.classList.toggle('hidden', !term);
     state.hideDone = false;
-    await nav(view, { inline: true, search: '', filter: 'all', region: 'all', page: 1 });
-    if (opts.section) return false;
-    const needles = [opts.filter, opts.quest, opts.key, opts.title].filter(Boolean);
+    await nav(view, { inline: true, search: term, filter: 'all', region: 'all', page: 1 });
+    const host = document.getElementById('inline-section') || document.getElementById('preview-wrapper');
+    const html = host ? host.innerHTML : '';
+    const cards = host && host.querySelectorAll ? Array.from(host.querySelectorAll('article')) : [];
     const questCode = view === 'quests' ? (opts.quest || opts.key || '') : '';
-    for (let guard = 0; guard < 260; guard++) {
-      const wrapper = document.getElementById('preview-wrapper');
-      const sec = document.getElementById('inline-section');
-      const host = (sec && sec.innerHTML) ? sec : (wrapper || sec);
-      const html = host ? host.innerHTML : '';
-      const cards = (sec && sec.querySelectorAll && sec.querySelectorAll('article').length)
-        ? Array.from(sec.querySelectorAll('article'))
-        : (wrapper && wrapper.querySelectorAll ? Array.from(wrapper.querySelectorAll('article')) : []);
-      const idx = matchExactCard(html, needles, questCode);
-      if (idx >= 0 && cards[idx]) { highlightCard(cards[idx]); return true; }
-      const m = [...html.matchAll(/>(\d+)\s*\/\s*(\d+)\s*\(([\d.]+)\)<\/span>/g)].pop();
-      const totalPages = m ? Number(m[2]) : 1;
-      if (!m || state.page >= totalPages) break;
-      state.page += 1;
-      await render();
-    }
-    return false;
+    const idx = matchExactCard(html, [opts.filter, opts.quest, opts.key, opts.title].filter(Boolean), questCode);
+    if (idx >= 0 && cards[idx]) highlightCard(cards[idx]);
+    return idx >= 0;
   }
 
   async function jumpToQuestCard(code, allowPageChange = false) {
@@ -884,7 +873,7 @@
       if (state.filter === 'main' && q.tur !== 'Ana görev') return false;
       if (state.filter === 'side' && q.tur !== 'Yan görev') return false;
       if (state.region !== 'all' && !norm(q.bolge).includes(state.region)) return false;
-      if (qs && !norm(`${q.sira} ${q.kod} ${q.ad_tr} ${q.ad_en} ${(q.npcler_tr||[]).join(' ')} ${q.bolge} ${q.mekan} ${q.ana_xml}`).includes(qs)) return false;
+      if (qs && !norm(`${qKey(q)} ${q.sira} ${q.kod} ${q.ad_tr} ${q.ad_en} ${(q.npcler_tr||[]).join(' ')} ${q.bolge} ${q.mekan} ${q.ana_xml}`).includes(qs)) return false;
       return true;
     });
     const { slice, totalPages, total } = paginate(list);
