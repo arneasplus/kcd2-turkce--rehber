@@ -989,9 +989,7 @@
           <!-- Görev adı ve pin -->
           <div class="px-4 pt-3 pb-2">
             <div class="flex items-center gap-2.5 cursor-pointer" data-open-details="${esc(k)}" title="Görev kartının alt kısımlarını aç / kapat">
-              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400">
-                <i data-lucide="${q.tur === 'Ana görev' ? 'crown' : 'shield-half'}" class="w-5 h-5"></i>
-              </span>
+              <img src="${esc(questShield(q))}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-9 w-9 shrink-0 object-contain" />
               <div class="min-w-0 flex-1">
                 <h1 class="text-base font-bold text-slate-50 leading-snug truncate" title="${esc(q.ad_tr || q.ad_en)}">${esc(q.ad_tr || q.ad_en)}</h1>
                 <p class="text-[11px] text-slate-400 leading-snug mt-0.5 truncate" title="${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}">${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}</p>
@@ -1308,6 +1306,15 @@
     return path ? `<img src="${esc(path)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="inline-block h-3.5 w-3.5 mr-0.5 align-[-2px] object-contain" />` : '';
   }
   const REGION_ICON = { kutnohorsko: 'icons/locations/kutna_hora_icon.png', trosecko: 'icons/locations/trosky_icon.png' };
+  // Eski sürümdeki doğrulanmış görev kalkanı eşlemesi + oyunun gerçek yeşil yan-görev kalkanı
+  function questShield(q) {
+    const t = String(q.tur || '').toLowerCase();
+    const k = String(q.kod || '').toUpperCase();
+    if (t.includes('ana') || /^M\d/.test(k)) return 'icons/map/quest_main_red_icon.png';
+    if (t.includes('vazife') || t.includes('aktivite') || t.includes('etkinlik')) return 'icons/map/quest_activity_blue_icon.png';
+    if (t.includes('yan')) return 'icons/map/quest_side_red_icon.png'; // dosya adı red, gerçek piksel yeşil
+    return 'icons/map/quest_side_blue_icon.png';
+  }
 
   async function renderBody() {
       let html = '';
