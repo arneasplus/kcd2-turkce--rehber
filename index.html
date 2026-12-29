@@ -235,12 +235,17 @@
   let ENR_MAP = null, LOG_MAP = null, UI18N = null, SUMMARIES = null;
   const enName = (tr) => (UI18N && UI18N.en && tr ? UI18N.en[tr] : '') || '';
   const enTag = (tr) => { const e = enName(tr); return e ? ` <span class="text-slate-500">(${esc(e)})</span>` : ''; };
+  let I18N_PROMISE = null;
   async function ensureI18N() {
-    if (!UI18N) {
-      const d = await loadJSON('data/lazy/i18n_ui.json');
-      UI18N = { steps: d.steps || {}, en: d.en_by_tr || {} };
+    if (UI18N) return UI18N;
+    if (!I18N_PROMISE) {
+      I18N_PROMISE = loadJSON('data/lazy/i18n_ui.json').then(d => {
+        UI18N = { steps: d.steps || {}, en: d.en_by_tr || {} };
+        refreshSearchIndex();   // İngilizce adlar indekse eklenir (ek ağ isteği yok)
+        return UI18N;
+      }).finally(() => { I18N_PROMISE = null; });
     }
-    return UI18N;
+    return I18N_PROMISE;
   }
 
 
@@ -619,6 +624,39 @@
   const GAME_PIN = 'icons/map/checkpoint_icon.png';      // ham XML orijinal toplu iğne (eski sürüm GAME_PIN)
   const POI_PIN = 'icons/map/generalPoi_icon.png';       // ham XML ilginç bölge iğnesi
   let ACH_LOGO = {};
+  const EXTRA_FILES = [
+    'data/lazy/perks_buffs.json', 'data/lazy/items.json',
+    'data/lazy/inns.json', 'data/lazy/player_save_rooms.json',
+    'data/lazy/beds_save_capable.json', 'data/lazy/beds_sleep_only.json',
+    'data/lazy/world_npcs.json',
+  ];
+  function indexExtraFile(f, d) {
+    if (!d) return;
+    if (f.endsWith('perks_buffs.json')) {
+      (d.perkler || []).forEach(x => addSearch('perks', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad));
+      (d.bufflar || []).forEach(x => addSearch('buffs', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad));
+    } else if (f.endsWith('items.json')) {
+      (d.esyalar || []).forEach(x => addSearch('items', x.ad_tr || x.ad, [enName(x.ad_tr), x.kategori].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad, x.kategori));
+    } else if (f.endsWith('inns.json')) {
+      (d.hanlar || []).forEach(x => addSearch('inns', x.ad_tr || x.ad || x.kod || 'Han', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad_tr || x.ad || x.kod || '', x.kod));
+    } else if (f.endsWith('player_save_rooms.json')) {
+      (d.odalar || []).forEach(x => addSearch('save_rooms', x.ad_tr || x.ad || x.kod || 'Oda', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad_tr || x.ad || x.kod || '', x.kod));
+    } else if (f.endsWith('beds_save_capable.json')) {
+      (d.yataklar || []).forEach(x => addSearch('beds_save', x.ad_tr || x.ad || 'Kayıtlı Yatak', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
+    } else if (f.endsWith('beds_sleep_only.json')) {
+      (d.yataklar || []).forEach(x => addSearch('beds_sleep', x.ad_tr || x.ad || 'Sadece Uyku', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
+    } else if (f.endsWith('world_npcs.json')) {
+      CORE.poiTipleri = d.poi_tipleri || [];
+      (d.poi_tipleri || []).forEach(t => addSearch('poi', t.etiket_tr || t.ad, [t.ad, `mark_type: ${t.mark_type ?? ''}`, `Keşif: ${t.kesif_mesafesi ?? ''}`].filter(Boolean).join(' · '), t.ad, t.ad, t.etiket_tr, t.ikon));
+      (d.karakter_ui_adlari || []).forEach(x => addSearch('maps', x.ad_tr || x.ad, 'Karakter / NPC', x.ad_tr || x.ad, x.ad));
+    }
+  }
+  function refreshSearchIndex() {
+    if (!SEARCH_INDEX.length && !SEARCH_EXTRA) return;
+    buildBaseIndex();
+    EXTRA_FILES.forEach(f => { if (CACHE[f]) indexExtraFile(f, CACHE[f]); });
+  }
+
   let SEARCH_EXTRA_PROMISE = null;
   async function ensureSearchIndex() {
     if (!SEARCH_INDEX.length) buildBaseIndex();
@@ -626,39 +664,19 @@
     if (SEARCH_EXTRA_PROMISE) return SEARCH_EXTRA_PROMISE;
     SEARCH_EXTRA = true;
     SEARCH_EXTRA_PROMISE = (async () => {
-      try { await ensureI18N(); buildBaseIndex(); render(); } catch {}
       buildBaseIndex();
-      const files = [
-        'data/lazy/perks_buffs.json', 'data/lazy/items.json',
-        'data/lazy/inns.json', 'data/lazy/player_save_rooms.json',
-        'data/lazy/beds_save_capable.json', 'data/lazy/beds_sleep_only.json',
-        'data/lazy/world_npcs.json',
-      ];
-      for (const f of files) {
+      // 7 lazy JSON paralel; her gelen dosya arama indeksine anında işlenir
+      await Promise.all(EXTRA_FILES.map(async f => {
         try {
           await loadJSON(f);
-          const d = CACHE[f];
-          if (f.endsWith('perks_buffs.json')) {
-            (d.perkler || []).forEach(x => addSearch('perks', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad));
-            (d.bufflar || []).forEach(x => addSearch('buffs', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad));
-          } else if (f.endsWith('items.json')) {
-            (d.esyalar || []).forEach(x => addSearch('items', x.ad_tr || x.ad, [enName(x.ad_tr), x.kategori].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad, x.kategori));
-          } else if (f.endsWith('inns.json')) {
-            (d.hanlar || []).forEach(x => addSearch('inns', x.ad_tr || x.ad || x.kod || 'Han', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad_tr || x.ad || x.kod || '', x.kod));
-          } else if (f.endsWith('player_save_rooms.json')) {
-            (d.odalar || []).forEach(x => addSearch('save_rooms', x.ad_tr || x.ad || x.kod || 'Oda', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad_tr || x.ad || x.kod || '', x.kod));
-          } else if (f.endsWith('beds_save_capable.json')) {
-            (d.yataklar || []).forEach(x => addSearch('beds_save', x.ad_tr || x.ad || 'Kayıtlı Yatak', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
-          } else if (f.endsWith('beds_sleep_only.json')) {
-            (d.yataklar || []).forEach(x => addSearch('beds_sleep', x.ad_tr || x.ad || 'Sadece Uyku', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
-          } else if (f.endsWith('world_npcs.json')) {
-            CORE.poiTipleri = d.poi_tipleri || [];
-            (d.poi_tipleri || []).forEach(t => addSearch('poi', t.etiket_tr || t.ad, [t.ad, `mark_type: ${t.mark_type ?? ''}`, `Keşif: ${t.kesif_mesafesi ?? ''}`].filter(Boolean).join(' · '), t.ad, t.ad, t.etiket_tr, t.ikon));
-            (d.karakter_ui_adlari || []).forEach(x => addSearch('maps', x.ad_tr || x.ad, 'Karakter / NPC', x.ad_tr || x.ad, x.ad));
-          }
+          indexExtraFile(f, CACHE[f]);
           if (state.globalQuery.trim() && !state.homeModule) render();
         } catch {}
-      }
+      }));
+      // 2,4 MB i18n sonuçları bloklamaz; geldiğinde İngilizce adlarla indeksi zenginleştirir
+      ensureI18N().then(() => {
+        if (state.globalQuery.trim() && !state.homeModule) render();
+      }).catch(() => {});
     })();
     return SEARCH_EXTRA_PROMISE;
   }
