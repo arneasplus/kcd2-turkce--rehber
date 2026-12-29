@@ -542,7 +542,8 @@
   function addSearch(view, title, sub, match = title, ...extra) {
     const t = String(title || '').trim();
     if (!t) return;
-    SEARCH_INDEX.push({ view, title: t, sub: String(sub || '').trim(), match: String(match || t), blob: norm([t, sub, match, ...extra].filter(Boolean).join(' ')) });
+    const key = String(match || t);
+    SEARCH_INDEX.push({ view, title: t, sub: String(sub || '').trim(), match: key, key, blob: norm([t, sub, match, ...extra].filter(Boolean).join(' ')) });
   }
 
   function buildBaseIndex() {
@@ -565,41 +566,46 @@
     (CORE.kurallar || []).forEach(c => addSearch('rules', c.konu || String(c), c.kanit ? 'XML kanıtı' : '', c.konu || String(c), c.kanit));
   }
 
+  let SEARCH_EXTRA_PROMISE = null;
   async function ensureSearchIndex() {
     if (!SEARCH_INDEX.length) buildBaseIndex();
-    if (SEARCH_EXTRA) return;
+    if (SEARCH_EXTRA) return SEARCH_EXTRA_PROMISE || Promise.resolve();
+    if (SEARCH_EXTRA_PROMISE) return SEARCH_EXTRA_PROMISE;
     SEARCH_EXTRA = true;
-    try { await ensureI18N(); buildBaseIndex(); render(); } catch {}
-    const files = [
-      'data/lazy/perks_buffs.json', 'data/lazy/items.json',
-      'data/lazy/inns.json', 'data/lazy/player_save_rooms.json',
-      'data/lazy/beds_save_capable.json', 'data/lazy/beds_sleep_only.json',
-      'data/lazy/world_npcs.json',
-    ];
-    for (const f of files) {
-      try {
-        await loadJSON(f);
-        buildBaseIndex();
-        const d = CACHE[f];
-        if (f.endsWith('perks_buffs.json')) {
-          (d.perkler || []).forEach(x => addSearch('perks', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad));
-          (d.bufflar || []).forEach(x => addSearch('buffs', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad, x.aciklama_tr));
-        } else if (f.endsWith('items.json')) {
-          (d.esyalar || []).forEach(x => addSearch('items', x.ad_tr || x.ad, [enName(x.ad_tr), x.kategori].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad, x.kategori));
-        } else if (f.endsWith('inns.json')) {
-          (d.hanlar || []).forEach(x => addSearch('inns', x.ad_tr || x.ad || x.kod || 'Han', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad_tr || x.ad || x.kod || '', x.kod));
-        } else if (f.endsWith('player_save_rooms.json')) {
-          (d.odalar || []).forEach(x => addSearch('save_rooms', x.ad_tr || x.ad || x.kod || 'Oda', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad_tr || x.ad || x.kod || '', x.kod));
-        } else if (f.endsWith('beds_save_capable.json')) {
-          (d.yataklar || []).forEach(x => addSearch('beds_save', x.ad_tr || x.ad || 'Kayıtlı Yatak', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
-        } else if (f.endsWith('beds_sleep_only.json')) {
-          (d.yataklar || []).forEach(x => addSearch('beds_sleep', x.ad_tr || x.ad || 'Sadece Uyku', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
-        } else if (f.endsWith('world_npcs.json')) {
-          (d.karakter_ui_adlari || []).forEach(x => addSearch('maps', x.ad_tr || x.ad, 'Karakter / NPC', x.ad_tr || x.ad, x.ad));
-        }
-        if (state.globalQuery.trim()) render();
-      } catch {}
-    }
+    SEARCH_EXTRA_PROMISE = (async () => {
+      try { await ensureI18N(); buildBaseIndex(); render(); } catch {}
+      buildBaseIndex();
+      const files = [
+        'data/lazy/perks_buffs.json', 'data/lazy/items.json',
+        'data/lazy/inns.json', 'data/lazy/player_save_rooms.json',
+        'data/lazy/beds_save_capable.json', 'data/lazy/beds_sleep_only.json',
+        'data/lazy/world_npcs.json',
+      ];
+      for (const f of files) {
+        try {
+          await loadJSON(f);
+          const d = CACHE[f];
+          if (f.endsWith('perks_buffs.json')) {
+            (d.perkler || []).forEach(x => addSearch('perks', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad));
+            (d.bufflar || []).forEach(x => addSearch('buffs', x.ad_tr || x.ad, [enName(x.ad_tr), x.ad].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad, x.aciklama_tr));
+          } else if (f.endsWith('items.json')) {
+            (d.esyalar || []).forEach(x => addSearch('items', x.ad_tr || x.ad, [enName(x.ad_tr), x.kategori].filter(Boolean).join(' · '), x.ad_tr || x.ad, enName(x.ad_tr), x.ad, x.kategori));
+          } else if (f.endsWith('inns.json')) {
+            (d.hanlar || []).forEach(x => addSearch('inns', x.ad_tr || x.ad || x.kod || 'Han', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad_tr || x.ad || x.kod || '', x.kod));
+          } else if (f.endsWith('player_save_rooms.json')) {
+            (d.odalar || []).forEach(x => addSearch('save_rooms', x.ad_tr || x.ad || x.kod || 'Oda', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad_tr || x.ad || x.kod || '', x.kod));
+          } else if (f.endsWith('beds_save_capable.json')) {
+            (d.yataklar || []).forEach(x => addSearch('beds_save', x.ad_tr || x.ad || 'Kayıtlı Yatak', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
+          } else if (f.endsWith('beds_sleep_only.json')) {
+            (d.yataklar || []).forEach(x => addSearch('beds_sleep', x.ad_tr || x.ad || 'Sadece Uyku', [x.harita, MAP_LABEL[x.harita]].filter(Boolean).join(' · '), x.ad_tr || x.ad || '', x.ad));
+          } else if (f.endsWith('world_npcs.json')) {
+            (d.karakter_ui_adlari || []).forEach(x => addSearch('maps', x.ad_tr || x.ad, 'Karakter / NPC', x.ad_tr || x.ad, x.ad));
+          }
+          if (state.globalQuery.trim() && !state.homeModule) render();
+        } catch {}
+      }
+    })();
+    return SEARCH_EXTRA_PROMISE;
   }
 
   function renderGlobalResults() {
@@ -617,7 +623,7 @@
       shown += arr.length;
       return `<div class="space-y-1.5">
         <div class="flex items-center justify-between text-[10px] font-semibold text-amber-300"><span>${esc(SEARCH_LABELS[v] || v)}</span><span class="text-slate-500">${groups[v].length} sonuç</span></div>
-        ${arr.map(e => `<button type="button" data-result-view="${v}" data-result-term="${esc(e.match || e.title)}"${e.sub === 'Rehber Bölümü' ? ' data-result-section="1"' : ''}${e.key ? ' data-result-quest="' + esc(e.key) + '"' : ''} title="${esc(e.title)}${e.sub ? ' · ' + esc(e.sub) : ''}" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/50 px-3 py-2 flex items-center justify-between gap-2 text-left transition">
+        ${arr.map(e => `<button type="button" data-result-view="${v}" data-result-term="${esc(e.match || e.title)}" data-result-title="${esc(e.title)}"${e.sub === 'Rehber Bölümü' ? ' data-result-section="1"' : ''}${e.key ? ' data-result-key="' + esc(e.key) + '"' : ''}${v === 'quests' && e.sub !== 'Rehber Bölümü' && e.key ? ' data-result-quest="' + esc(e.key) + '"' : ''} title="${esc(e.title)}${e.sub ? ' · ' + esc(e.sub) : ''}" class="w-full rounded-xl border border-slate-800 bg-[#121620] hover:border-amber-500/50 px-3 py-2 flex items-center justify-between gap-2 text-left transition">
           <span class="min-w-0"><span class="block text-xs font-semibold text-slate-100 truncate">${esc(e.title)}</span>${e.sub ? `<span class="block text-[10px] text-slate-500 truncate">${esc(e.sub)}</span>` : ''}</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
         </button>`).join('')}
@@ -651,6 +657,112 @@
     if (state.page > totalPages) state.page = totalPages;
     const start = (state.page - 1) * state.perPage;
     return { slice: arr.slice(start, start + state.perPage), totalPages, total: arr.length };
+  }
+
+  // Arama sonucu / görev bağlantısı: ilgili kartı bul, kaydır ve 2,2 sn kehribar çerçeveyle işaretle
+  function highlightCard(card) {
+    if (!card) return false;
+    if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (card.classList) {
+      card.classList.add('ring-2', 'ring-amber-400/80');
+      clearTimeout(window.__questHighlightTimer);
+      window.__questHighlightTimer = setTimeout(() => card.classList.remove('ring-2', 'ring-amber-400/80'), 2200);
+    }
+    return true;
+  }
+  function findCardIndex(html, needles, questCode) {
+    const blocks = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/g) || [];
+    if (questCode) {
+      const qi = blocks.findIndex(b => b.includes('id="quest-card-' + questCode + '"'));
+      if (qi >= 0) return qi;
+    }
+    const hay = blocks.map(b => {
+      const attrs = [...b.matchAll(/title="([^"]*)"/g)].map(m => m[1]).join(' ');
+      const head = b.slice(0, b.indexOf('>') + 1);
+      return norm(b.replace(/<[^>]+>/g, ' ') + ' ' + attrs + ' ' + head);
+    });
+    const ns = (needles || []).map(norm).filter(Boolean);
+    // 1) en özgün (en uzun) iğneyi önce dene; tam alt-dize veya tüm tokenlar eşleşsin
+    const sorted = [...new Set(ns)].sort((a,b) => b.length - a.length);
+    for (const needle of sorted) {
+      const toks = needle.split(/\s+/).filter(t => t.length > 1);
+      let i = hay.findIndex(h => h.includes(needle));
+      if (i < 0 && toks.length > 1) i = hay.findIndex(h => toks.every(t => h.includes(t)));
+      if (i >= 0) return i;
+    }
+    // 2) tekil uzun tokenlar (çok genel olanları atla)
+    const generic = new Set(['poi','harita','haritalari','kayit','kayitli','sadece','gorev','gorevler','hazine','esya','esyalar','odul','etki','perk','kitap','adim','zari','dice','die','map','item','potion','sword','shield','armor','helmet','bota','kalhoty']);
+    for (const needle of sorted) {
+      const toks = needle.split(/\s+/).filter(t => t.length > 5 && !generic.has(t)).sort((a,b)=>b.length-a.length);
+      for (const t of toks) {
+        const matches = hay.map((h,i)=>h.includes(t)?i:-1).filter(i=>i>=0);
+        if (matches.length === 1) return matches[0];
+      }
+      // son çare: en uzun token ama yine de tek eşleşme olmalı
+      for (const t of needle.split(/\s+/).filter(t => t.length > 4 && !generic.has(t)).sort((a,b)=>b.length-a.length)) {
+        const matches = hay.map((h,i)=>h.includes(t)?i:-1).filter(i=>i>=0);
+        if (matches.length === 1) return matches[0];
+      }
+    }
+    return -1;
+  }
+  async function openSearchTarget(view, opts = {}) {
+    const gs = document.getElementById('global-search');
+    if (gs) { clearTimeout(gs._t); gs._searchToken = (gs._searchToken || 0) + 1; }
+    if (opts.section) { await nav(view, { inline: true, search: '' }); return false; }
+    state.hideDone = false;
+    await nav(view, { inline: true, search: '', filter: 'all', region: 'all' });
+    const w = document.getElementById('preview-wrapper');
+    const passes = [
+      [opts.title, opts.key].filter(Boolean),
+      String(opts.title || '').split(/\s+/).filter(s => norm(s).length > 2),
+    ];
+    for (let p = 0; p < passes.length; p++) {
+      if (!passes[p].length) continue;
+      if (p > 0) { state.page = 1; await render(); }
+      for (let guard = 0; guard < 260; guard++) {
+        const html = w.innerHTML || '';
+        const idx = findCardIndex(html, passes[p], opts.questCode || '');
+        if (idx >= 0) {
+          const cards = w.querySelectorAll ? w.querySelectorAll('article') : [];
+          if (cards[idx] && highlightCard(cards[idx])) return true;
+        }
+        const m = [...html.matchAll(/>(\d+)\s*\/\s*(\d+)\s*\(([\d.]+)\)<\/span>/g)].pop();
+        const totalPages = m ? Number(m[2]) : 1;
+        if (state.page >= totalPages) break;
+        state.page++;
+        await render();
+      }
+    }
+    return false;
+  }
+  async function jumpToQuestCard(code, allowPageChange = false) {
+    if (highlightCard(document.getElementById('quest-card-' + code))) return true;
+    if (!allowPageChange || (state.view !== 'quests' && state.homeModule !== 'quests')) return false;
+    const qs = norm(state.search);
+    const list = CORE.quests.filter(q => {
+      const k = qKey(q);
+      if (state.hideDone && state.done[k]) return false;
+      const isTimed = !!q.tm || /süre|time/i.test(q.risk_etiket || '');
+      const isCrit = !!q.missable || (q.ezer_list || []).length > 0 || (q.ezilen_by || []).length > 0 || (q.kapisi || []).length > 0;
+      if (state.filter === 'timed' && !isTimed) return false;
+      if (state.filter === 'crit' && !isCrit) return false;
+      if (state.filter === 'main' && q.tur !== 'Ana görev') return false;
+      if (state.filter === 'side' && q.tur !== 'Yan görev') return false;
+      if (state.region !== 'all' && !norm(q.bolge).includes(state.region)) return false;
+      if (qs && !norm(`${q.sira} ${q.kod} ${q.ad_tr} ${q.ad_en} ${(q.npcler_tr||[]).join(' ')} ${q.bolge} ${q.mekan} ${q.ana_xml}`).includes(qs)) return false;
+      return true;
+    });
+    const idx = list.findIndex(q => qKey(q) === code);
+    if (idx >= 0) state.page = Math.floor(idx / state.perPage) + 1;
+    else {
+      state.search = ''; state.filter = 'all'; state.region = 'all'; state.hideDone = false;
+      const fullIdx = CORE.quests.findIndex(q => qKey(q) === code);
+      if (fullIdx < 0) return false;
+      state.page = Math.floor(fullIdx / state.perPage) + 1;
+    }
+    await render();
+    return highlightCard(document.getElementById('quest-card-' + code));
   }
 
   function pager(total, totalPages) {
@@ -807,12 +919,14 @@
       <article id="quest-card-${esc(k)}" class="rounded-2xl border border-slate-800 border-l-4 ${borderCls} bg-[#151a24] shadow-xl overflow-hidden transition-colors">
         <!-- 1. Üst Meta Satırı + Başlık + Rozetler -->
         <div class="border-b border-slate-800/80">
-          <div class="px-4 py-2 border-b border-slate-800/80 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-none bg-[#121620]">
-            <button type="button" data-toggle="${esc(k)}" aria-label="Görevi tamamlandı işaretle" title="Görevi tamamlandı işaretle / kaldır"
-              class="h-5 w-5 mr-1 shrink-0 rounded-md ${done ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-slate-800 border border-slate-600 text-transparent hover:border-orange-400'} inline-flex items-center justify-center shadow-sm transition">
-              <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
-            </button>
-            <span class="font-semibold text-amber-300">Sıra #${esc(q.sira ?? '?')}</span>
+          <div class="px-4 py-1.5 border-b border-slate-800/80 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-none bg-[#121620]">
+            <span class="inline-flex items-center gap-0">
+              <button type="button" data-toggle="${esc(k)}" aria-label="Görevi tamamlandı işaretle" title="Görevi tamamlandı işaretle / kaldır"
+                class="h-4 w-4 shrink-0 rounded-[2px] ${done ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400' : 'bg-slate-800 border border-slate-600 text-transparent hover:border-orange-400'} inline-flex items-center justify-center transition">
+                <i data-lucide="check" class="w-2.5 h-2.5 stroke-[3]"></i>
+              </button>
+              <span class="font-semibold text-amber-300">Sıra #${esc(q.sira ?? '?')}</span>
+            </span>
             <span class="text-slate-600">•</span>
             <span class="font-semibold text-slate-200">Kod ${esc(q.kod || 'Kodsuz')}</span>
             <span class="text-slate-600">•</span>
@@ -1722,22 +1836,11 @@
       const sel = mapState.selected;
       if (sel && sel.jump) nav(sel.jump, { search: sel.query || '', region: sel.region || 'all' });
     });
-    const jumpToQuestCard = (code) => {
-      const card = document.getElementById('quest-card-' + code);
-      if (!card) return false;
-      if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (card.classList) {
-        card.classList.add('ring-2', 'ring-amber-400/80');
-        clearTimeout(window.__questHighlightTimer);
-        window.__questHighlightTimer = setTimeout(() => card.classList.remove('ring-2', 'ring-amber-400/80'), 2200);
-      }
-      return true;
-    };
     document.querySelectorAll('[data-jump-quest]').forEach(el => {
       el.addEventListener('click', () => {
         const code = el.dataset.jumpQuest;
         const tgt = CORE.quests.find(x => norm(x.kod || '') === norm(code) || qKey(x) === code);
-        if (tgt) jumpToQuestCard(qKey(tgt));
+        if (tgt) jumpToQuestCard(qKey(tgt), true);
       });
     });
     document.querySelectorAll('[data-open-qpin]').forEach(el => {
@@ -1843,34 +1946,35 @@
           state.globalQuery = gs.value;
           gc.classList.toggle('hidden', !state.globalQuery);
           clearTimeout(gs._t);
+          const token = (gs._searchToken = (gs._searchToken || 0) + 1);
           gs._t = setTimeout(async () => {
+            if (token !== gs._searchToken) return;
             if (state.globalQuery.trim()) {
               state.view = 'home'; state.homeModule = null; state.page = 1;
               await ensureSearchIndex();
+              if (token !== gs._searchToken) return;
             }
+            if (token !== gs._searchToken) return;
             render();
           }, 180);
         });
         gs.addEventListener('keydown', (e) => {
           if (e.key !== 'Enter' || !state.globalQuery.trim()) return;
-          const firstQuest = document.querySelector('#global-results [data-result-quest]');
-          if (firstQuest) { e.preventDefault(); firstQuest.click(); }
+          const firstResult = document.querySelector('#global-results [data-result-view]:not([data-result-section])');
+          if (firstResult) { e.preventDefault(); firstResult.click(); }
         });
         gc.addEventListener('click', clearGlobal);
       }
     }
     document.querySelectorAll('[data-clear-global]').forEach(el => el.addEventListener('click', clearGlobal));
     document.querySelectorAll('[data-result-view]').forEach(el => {
-      el.addEventListener('click', async () => {
-        const v = el.dataset.resultView, code = el.dataset.resultQuest;
-        if (v === 'quests' && code) {
-          const idx = CORE.quests.findIndex(x => qKey(x) === code);
-          if (idx < 0) return;
-          if (state.hideDone && state.done[code]) state.hideDone = false;
-          await nav('quests', { inline: true, search: '', filter: 'all', region: 'all', page: Math.floor(idx / state.perPage) + 1 });
-          jumpToQuestCard(code);
-        } else nav(v, { inline: true, search: el.dataset.resultSection ? '' : el.dataset.resultTerm });
-      });
+      el.addEventListener('click', () => openSearchTarget(el.dataset.resultView, {
+        section: !!el.dataset.resultSection,
+        questCode: el.dataset.resultQuest || '',
+        key: el.dataset.resultKey || '',
+        title: el.dataset.resultTitle || el.dataset.resultTerm || '',
+        match: el.dataset.resultTerm || '',
+      }));
     });
     const hd = document.getElementById('btn-hidedone');
     if (hd && !hd._bound) { hd._bound = true; hd.addEventListener('click', () => { state.hideDone = !state.hideDone; state.page = 1; render(); }); }
