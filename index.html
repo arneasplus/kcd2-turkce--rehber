@@ -297,10 +297,19 @@
     const isMain = idPrefix === 'main';
     const zoom = isMain ? (mapState.zoom || 1) : 1;
     const dots = pins.map((p, idx) => {
-      const xy = p.norm_xy || p.xy;
+      let xy = p.norm_xy || p.xy;
+      // Oyun dünya koordinatından (world_xyz) harita koordinatına hesapla (kaynak: MapWorldOrig/Size, Y ters)
+      if (p.world_xyz && CORE.mapsMeta && CORE.mapsMeta.haritalar && CORE.mapsMeta.haritalar[mapId]) {
+        const mm = CORE.mapsMeta.haritalar[mapId];
+        const meta = mm.level_xml_meta || {};
+        const o = meta.MapWorldOrig; const sz = meta.MapWorldSize;
+        if (o && sz && sz[0] && sz[1]) {
+          xy = [(p.world_xyz[0] - o[0]) / sz[0], 1 - (p.world_xyz[1] - o[1]) / sz[1]];
+        }
+      }
       if (!xy || xy.length < 2) return '';
-      const left = Math.max(1, Math.min(99, xy[0] * 100));
-      const top = Math.max(1, Math.min(99, xy[1] * 100));
+      const left = Math.max(0.2, Math.min(99.8, xy[0] * 100));
+      const top = Math.max(0.2, Math.min(99.8, xy[1] * 100));
       const isSel = sel && sel.name === p.name && sel.kind === p.kind && (!sel.world_xyz || !p.world_xyz || String(sel.world_xyz[0]) === String(p.world_xyz[0]));
       const selRing = isSel ? 'ring-4 ring-white/95 scale-150 z-30 animate-pulse' : 'hover:scale-150 hover:z-20';
       const visual = p.ik
