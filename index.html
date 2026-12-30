@@ -29,6 +29,8 @@
     body.xml-off .xml-extra { display: none !important; }
     body.rom-off .rom-extra { display: none !important; }
     body.rom-off .rom-badge { display: none !important; }
+    body.rom-off .card-spoiler-on .rom-extra { display: revert !important; }
+    body.rom-off .card-spoiler-on .rom-extra.inline-flex { display: inline-flex !important; }
   .inset-0{inset:0;top:0;right:0;bottom:0;left:0}.h-\[460px\]{height:460px}.right-2{right:.5rem}.bottom-2{bottom:.5rem}.h-auto{height:auto}.mb-0\.5{margin-bottom:.125rem}.bg-slate-950\/50{background-color:rgba(2,6,23,.5)}.border-amber-700\/30{border-color:rgba(180,83,9,.3)}.text-indigo-100\/75{color:rgba(224,231,255,.75)}.drop-shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.9\)\]{filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
 </style>
   <script>/*! lucide v0.460.0 tree-shaken (55 ikon) */
@@ -133,6 +135,7 @@
     hideDone: false,
     poiTab: 'yerler',
     spoiler: false,
+    cardSpoiler: {},
     showXml: true,
     wide: true,
     page: 1,
@@ -251,7 +254,7 @@
     if (c.includes('bed')) return 'Yatak';
     return cls || 'Pin';
   }
-  let ENR_MAP = null, LOG_MAP = null, UI18N = null, SUMMARIES = null;
+  let ENR_MAP = null, LOG_MAP = null, UI18N = null, SUMMARIES = null, GO_DATA = null, GO_BY_KOD = null;
   const enName = (tr) => (UI18N && UI18N.en && tr ? UI18N.en[tr] : '') || '';
   const enTag = (tr) => { const e = enName(tr); return e ? ` <span class="text-slate-500">(${esc(e)})</span>` : ''; };
   let I18N_PROMISE = null;
@@ -940,6 +943,24 @@
     }));
     if (!LOG_MAP) jobs.push(loadJSON('data/logs.json').then(l => { LOG_MAP = l.by_id || {}; }));
     if (!SUMMARIES) jobs.push(loadJSON('data/lazy/quest_summaries.json').then(sm => { SUMMARIES = sm.ozetler || {}; }));
+    if (!GO_DATA) jobs.push(loadJSON('data/game_over_kanit.json').then(go => {
+      GO_DATA = go;
+      GO_BY_KOD = {};
+      const add = (kod, r, tur) => {
+        if (!kod || !r) return;
+        if (!GO_BY_KOD[kod]) GO_BY_KOD[kod] = [];
+        const cur = GO_BY_KOD[kod].find(x => x.id === r.id);
+        if (cur) { if (tur === 'betik') cur.kanit_turu = 'betik'; return; }
+        GO_BY_KOD[kod].push({ ...r, kanit_turu: tur });
+      };
+      Object.values(go.tanimlar || {}).forEach(r => (r.quests || []).forEach(s => {
+        add(String(s).split('·')[0], r, String(s).includes('betik kanıtı') ? 'betik' : 'ad');
+      }));
+      // M30: Suchdol kuşatması grubu (7 kanıtlı tanım), id 90 doğrudan adlı
+      const siege = Object.values(go.tanimlar || {}).filter(r => r.grup === 'suchdol_kusatmasi').sort((a,b) => +a.id - +b.id);
+      GO_BY_KOD['M30'] = siege.map(r => ({ ...r, kanit_turu: r.ana_m30 ? 'ad' : 'grup' }));
+      Object.keys(GO_BY_KOD).forEach(kod => GO_BY_KOD[kod].sort((a,b) => (+a.id - +b.id)));
+    }));
     return Promise.all(jobs);
   }
 
@@ -1061,8 +1082,8 @@
 
   async function renderQuests() {
     // 3 ek veri paralel ve arka planda; ilk görev listesi 7 çekirdek JSON ile anında boyanır
-    if (!ENR_MAP || !LOG_MAP || !SUMMARIES) {
-      ensureExtras().then(() => { if (state.view === 'quests' && !state.homeModule) render(); }).catch(() => {});
+    if (!ENR_MAP || !LOG_MAP || !SUMMARIES || !GO_DATA) {
+      ensureExtras().then(() => { if (state.view === 'quests' || state.homeModule === 'quests') render(); }).catch(() => {});
     }
     setHeader('Görevler', `${CORE.quests.length} görev · 2.170 adım · 205 XML günlük`, true);
     const qs = norm(state.search);
@@ -1133,10 +1154,29 @@
       const prevInList = li > 0 ? list[li - 1] : null;
       const nextInList = li >= 0 && li < list.length - 1 ? list[li + 1] : null;
       const achList = (q.achs || []).filter(ac => !(ac.gz && !state.spoiler));
+      const goRows = (GO_BY_KOD && GO_BY_KOD[k]) || [];
+      const goPrimary = k === 'M30'
+        ? (goRows.find(r => r.ana_m30) || goRows[0])
+        : (goRows.find(r => r.kanit_turu === 'betik' && /^game_over_/.test(r.name) && !/^GameFinished/.test(r.tip_ad))
+           || goRows.find(r => /^game_over_/.test(r.name) && !/^GameFinished/.test(r.tip_ad))
+           || goRows.find(r => r.kanit_turu === 'betik' && !/^GameFinished/.test(r.tip_ad))
+           || goRows.find(r => r.kanit_turu === 'betik')
+           || goRows[0]);
+      const goDurum = k === 'M30' ? 'Zorunlu (Prolog)'
+        : (isTimed && isCrit) ? 'Süreli · Kaçırılabilir'
+        : isTimed ? 'Süreli'
+        : isCrit ? 'Kaçırılabilir'
+        : (q.risk_etiket || 'Süresiz');
+      const goYoner = goPrimary ? (
+        k === 'M30' ? 'Bu görev atlanamaz, görevi yapmak zorundasın. Kuşatma kırılırsa (mazgallar düşerse)'
+        : isTimed ? 'Bu görev süreli; süre dolunca ilgili görev iptal edilebilir.'
+        : isCrit ? 'Bu görev kaçırılabilir; başlamadan başka bir görev tarafından ezilebilir.'
+        : 'Bu görevde oyun sonu tetikleyicisi var.'
+      ) + ` → «${goPrimary.tr}» (${goPrimary.tip_ad}, GameOver id ${goPrimary.id}); oyun sonu; kayıt yükleyip yeniden denemen gerekir.` : '';
 
       return `
       <!-- Onaylı Görev Kartı (Referans #3.2 Birebir Düzen + Gerçek Veri) -->
-      <article id="quest-card-${esc(k)}" class="rounded-2xl border border-slate-800 border-l-4 ${borderCls} bg-[#151a24] shadow-xl overflow-hidden transition-colors">
+      <article id="quest-card-${esc(k)}" class="rounded-2xl border border-slate-800 border-l-4 ${borderCls} ${state.cardSpoiler[k] ? 'card-spoiler-on' : ''} bg-[#151a24] shadow-xl overflow-hidden transition-colors">
         <!-- 1. Üst Meta Satırı + Başlık + Rozetler -->
         <div class="relative border-b border-slate-800/80">
           <!-- Kapalı kartın solundan başına kadar uzanan tam yükseklikli checkbox şeridi -->
@@ -1151,6 +1191,7 @@
             <span class="text-slate-600">•</span>
             <span class="inline-flex items-center gap-1 text-slate-300"><i data-lucide="compass" class="w-3 h-3 text-amber-400"></i> ${esc(q.tur || 'Görev')}</span>
             ${q.zorluk ? `<span class="text-slate-600">•</span><span class="inline-flex items-center gap-1 text-slate-300"><i data-lucide="gauge" class="w-3 h-3 text-sky-400"></i> Zorluk ${esc(q.zorluk)}</span>` : ''}
+            ${(goRows.length || zr.romantizm_spoiler || (q.achs || []).some(ac => ac.gz)) ? `<span class="text-slate-600">•</span><button type="button" data-card-spoiler="${esc(k)}" title="Bu kartın spoiler bölümünü aç / kapat (oyun sonu koşulu vb.)" aria-pressed="${!!state.cardSpoiler[k]}" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border transition ${state.cardSpoiler[k] || state.spoiler ? 'bg-pink-950/70 text-pink-200 border-pink-700/60' : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-pink-200 hover:border-pink-700/60'}"><i data-lucide="${state.cardSpoiler[k] || state.spoiler ? 'eye' : 'eye-off'}" class="w-2.5 h-2.5 shrink-0"></i> Spoiler</button>` : ''}
             <span class="ml-auto flex items-center gap-1 shrink-0 pl-2 border-l border-slate-700/70">
               <button type="button" data-open-qpin="${esc(k)}" title="Görev pinlerini aç / kapat${qp && qp.toplam_entity_pin ? ` (${qp.toplam_entity_pin})` : ''}" aria-label="Görev pinleri"
                 class="h-5 w-5 rounded-md ${qpOpen ? 'bg-rose-500/30 border border-rose-400/60 text-rose-100' : 'bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300'} flex items-center justify-center transition">
@@ -1318,6 +1359,22 @@
         </div>` : ''}
 
 
+        ${goPrimary ? `
+        <!-- 4.5 Kritik Oyun Sonu Koşulu (A · spoiler anahtarına bağlı, motor tetikleyicisi) -->
+        <div class="rom-extra px-4 py-2.5 border-b border-rose-900/40 bg-rose-950/15">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1 text-[10px] text-rose-300/80">
+            <span class="px-1.5 py-0.5 rounded bg-rose-950/80 border border-rose-800/60 font-semibold tracking-wide">XML TEYİT</span>
+            <span class="font-mono text-rose-200">${esc(k)}</span>
+            <span>· Durum: <strong class="text-rose-100">${esc(goDurum)}</strong></span>
+            <span>· GameOver id <strong class="font-mono text-rose-100">${esc(goPrimary.id)}</strong> (${esc(goPrimary.tip_ad)})</span>
+            <span class="text-slate-500">· ${esc(goPrimary.kanit_turu === 'betik' ? 'betik kanıtı' : goPrimary.kanit_turu === 'ad' ? 'tanım adı eşleşmesi' : 'Suchdol kuşatması grubu')}</span>
+          </div>
+          <div class="text-xs text-rose-200 leading-relaxed flex items-start gap-2">
+            <i data-lucide="skull" class="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5"></i>
+            <span><strong class="text-rose-100">Kritik Oyun Sonu Koşulu</strong> · ${esc(goYoner)}</span>
+          </div>
+        </div>` : ''}
+
         <!-- 5. Görev Günlük (kart çizgilerine birleşik, aşağı açılır) -->
         <details id="journal-section-${esc(k)}" data-lazy-drawer="1" class="border-t border-slate-800/80">
           <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-slate-800/40">
@@ -1360,6 +1417,24 @@
           </summary>
           <div class="px-4 pb-3 pt-2 text-[11px] text-slate-300 border-t border-indigo-900/40 leading-relaxed">
             Alt XML modül sayısı: <strong>${subXmlCount}</strong>${(enr.ge || enr.dlc_etiketi) ? ` (${esc(enr.ge || enr.dlc_etiketi)})` : ''}.
+          </div>
+        </details>` : ''}
+
+        ${goRows.length ? `
+        <!-- 8. Kritik Oyun Sonu Tetikleyicileri (B · varsayılan kapalı tablo, spoiler anahtarına bağlı) -->
+        <details class="rom-extra border-t border-rose-900/40">
+          <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-rose-950/20">
+            <span class="text-xs font-semibold text-rose-200 inline-flex items-center gap-1.5"><i data-lucide="file-code-2" class="w-3.5 h-3.5 text-rose-400"></i> Kritik Oyun Sonu Tetikleyicileri (${k === 'M30' ? 'Suchdol kuşatması' : 'kanıtlı tanımlar'} · ${goRows.length} kayıt)</span>
+            <i data-lucide="chevron-right" class="chev w-4 h-4 text-rose-300"></i>
+          </summary>
+          <div class="px-4 pb-3 pt-2 border-t border-rose-900/30 overflow-x-auto">
+            <table class="w-full text-left text-[10px] border-collapse">
+              <thead><tr class="text-rose-300/80 border-b border-slate-800"><th class="py-1 pr-2 font-semibold">ID</th><th class="py-1 pr-2 font-semibold">Tetikleyici (game_over_name)</th><th class="py-1 pr-2 font-semibold">Tip</th><th class="py-1 font-semibold">Oyun içi Türkçe mesaj</th></tr></thead>
+              <tbody>
+                ${goRows.map(r => `<tr class="border-t border-slate-800/60 ${r.ana_m30 ? 'bg-rose-950/25' : ''}"><td class="py-1.5 pr-2 font-mono text-rose-200/90 align-top">${esc(r.id)}${r.ana_m30 ? ' ★' : ''}</td><td class="py-1.5 pr-2 font-mono text-slate-300 align-top break-all">${esc(r.name)}</td><td class="py-1.5 pr-2 text-slate-400 align-top whitespace-nowrap">${esc(r.tip_ad)}</td><td class="py-1.5 text-slate-200 align-top">${esc(r.tr)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+            ${k === 'M30' ? '<p class="text-[10px] text-slate-500 mt-2">★ M30 «Son Dua» ile doğrudan adlı tanım · kaynak: <code>Tables.pak → rpg/game_over.xml</code> + <code>Turkish_xml.pak → text_ui_misc.xml</code></p>' : ''}
           </div>
         </details>` : ''}
 
@@ -2561,6 +2636,21 @@
   document.getElementById('btn-home').addEventListener('click', () => nav('home'));
   document.getElementById('btn-back').addEventListener('click', () => nav('home'));
   document.getElementById('btn-rom').addEventListener('click', () => { state.spoiler = !state.spoiler; applyToggles(); render(); });
+  document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-card-spoiler]');
+    if (!btn) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const k = btn.dataset.cardSpoiler;
+    state.cardSpoiler[k] = !state.cardSpoiler[k];
+    const card = document.getElementById('quest-card-' + k);
+    if (!card) return;
+    card.classList.toggle('card-spoiler-on', !!state.cardSpoiler[k]);
+    btn.setAttribute('aria-pressed', String(!!state.cardSpoiler[k]));
+    const on = state.cardSpoiler[k] || state.spoiler;
+    btn.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border transition ' + (on ? 'bg-pink-950/70 text-pink-200 border-pink-700/60' : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-pink-200 hover:border-pink-700/60');
+    btn.innerHTML = `<i data-lucide="${on ? 'eye' : 'eye-off'}" class="w-2.5 h-2.5 shrink-0"></i> Spoiler`;
+    lucide.createIcons();
+  });
   document.getElementById('btn-xml').addEventListener('click', () => { state.showXml = !state.showXml; applyToggles(); });
   document.getElementById('btn-width-toggle').addEventListener('click', () => { state.wide = !state.wide; applyToggles(); });
   window.addEventListener('scroll', () => {

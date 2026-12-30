@@ -1,0 +1,1417 @@
+{
+ "surum": "1.0.0",
+ "kaynaklar": [
+  "Tables.pak: Libs/Tables/rpg/game_over.xml",
+  "Tables.pak: Libs/Tables/rpg/game_over_type.xml",
+  "Turkish_xml.pak: text_ui_misc.xml",
+  "Scripts1.zip.001+.002 (25982 XML, filtresiz)"
+ ],
+ "tanim_sayisi": 69,
+ "tr_sayisi": 69,
+ "tipler": {
+  "0": "GameFailed",
+  "1": "GameFinished",
+  "2": "GameFailedBlood",
+  "3": "GameFailedPoison",
+  "4": "GameFailedCombat",
+  "5": "GameFailedFallDamage",
+  "6": "GameFailedInstantBackground",
+  "7": "GameFinishedSigismund",
+  "8": "GameOverExplosion"
+ },
+ "tanimlar": {
+  "0": {
+   "id": "0",
+   "name": "DiedUnknown",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_died_unknown",
+   "en": "You have died.",
+   "tr": "Öldün.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "1": {
+   "id": "1",
+   "name": "DiedInCombat",
+   "tip": "4",
+   "tip_ad": "GameFailedCombat",
+   "mesaj_anahtari": "game_over_died_in_combat",
+   "en": "You have died in combat.",
+   "tr": "Muharebede öldün.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/erik/hibernables/arrest.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/erik/hibernables/hrac_se_rozhodne_pro_souboj_s_erikem_nebo_zustane_na_hrade/prijezd_na_kopec_a_souboj_s_erikem/duel_s_erikem.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/kzik_openworld/murderhobo__game_over.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/prepadeniVlasskehoDvora/h/bohuta__cirkevni_rada.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/zachranaPtacka/vysvobozeni_ptacka/malesov/s_ptackem_a_brabantem_na_malesove/game_over.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/zikmunduvTabor/hib/vysetrovani/faze_2/soud_s_musou.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/mucirna/hibernation/navrat_na_trosky/cutscena_popravy.xml"
+    ],
+    "reason": [
+     "Scripts/AI/crime/resolveCrimeDialogue.xml",
+     "Scripts/AI/crime/selfhelp_resolveCrimeDialogue.xml"
+    ],
+    "const": []
+   },
+   "quests": [
+    "M47·Civitas Pragensis (betik kanıtı)",
+    "M46·İtalyan İşi (betik kanıtı)",
+    "M35·İzinsiz Ayrılmak (betik kanıtı)",
+    "M44a·Aslanın İni (betik kanıtı)",
+    "M08·Gerekli Kötülük (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "2": {
+   "id": "2",
+   "name": "DiedByStarving",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_died_by_starving",
+   "en": "You have starved to death. ",
+   "tr": "Açlıktan öldün.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/klaster/klaster_hibernate_mode/predaniVChramu/predani/pronasledovani/objective_pronasledovani.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/sedmStatecnych/h/game_over.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/zikmunduvTabor/hib/vysetrovani/casovy_limit_na_vysetreni_vrazdy.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/zoufalaObranaZaBohutu/zoufala_obrana_za_bohutu/bitevniCast/game_over_kdyz_hrac_dlouho_nejde.xml",
+     "Scripts/Quests/Final/Barbora/m44a__musa_execution_timer_.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/prepadeni/hibernovana_cast/honicka_ve_skalach/game_over.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/utokNaNebakov/hibernovana_gameplay/na_troskach/porada_s_bergovem/game_over_pri_zabiti_ucastnika_hostiny.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "S306·Vakit Geldi (betik kanıtı)",
+    "M32·Şeytan'ı An (betik kanıtı)",
+    "M44a·Aslanın İni (betik kanıtı)",
+    "M50·Son Dua (betik kanıtı)",
+    "M01·Sakin Biniciler (betik kanıtı)",
+    "M09·Zafer İçin! (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "3": {
+   "id": "3",
+   "name": "DiedByCollision",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_died_by_collision",
+   "en": "You have died. ",
+   "tr": "Öldün.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/klaster/klaster_hibernate_mode/crime_v_klastere.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/papezskyLegat/suchdol/crime.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/sedmStatecnych2/h/hans_z_uher/smrt_zraneneho_a_game_over.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/setkaniVRatbori1/h/bohuta_na_ratbori/crime_control.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/utokNaNebakov/hibernovana_gameplay/na_troskach/game_over_pri_zatceni_hrace_.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/vezniNaTroskach/hibernable/game_overs.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/vezniNaTroskach/hibernable/trosky_pred_bouri/baba/pista/souboj_s_pistou/go_po_opusteni_fight_zony.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M45·Oratores (betik kanıtı)",
+    "M38·Şeytan’ın Çetesi (betik kanıtı)",
+    "M37a·Kralın Oyunu (betik kanıtı)",
+    "M09·Zafer İçin! (betik kanıtı)",
+    "M12·Hücum et (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "4": {
+   "id": "4",
+   "name": "DiedByScriptedHit",
+   "tip": "2",
+   "tip_ad": "GameFailedBlood",
+   "mesaj_anahtari": "game_over_died_by_scripted_hit",
+   "en": "You were murdered under unforeseen circumstances.",
+   "tr": "Öngörülemeyen şartlar altında öldürüldün.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/oblehaniSuchdole/hibernables/nocni_utok.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/oblehaniSuchdole/prazane_utoci_z_pochodu_na_predhradi.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/pogrom/hibernace/prunik_do_kutne_hory/cisteni_salamouna/cisteni_hospody_a_rozestaveni_nepratel.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/setkaniVRatbori1/h/casovy_limit.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/traskave_poselstvi/ziskavani_soudku/soudek_do_ohne.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/zachranaPtacka/vysvobozeni_ptacka/malesov/s_ptackem_a_brabantem_na_malesove/game_over.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/zikmunduvTabor/hib/odjezd_a_prepadeni/boj.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/utokNaNebakov/hibernovana_gameplay/na_troskach/opatreni_na_troskach.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M48a·İşte başlıyor (betik kanıtı)",
+    "M42·Toplu Göç (betik kanıtı)",
+    "M37a·Kralın Oyunu (betik kanıtı)",
+    "S54·Kıvılcım (betik kanıtı)",
+    "M35·İzinsiz Ayrılmak (betik kanıtı)",
+    "M44a·Aslanın İni (betik kanıtı)",
+    "M09·Zafer İçin! (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "5": {
+   "id": "5",
+   "name": "DiedByFall",
+   "tip": "5",
+   "tip_ad": "GameFailedFallDamage",
+   "mesaj_anahtari": "game_over_died_by_fall",
+   "en": "You have fallen to your death.",
+   "tr": "Düşerek öldün.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/oblehaniSuchdole/suchdol_open_world_mechaniky.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/naTroskach/quest_setting.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/nebakovObrana/nebakovsky_podvecer/tutorial_palne_zbrane/bohuta_po_strelbe.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M48a·İşte başlıyor (betik kanıtı)",
+    "M06·Çanlar Kimin İçin Çalıyor? (betik kanıtı)",
+    "M11·Tanrı'nın Parmağı (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "6": {
+   "id": "6",
+   "name": "DiedByPoison",
+   "tip": "3",
+   "tip_ad": "GameFailedPoison",
+   "mesaj_anahtari": "game_over_died_by_poison",
+   "en": "You have been poisoned.",
+   "tr": "Zehirlendin.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/pogrom/hibernace/k_matce_a_s_matkou/podminky_na_dvorku.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/sedmStatecnych/h/zachrana_certa/masivni_bitka_o_zachranu_certa/gameover_cert.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M42·Toplu Göç (betik kanıtı)",
+    "M32·Şeytan'ı An (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "7": {
+   "id": "7",
+   "name": "DiedByBleeding",
+   "tip": "2",
+   "tip_ad": "GameFailedBlood",
+   "mesaj_anahtari": "game_over_died_by_bleeding",
+   "en": "You have bled to death.",
+   "tr": "Kanamadan öldün.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/zikmunduvTabor/hib/vysetrovani/faze_2/boj_s_bojs.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/utokNaNebakov/hibernovana_gameplay/prepadeni_v_rokli/souboj_se_zizkou/duel_s_zizkou.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M44a·Aslanın İni (betik kanıtı)",
+    "M09·Zafer İçin! (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "8": {
+   "id": "8",
+   "name": "DiedBySelfHarm",
+   "tip": "2",
+   "tip_ad": "GameFailedBlood",
+   "mesaj_anahtari": "game_over_died_by_self_harm",
+   "en": "You have died by your own hand.",
+   "tr": "Kendini öldürdün.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/zikmunduvTabor/hib/game_over_when_attacking_ditrich.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/zikmunduvTabor/hib/go_when_attacking_stibor.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M44a·Aslanın İni (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "10": {
+   "id": "10",
+   "name": "LostABattle",
+   "tip": "4",
+   "tip_ad": "GameFailedCombat",
+   "mesaj_anahtari": "game_over_lostBattle",
+   "en": "You lost the battle. ",
+   "tr": "Muharebeyi kaybettin.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/zachranaPtacka/vysvobozeni_ptacka/utek_z_malesova_na_ratbor/miliarda_dialogu_po_ceste.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/nebakovObrana/bitva_o_tvrz_nebakov/final_stand.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M35·İzinsiz Ayrılmak (betik kanıtı)",
+    "M11·Tanrı'nın Parmağı (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "20": {
+   "id": "20",
+   "name": "Test",
+   "tip": "1",
+   "tip_ad": "GameFinished",
+   "mesaj_anahtari": "game_over_test",
+   "en": "If you see this, report it!",
+   "tr": "Bunu görürsen bildir!",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/prepadeniVlasskehoDvora/h/bohuta__cirkevni_rada.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/prepadeniVlasskehoDvora/h/bohuta__vlassky_dvur/straze.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/prepadeniVlasskehoDvora/h/bohuta_nastaveni.xml",
+     "Scripts/Quests/Testing/josef.vachek/cutscene_look_around/cutscene_look_around/cutscene_test.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M46·İtalyan İşi (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "26": {
+   "id": "26",
+   "name": "DiedWhileUnconscious",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_killed_while_unconscious",
+   "en": "You were killed while unconscious.",
+   "tr": "Baygınken öldürüldün.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/setkaniVRatbori1/h/effects_during_kh_feasts.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/nebakovObrana/nebakovsky_podvecer.xml",
+     "Scripts/Quests/Final/Barbora/trosecko/nebakovObrana/nebakovsky_podvecer/tutorial_palne_zbrane.xml"
+    ],
+    "reason": [
+     "Scripts/AI/animal/basic/switch/interrupt_animal_attack.xml",
+     "Scripts/AI/crime/playerUnconsciousAfterSkirmishResolve.xml",
+     "Scripts/AI/npc/basic/switch/interrupt_attack.xml"
+    ],
+    "const": []
+   },
+   "quests": [
+    "M37a·Kralın Oyunu (betik kanıtı)",
+    "M11·Tanrı'nın Parmağı (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "39": {
+   "id": "39",
+   "name": "prepadeni_capon_killed",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "honicka_v_jan_ptacek_zemr_XRSP",
+   "en": "Hans Capon died.",
+   "tr": "Hans Capon öldü.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M01·Sakin Biniciler (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "41": {
+   "id": "41",
+   "name": "game_over_zachranaPtacka_caponDied",
+   "tip": "2",
+   "tip_ad": "GameFailedBlood",
+   "mesaj_anahtari": "game_over_zachranaPtacka_caponDied_text",
+   "en": "Hans Capon fell while escaping from Maleshov!",
+   "tr": "Hans Capon Maleshov'dan kaçarken öldü!",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M02·Talih (tanım adı eşleşmesi)",
+    "M35·İzinsiz Ayrılmak (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "42": {
+   "id": "42",
+   "name": "game_over_zachranaPtacka_brabantDied",
+   "tip": "2",
+   "tip_ad": "GameFailedBlood",
+   "mesaj_anahtari": "game_over_zachranaPtacka_brabantDied_text",
+   "en": "Vauquelin Brabant fell while escaping from Maleshov!",
+   "tr": "Vauquelin Brabant Maleshov'dan kaçarken öldü!",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M02·Talih (tanım adı eşleşmesi)",
+    "M35·İzinsiz Ayrılmak (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "43": {
+   "id": "43",
+   "name": "game_over_zachranaPtacka_caponLostDuringRide",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_zachranaPtacka_caponLostDuringRide_text",
+   "en": "You were supposed to escort Hans Capon to safety!",
+   "tr": "Hans Capon'a güvenli bir yere kadar eşlik etmen gerekiyordu!",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/pogrom/hibernace/synagoga_a_jine_hity/posledni_obrana.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M42·Toplu Göç (betik kanıtı)",
+    "M02·Talih (tanım adı eşleşmesi)",
+    "M35·İzinsiz Ayrılmak (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "44": {
+   "id": "44",
+   "name": "game_over_crime_execution",
+   "tip": "6",
+   "tip_ad": "GameFailedInstantBackground",
+   "mesaj_anahtari": "game_over_crime_execution_text",
+   "en": "You have been executed for your crimes.",
+   "tr": "Suçların yüzünden idam edildin.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/utils/crime/punishment/arrestdialogue.xml",
+     "Scripts/Quests/Testing/petra.emmerova/conceptTut/conceptTut/utils/crime/punishment/arrestdialogue.xml",
+     "Scripts/Quests/Testing/petra.emmerova/dialog/HelloWorld/utils/crime/punishment/arrestdialogue.xml",
+     "Scripts/Quests/Testing/stepan.meister/mini_quest/utils/crime/punishment/arrestdialogue.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "45": {
+   "id": "45",
+   "name": "game_over_licht_died_alone",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_licht_died_alone_text",
+   "en": "You did not follow Liechtenstein and he was killed!",
+   "tr": "Liechtenstein'ı takip etmedin ve o öldürüldü!",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "46": {
+   "id": "46",
+   "name": "game_over_licht_is_dead",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_licht_is_dead_text",
+   "en": "Liechtenstein now rests in peace.",
+   "tr": "Liechtenstein artık huzur içinde yatıyor.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/pogrom/hibernace/synagoga_a_jine_hity/posledni_obrana.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M42·Toplu Göç (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "47": {
+   "id": "47",
+   "name": "game_over_samuel_is_dead",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_samuel_is_dead_text",
+   "en": "Samuel is dead. Your days of fraternising are over.",
+   "tr": "Samuel öldü. Kardeşlik günleriniz sona erdi.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/klaster/klaster_hibernate_mode/crime_v_klastere.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "48": {
+   "id": "48",
+   "name": "game_over_sara_is_dead",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_sara_is_dead_text",
+   "en": "Sara died.",
+   "tr": "Sara öldü.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "49": {
+   "id": "49",
+   "name": "game_over_sedmStatecnych2_playerCameLateToSaveKomar",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_sedmStatecnych2_playerCameLateToSaveKomar_text",
+   "en": "You did not make it to the forest in time and the butcher hung Adder.",
+   "tr": "Ormana zamanında yetişemedin ve kasap Engerek'i astı.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M32·Şeytan'ı An (tanım adı eşleşmesi)",
+    "M38·Şeytan’ın Çetesi (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "50": {
+   "id": "50",
+   "name": "game_over_sedmStatecnych2_komarHanged",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_sedmStatecnych2_komarHanged_text",
+   "en": "You did not manage to cut Adder's rope in time and he choked to death.",
+   "tr": "Engerek'in ipini zamanında kesmeyi başaramadın ve boğularak öldü.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M32·Şeytan'ı An (tanım adı eşleşmesi)",
+    "M38·Şeytan’ın Çetesi (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "51": {
+   "id": "51",
+   "name": "game_over_sedmStatecnych2_playerLeftKomarToDie",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_sedmStatecnych2_playerLeftKomarToDie_text",
+   "en": "You ran from the battle and left Adder to his fate. ",
+   "tr": "Muharebeden kaçtın ve Engerek'i kaderiyle baş başa bıraktın. ",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/klaster/klaster_hibernate_mode/crime_v_klastere.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M32·Şeytan'ı An (tanım adı eşleşmesi)",
+    "M38·Şeytan’ın Çetesi (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "52": {
+   "id": "52",
+   "name": "game_over_sedmStatecnych2_playerLeftMiskoviceAndHansDied",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_sedmStatecnych2_playerLeftMiskoviceAndHansDied_text",
+   "en": "You left Miskowitz after the injured villager died. That's why Janosh was executed.",
+   "tr": "Yaralı köylü öldükten sonra Miskowitz'den ayrıldın. Janosh bu yüzden idam edildi.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M32·Şeytan'ı An (tanım adı eşleşmesi)",
+    "M38·Şeytan’ın Çetesi (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "53": {
+   "id": "53",
+   "name": "game_over_sedmStatecnych2_baillifExecutedHans",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_sedmStatecnych2_baillifExecutedHans_text",
+   "en": "You took too long after the injured villager died. Janosh was executed in Miskowitz before you could save him.",
+   "tr": "Yaralı köylü öldükten sonra çok vakit kaybettin. Janosh, sen onu kurtaramadan önce Miskowitz'de idam edildi.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M32·Şeytan'ı An (tanım adı eşleşmesi)",
+    "M38·Şeytan’ın Çetesi (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "54": {
+   "id": "54",
+   "name": "game_over_henry_ran_away",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_henry_ran_away",
+   "en": "You did not bring the horse to the cave.",
+   "tr": "Atı mağaraya getirmedin.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "55": {
+   "id": "55",
+   "name": "game_over_caponExecuted",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_caponExecuted",
+   "en": "You did not save Hans Capon from execution on time.",
+   "tr": "Hans Capon'u idam edilmekten zamanında kurtaramadın.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/finale/hibernation/finale_bitva_na_nadvori/setup.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M51·Kıyamet Günü (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "56": {
+   "id": "56",
+   "name": "game_over_setkaniVRatbori1_kuttenbergCouncilStartedWithoutHenry",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_setkaniVRatbori1_kuttenbergCouncilStartedWithoutHenry_text",
+   "en": "You took too long and the city council started without you. Your allies will never discover Sigismund's plan now.",
+   "tr": "Çok oyalandın ve şehir konseyi sensiz başladı. Müttefiklerin artık Sigismund'un planını asla öğrenemeyecek.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/utokNaMalesov/hibernovana_cast/tvrz/vnejsek/bitva/poplach.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M44b·Şeytanla Dans (betik kanıtı)",
+    "M37a·Kralın Oyunu (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "57": {
+   "id": "57",
+   "name": "game_over_setkaniVRatbori1_SigismundDead",
+   "tip": "7",
+   "tip_ad": "GameFinishedSigismund",
+   "mesaj_anahtari": "game_over_setkaniVRatbori1_SigismundDead_text",
+   "en": "You killed King Sigismund, although you died at his guards' hands shortly after. King Wenceslas soon returned to the Bohemian throne, Jan Hus was never burned at the stake, and the Hussite Wars never took place.",
+   "tr": "Kısa bir süre sonra gardiyanlarının ellerinde ölmene rağmen Kral Sigismund'u öldürdün. Kral Wenceslas kısa süre sonra Bohemya tahtına döndü, Jan Hus asla yakılmadı ve Hussit Savaşları asla gerçekleşmedi.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/trosecko/utokNaNebakov/hibernovana_gameplay/na_troskach.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M09·Zafer İçin! (betik kanıtı)",
+    "M37a·Kralın Oyunu (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "58": {
+   "id": "58",
+   "name": "game_over_setkaniVRatbori1_disGuiseBlown",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_setkaniVRatbori1_disGuiseBlown_text",
+   "en": "You did not manage to serve the lords at the council and were banished.",
+   "tr": "Konseydeki lordlara hizmet etmeyi başaramadın ve kovuldun.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/utokNaMalesov/hibernovana_cast/tvrz/finalni_boj_o_hrad/boj_ve_vezi_optional/bitva_ve_vezi.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M44b·Şeytanla Dans (betik kanıtı)",
+    "M37a·Kralın Oyunu (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "59": {
+   "id": "59",
+   "name": "game_over_utokNebakov_TroskyCrime",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_utokNebakov_TroskyCrime_text",
+   "en": "You lost Lord von Bergow's trust!",
+   "tr": "Lord von Bergow'un güvenini kaybettin!",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "60": {
+   "id": "60",
+   "name": "game_over_utokNebakov_NebakovCrime",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_obranaNebakov_NebakovCrime_text",
+   "en": "You'll hang for your crimes!",
+   "tr": "Suçların için asılacaksın!",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "61": {
+   "id": "61",
+   "name": "game_over_utokNebakov_AmbushCapon",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_utokNebakov_AmbushCapon_text",
+   "en": "Hans Capon died.",
+   "tr": "Hans Capon öldü.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "63": {
+   "id": "63",
+   "name": "game_over_zizkaDead",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_zizkaDead_text",
+   "en": "Jan Zizka died.",
+   "tr": "Jan Zizka öldü.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "64": {
+   "id": "64",
+   "name": "game_over_bohutaDead",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_bohutaDead_text",
+   "en": "Godwin died.",
+   "tr": "Godwin öldü.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/oblehaniSuchdole/hibernables/nocni_utok.xml",
+     "Scripts/Quests/Final/Barbora/kutnohorsko/oblehaniSuchdole/prazane_utoci_z_pochodu_na_predhradi.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M48a·İşte başlıyor (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "65": {
+   "id": "65",
+   "name": "game_over_katerinaDead",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_katerinaDead_text",
+   "en": "Katherine died.",
+   "tr": "Katherine öldü.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "66": {
+   "id": "66",
+   "name": "game_over_failed_gunpowder_production",
+   "tip": "8",
+   "tip_ad": "GameOverExplosion",
+   "mesaj_anahtari": "game_over_failed_gunpowder_production",
+   "en": "You weren't paying attention while making gunpowder, and it blew up in your face.",
+   "tr": "Barut yaparken dikkat etmedin ve suratına patladı.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "67": {
+   "id": "67",
+   "name": "game_over_drunk_gunpowder_production",
+   "tip": "8",
+   "tip_ad": "GameOverExplosion",
+   "mesaj_anahtari": "game_over_drunk_gunpowder_production",
+   "en": "Making gunpowder while drunk was not a very good idea.",
+   "tr": "Sarhoşken barut yapmak pek iyi bir fikir değildi.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "68": {
+   "id": "68",
+   "name": "game_over_bohutaArrested",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_bohutaArrested_text",
+   "en": "Godwin couldn't finish his task because he was arrested.",
+   "tr": "Godwin tutuklandığı için görevini tamamlayamadı.",
+   "kanit": {
+    "fn": [],
+    "reason": [
+     "Scripts/AI/crime/resolveCrimeDialogue.xml",
+     "Scripts/AI/crime/selfhelp_resolveCrimeDialogue.xml"
+    ],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "69": {
+   "id": "69",
+   "name": "game_over_traskavePoselstvi_gunpowder_explosion",
+   "tip": "5",
+   "tip_ad": "GameFailedFallDamage",
+   "mesaj_anahtari": "game_over_traskavePoselstvi_gunpowder_explosion_text",
+   "en": "You did not manage to escape in time. You died underground, crushed by rocks.",
+   "tr": "Zamanında kaçmayı başaramadın. Kayalar altında ezilerek öldün.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "70": {
+   "id": "70",
+   "name": "game_over_utokNaMalesov_Alarm",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_utokNaMalesov_HenryAlarmCastle",
+   "en": "You were spotted by the castle guards.",
+   "tr": "Kale muhafızları seni fark etti.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M44b·Şeytanla Dans (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "71": {
+   "id": "71",
+   "name": "game_over_vezniNaTroskach_fleedDuel",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_vezniNaTroskach_fleedDuel",
+   "en": "You ran from an honourable duel!",
+   "tr": "Onurlu bir düellodan kaçtın!",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M12·Hücum et (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "72": {
+   "id": "72",
+   "name": "game_over_papezskyLegat_legateGotTooFar",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_papezskyLegat_legateGotTooFar",
+   "en": "You let the papal legate escape, and thus ruined the entire plan.",
+   "tr": "Papalık temsilcisinin kaçmasına izin verdin ve böylece tüm planı mahvettin.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M45·Oratores (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "73": {
+   "id": "73",
+   "name": "game_over_setkaniVRatbori1_mayhemAtCouncil_text",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_setkaniVRatbori1_mayhemAtCouncil_text",
+   "en": "You were not inconspicuous enough at the court. You were revealed to be a spy, and the next morning you were executed.",
+   "tr": "Sarayda yeterince göze çarpmamayı başaramadın. Casus olduğun ortaya çıktı ve sonraki sabah idam edildin.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M37a·Kralın Oyunu (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "74": {
+   "id": "74",
+   "name": "game_over_prepadeniVlasskehoDvora_bohutaExposed",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_prepadeniVlasskehoDvora_bohutaExposed_text",
+   "en": "Godwin was found out. Your plan failed.",
+   "tr": "Godwin fark edildi. Planın başarısız oldu.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M01·Sakin Biniciler (tanım adı eşleşmesi)",
+    "M46·İtalyan İşi (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "76": {
+   "id": "76",
+   "name": "game_over_oblehaniSuchdole_crime",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_oblehaniSuchdole_crime_text",
+   "en": "Due to your serious transgressions, you lost the trust of your friends, and were executed at the fortress.",
+   "tr": "Ciddi suçların nedeniyle dostlarının güvenini kaybettin ve kalede idam edildin.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M48a·İşte başlıyor (tanım adı eşleşmesi)"
+   ],
+   "grup": "suchdol_kusatmasi",
+   "ana_m30": false
+  },
+  "77": {
+   "id": "77",
+   "name": "game_over_oblehaniSuchdole_gate_breached",
+   "tip": "4",
+   "tip_ad": "GameFailedCombat",
+   "mesaj_anahtari": "game_over_oblehaniSuchdole_gate_breached_text",
+   "en": "The enemy managed to get through the gate and take the fortress.",
+   "tr": "Düşman kapıdan geçmeyi başardı ve kaleyi aldı.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M48a·İşte başlıyor (tanım adı eşleşmesi)"
+   ],
+   "grup": "suchdol_kusatmasi",
+   "ana_m30": false
+  },
+  "78": {
+   "id": "78",
+   "name": "game_over_bitvaZaBohutu_walls_captured",
+   "tip": "4",
+   "tip_ad": "GameFailedCombat",
+   "mesaj_anahtari": "game_over_bitvaZaBohutu_walls_captured_text",
+   "en": "Too many defenders died and the Praguers managed to take the battlements.",
+   "tr": "Çok fazla savunma kuvveti öldü ve Praglılar mazgallı siperleri almayı başardı.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "suchdol_kusatmasi",
+   "ana_m30": false
+  },
+  "79": {
+   "id": "79",
+   "name": "game_over_bitvaZaBohutu_courtyard_lost",
+   "tip": "4",
+   "tip_ad": "GameFailedCombat",
+   "mesaj_anahtari": "game_over_bitvaZaBohutu_courtyard_lost_text",
+   "en": "You failed to defend the fortress and the Praguers took the courtyard.",
+   "tr": "Kaleyi korumayı başaramadın ve Praglılar avluyu aldı.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "suchdol_kusatmasi",
+   "ana_m30": false
+  },
+  "80": {
+   "id": "80",
+   "name": "game_over_socky_commited_crime",
+   "tip": "4",
+   "tip_ad": "GameFailedCombat",
+   "mesaj_anahtari": "game_over_socky_commited_crime_text",
+   "en": "You were justly punished for your crimes and banished from the village. That very day, Lord Capon was beaten to death by disgruntled villagers. ",
+   "tr": "Suçların yüzünden adil bir şekilde cezalandırıldın ve köyden men edildin. Aynı gün Lord Capon huzursuz köylülerce dövülerek öldürüldü. ",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "81": {
+   "id": "81",
+   "name": "game_over_bohutovaVlozka_riotAtNebakov",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_bohutovaVlozka_riotAtNebakov_text",
+   "en": "You took too long, and the rebels took Nebakov. You can forget about saving Henry and Capon now.",
+   "tr": "Çok oyalandın ve asiler Nebakov'u aldı. Artık Henry ve Capon'u kurtarmayı unutabilirsin.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M10·Tanrı'nın Elçisi (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "82": {
+   "id": "82",
+   "name": "game_over_traskavePoselstvi_gunpowderSuicide",
+   "tip": "8",
+   "tip_ad": "GameOverExplosion",
+   "mesaj_anahtari": "game_over_traskavePoselstvi_gunpowderSuicide_text",
+   "en": "Throwing a barrel of gunpowder into the fire was not a very good idea… But it was a worth a try.",
+   "tr": "Ateşin içine bir fıçı barut atmak iyi bir fikir değildi. Ama denemeye değerdi.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "83": {
+   "id": "83",
+   "name": "game_over_zikmundunduvTabor_musaGuardKilled",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_zikmundunduvTabor_musaGuardKilled_text",
+   "en": "You committed a crime and revealed yourself to the enemy. Katz no longer trusts you.",
+   "tr": "Bir suç işledin ve kendini düşmana gösterdin. Katz artık sana güvenmiyor.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "84": {
+   "id": "84",
+   "name": "game_over_erik_chaseFailed",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_erik_chaseFailed_text",
+   "en": "You did not make it to Suchdol in time.",
+   "tr": "Suchdol'a zamanında yetişemedin.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "85": {
+   "id": "85",
+   "name": "game_over_zikmundunduvTabor_timeLimitOut",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_zikmundunduvTabor_timeLimitOut_text",
+   "en": "You ran out of time and Musa was executed. Katz no longer trusts you.",
+   "tr": "Zamanın tükendi ve Musa idam edildi. Katz artık sana güvenmiyor.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "86": {
+   "id": "86",
+   "name": "game_over_sedmStatecny_henry_left",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_sedmeroStatecnych_henry_left_text",
+   "en": "Without your help, Zizka never met Dry Devil. In the end, Capon was released and unceremoniously returned home.",
+   "tr": "Yardımın olmadan, Zizka, Kuru Şeytan'la hiç tanışmadı. Neticede Capon serbest bırakıldı ve törensiz eve döndü.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": [
+     "Scripts/Quests/Final/Barbora/kutnohorsko/sedmStatecnych/sedmstatecnych/constants_game_over.xml"
+    ]
+   },
+   "quests": [
+    "M32·Şeytan'ı An (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "87": {
+   "id": "87",
+   "name": "game_over_obranaNebakov_allGuysFallen",
+   "tip": "4",
+   "tip_ad": "GameFailedCombat",
+   "mesaj_anahtari": "game_over_obranaNebakov_allGuysFallen_text",
+   "en": "All of your allies died.",
+   "tr": "Tüm müttefiklerin öldü.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "88": {
+   "id": "88",
+   "name": "game_over_prijezdNaSuchdol_crimeComitted",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_prijezdNaSuchdol_crimeComitted_text",
+   "en": "You lost Peter of Pisek's trust. You will not be able to save Capon now.",
+   "tr": "Pisekli Peter'ın güvenini kaybettin. Artık Capon'u kurtaramayacaksın.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M31·Kılıç ve Tüy Kalem (tanım adı eşleşmesi)"
+   ],
+   "grup": "suchdol_kusatmasi",
+   "ana_m30": false
+  },
+  "89": {
+   "id": "89",
+   "name": "game_over_bohutovaVlozka_banditsKilledEriksMen",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_bohutovaVlozka_banditsKilledEriksMen_text",
+   "en": "You did not help Erik, thus any hope of saving Henry and Capon is gone.",
+   "tr": "Erik'e yardım etmedin, böylece Henry ve Capon'u kurtarmaya ilişkin ümidin kalmadı.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M10·Tanrı'nın Elçisi (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "90": {
+   "id": "90",
+   "name": "game_over_posledniPomazani_wallsLost",
+   "tip": "4",
+   "tip_ad": "GameFailedCombat",
+   "mesaj_anahtari": "game_over_posledniPomazani_wallsLost_text",
+   "en": "The enemy took the battlements.",
+   "tr": "Düşman mazgallı siperleri aldı.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M30·Son Dua (tanım adı eşleşmesi)"
+   ],
+   "grup": "suchdol_kusatmasi",
+   "ana_m30": true
+  },
+  "91": {
+   "id": "91",
+   "name": "game_over_papezskyLegat_crimeCommitedSuchdol",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_papezskyLegat_crimeCommitedSuchdol_text",
+   "en": "While you were serving your punishment in the pillory, the Church Council took place in the city. Due to your incompetence, you missed your only chance to get your hands on Sigismund's silver.",
+   "tr": "Boyundurukta cezanı çekerken Kilise Konseyi şehirde gerçekleşti. Beceriksizliğin yüzünden Sigismund'un gümüşünü eline geçirmeye ilişkin tek şansını kaybettin.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M45·Oratores (tanım adı eşleşmesi)"
+   ],
+   "grup": "suchdol_kusatmasi",
+   "ana_m30": false
+  },
+  "92": {
+   "id": "92",
+   "name": "game_over_pogrom_henryDiedByHalberd",
+   "tip": "4",
+   "tip_ad": "GameFailedCombat",
+   "mesaj_anahtari": "game_over_pogrom_henryDiedByHalberd_text",
+   "en": "Breaking through a wall of halberds only actually works in myths and legends – more often than not, a halberd will end up breaking through your skull. Like it just did.",
+   "tr": "Bir baltalı kargı duvarını yarmak aslında sadece mitlerde ve efsanelerde işe yarar; çoğu zaman neticede baltalı kargı kafanı yarar. Aynı şimdi olduğu gibi.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "93": {
+   "id": "93",
+   "name": "game_over_zikmundunduvTabor_killedEveryone",
+   "tip": "7",
+   "tip_ad": "GameFinishedSigismund",
+   "mesaj_anahtari": "game_over_zikmundunduvTabor_killedEveryone_text",
+   "en": "You changed history! Sigismund lost his army and returned to Hungary in disgrace. King Wenceslas acknowledged you as Sir Radzig's rightful heir, you lived happily until 1416, when you set out with your father for Kuttenberg,",
+   "tr": "Tarihin akışını değiştirdin! Sigismund ordusunu kaybetti ve Macaristan'a utanç içinde döndü. Kral Wenceslas seni Radzig'in yasal varisi ilan etti ve 1416'ya kadar mutlu mesut yaşadın. Ta ki babanla birlikte Kuttenberg'e doğru yola çıkana dek.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/klaster/klaster_hibernate_mode/puvodNemoci/devecka/konfrontace_nadrizeneho/o_samote.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "S302·Hastalık Bilgisi (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "94": {
+   "id": "94",
+   "name": "game_over_dlc3_crimeEnding",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_dlc3_crimeEnding_text",
+   "en": "Because of your actions, you were banished from the monastery grounds. You were unable to help Albich, and the situation at the monastery quickly worsened…",
+   "tr": "Eylemlerin nedeniyle manastır arazisinden sürgün edildin. Albich'e yardım edemedin ve manastırdaki durum hızlıca kötüye gitti…",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "95": {
+   "id": "95",
+   "name": "game_over_dlc3_deadly_crayfish",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_dlc3_deadly_crayfish_text",
+   "en": "You’ve joined a very exclusive group of people who were killed by a crayfish pinch. Well done.",
+   "tr": "Kerevit tarafından kıstırılarak ölen insanlardan oluşan çok özel bir gruba dahil oldun. Tebrikler.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "96": {
+   "id": "96",
+   "name": "game_over_dlc3_crimeEndingAlbikPoisoned",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_dlc3_crimeEndingAlbikPoisoned_text",
+   "en": "You were exiled from the monastery for your sins. No one helped the poisoned Albich, and the situation in the monastery quickly worsened...",
+   "tr": "Günahların nedeniyle manastırdan sürgün edildin. Zehirlenen Albich'e kimse yardım etmedi ve manastırdaki durum hızlıca kötüye gitti…",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "97": {
+   "id": "97",
+   "name": "game_over_puvodNakazy_killedByZdik",
+   "tip": "4",
+   "tip_ad": "GameFailedCombat",
+   "mesaj_anahtari": "game_over_puvodNakazy_killedByZdik_text",
+   "en": "You died by the hand of Steward Zdenyek. Without you, things with Albich didn't turn out well.",
+   "tr": "Kâhya Zdenyek tarafından öldürüldün. Sen olmayınca Albich için de işler yolunda gitmedi.",
+   "kanit": {
+    "fn": [
+     "Scripts/Quests/Final/Barbora/trosecko/nebakovObrana/bitva_o_tvrz_nebakov.xml"
+    ],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "M11·Tanrı'nın Parmağı (betik kanıtı)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  },
+  "98": {
+   "id": "98",
+   "name": "game_over_predaniVChramu_zacharyEscaped",
+   "tip": "0",
+   "tip_ad": "GameFailed",
+   "mesaj_anahtari": "game_over_predaniVChramu_zacharyEscaped_text",
+   "en": "Zacharias has escaped, and with him your chance to save Albich.",
+   "tr": "Zacharias kaçtı ve onunla birlikte, Albich'i kurtarma şansın da uçup gitti.",
+   "kanit": {
+    "fn": [],
+    "reason": [],
+    "const": []
+   },
+   "quests": [
+    "S306·Vakit Geldi (tanım adı eşleşmesi)"
+   ],
+   "grup": "genel",
+   "ana_m30": false
+  }
+ }
+}
