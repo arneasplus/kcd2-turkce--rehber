@@ -1,5 +1,5 @@
 /* KCD2 Türkçe Kontrol Rehberi — çevrimdışı önbellek (v3.0.2) */
-const VER = '3.2.0';
+const VER = '3.2.1';
 const CORE = `kcd2-core-${VER}`;
 const DATA = `kcd2-data-${VER}`;
 const ASSETS = `kcd2-assets-${VER}`;
@@ -171,7 +171,7 @@ self.addEventListener('fetch', e => {
   }
 
   // JSON: eski-önbellekle hemen yanıt, arka planda yenile (stale-while-revalidate)
-  if (path.startsWith('data/') || path === 'manifest.json') {
+  if (path.startsWith('data/')) {
     e.respondWith(
       caches.match(cacheKey).then(hit => {
         const net = fetch(req).then(r => {
