@@ -429,7 +429,6 @@
   }
 
   function renderHome() {
-    setHeader('KCD2 Türkçe Kontrol Rehberi', 'Genel Bakış · v3.0.2 · 10 Bölüm Onaylı Kart', false);
     const totalQ = CORE.quests.length;
     const doneQ = CORE.quests.filter(q => state.done[qKey(q)]).length;
     const pctQ = totalQ ? Math.round((doneQ / totalQ) * 100) : 0;
@@ -454,7 +453,9 @@
       { id: 'books', title: 'Kitaplar', count: fmt(CORE.recipes.kitap_beceri_kosullari.length + CORE.recipes.kitap_odulleri.length), sub: '77 beceri + 16 ödül', icon: 'book-open', iconCls: 'text-sky-400' },
       { id: 'perks', title: 'Perkler', count: '945', sub: 'perk.xml verisi', icon: 'sparkles', iconCls: 'text-amber-300' },
       { id: 'buffs', title: 'Etkiler (Buff)', count: '929', sub: 'Durum etkileri', icon: 'shield-plus', iconCls: 'text-emerald-300' },
+      { id: 'npc', title: 'NPC &amp; Karakterler', count: '7.306', sub: '147 Türkçe ad · 78 eğitmen · 171 dükkân', icon: 'user', iconCls: 'text-cyan-400' },
     ];
+    setHeader('KCD2 Türkçe Kontrol Rehberi', `Genel Bakış · v3.0.2 · ${modules.length} Bölüm Onaylı Kart`, false);
 
     const acc = (title, icon, iconCls, meta, body, open = false) => `
       <details ${open ? 'open' : ''} class="rounded-2xl border border-slate-800 bg-[#151a24] overflow-hidden">
@@ -581,7 +582,7 @@
         </div>`)}
 
       <!-- 3. Rehber Bölümleri (Açılır Kart) -->
-      ${acc('Rehber Bölümleri', 'layout-grid', 'text-amber-400', '10 bölüm', `
+      ${acc('Rehber Bölümleri', 'layout-grid', 'text-amber-400', `${modules.length} bölüm`, `
         <div class="p-4 space-y-2.5">
           <div class="grid grid-cols-2 gap-2">
             ${modules.map(m => `
@@ -649,7 +650,7 @@
     poi: 'İlginç Yerler', treasures: 'Hazine Noktaları', treasure_maps: 'Hazine Haritaları',
     treasure_chests: 'Hazine Sandıkları', world_stashes: 'Dünya Sandıkları', rules: 'XML Kanıtlı Kurallar',
     save_rooms: 'Kayıtlı Oda', inns: 'Han & Taverna', beds_save: 'Kayıtlı Yatak', beds_sleep: 'Sadece Uyku',
-    maps: 'Haritalar (Pinli)',
+    maps: 'Haritalar (Pinli)', npc: 'NPC & Karakterler',
   };
   let SEARCH_INDEX = [], SEARCH_EXTRA = false;
 
@@ -673,6 +674,7 @@
     beds_save: 'kayıtlı yatak uyku kaydet konaklama yatak ayrımı',
     beds_sleep: 'sadece uyku yatak konaklama yatak ayrımı',
     maps: 'haritalar pinli harita',
+    npc: 'npc karakterler eğitmenler dükkânlar türkçe adlar yerliler',
   };
 
   function addSearch(view, title, sub, match = title, ...extra) {
@@ -709,6 +711,14 @@
   function appendExtraIndex(d) {
     ((d && d.arama_ek_indeksi) || []).forEach(([view, title, sub, key, blob]) => {
       SEARCH_INDEX.push({ view, title, sub, match: key, key, blob });
+    });
+    // NPC Türkçe UI adları ve beceri eğitmenleri global aramada da bulunur
+    ((d && d.karakter_ui_adlari) || []).forEach(a => {
+      if (a.ad_tr) addSearch('npc', a.ad_tr, a.ad ? `Karakter · ${a.ad}` : 'Türkçe UI adı', a.ad_tr, a.ad, a.id);
+    });
+    ((d && d.beceri_egitmenleri) || []).forEach(t => {
+      const label = t.kaynak_notu || t.soul_name;
+      if (label) addSearch('npc', `Eğitmen · ${label}`, 'Beceri Eğitmeni', label, t.soul_name);
     });
   }
   function refreshSearchIndex() {
@@ -876,7 +886,8 @@
     if (gs) gs.value = '';
     if (gc) gc.classList.add('hidden');
     state.hideDone = false;
-    await nav(view, { inline: true, search: '', filter: 'all', region: 'all', page: 1 });
+    const startFilter = view === 'npc' ? (/^Eğitmen ·/.test(opts.title || '') ? 'egitmen' : 'ui') : (opts.filter || 'all');
+    await nav(view, { inline: true, search: '', filter: startFilter, region: 'all', page: 1 });
     if (view === 'poi') {
       const ns = [opts.filter, opts.quest, opts.key, opts.title].filter(Boolean).map(norm);
       const want = (CORE.poiTipleri || []).some(t => ns.includes(norm(t.ad)) || ns.includes(norm(t.etiket_tr))) ? 'tipler' : 'yerler';
@@ -1427,6 +1438,118 @@
     return toolbar(ph, [], regions) + `<div class="space-y-3">${slice.map(cardFn).join('') || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Kayıt yok.</div>'}</div>` + pager(total, totalPages);
   }
 
+  // NPC & Karakterler: Türkçe UI adları + eğitmen/dükkân + 7.306 ham varlık kaydı (0 uydurma)
+  let NPC_DATA = null;
+  async function ensureNpcData() {
+    if (NPC_DATA) return NPC_DATA;
+    const [w, raw] = await Promise.all([
+      loadJSON('data/lazy/world_npcs.json'),
+      loadJSON('data/lazy/npcs_7306.json'),
+    ]);
+    const pinBySoul = {};
+    (CORE.pins && CORE.pins.egitmenPinleri || []).forEach(p => { if (p.ad) pinBySoul[p.ad] = p; });
+    NPC_DATA = { w, raw: Array.isArray(raw) ? raw : (raw.kayitlar || []), pinBySoul };
+    return NPC_DATA;
+  }
+
+  async function renderNpcs() {
+    const { w, raw, pinBySoul } = await ensureNpcData();
+    const tabs = ['ui', 'egitmen', 'dukkan', 'raw'];
+    if (!tabs.includes(state.filter)) state.filter = 'ui';
+    const qs0 = norm(state.search);
+    if (state.filter === 'ui' && qs0) {
+      const uiHit = (w.karakter_ui_adlari || []).some(a => norm(`${a.ad_tr} ${a.ad} ${a.id}`).includes(qs0));
+      if (!uiHit && (w.beceri_egitmenleri || []).some(t => norm(`${t.soul_name} ${t.kaynak_notu || ''}`).includes(qs0))) state.filter = 'egitmen';
+    }
+    const npcRegions = ['raw', 'egitmen'].includes(state.filter) ? [
+      { id: 'all', label: 'Tümü' }, { id: 'trosecko', label: 'Trosky' },
+      { id: 'kutnohorsko', label: 'Kuttenberg' }, { id: 'klaster', label: 'Klášter' },
+    ] : [];
+    const qs = norm(state.search);
+    const reg = state.region;
+    const regOk = l => reg === 'all' || norm(l || '') === norm(reg) || norm(l || '').includes(norm(reg));
+    const levelTr = { trosecko: 'Trosky', kutnohorsko: 'Kuttenberg', klaster: 'Klášter' };
+    setHeader('NPC &amp; Karakterler', `${(w.karakter_ui_adlari || []).length} Türkçe ad · ${(w.beceri_egitmenleri || []).length} eğitmen · ${(w.dukkanlar || []).length} dükkân · ${fmt(raw.length)} ham varlık`, true);
+
+    let list = [], cards = '', note = '';
+    const pageInfo = () => {
+      const totalPages = Math.max(1, Math.ceil(list.length / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+      return { start: (state.page - 1) * state.perPage, totalPages, total: list.length };
+    };
+    if (state.filter === 'ui') {
+      list = (w.karakter_ui_adlari || []).filter(a => !qs || norm(`${a.ad_tr} ${a.ad} ${a.id}`).includes(qs));
+      const { start } = pageInfo();
+      cards = list.slice(start, start + state.perPage).map(a => `
+        <article class="rounded-2xl border border-slate-800 border-l-4 border-l-cyan-500 bg-[#151a24] p-3.5 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-cyan-200">${esc(a.ad_tr || a.ad)}</span>
+            <span class="text-[10px] font-mono text-slate-500">#${esc(a.id)}</span>
+          </div>
+          <div class="text-[11px] text-slate-400">${a.ad ? `<span class="font-mono">${esc(a.ad)}</span>` : '—'} · resmî UI karakter adı</div>
+        </article>`).join('');
+    } else if (state.filter === 'egitmen') {
+      list = (w.beceri_egitmenleri || []).map(t => ({ t, pin: pinBySoul[t.soul_name] || null }))
+        .filter(x => regOk(x.pin && x.pin.koordinat && x.pin.koordinat.level)
+          && (!qs || norm(`${x.t.soul_name} ${x.t.kaynak_notu || ''} ${x.t.ad_tr || ''} ${(x.t.dersler || []).map(d => d.beceri).join(' ')}`).includes(qs)));
+      const { start } = pageInfo();
+      note = `<div class="rounded-xl border border-slate-800 bg-[#121620] px-3 py-2 text-[11px] text-slate-400">${fmt((w.beceri_egitmenleri || []).length)} eğitmen kaydı · ${fmt((CORE.pins && CORE.pins.egitmenPinleri || []).length)} kalibre pin · Türkçe ad yalnızca resmî kayıtta varsa gösterilir (uydurulmaz).</div>`;
+      cards = list.slice(start, start + state.perPage).map(({ t, pin }) => {
+        const c = pin && pin.koordinat;
+        return `
+        <article class="rounded-2xl border border-slate-800 border-l-4 border-l-purple-500 bg-[#151a24] p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-purple-200">${esc(t.ad_tr || t.kaynak_notu || t.soul_name)}</div>
+              <div class="text-[10px] text-slate-400 font-mono">${esc(t.soul_name || '')}${t.ad_tr ? '' : ' · Türkçe ad kaydı yok, ham kaynak notu'}</div>
+            </div>
+            ${c ? `<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] bg-purple-950/60 text-purple-200 border border-purple-700/50">${esc(levelTr[c.level] || c.level)}</span>` : ''}
+          </div>
+          ${(t.dersler || []).length ? `<div class="flex flex-wrap gap-1">${t.dersler.map(d => `<span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] text-slate-300">${esc(d.beceri)} · Sv ${esc(d.seviye)}</span>`).join('')}</div>` : ''}
+          ${c ? `<div class="text-[10px] text-slate-500 font-mono">norm ${esc((c.norm_xy || []).join(', '))} · dünya ${esc((c.world_xyz || []).join(', '))}${c.editor_layer ? ' · ' + esc(c.editor_layer) : ''}</div>` : ''}
+        </article>`;
+      }).join('');
+    } else if (state.filter === 'dukkan') {
+      list = (w.dukkanlar || []).filter(s => !qs || norm(`${s.shop_id} ${s.ad} ${s.envanter_preseti || ''} ${(s.filtreler || []).map(f => f.filtre).join(' ')}`).includes(qs));
+      const { start } = pageInfo();
+      note = `<div class="rounded-xl border border-slate-800 bg-[#121620] px-3 py-2 text-[11px] text-slate-400">${fmt((w.dukkanlar || []).length)} dükkân tanımı · ${fmt((CORE.pins && CORE.pins.shopPinleri || []).length)} kalibre dükkân pini (harita katmanında).</div>`;
+      cards = list.slice(start, start + state.perPage).map(s => `
+        <article class="rounded-2xl border border-slate-800 border-l-4 border-l-amber-500 bg-[#151a24] p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-200">${esc(s.ad || s.shop_id)}</span>
+            <span class="text-[10px] font-mono text-slate-500">#${esc(s.shop_id)}</span>
+          </div>
+          <div class="text-[10px] text-slate-400 font-mono">${esc(s.envanter_preseti || '')} · ${esc(s.filtre_sayisi ?? (s.filtreler || []).length)} filtre</div>
+          ${(s.filtreler || []).length ? `<div class="flex flex-wrap gap-1">${s.filtreler.slice(0, 6).map(f => `<span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] text-slate-300 font-mono">${esc(f.filtre)}</span>`).join('')}${(s.filtreler.length > 6 ? `<span class="px-2 py-0.5 rounded-md bg-slate-900 text-[10px] text-slate-500">+${s.filtreler.length - 6}</span>` : '')}</div>` : ''}
+        </article>`).join('');
+    } else {
+      list = raw.filter(x => regOk(x.l) && (!qs || norm(`${x.n} ${x.c} ${x.l} ${x.ly || ''}`).includes(qs)));
+      const { start } = pageInfo();
+      note = `<div class="rounded-xl border border-slate-800 bg-[#121620] px-3 py-2 text-[11px] text-slate-400">${fmt(raw.length)} ham XML/level varlık kaydı (NPC, AnimalSpawner, Horse, Dog) — Türkçe ad içermez, çeviri uydurulmaz. Kaynak: <span class="font-mono">npc_varliklari_v2_8_5.json</span>.</div>`;
+      cards = list.slice(start, start + state.perPage).map(x => `
+        <article class="rounded-2xl border border-slate-800 border-l-4 border-l-slate-500 bg-[#151a24] p-3.5 space-y-1">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 font-mono text-[11px] text-slate-200 break-all">${esc(x.n || '—')}</div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] bg-slate-900 text-slate-300 border border-slate-700">${esc(x.c || '?')}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[10px] text-slate-400">
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800">${esc(levelTr[x.l] || x.l || '—')}</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 font-mono">xy ${esc((x.xy || []).join(', '))}</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 font-mono">w ${esc((x.w || []).join(', '))}</span>
+            ${x.ok ? '<span class="px-2 py-0.5 rounded-md bg-emerald-950/50 text-emerald-300 border border-emerald-800/50">harita içi</span>' : ''}
+          </div>
+          ${x.ly ? `<div class="text-[9px] text-slate-500 font-mono break-all">${esc(x.ly)}</div>` : ''}
+        </article>`).join('');
+    }
+    const { totalPages, total } = pageInfo();
+    return toolbar('NPC ara...', [
+      { id: 'ui', label: `Türkçe Adlar (${(w.karakter_ui_adlari || []).length})` },
+      { id: 'egitmen', label: `Eğitmenler (${(w.beceri_egitmenleri || []).length})` },
+      { id: 'dukkan', label: `Dükkanlar (${(w.dukkanlar || []).length})` },
+      { id: 'raw', label: `Ham Varlıklar (${fmt(raw.length)})` },
+    ], npcRegions) + note + `<div class="space-y-3 pt-3">${cards || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Eşleşen NPC kaydı yok.</div>'}</div>` + pager(total, totalPages);
+  }
+
   // Diğer 9 Rehber Bölümü — onaylı kart tasarımı yardımcıları
   // Simya: AlchemyRecipe.xml <step> Condition ifadelerinden gerçek pişirme adımları
   function simyaAdimlari(a, stepMap) {
@@ -1497,6 +1620,7 @@
       let html = '';
       if (view === 'home') html = renderHome();
       else if (view === 'quests') html = await renderQuests();
+      else if (view === 'npc') html = await renderNpcs();
       else if (view === 'achievements') {
         await ensureI18N();
         setHeader('Başarımlar', `${CORE.achievements.length} başarım · 83 logo`, true);

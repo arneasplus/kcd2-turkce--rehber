@@ -6,8 +6,8 @@ Canlı site: **https://arneasplus.github.io/kcd2-turkce--rehber/**
 
 | Yol | Açıklama |
 |---|---|
-| `index.html` | Tek sayfalık rehber (10 bölüm), gömülü yerel Lucide ikon seti, tam çözünürlüklü harita ve pin katmanları, filtresiz global arama |
-| `sw.js` | Service Worker `3.2.1` — `index.html` network-first, `data/*.json` stale-while-revalidate, `icons/` ve `maps/` cache-first |
+| `index.html` | Tek sayfalık rehber (13 bölüm), gömülü yerel Lucide ikon seti, tam çözünürlüklü harita ve pin katmanları, filtresiz global arama |
+| `sw.js` | Service Worker `3.2.2` — `index.html` network-first, `data/*.json` stale-while-revalidate, `icons/` ve `maps/` cache-first |
 | `data/` | `*.json` (7 çekirdek) + `lazy/*.json` (tembel yüklenen 17 json) — görevler, günlükler, harita/pin/meta, POI, hazine, yatak, eşya/perk/buff, tarif ve i18n |
 | `maps/` | 4 tam çözünürlüklü `.webp` harita + 4 `thumb_*.webp` önizleme |
 | `icons/` | Resmî oyun `icon_id` ↔ orijinal PNG eşleşmelerinden üretilmiş `.webp` ikonlar ve başarım logoları |
@@ -20,7 +20,8 @@ Eski sürüm dokümanları, mühürlü tek kaynak JSON'ları ve `moduller/` klas
 - **Görevler:** Açılış kilidi ve bağımlılık sırası (`M30 → M01 → M02 → M03 → …`), 6 adım / 12 günlük birebir M30 kaydı, ham XML ekleri ve M30/M50 ayrımı.
 - **Harita:** Trosky / Kuttenberg / Klášter / Klášter İç tam çözünürlüklü görseller, genişlik yüzdesiyle çalışan zoom (`− / % / +`), pin seçiminde kaydırma konumunu koruyan bilgi balonu ve «İlgili Bölüme Git» kartı.
 - **Veri ilkeleri:** 0 uydurma, 0 türetilmiş aday; yalnızca ham XML `icon_id` ↔ orijinal PNG birebir eşleşmesi (yoksa tek arayüz sembolü); buff renkleri resmî `buff_ui_type.xml` (`1=Buff`, `2=Debuff`, `3=InjuryDebuff`, `4=Perk`) kaynağıyla belirlenir.
-- **Arama:** Global arama ana sayfa içinde filtresiz tam listeyi açar; tek kart/detay otomatik açılmaz, hedef karta kaydırır.
+- **NPC & Karakterler:** 147 resmî Türkçe UI karakter adı, 78 beceri eğitmeni (67 kalibre pinle), 171 dükkân tanımı (993 dükkân piniyle) ve 7.306 ham XML/level varlık kaydı (`npcs_7306.json`); Türkçe adı olmayan kayıtlar ham kimliğiyle gösterilir, çeviri uydurulmaz.
+- **Arama:** Global arama ana sayfa içinde filtresiz tam listeyi açar; NPC Türkçe adları ve eğitmenler de aranabilir, tek kart/detay otomatik açılmaz, hedef karta kaydırır.
 
 ## Güncelleme sonrası önbellek
 
