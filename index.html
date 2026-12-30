@@ -31,6 +31,9 @@
     body.rom-off .rom-badge { display: none !important; }
     body.rom-off .card-spoiler-on .rom-extra { display: revert !important; }
     body.rom-off .card-spoiler-on .rom-extra.inline-flex { display: inline-flex !important; }
+    .card-chip-go .rom-kosul:not([data-kosul="go"]),
+    .card-chip-timed .rom-kosul:not([data-kosul="timed"]),
+    .card-chip-crit .rom-kosul:not([data-kosul="crit"]) { display: none !important; }
   .inset-0{inset:0;top:0;right:0;bottom:0;left:0}.h-\[460px\]{height:460px}.right-2{right:.5rem}.bottom-2{bottom:.5rem}.h-auto{height:auto}.mb-0\.5{margin-bottom:.125rem}.bg-slate-950\/50{background-color:rgba(2,6,23,.5)}.border-amber-700\/30{border-color:rgba(180,83,9,.3)}.text-indigo-100\/75{color:rgba(224,231,255,.75)}.drop-shadow-\[0_1px_2px_rgba\(0\,0\,0\,0\.9\)\]{filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
 </style>
   <script>/*! lucide v0.460.0 tree-shaken (55 ikon) */
@@ -136,6 +139,7 @@
     poiTab: 'yerler',
     spoiler: false,
     cardSpoiler: {},
+    cardChip: {},
     showXml: true,
     wide: true,
     page: 1,
@@ -1180,19 +1184,26 @@
         goHkGoren.add(goPrimary.name);
         goHkTekil.push({ ad: goPrimary.name, id: goPrimary.id, tip: goPrimary.tip_ad, src: 'Tables/rpg/game_over.xml', tr: goPrimary.tr });
       }
-      const goBaslik = isTimed ? 'Görev Süresi Koşulu'
-        : isCrit ? 'Görev Kaçırılabilir Koşulu'
-        : 'Kritik Oyun Sonu Koşulu';
-      const goYoner = goPrimary ? (
-        k === 'M30' ? 'Bu görev atlanamaz, görevi yapmak zorundasın. Kuşatma kırılırsa (mazgallar düşerse)'
-        : isTimed ? 'Bu görev süreli; süre dolunca ilgili görev iptal edilebilir.'
-        : isCrit ? 'Bu görev kaçırılabilir; başlamadan başka bir görev tarafından ezilebilir.'
-        : 'Bu görevde oyun sonu tetikleyicisi var.'
-      ) + ` → «${goPrimary.tr}» Oyun sonu; kayıt yükleyip yeniden denemen gerekir.` : '';
+      // Her koşul kendi CSS renginde, çip tıklamasıyla seçilir; tetikleyen mesaj «Oyun Sonu» altında ayrı durur
+      const kosulMetin = {
+        go: `<strong class="text-rose-100">Kritik Oyun Sonu Koşulu</strong> · Bu görev atlanamaz, görevi yapmak zorundasın. Oyun sonu; kayıt yükleyip yeniden denemen gerekir.`,
+        timed: `<strong class="text-orange-100">Görev Süresi Koşulu</strong> · Bu görev süreli; süre dolunca ilgili görev iptal edilebilir. Oyun sonu; kayıt yükleyip yeniden denemen gerekir.`,
+        crit: `<strong class="text-red-100">Görev Kaçırılabilir Koşulu</strong> · Bu görev kaçırılabilir; başlamadan başka bir görev tarafından ezilebilir. Oyun sonu; kayıt yükleyip yeniden denemen gerekir.`
+      };
+      const kosulAktif = [];
+      if (isTimed) kosulAktif.push('timed');
+      if (isCrit) kosulAktif.push('crit');
+      if (!isTimed && !isCrit && goPrimary) kosulAktif.push('go');
+      const chipStil = {
+        go: 'bg-rose-950/80 text-rose-200 hover:bg-rose-900/60',
+        timed: 'bg-orange-950/80 text-orange-300 hover:bg-orange-900/60',
+        crit: 'bg-red-950/80 text-red-200 hover:bg-red-900/60'
+      };
+      const chipIkon = { go: 'skull', timed: 'clock', crit: 'triangle-alert' };
 
       return `
       <!-- Onaylı Görev Kartı (Referans #3.2 Birebir Düzen + Gerçek Veri) -->
-      <article id="quest-card-${esc(k)}" class="rounded-2xl border border-slate-800 border-l-4 ${borderCls} ${state.cardSpoiler[k] ? 'card-spoiler-on' : ''} bg-[#151a24] shadow-xl overflow-hidden transition-colors">
+      <article id="quest-card-${esc(k)}" class="rounded-2xl border border-slate-800 border-l-4 ${borderCls} ${state.cardSpoiler[k] ? 'card-spoiler-on' : ''} ${state.cardChip[k] ? 'card-chip-' + state.cardChip[k] : ''} bg-[#151a24] shadow-xl overflow-hidden transition-colors">
         <!-- 1. Üst Meta Satırı + Başlık + Rozetler -->
         <div class="relative border-b border-slate-800/80">
           <!-- Kapalı kartın solundan başına kadar uzanan tam yükseklikli checkbox şeridi -->
@@ -1222,12 +1233,13 @@
           </div>
 
           <!-- Konum + Risk: kart çizgilerine 0-0 hizalı, bitişik dikdörtgenler -->
-          ${(q.bolge || q.mekan || isTimed || isCrit) ? `
+          ${(q.bolge || q.mekan || isTimed || isCrit || goRows.length) ? `
           <div class="flex flex-nowrap items-stretch overflow-x-auto quest-rail-pad-tight border-t border-slate-700/80 divide-x divide-slate-700/60 bg-[#121620]/50">
             ${q.bolge ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-slate-800/80 text-slate-200 shrink-0">${REGION_ICON[q.harita_id] ? `${withWebP(REGION_ICON[q.harita_id], `<img src="${esc(REGION_ICON[q.harita_id])}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-3.5 w-3.5 object-contain rounded-sm shrink-0" />`)}` : '<i data-lucide="map" class="w-2.5 h-2.5 text-slate-300 shrink-0"></i>'} ${esc(q.bolge)}</span>` : ''}
             ${q.mekan ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-emerald-950/60 text-emerald-200 shrink-0"><i data-lucide="castle" class="w-2.5 h-2.5 text-emerald-400 shrink-0"></i> ${esc(q.mekan)}</span>` : ''}
-            ${isTimed ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-orange-950/80 text-orange-300 shrink-0"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli${q.tm_sure ? ' · '+esc(q.tm_sure) : ''}</span>` : ''}
-            ${isCrit ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-red-950/80 text-red-200 shrink-0"><i data-lucide="triangle-alert" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</span>` : ''}
+            ${goRows.length ? `<button type="button" data-card-chip="${esc(k)}" data-chip-tip="go" title="Kritik Oyun Sonu Koşulu · oyun sonunu tetikleyen mesajı göster" aria-pressed="${state.cardChip[k] === 'go'}" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium shrink-0 transition cursor-pointer ${chipStil.go} ${state.cardChip[k] === 'go' ? 'ring-1 ring-inset ring-white/60' : ''}"><i data-lucide="skull" class="w-2.5 h-2.5 text-rose-400 shrink-0"></i> Oyun Sonu</button>` : ''}
+            ${isTimed ? `<button type="button" data-card-chip="${esc(k)}" data-chip-tip="timed" title="Görev Süresi Koşulu · kendi renginde göster" aria-pressed="${state.cardChip[k] === 'timed'}" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium shrink-0 transition cursor-pointer ${chipStil.timed} ${state.cardChip[k] === 'timed' ? 'ring-1 ring-inset ring-white/60' : ''}"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli${q.tm_sure ? ' · '+esc(q.tm_sure) : ''}</button>` : ''}
+            ${isCrit ? `<button type="button" data-card-chip="${esc(k)}" data-chip-tip="crit" title="Görev Kaçırılabilir Koşulu · kendi renginde göster" aria-pressed="${state.cardChip[k] === 'crit'}" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium shrink-0 transition cursor-pointer ${chipStil.crit} ${state.cardChip[k] === 'crit' ? 'ring-1 ring-inset ring-white/60' : ''}"><i data-lucide="triangle-alert" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</button>` : ''}
           </div>` : ''}
 
           <!-- Görev adı (pin ve açılır ok üst meta satırının sağ ucunda) -->
@@ -1376,31 +1388,23 @@
         </div>` : ''}
 
 
-        ${goPrimary ? `
-        <!-- 4.5 Koşul Açıklaması (spoiler anahtarına bağlı; başlık koşula göre, açıklama tek biçim) -->
-        <div class="rom-extra px-4 py-2.5 border-b border-rose-900/40 bg-rose-950/15">
-          <div class="text-xs text-rose-200 leading-relaxed flex items-start gap-2">
-            <i data-lucide="skull" class="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5"></i>
-            <span><strong class="text-rose-100">${esc(goBaslik)}</strong> · ${esc(goYoner)}</span>
+        ${kosulAktif.map(t => `
+        <!-- 4.5 Koşul açıklaması: ilgili çipin kendi CSS renginde (spoiler anahtarına bağlı) -->
+        <div class="rom-extra rom-kosul px-4 py-2.5 border-b ${t === 'go' ? 'border-rose-900/40 bg-rose-950/15 text-rose-200' : t === 'timed' ? 'border-orange-900/40 bg-orange-950/15 text-orange-200' : 'border-red-900/40 bg-red-950/15 text-red-200'}" data-kosul="${t}">
+          <div class="text-xs leading-relaxed flex items-start gap-2">
+            <i data-lucide="${chipIkon[t]}" class="w-3.5 h-3.5 shrink-0 mt-0.5 ${t === 'go' ? 'text-rose-400' : t === 'timed' ? 'text-orange-400' : 'text-red-400'}"></i>
+            <span>${kosulMetin[t]}</span>
           </div>
-        </div>` : ''}
+        </div>`).join('')}
 
         ${goRows.length ? `
-        <!-- 4.6 Bu başlıkla ilgili tetikleyiciler (varsayılan kapalı tablo, spoiler anahtarına bağlı) -->
-        <details class="rom-extra border-b border-rose-900/40">
-          <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-rose-950/20">
-            <span class="text-xs font-semibold text-rose-200 inline-flex items-center gap-1.5"><i data-lucide="file-code-2" class="w-3.5 h-3.5 text-rose-400"></i> ${esc(goBaslik)} · Tetikleyiciler (${k === 'M30' ? 'M30 «Son Dua»' : 'ilgili tanımlar'} · ${goRows.length} kayıt)</span>
-            <i data-lucide="chevron-right" class="chev w-4 h-4 text-rose-300"></i>
-          </summary>
-          <div class="px-4 pb-3 pt-2 border-t border-rose-900/30 overflow-x-auto">
-            <table class="w-full text-left text-[10px] border-collapse">
-              <thead><tr class="text-rose-300/80 border-b border-slate-800"><th class="py-1 font-semibold">Oyun içi Türkçe mesaj</th></tr></thead>
-              <tbody>
-                ${goRows.map(r => `<tr class="border-t border-slate-800/60"><td class="py-1.5 leading-relaxed">«${esc(r.tr)}»</td></tr>`).join('')}
-              </tbody>
-            </table>
+        <!-- 4.6 Oyun Sonu: oyun sonunu tetikleyen kısım, yalnız spoiler açılınca -->
+        <div class="rom-extra rom-oyun-sonu px-4 py-2.5 border-b border-rose-900/40 bg-rose-950/15">
+          <div class="text-[10px] font-semibold uppercase tracking-wide text-rose-300/80 mb-1 inline-flex items-center gap-1"><i data-lucide="skull" class="w-3 h-3 text-rose-400"></i> Oyun Sonu</div>
+          <div class="space-y-1 text-xs text-rose-100 leading-relaxed">
+            ${goRows.map(r => `<div>«${esc(r.tr)}»</div>`).join('')}
           </div>
-        </details>` : ''}
+        </div>` : ''}
 
         <!-- 5. Görev Günlük (kart çizgilerine birleşik, aşağı açılır) -->
         <details id="journal-section-${esc(k)}" data-lazy-drawer="1" class="border-t border-slate-800/80">
@@ -2653,12 +2657,45 @@
     state.cardSpoiler[k] = !state.cardSpoiler[k];
     const card = document.getElementById('quest-card-' + k);
     if (!card) return;
+    state.cardChip[k] = '';
+    ['go', 'timed', 'crit'].forEach(t => card.classList.remove('card-chip-' + t));
+    card.querySelectorAll('[data-card-chip]').forEach(b => {
+      b.setAttribute('aria-pressed', 'false');
+      b.classList.remove('ring-1', 'ring-inset', 'ring-white/60');
+    });
     card.classList.toggle('card-spoiler-on', !!state.cardSpoiler[k]);
     btn.setAttribute('aria-pressed', String(!!state.cardSpoiler[k]));
     const on = state.cardSpoiler[k] || state.spoiler;
     btn.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border transition ' + (on ? 'bg-pink-950/70 text-pink-200 border-pink-700/60' : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-pink-200 hover:border-pink-700/60');
     btn.innerHTML = `<i data-lucide="${on ? 'eye' : 'eye-off'}" class="w-2.5 h-2.5 shrink-0"></i> Spoiler`;
     lucide.createIcons();
+  });
+  document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-card-chip]');
+    if (!btn) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const k = btn.dataset.cardChip, tip = btn.dataset.chipTip;
+    state.cardChip[k] = state.cardChip[k] === tip ? '' : tip;
+    if (state.cardChip[k]) state.cardSpoiler[k] = true;
+    const card = document.getElementById('quest-card-' + k);
+    if (!card) return;
+    card.classList.toggle('card-spoiler-on', !!(state.cardChip[k] || state.cardSpoiler[k]));
+    ['go', 'timed', 'crit'].forEach(t => card.classList.toggle('card-chip-' + t, state.cardChip[k] === t));
+    card.querySelectorAll('[data-card-chip]').forEach(b => {
+      const active = state.cardChip[k] === b.dataset.chipTip;
+      b.setAttribute('aria-pressed', String(active));
+      b.classList.toggle('ring-1', active);
+      b.classList.toggle('ring-inset', active);
+      b.classList.toggle('ring-white/60', active);
+    });
+    const sBtn = card.querySelector('[data-card-spoiler]');
+    if (sBtn) {
+      const on = state.cardSpoiler[k] || state.spoiler;
+      sBtn.setAttribute('aria-pressed', String(!!state.cardSpoiler[k]));
+      sBtn.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border transition ' + (on ? 'bg-pink-950/70 text-pink-200 border-pink-700/60' : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-pink-200 hover:border-pink-700/60');
+      sBtn.innerHTML = `<i data-lucide="${on ? 'eye' : 'eye-off'}" class="w-2.5 h-2.5 shrink-0"></i> Spoiler`;
+      lucide.createIcons();
+    }
   });
   document.getElementById('btn-xml').addEventListener('click', () => { state.showXml = !state.showXml; applyToggles(); });
   document.getElementById('btn-width-toggle').addEventListener('click', () => { state.wide = !state.wide; applyToggles(); });
