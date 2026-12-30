@@ -2184,6 +2184,11 @@
     // Pin tıklama: ekranı kaydırmadan pin üzerinde bilgi balonu aç (re-render yok)
     if (!window.__PIN_TIP_BOUND) {
     window.__PIN_TIP_BOUND = true;
+    // Buton odaklanınca tarayıcı kaydırma kapsayıcısını otomatik kaydırmasın
+    document.addEventListener('mousedown', (e) => {
+      const b = e.target && e.target.closest && e.target.closest('[data-pin-idx]');
+      if (b) e.preventDefault();
+    }, true);
     document.addEventListener('click', (e) => {
       const btn = e.target && e.target.closest && e.target.closest('[data-pin-idx]');
       document.querySelectorAll('.map-pin-tip').forEach(t => t.remove());
@@ -2194,6 +2199,14 @@
       if (!pin) return;
       e.preventDefault();
       e.stopPropagation();
+      const sc = (() => {
+        const mc = btn.closest('[id^="map-canvas-"]');
+        return mc ? (mc.querySelector('[style*="overflow:auto"]') || mc) : null;
+      })();
+      const sx = sc ? sc.scrollLeft : 0, sy = sc ? sc.scrollTop : 0, wy = window.scrollY;
+      if (btn.blur) btn.blur();
+      if (sc) { sc.scrollLeft = sx; sc.scrollTop = sy; }
+      window.scrollTo(0, wy);
       if (prefix === 'main') mapState.selected = pin;
       const stage = btn.parentElement;
       if (!stage) return;
@@ -2224,6 +2237,11 @@
       if (tl < 2) tx = '0%'; else if (tl + tw > sw - 2) tx = '-100%';
       if (tt - th < 2) ty = '8px';
       tip.style.transform = `translate(${tx}, ${ty})`;
+      // Odak/kaydırma sonrası tarayıcı kaydırmasını geri al
+      requestAnimationFrame(() => {
+        if (sc) { sc.scrollLeft = sx; sc.scrollTop = sy; }
+        window.scrollTo(0, wy);
+      });
     });
     }
     document.querySelectorAll('[data-nav]').forEach(el => {
