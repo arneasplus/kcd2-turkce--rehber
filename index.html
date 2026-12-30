@@ -359,6 +359,7 @@
   }
 
   function renderMapInfo(sel, mid) {
+    if (mid === 'klaster_ic') return '<div class="text-[11px] text-slate-400 text-center py-1">Bu haritada kalibre pin kaynağı yok (ui_map_label çapası 0, <span class="font-mono">capa_yok_null</span>); görsel yalnızca referans.</div>';
     if (!sel) return '<div class="text-[11px] text-slate-400 text-center py-1">Bilgi kartını görmek ve ilgili bölüme gitmek için haritadaki herhangi bir pine dokun.</div>';
     return `<div class="rounded-xl border border-amber-500/45 bg-[#121620] p-3.5 text-xs space-y-2 shadow-lg">
       <div class="flex items-start justify-between gap-2">
@@ -1432,7 +1433,8 @@
     const sm = stepMap || (UI18N && UI18N.steps) || {};
     const ns = {};
     (a.malzemeler || []).forEach(m => { if (m.item_id) ns[m.item_id] = m.ad_tr || m.item_id; });
-    const baseMap = { Water: 'Su', Spiritus: 'Spiritus', Wine: 'Şarap' };
+    // Türkçe resmî adlandırma: i18n_ui.json steps (Turkish_xml.pak) → Water:Su, Spiritus:Alkol, Wine:Şarap, Oil:Yağ
+    const baseMap = { Water: 'Su', Spiritus: 'Alkol', Wine: 'Şarap', Oil: 'Yağ' };
     const base = baseMap[a.taban_sivi] || a.taban_sivi || 'Taban';
     const nm = id => ns[id] || String(id || '').slice(0, 8);
     const re = /(PotionBase\s*\(\s*\))|(IngredientCount\s*\(\s*'([^']+)'\s*\)\s*(==|>=)\s*(\d+))|(IsMilled\s*\(\s*'([^']+)'\s*,\s*(\d+)\s*\))|(WeakBoilingTime\s*\(\s*'([^']+)'\s*,\s*(\d+)\s*\))|(StrongBoilingTime\s*\(\s*'([^']+)'\s*,\s*(\d+)\s*\))|(IsResultMilled\s*\(([^)]*)\))|(IsBaseDistilled\s*\(\s*(\d+)\s*\))/g;
@@ -1818,8 +1820,9 @@
                 ${p.aciklama_tr ? `<p class="text-[11px] text-slate-300 leading-relaxed">${esc(p.aciklama_tr)}</p>` : ''}
               </div>
             </article>`, 'Perk ara...')
-          : renderSimple('Etkiler (Buff)', `${pb.bufflar.length} durum etkisi`, pb.bufflar, b => {
-              const neg = /-|\*0\.|azald|zarar|ceza|hasar/i.test(`${b.parametreler_tr || ''} ${b.aciklama_tr || ''}`);
+          : renderSimple('Etkiler (Buff)', `${pb.bufflar.length} durum etkisi · 9 buff*.xml · 294 buff_ui_name (slot_ dahil)`, pb.bufflar, b => {
+              const neg = (b.buff_ui_type === 'Debuff' || b.buff_ui_type === 'InjuryDebuff')
+                || ((!b.buff_ui_type || b.buff_ui_type === 'Perk') && /-|\*0\.|azald|zarar|ceza|hasar|poi\s*=|(^|[^a-z])(zehir|poison|alkol|sarhoş|kanama|yaral|yorgun|acıkt|susad|hastalık)([^a-z]|$)/i.test(`${b.parametreler_tr || ''} ${b.parametreler || ''} ${b.aciklama_tr || ''} ${b.ad_tr || ''} ${b.ad || ''}`));
               return `<article class="gcard rounded-2xl border border-slate-800 border-l-4 ${neg ? 'border-l-red-400' : 'border-l-emerald-500'} bg-[#151a24] shadow-lg overflow-hidden">
                 ${gHead('Etkiler (Buff)', `${pb.bufflar.length} Kayıt • ${pb.bufflar.filter(x => x.ad_tr).length} TR isimli`, 'emerald', 'shield-plus')}
                 <div class="p-4 space-y-2.5">
@@ -1882,7 +1885,7 @@
         }, 'Yatak ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
       } else if (view === 'items') {
         const d = await loadJSON('data/lazy/items.json');
-        html = renderSimple('Eşya Kataloğu', `${d.esyalar.length} eşya`, d.esyalar, it => `
+        html = renderSimple('Eşya Kataloğu', `${d.esyalar.length} eşya · item.xml (ana tablo)`, d.esyalar, it => `
           <article class="rounded-2xl border border-slate-800 bg-[#151a24] p-3 flex items-center justify-between gap-2"><div class="text-xs font-semibold text-slate-100 truncate" title="${esc(it.ad_tr || it.ad_en || it.name)}">${esc(it.ad_tr || it.ad_en || it.name)}</div><span class="text-[10px] text-slate-400">${esc(it.kategori || '')}</span></article>`, 'Eşya ara...');
       } else if (view === 'maps') {
         await ensureMapData();
