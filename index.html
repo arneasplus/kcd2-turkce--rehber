@@ -330,7 +330,7 @@
         class="absolute transition ${p.ik ? '-translate-x-1/2 -translate-y-full hover:scale-125 hover:z-20' : '-translate-x-1/2 -translate-y-1/2'}">${visual}</button>`;
     }).join('');
     const zoomCtrls = `
-      <div class="absolute top-2 right-2 z-30 flex items-center gap-1">
+      <div class="absolute top-2 right-2 z-50 flex items-center gap-1">
         <button type="button" data-map-zoom="out" data-map-zoom-key="${esc(zoomKey)}" class="${isMain ? 'w-7 h-7' : 'w-6 h-6'} rounded-md bg-slate-950/80 border border-slate-700 text-slate-200 text-sm leading-none hover:bg-slate-800">−</button>
         <button type="button" data-map-zoom="reset" data-map-zoom-key="${esc(zoomKey)}" class="px-1.5 ${isMain ? 'h-7' : 'h-6'} rounded-md bg-slate-950/80 border border-slate-700 text-slate-300 text-[10px] leading-none hover:bg-slate-800">${Math.round(zoom*100)}%</button>
         <button type="button" data-map-zoom="in" data-map-zoom-key="${esc(zoomKey)}" class="${isMain ? 'w-7 h-7' : 'w-6 h-6'} rounded-md bg-slate-950/80 border border-slate-700 text-slate-200 text-sm leading-none hover:bg-slate-800">+</button>
@@ -2223,7 +2223,7 @@
       tip.className = 'map-pin-tip';
       tip.style.position = 'absolute';
       tip.style.zIndex = '40';
-      tip.style.pointerEvents = 'auto';
+      tip.style.pointerEvents = 'none';
       tip.style.maxWidth = '240px';
       tip.style.left = btn.style.left;
       tip.style.top = btn.style.top;
@@ -2239,12 +2239,12 @@
         ${xyz}
       </div>`;
       stage.appendChild(tip);
-      // Kenara taşarsa sahne içine çek; üst kenardaysa aşağı aç
+      // Kenara taşarsa sahne içine çek; üst kenar/zoom düğmeleri bölgesindeyse aşağı aç
       const sw = stage.clientWidth, tw = tip.offsetWidth, tl = tip.offsetLeft;
       const th = tip.offsetHeight, tt = tip.offsetTop;
       let tx = '-50%', ty = '-100%';
       if (tl < 2) tx = '0%'; else if (tl + tw > sw - 2) tx = '-100%';
-      if (tt - th < 2) ty = '8px';
+      if (tt - th < 44 || (tt - th < 56 && tl + tw > sw - 130)) ty = '8px';
       tip.style.transform = `translate(${tx}, ${ty})`;
       // Odak/kaydırma sonrası tarayıcı kaydırmasını geri al
       requestAnimationFrame(() => {
