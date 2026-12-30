@@ -336,12 +336,13 @@
     const mm = (CORE.mapsMeta && CORE.mapsMeta.haritalar && CORE.mapsMeta.haritalar[mapId]) || null;
     const gpx = (mm && mm.gorsel_px) || (mapId === 'kutnohorsko' ? [3072,2560] : [2400,2400]);
     const stageW = Math.round(stageH * (gpx[0] / gpx[1]));
-    const fitCenter = zoom <= 1;
+    // Sığarken ortala; büyüyünce sol/üstten başlat ki kaydırma tüm yönlerde çalışsın.
+    const fit = zoom <= 1;
     return `
       <div ${isMain ? 'id="map-canvas-main"' : ''} class="relative w-full ${heightCls} rounded-xl border border-slate-700/80 bg-[#0b1018] overflow-hidden select-none">
-        <div class="absolute inset-0" style="overflow:auto;-webkit-overflow-scrolling:touch;background-image:linear-gradient(rgba(148,163,184,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,0.07) 1px,transparent 1px);background-size:24px 24px;">
-          <div style="min-width:100%;min-height:100%;display:flex;align-items:${fitCenter ? 'center' : 'flex-start'};justify-content:${fitCenter ? 'center' : 'flex-start'};padding:0;">
-            <div class="relative shrink-0" style="height:${stageH}px;width:${stageW}px;${fitCenter ? 'margin:auto;' : ''}">
+        <div class="absolute inset-0" style="overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain;background-image:linear-gradient(rgba(148,163,184,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,0.07) 1px,transparent 1px);background-size:24px 24px;">
+          <div style="min-width:100%;min-height:100%;display:flex;align-items:${fit ? 'center' : 'flex-start'};justify-content:${fit ? 'center' : 'flex-start'};">
+            <div class="relative shrink-0" style="height:${stageH}px;width:${stageW}px;">
               ${withWebP(imgSrc, `<img src="${esc(imgSrc)}" alt="${esc(mapId)}" loading="lazy" decoding="async" onerror="this.style.display='none'" class="block w-full h-full opacity-90 pointer-events-none" />`)}
               <div class="absolute inset-0">${dots}</div>
             </div>
