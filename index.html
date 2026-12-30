@@ -298,7 +298,9 @@
     const imgSrc = `maps/${useThumb ? 'thumb_' : ''}${mapId}.webp`; // küçük çekmecelerde 1024px önizleme, oran aynı → pin kalibrasyonu korunur
     const sel = idPrefix === 'main' ? mapState.selected : null;
     const isMain = idPrefix === 'main';
-    const zoom = isMain ? (mapState.zoom || 1) : 1;
+    const zoomKey = isMain ? 'main' : `${idPrefix}-${mapId}`;
+    if (!window.__MAP_ZOOMS) window.__MAP_ZOOMS = {};
+    const zoom = isMain ? (mapState.zoom || 1) : (window.__MAP_ZOOMS[zoomKey] || 1);
     const dots = pins.map((p, idx) => {
       // Öncelik: kalibre norm_xy/xy (harita koordinatından türetilmiş). Eksikse world_xyz'den hesapla.
       let xy = p.norm_xy || p.xy;
@@ -327,12 +329,12 @@
         title="${esc(p.label || p.name || '')}" aria-label="${esc(p.label || p.name || 'Harita pini')}"
         class="absolute transition ${p.ik ? '-translate-x-1/2 -translate-y-full hover:scale-125 hover:z-20' : '-translate-x-1/2 -translate-y-1/2'}">${visual}</button>`;
     }).join('');
-    const zoomCtrls = isMain ? `
+    const zoomCtrls = `
       <div class="absolute top-2 right-2 z-30 flex items-center gap-1">
-        <button type="button" data-map-zoom="out" class="w-7 h-7 rounded-md bg-slate-950/80 border border-slate-700 text-slate-200 text-sm leading-none hover:bg-slate-800">−</button>
-        <button type="button" data-map-zoom="reset" class="px-1.5 h-7 rounded-md bg-slate-950/80 border border-slate-700 text-slate-300 text-[10px] leading-none hover:bg-slate-800">${Math.round(zoom*100)}%</button>
-        <button type="button" data-map-zoom="in" class="w-7 h-7 rounded-md bg-slate-950/80 border border-slate-700 text-slate-200 text-sm leading-none hover:bg-slate-800">+</button>
-      </div>` : '';
+        <button type="button" data-map-zoom="out" data-map-zoom-key="${esc(zoomKey)}" class="${isMain ? 'w-7 h-7' : 'w-6 h-6'} rounded-md bg-slate-950/80 border border-slate-700 text-slate-200 text-sm leading-none hover:bg-slate-800">−</button>
+        <button type="button" data-map-zoom="reset" data-map-zoom-key="${esc(zoomKey)}" class="px-1.5 ${isMain ? 'h-7' : 'h-6'} rounded-md bg-slate-950/80 border border-slate-700 text-slate-300 text-[10px] leading-none hover:bg-slate-800">${Math.round(zoom*100)}%</button>
+        <button type="button" data-map-zoom="in" data-map-zoom-key="${esc(zoomKey)}" class="${isMain ? 'w-7 h-7' : 'w-6 h-6'} rounded-md bg-slate-950/80 border border-slate-700 text-slate-200 text-sm leading-none hover:bg-slate-800">+</button>
+      </div>`;
     // İç sahne (stage) görselin gerçek boyutuna kilitlenir; pin % konumları sadece harita görseline göre hesaplanır (yanlardaki siyah boşluğa taşmaz).
     const baseH = heightCls.includes('[360px]') ? 360 : (heightCls.includes('h-56') ? 224 : (heightCls.includes('h-[220px]') ? 220 : 256));
     const stageH = Math.round(baseH * zoom);
@@ -342,7 +344,7 @@
     // Sığarken ortala; büyüyünce sol/üstten başlat ki kaydırma tüm yönlerde çalışsın.
     const fit = zoom <= 1;
     return `
-      <div ${isMain ? 'id="map-canvas-main"' : ''} class="relative w-full ${heightCls} rounded-xl border border-slate-700/80 bg-[#0b1018] overflow-hidden select-none">
+      <div ${isMain ? 'id="map-canvas-main"' : ''} data-map-zoom-key="${esc(zoomKey)}" class="relative w-full ${heightCls} rounded-xl border border-slate-700/80 bg-[#0b1018] overflow-hidden select-none">
         <div class="absolute inset-0" style="overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain;background-image:linear-gradient(rgba(148,163,184,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,0.07) 1px,transparent 1px);background-size:24px 24px;">
           <div style="min-width:100%;min-height:100%;display:flex;align-items:${fit ? 'center' : 'flex-start'};justify-content:${fit ? 'center' : 'flex-start'};">
             <div class="relative shrink-0" style="height:${stageH}px;width:${stageW}px;">
@@ -1979,11 +1981,12 @@
   let RENDER_SEQ = 0;
 
   let PRESERVE_SCROLL = null;
+  function mapScroller(c) { return c.querySelector('[style*="overflow:auto"]') || c; }
   function captureMapScroll() {
     const out = {};
-    document.querySelectorAll('[id^="map-canvas-"]').forEach(c => {
-      const sc = c.querySelector('[style*="overflow:auto"]') || c;
-      out[c.id] = { left: sc.scrollLeft, top: sc.scrollTop };
+    document.querySelectorAll('[data-map-zoom-key]').forEach(c => {
+      const sc = mapScroller(c);
+      out[c.dataset.mapZoomKey] = { left: sc.scrollLeft, top: sc.scrollTop };
     });
     return out;
   }
@@ -2039,10 +2042,11 @@
       if (_ps) {
         if (typeof _ps.y === 'number') window.scrollTo(0, _ps.y);
         if (_ps.mapScroll) {
-          Object.keys(_ps.mapScroll).forEach(id => {
-            const c = document.getElementById(id);
-            const sc = c && (c.querySelector('[style*="overflow:auto"]') || c);
-            if (sc && _ps.mapScroll[id]) { sc.scrollLeft = _ps.mapScroll[id].left; sc.scrollTop = _ps.mapScroll[id].top; }
+          document.querySelectorAll('[data-map-zoom-key]').forEach(c => {
+            const saved = _ps.mapScroll[c.dataset.mapZoomKey];
+            if (!saved) return;
+            const sc = mapScroller(c);
+            sc.scrollLeft = saved.left; sc.scrollTop = saved.top;
           });
         }
       }
@@ -2176,8 +2180,15 @@
       el.addEventListener('click', () => {
         PRESERVE_SCROLL = { y: window.scrollY, mapScroll: captureMapScroll() };
         const a = el.dataset.mapZoom;
-        const z = mapState.zoom || 1;
-        mapState.zoom = a === 'in' ? Math.min(4, +(z + 0.25).toFixed(2)) : a === 'out' ? Math.max(0.5, +(z - 0.25).toFixed(2)) : 1;
+        const key = el.dataset.mapZoomKey || 'main';
+        if (key === 'main') {
+          const z = mapState.zoom || 1;
+          mapState.zoom = a === 'in' ? Math.min(4, +(z + 0.25).toFixed(2)) : a === 'out' ? Math.max(0.5, +(z - 0.25).toFixed(2)) : 1;
+        } else {
+          if (!window.__MAP_ZOOMS) window.__MAP_ZOOMS = {};
+          const z = window.__MAP_ZOOMS[key] || 1;
+          window.__MAP_ZOOMS[key] = a === 'in' ? Math.min(4, +(z + 0.25).toFixed(2)) : a === 'out' ? Math.max(0.5, +(z - 0.25).toFixed(2)) : 1;
+        }
         render();
       });
     });
@@ -2199,10 +2210,8 @@
       if (!pin) return;
       e.preventDefault();
       e.stopPropagation();
-      const sc = (() => {
-        const mc = btn.closest('[id^="map-canvas-"]');
-        return mc ? (mc.querySelector('[style*="overflow:auto"]') || mc) : null;
-      })();
+      const mc = btn.closest('[data-map-zoom-key]');
+      const sc = mc ? mapScroller(mc) : null;
       const sx = sc ? sc.scrollLeft : 0, sy = sc ? sc.scrollTop : 0, wy = window.scrollY;
       if (btn.blur) btn.blur();
       if (sc) { sc.scrollLeft = sx; sc.scrollTop = sy; }
