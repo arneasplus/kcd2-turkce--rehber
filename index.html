@@ -997,7 +997,7 @@
     const list = CORE.quests.filter(q => {
       const k = qKey(q);
       if (state.hideDone && state.done[k]) return false;
-      const isTimed = !!q.tm || /süre|time/i.test(q.risk_etiket || '');
+      const isTimed = !!q.tm || (/süre|time/i.test(q.risk_etiket || '') && !/süresiz/i.test(q.risk_etiket || ''));
       const isCrit = !!q.missable || (q.ezer_list || []).length > 0 || (q.ezilen_by || []).length > 0 || (q.kapisi || []).length > 0;
       if (state.filter === 'timed' && !isTimed) return false;
       if (state.filter === 'crit' && !isCrit) return false;
@@ -1023,7 +1023,7 @@
       const zs = (enr && (enr.h || enr.ham_sayilar)) || {};
       const zsTimer = (enr && (enr.zs || enr.zamanlayici_saat_ornekleri)) || [];
       const log = LOG_MAP ? (LOG_MAP[q.id] || null) : null;
-      const isTimed = !!q.tm || !!zr.zamanlayici || /süre|time/i.test(q.risk_etiket || '');
+      const isTimed = !!q.tm || !!zr.zamanlayici || (/süre|time/i.test(q.risk_etiket || '') && !/süresiz/i.test(q.risk_etiket || ''));
       const isCrit = !!q.missable || (q.ezer_list || []).length > 0 || (q.ezilen_by || []).length > 0 || (q.kapisi || []).length > 0;
       const borderCls = done ? 'border-l-emerald-500' : (isCrit ? 'border-l-red-500' : (isTimed ? 'border-l-orange-500' : (q.tur === 'Ana görev' ? 'border-l-amber-500' : 'border-l-sky-500')));
       const logTotal = log ? LOG_GROUPS.reduce((acc, g) => acc + ((log[g.key] || []).length), 0) + ((log.baslangic_ve_guncelleme || []).length) : 0;
@@ -1106,6 +1106,7 @@
               <div class="min-w-0 flex-1">
                 <h1 class="text-base font-bold text-slate-50 leading-snug truncate" title="${esc(q.ad_tr || q.ad_en)}">${esc(q.ad_tr || q.ad_en)}</h1>
                 <p class="text-[11px] text-slate-400 leading-snug mt-0.5 truncate" title="${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}">${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}</p>
+              ${q.qdesc_tr ? `<p class="xml-extra text-[10px] text-amber-200/80 leading-snug mt-0.5" title="${esc(q.qdesc_src||'')}">Görev açıklaması (ham XML): ${esc(q.qdesc_tr)} <span class=\"text-slate-500\">· ${esc(q.qdesc_key||'')}</span></p>` : ''}
               </div>
             </div>
 
@@ -1204,6 +1205,27 @@
           </div>
         </div>
 
+        ${q.hk ? `
+        <div class="mt-2 rounded-xl bg-slate-950/50 border border-amber-700/30 p-2.5">
+          <div class="text-[10px] font-semibold uppercase tracking-wide text-amber-300 mb-1.5 inline-flex items-center gap-1"><i data-lucide="file-search" class="w-3 h-3 text-amber-400"></i> Ham XML Kanıtı (M30)</div>
+          <div class="space-y-1.5 text-[11px] text-slate-300 leading-snug">
+            <div><span class="text-slate-400">QuestDescription:</span> ${esc(q.qdesc_tr||'')} <span class="text-slate-500">(${esc(q.qdesc_src||'')})</span></div>
+            <div><span class="text-slate-400">Game Over:</span> ${(q.hk.game_over||[]).map(x=>`${esc(x.tr)} <span class="text-slate-500">[${esc(x.key)} · ${esc(x.src)}]</span>`).join(' | ') || '—'}</div>
+            <div><span class="text-slate-400">Eğitimler (7):</span> ${(q.hk.tutorials||[]).map(x=>`<span class="inline-block mr-1 mb-1 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] text-slate-300" title="${esc(x.src)}">${esc(x.id)}</span>`).join('')}</div>
+            <details class="group"><summary class="cursor-pointer text-slate-400 hover:text-slate-200">Eğitim metinleri / diyaloglar / port-notlar</summary>
+              <div class="mt-1.5 space-y-1.5">
+                <div><div class="text-slate-400 mb-0.5">Eğitim metinleri (TR):</div>${(q.hk.tutorials||[]).map(x=>`<div class="text-[10px] text-slate-300">• <span class="text-amber-200/90">${esc(x.id)}</span>: ${esc(x.tr)} <span class="text-slate-500">[${esc(x.key)}]</span></div>`).join('')}</div>
+                <div><div class="text-slate-400 mb-0.5">Cutscene diyalogları (Bohuta, TR):</div>${(q.hk.dialogs_tr||[]).map(x=>`<div class="text-[10px] text-slate-300">• ${esc(x.tr)} <span class="text-slate-500">[${esc(x.key)} · ${esc(x.src)}]</span></div>`).join('')}</div>
+                <div><div class="text-slate-400 mb-0.5">TR yok (korundu, uydurulmadı):</div>${(q.hk.dialogs_notr||[]).map(x=>`<div class="text-[10px] text-slate-500">• ${esc(x.key)} <span class="text-slate-600">[${esc(x.src)}]</span></div>`).join('')}</div>
+                <div><div class="text-slate-400 mb-0.5">Portlar:</div><div class="text-[10px] text-slate-400">${esc((q.hk.ports||[]).join(' · '))}</div></div>
+                <div><div class="text-slate-400 mb-0.5">State/Notlar:</div>${(q.hk.state||[]).map(x=>`<div class="text-[10px] text-slate-400">• ${esc(x)}</div>`).join('')}${(q.hk.notes||[]).map(x=>`<div class="text-[10px] text-slate-400">• Not: ${esc(x)}</div>`).join('')}</div>
+                <div><div class="text-slate-400 mb-0.5">Marker/Level kanıtı:</div>${(q.hk.markers||[]).map(x=>`<div class="text-[10px] text-slate-400">• ${esc(x)}</div>`).join('')}</div>
+                <div><div class="text-slate-400 mb-0.5">Geçiş (dolaylı):</div><div class="text-[10px] text-slate-400">${esc(q.hk.transition||'')}</div></div>
+                <div><div class="text-slate-400 mb-0.5">Alt XML modülleri (${(q.hk.alt_xml||[]).length}):</div>${(q.hk.alt_xml||[]).map(x=>`<div class="text-[10px] text-slate-400">• ${esc(x)}</div>`).join('')}</div>
+              </div>
+            </details>
+          </div>
+        </div>` : ''}
         <!-- 2.5 Görevde Geçen Sistemler (XML) -->
         ${(zr.beceri_sinavi || zr.itibar_etkisi || zr.suc_aranma_riski || zr.romantizm_spoiler) ? `
         <div class="px-4 py-2 border-b border-slate-800/80 bg-[#121620]/60">
