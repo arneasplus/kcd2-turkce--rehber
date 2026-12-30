@@ -1154,7 +1154,10 @@
       const prevInList = li > 0 ? list[li - 1] : null;
       const nextInList = li >= 0 && li < list.length - 1 ? list[li + 1] : null;
       const achList = (q.achs || []).filter(ac => !(ac.gz && !state.spoiler));
-      const goRows = (GO_BY_KOD && GO_BY_KOD[k]) || [];
+      const goAllRows = (GO_BY_KOD && GO_BY_KOD[k]) || [];
+      const goSpecific = goAllRows.filter(r => /^game_over_/.test(r.name));
+      // Bu başlıkla ilgili tetikleyiciler: görev özgü tanımlar varsa genel ölüm tanımlarını karıştırma
+      const goRows = k === 'M30' ? goAllRows : (goSpecific.length ? goSpecific : goAllRows);
       const goPrimary = k === 'M30'
         ? (goRows.find(r => r.ana_m30) || goRows[0])
         : (goRows.find(r => r.kanit_turu === 'betik' && /^game_over_/.test(r.name) && !/^GameFinished/.test(r.tip_ad))
@@ -1162,11 +1165,9 @@
            || goRows.find(r => r.kanit_turu === 'betik' && !/^GameFinished/.test(r.tip_ad))
            || goRows.find(r => r.kanit_turu === 'betik')
            || goRows[0]);
-      const goDurum = k === 'M30' ? 'Zorunlu (Prolog)'
-        : (isTimed && isCrit) ? 'Süreli · Kaçırılabilir'
-        : isTimed ? 'Süreli'
-        : isCrit ? 'Kaçırılabilir'
-        : (q.risk_etiket || 'Süresiz');
+      const goBaslik = isTimed ? 'Görev Süresi Koşulu'
+        : isCrit ? 'Görev Kaçırılabilir Koşulu'
+        : 'Kritik Oyun Sonu Koşulu';
       const goYoner = goPrimary ? (
         k === 'M30' ? 'Bu görev atlanamaz, görevi yapmak zorundasın. Kuşatma kırılırsa (mazgallar düşerse)'
         : isTimed ? 'Bu görev süreli; süre dolunca ilgili görev iptal edilebilir.'
@@ -1360,20 +1361,31 @@
 
 
         ${goPrimary ? `
-        <!-- 4.5 Kritik Oyun Sonu Koşulu (A · spoiler anahtarına bağlı, motor tetikleyicisi) -->
+        <!-- 4.5 Koşul Açıklaması (spoiler anahtarına bağlı; başlık koşula göre, açıklama tek biçim) -->
         <div class="rom-extra px-4 py-2.5 border-b border-rose-900/40 bg-rose-950/15">
-          <div class="flex flex-wrap items-center gap-1.5 mb-1 text-[10px] text-rose-300/80">
-            <span class="px-1.5 py-0.5 rounded bg-rose-950/80 border border-rose-800/60 font-semibold tracking-wide">XML TEYİT</span>
-            <span class="font-mono text-rose-200">${esc(k)}</span>
-            <span>· Durum: <strong class="text-rose-100">${esc(goDurum)}</strong></span>
-            <span>· GameOver id <strong class="font-mono text-rose-100">${esc(goPrimary.id)}</strong> (${esc(goPrimary.tip_ad)})</span>
-            <span class="text-slate-500">· ${esc(goPrimary.kanit_turu === 'betik' ? 'betik kanıtı' : goPrimary.kanit_turu === 'ad' ? 'tanım adı eşleşmesi' : 'Suchdol kuşatması grubu')}</span>
-          </div>
           <div class="text-xs text-rose-200 leading-relaxed flex items-start gap-2">
             <i data-lucide="skull" class="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5"></i>
-            <span><strong class="text-rose-100">Kritik Oyun Sonu Koşulu</strong> · ${esc(goYoner)}</span>
+            <span><strong class="text-rose-100">${esc(goBaslik)}</strong> · ${esc(goYoner)}</span>
           </div>
         </div>` : ''}
+
+        ${goRows.length ? `
+        <!-- 4.6 Bu başlıkla ilgili tetikleyiciler (varsayılan kapalı tablo, spoiler anahtarına bağlı) -->
+        <details class="rom-extra border-b border-rose-900/40">
+          <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-rose-950/20">
+            <span class="text-xs font-semibold text-rose-200 inline-flex items-center gap-1.5"><i data-lucide="file-code-2" class="w-3.5 h-3.5 text-rose-400"></i> ${esc(goBaslik)} · Tetikleyiciler (${k === 'M30' ? 'Suchdol kuşatması' : 'ilgili tanımlar'} · ${goRows.length} kayıt)</span>
+            <i data-lucide="chevron-right" class="chev w-4 h-4 text-rose-300"></i>
+          </summary>
+          <div class="px-4 pb-3 pt-2 border-t border-rose-900/30 overflow-x-auto">
+            <table class="w-full text-left text-[10px] border-collapse">
+              <thead><tr class="text-rose-300/80 border-b border-slate-800"><th class="py-1 pr-2 font-semibold">ID</th><th class="py-1 pr-2 font-semibold">Tetikleyici · game_over_name</th><th class="py-1 pr-2 font-semibold">Tip</th><th class="py-1 font-semibold">Oyun içi Türkçe mesaj</th></tr></thead>
+              <tbody>
+                ${goRows.map(r => `<tr class="border-t border-slate-800/60 ${r.ana_m30 ? 'bg-rose-950/25' : ''}"><td class="py-1.5 pr-2 font-mono text-rose-200/90 align-top">${esc(r.id)}${r.ana_m30 ? ' ★' : ''}</td><td class="py-1.5 pr-2 font-mono text-slate-300 align-top break-all">${esc(r.name)}</td><td class="py-1.5 pr-2 text-slate-400 align-top whitespace-nowrap">${esc(r.tip_ad)}</td><td class="py-1.5 text-slate-200 align-top">${esc(r.tr)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-500 mt-2">Kaynak: <code>Tables.pak → rpg/game_over.xml</code> + <code>Turkish_xml.pak → text_ui_misc.xml</code>${k === 'M30' ? ' · ★ M30 «Son Dua» ile doğrudan adlı tanım' : ''}</p>
+          </div>
+        </details>` : ''}
 
         <!-- 5. Görev Günlük (kart çizgilerine birleşik, aşağı açılır) -->
         <details id="journal-section-${esc(k)}" data-lazy-drawer="1" class="border-t border-slate-800/80">
@@ -1417,24 +1429,6 @@
           </summary>
           <div class="px-4 pb-3 pt-2 text-[11px] text-slate-300 border-t border-indigo-900/40 leading-relaxed">
             Alt XML modül sayısı: <strong>${subXmlCount}</strong>${(enr.ge || enr.dlc_etiketi) ? ` (${esc(enr.ge || enr.dlc_etiketi)})` : ''}.
-          </div>
-        </details>` : ''}
-
-        ${goRows.length ? `
-        <!-- 8. Kritik Oyun Sonu Tetikleyicileri (B · varsayılan kapalı tablo, spoiler anahtarına bağlı) -->
-        <details class="rom-extra border-t border-rose-900/40">
-          <summary class="px-4 py-2.5 cursor-pointer flex items-center justify-between hover:bg-rose-950/20">
-            <span class="text-xs font-semibold text-rose-200 inline-flex items-center gap-1.5"><i data-lucide="file-code-2" class="w-3.5 h-3.5 text-rose-400"></i> Kritik Oyun Sonu Tetikleyicileri (${k === 'M30' ? 'Suchdol kuşatması' : 'kanıtlı tanımlar'} · ${goRows.length} kayıt)</span>
-            <i data-lucide="chevron-right" class="chev w-4 h-4 text-rose-300"></i>
-          </summary>
-          <div class="px-4 pb-3 pt-2 border-t border-rose-900/30 overflow-x-auto">
-            <table class="w-full text-left text-[10px] border-collapse">
-              <thead><tr class="text-rose-300/80 border-b border-slate-800"><th class="py-1 pr-2 font-semibold">ID</th><th class="py-1 pr-2 font-semibold">Tetikleyici (game_over_name)</th><th class="py-1 pr-2 font-semibold">Tip</th><th class="py-1 font-semibold">Oyun içi Türkçe mesaj</th></tr></thead>
-              <tbody>
-                ${goRows.map(r => `<tr class="border-t border-slate-800/60 ${r.ana_m30 ? 'bg-rose-950/25' : ''}"><td class="py-1.5 pr-2 font-mono text-rose-200/90 align-top">${esc(r.id)}${r.ana_m30 ? ' ★' : ''}</td><td class="py-1.5 pr-2 font-mono text-slate-300 align-top break-all">${esc(r.name)}</td><td class="py-1.5 pr-2 text-slate-400 align-top whitespace-nowrap">${esc(r.tip_ad)}</td><td class="py-1.5 text-slate-200 align-top">${esc(r.tr)}</td></tr>`).join('')}
-              </tbody>
-            </table>
-            ${k === 'M30' ? '<p class="text-[10px] text-slate-500 mt-2">★ M30 «Son Dua» ile doğrudan adlı tanım · kaynak: <code>Tables.pak → rpg/game_over.xml</code> + <code>Turkish_xml.pak → text_ui_misc.xml</code></p>' : ''}
           </div>
         </details>` : ''}
 
