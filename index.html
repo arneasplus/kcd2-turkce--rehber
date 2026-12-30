@@ -190,7 +190,7 @@
   };
 
   let CORE = { quests: [], kurallar: [], achievements: [], recipes: null, poi: [], treasures: [], mapsMeta: null, pins: null, saveRooms: [], inns: [] };
-  const mapState = { mapId: 'trosecko', layers: { quests: true, poi: true, treasures: false, saveRooms: true, inns: false, trainers: false, shops: false, bedsSave: false, bedsSleep: false }, selected: null };
+  const mapState = { mapId: 'trosecko', zoom: 1, layers: { quests: true, poi: true, treasures: false, saveRooms: true, inns: false, trainers: false, shops: false, bedsSave: false, bedsSleep: false }, selected: null };
   const MAP_LABEL = { trosecko: 'Trosky', kutnohorsko: 'Kuttenberg', klaster: 'Klášter', klaster_ic: 'Klášter İç' };
   const KIND_BADGE = {
     'Görev': 'bg-amber-950/70 text-amber-200 border-amber-600/60',
@@ -294,6 +294,8 @@
   function renderPinCanvas(mapId, pins, heightCls = 'h-64', idPrefix = 'map', useThumb = false) {
     const imgSrc = `maps/${useThumb ? 'thumb_' : ''}${mapId}.webp`; // küçük çekmecelerde 1024px önizleme, oran aynı → pin kalibrasyonu korunur
     const sel = idPrefix === 'main' ? mapState.selected : null;
+    const isMain = idPrefix === 'main';
+    const zoom = isMain ? (mapState.zoom || 1) : 1;
     const dots = pins.map((p, idx) => {
       const xy = p.norm_xy || p.xy;
       if (!xy || xy.length < 2) return '';
@@ -309,12 +311,27 @@
         title="${esc(p.label || p.name || '')}" aria-label="${esc(p.label || p.name || 'Harita pini')}"
         class="absolute transition ${p.ik ? '-translate-x-1/2 -translate-y-full hover:scale-125 hover:z-20' : '-translate-x-1/2 -translate-y-1/2'}">${visual}</button>`;
     }).join('');
+    const zoomCtrls = isMain ? `
+      <div class="absolute top-2 right-2 z-30 flex items-center gap-1">
+        <button type="button" data-map-zoom="out" class="w-7 h-7 rounded-md bg-slate-950/85 border border-slate-700 text-slate-200 text-sm leading-none hover:bg-slate-800">−</button>
+        <button type="button" data-map-zoom="reset" class="px-1.5 h-7 rounded-md bg-slate-950/85 border border-slate-700 text-slate-300 text-[10px] leading-none hover:bg-slate-800">${Math.round(zoom*100)}%</button>
+        <button type="button" data-map-zoom="in" class="w-7 h-7 rounded-md bg-slate-950/85 border border-slate-700 text-slate-200 text-sm leading-none hover:bg-slate-800">+</button>
+      </div>` : '';
+    // İç sahne (stage) görselin gerçek boyutuna kilitlenir; pin % konumları sadece harita görseline göre hesaplanır (yanlardaki siyah boşluğa taşmaz).
+    const baseH = heightCls.includes('[360px]') ? 360 : (heightCls.includes('h-56') ? 224 : (heightCls.includes('h-[220px]') ? 220 : 256));
+    const stageH = Math.round(baseH * zoom);
     return `
-      <div ${idPrefix === 'main' ? 'id="map-canvas-main"' : ''} class="relative w-full ${heightCls} rounded-xl border border-slate-700/80 bg-[#0b1018] overflow-hidden select-none"
-           style="background-image:linear-gradient(rgba(148,163,184,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,0.07) 1px,transparent 1px);background-size:24px 24px;">
-        ${withWebP(imgSrc, `<img src="${esc(imgSrc)}" alt="${esc(mapId)}" loading="lazy" decoding="async" onerror="this.style.display='none'" class="w-full h-full object-contain opacity-90 pointer-events-none" />`)}
-        <div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/80 border border-slate-800 text-[10px] font-mono text-slate-300 pointer-events-none">${esc(mapId)} · ${pins.length} pin</div>
-        ${dots}
+      <div ${isMain ? 'id="map-canvas-main"' : ''} class="relative w-full ${heightCls} rounded-xl border border-slate-700/80 bg-[#0b1018] overflow-hidden select-none">
+        <div class="absolute inset-0 overflow-auto" style="background-image:linear-gradient(rgba(148,163,184,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,0.07) 1px,transparent 1px);background-size:24px 24px;">
+          <div class="min-w-full min-h-full flex items-center justify-center">
+            <div class="relative inline-block" style="height:${stageH}px;">
+              ${withWebP(imgSrc, `<img src="${esc(imgSrc)}" alt="${esc(mapId)}" loading="lazy" decoding="async" onerror="this.style.display='none'" class="block opacity-90 pointer-events-none" style="height:${stageH}px;width:auto;max-width:none;" />`)}
+              <div class="absolute inset-0">${dots}</div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/80 border border-slate-800 text-[10px] font-mono text-slate-300 pointer-events-none z-30">${esc(mapId)} · ${pins.length} pin</div>
+        ${zoomCtrls}
       </div>`;
   }
 
@@ -2108,10 +2125,18 @@
       });
     });
     document.querySelectorAll('[data-map-id]').forEach(el => {
-      el.addEventListener('click', () => { mapState.mapId = el.dataset.mapId; mapState.selected = null; render(); });
+      el.addEventListener('click', () => { mapState.mapId = el.dataset.mapId; mapState.selected = null; mapState.zoom = 1; render(); });
     });
     document.querySelectorAll('[data-map-lyr]').forEach(el => {
       el.addEventListener('click', () => { const l = el.dataset.mapLyr; mapState.layers[l] = !mapState.layers[l]; mapState.selected = null; render(); });
+    });
+    document.querySelectorAll('[data-map-zoom]').forEach(el => {
+      el.addEventListener('click', () => {
+        const a = el.dataset.mapZoom;
+        const z = mapState.zoom || 1;
+        mapState.zoom = a === 'in' ? Math.min(4, +(z + 0.25).toFixed(2)) : a === 'out' ? Math.max(0.5, +(z - 0.25).toFixed(2)) : 1;
+        render();
+      });
     });
     document.querySelectorAll('[data-pin-idx]').forEach(el => {
       el.addEventListener('click', () => {
