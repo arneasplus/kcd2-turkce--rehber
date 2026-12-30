@@ -959,7 +959,8 @@
       // M30: Suchdol kuşatması grubu (7 kanıtlı tanım), id 90 doğrudan adlı
       const siege = Object.values(go.tanimlar || {}).filter(r => r.grup === 'suchdol_kusatmasi').sort((a,b) => +a.id - +b.id);
       GO_BY_KOD['M30'] = siege.map(r => ({ ...r, kanit_turu: r.ana_m30 ? 'ad' : 'grup' }));
-      Object.keys(GO_BY_KOD).forEach(kod => GO_BY_KOD[kod].sort((a,b) => (+a.id - +b.id)));
+      Object.keys(GO_BY_KOD).forEach(kod => GO_BY_KOD[kod].sort((a,b) =>
+        kod === 'M30' ? ((b.ana_m30 ? 1 : 0) - (a.ana_m30 ? 1 : 0)) || (+a.id - +b.id) : (+a.id - +b.id)));
     }));
     return Promise.all(jobs);
   }
@@ -1173,7 +1174,7 @@
         : isTimed ? 'Bu görev süreli; süre dolunca ilgili görev iptal edilebilir.'
         : isCrit ? 'Bu görev kaçırılabilir; başlamadan başka bir görev tarafından ezilebilir.'
         : 'Bu görevde oyun sonu tetikleyicisi var.'
-      ) + ` → «${goPrimary.tr}» (${goPrimary.tip_ad}, GameOver id ${goPrimary.id}); oyun sonu; kayıt yükleyip yeniden denemen gerekir.` : '';
+      ) + ` → «${goPrimary.tr}» Oyun sonu; kayıt yükleyip yeniden denemen gerekir.` : '';
 
       return `
       <!-- Onaylı Görev Kartı (Referans #3.2 Birebir Düzen + Gerçek Veri) -->
@@ -1378,12 +1379,12 @@
           </summary>
           <div class="px-4 pb-3 pt-2 border-t border-rose-900/30 overflow-x-auto">
             <table class="w-full text-left text-[10px] border-collapse">
-              <thead><tr class="text-rose-300/80 border-b border-slate-800"><th class="py-1 pr-2 font-semibold">ID</th><th class="py-1 pr-2 font-semibold">Tetikleyici · game_over_name</th><th class="py-1 pr-2 font-semibold">Tip</th><th class="py-1 font-semibold">Oyun içi Türkçe mesaj</th></tr></thead>
+              <thead><tr class="text-rose-300/80 border-b border-slate-800"><th class="py-1 font-semibold">Oyun içi Türkçe mesaj</th></tr></thead>
               <tbody>
-                ${goRows.map(r => `<tr class="border-t border-slate-800/60 ${r.ana_m30 ? 'bg-rose-950/25' : ''}"><td class="py-1.5 pr-2 font-mono text-rose-200/90 align-top">${esc(r.id)}${r.ana_m30 ? ' ★' : ''}</td><td class="py-1.5 pr-2 font-mono text-slate-300 align-top break-all">${esc(r.name)}</td><td class="py-1.5 pr-2 text-slate-400 align-top whitespace-nowrap">${esc(r.tip_ad)}</td><td class="py-1.5 text-slate-200 align-top">${esc(r.tr)}</td></tr>`).join('')}
+                ${goRows.map(r => `<tr class="border-t border-slate-800/60 ${r.ana_m30 ? 'bg-rose-950/25 text-rose-100 font-medium' : ''}"><td class="py-1.5 leading-relaxed">«${esc(r.tr)}»</td></tr>`).join('')}
               </tbody>
             </table>
-            <p class="text-[10px] text-slate-500 mt-2">Kaynak: <code>Tables.pak → rpg/game_over.xml</code> + <code>Turkish_xml.pak → text_ui_misc.xml</code>${k === 'M30' ? ' · ★ M30 «Son Dua» ile doğrudan adlı tanım' : ''}</p>
+            <p class="text-[10px] text-slate-500 mt-2">Kaynak: <code>Tables.pak → rpg/game_over.xml</code> + <code>Turkish_xml.pak → text_ui_misc.xml</code></p>
           </div>
         </details>` : ''}
 
