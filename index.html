@@ -959,7 +959,8 @@
     { key:'kritik_sure_veya_basarisizlik', label:'Kritik — Süre / Başarısızlık', pill:'bg-orange-950 text-orange-200 border border-orange-700/70', wrap:'border-t border-orange-900/50 first:border-t-0 bg-orange-950/15', sum:'text-orange-300', body:'px-3 pb-2.5 pt-1 text-[11px] text-orange-100/90 space-y-1', ttl:'font-medium text-orange-200', meta:'text-[10px] text-orange-400/90 ml-1', p:'' },
     { key:'atlanan_adim_veya_alternatif', label:'Atlanan Adım / Alternatif Yol', pill:'bg-slate-800 text-slate-300 border border-slate-700', wrap:'border-t border-slate-800/60 first:border-t-0', sum:'text-slate-400', body:'px-3 pb-2.5 pt-1 text-[11px] text-slate-300 space-y-1 border-t border-slate-800/70', ttl:'font-medium text-slate-200', meta:'text-[10px] text-slate-500 ml-1', p:'' },
   ];
-  const TOTAL_NPC_DEATHS = Object.values(LOG_MAP || {}).reduce((n, v) => n + ((v && v.kritik_npc_olumu) || []).length, 0);
+  // LOG_MAP tembel yüklendiğinden toplamı render anında hesapla (yükleme anında 0 donmasın)
+  const totalNpcDeaths = () => Object.values(LOG_MAP || {}).reduce((n, v) => n + ((v && v.kritik_npc_olumu) || []).length, 0);
 
   const LOG_STATE = {
     None:      { tr: 'Başlangıç',  cls: 'bg-slate-800/90 text-slate-400 border-slate-700/70' },
@@ -1009,7 +1010,7 @@
             ${LOG_GROUPS.map((g, gi) => {
               const items = (log && log[g.key]) || [];
               const emptyMsg = g.key === 'kritik_npc_olumu'
-                ? `Bu görevde kritik NPC ölümü kaydı yok (tüm oyunda ${TOTAL_NPC_DEATHS} kayıt).`
+                ? `Bu görevde kritik NPC ölümü kaydı yok (tüm oyunda ${totalNpcDeaths()} kayıt).`
                 : `Bu görevde ${g.label.toLocaleLowerCase('tr-TR')} kaydı yok.`;
               return `<details ${g.key === 'basarisiz_tamamlama' && items.length ? 'open' : ''} class="${g.wrap}">
                 <summary class="px-2 py-2 cursor-pointer flex items-center justify-between hover:brightness-110">
@@ -1302,7 +1303,7 @@
           <div class="flex flex-wrap gap-1">
             ${zr.beceri_sinavi ? `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-slate-900 text-slate-300 border border-slate-700/90" title="${esc(zs.beceri_sinavi || '')} eşleşme · görev XML'inde tespit edildi"><i data-lucide="message-square" class="w-2.5 h-2.5 text-amber-400 shrink-0"></i> Beceri Sınavı <span class="text-slate-500 font-normal">· beceri / zorluk kontrolü</span></span>` : ''}
             ${zr.itibar_etkisi ? `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-sky-950/60 text-sky-300 border border-sky-700/50" title="${esc(zs.itibar_etkisi || '')} eşleşme · görev XML'inde tespit edildi"><i data-lucide="scale" class="w-2.5 h-2.5 shrink-0"></i> İtibar Etkisi <span class="text-sky-300/60 font-normal">· itibar / onur değişimi</span></span>` : ''}
-            ${zr.suc_aranma_riski ? `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-rose-950/50 text-rose-200 border border-rose-700/60" title="${esc(zs.suc_aranma || '')} eşleşme · görev XML'inde tespit edildi"><i data-lucide="shield-alert" class="w-2.5 h-2.5 text-rose-400 shrink-0"></i> Suç / Aranma <span class="text-rose-200/60 font-normal">· suç, izinsiz girme, aranma</span></span>` : ''}
+            ${zr.suc_aranma_riski ? `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-rose-950/50 text-rose-200 border border-rose-700/60" title="${esc(zs.suc_aranma_riski ?? zs.suc_aranma ?? '')} eşleşme · görev XML'inde tespit edildi"><i data-lucide="shield-alert" class="w-2.5 h-2.5 text-rose-400 shrink-0"></i> Suç / Aranma <span class="text-rose-200/60 font-normal">· suç, izinsiz girme, aranma</span></span>` : ''}
             ${zr.romantizm_spoiler ? `<span class="rom-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-pink-950/60 text-pink-200 border border-pink-600/60" title="${esc(zs.romantizm || '')} eşleşme · görev XML'inde tespit edildi (spoiler anahtarına bağlı)"><i data-lucide="heart" class="w-2.5 h-2.5 text-pink-400 shrink-0"></i> Romantizm <span class="text-pink-200/60 font-normal">· romantik diyalog / baştan çıkarma</span></span>` : ''}
           </div>
         </div>` : ''}
