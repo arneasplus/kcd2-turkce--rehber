@@ -1820,11 +1820,13 @@
                 ${p.aciklama_tr ? `<p class="text-[11px] text-slate-300 leading-relaxed">${esc(p.aciklama_tr)}</p>` : ''}
               </div>
             </article>`, 'Perk ara...')
-          : renderSimple('Etkiler (Buff)', `${pb.bufflar.length} durum etkisi · 9 buff*.xml · 294 buff_ui_name (slot_ dahil)`, pb.bufflar, b => {
+          : renderSimple('Etkiler (Buff)', `${pb.bufflar.length} durum etkisi · 9 buff*.xml · 294 buff_ui_name (slot_ dahil) · ${pb.bufflar.filter(x => x.ad_tr).length} TR isimli (${pb.bufflar.filter(x => x.ad_tr && !x.ad_tr_kanit && !x.ad_tr_kaynak).length} doğrudan buff_ui_name, ${pb.bufflar.filter(x => x.ad_tr && (x.ad_tr_kanit || x.ad_tr_kaynak)).length} perk/paket adı)`, pb.bufflar, b => {
               const neg = (b.buff_ui_type === 'Debuff' || b.buff_ui_type === 'InjuryDebuff')
                 || ((!b.buff_ui_type || b.buff_ui_type === 'Perk') && /-|\*0\.|azald|zarar|ceza|hasar|poi\s*=|(^|[^a-z])(zehir|poison|alkol|sarhoş|kanama|yaral|yorgun|acıkt|susad|hastalık)([^a-z]|$)/i.test(`${b.parametreler_tr || ''} ${b.parametreler || ''} ${b.aciklama_tr || ''} ${b.ad_tr || ''} ${b.ad || ''}`));
+              const trTop = pb.bufflar.filter(x => x.ad_tr).length;
+              const trDirect = pb.bufflar.filter(x => x.ad_tr && !x.ad_tr_kanit && !x.ad_tr_kaynak).length;
               return `<article class="gcard rounded-2xl border border-slate-800 border-l-4 ${neg ? 'border-l-red-400' : 'border-l-emerald-500'} bg-[#151a24] shadow-lg overflow-hidden">
-                ${gHead('Etkiler (Buff)', `${pb.bufflar.length} Kayıt • ${pb.bufflar.filter(x => x.ad_tr).length} TR isimli`, 'emerald', 'shield-plus')}
+                ${gHead('Etkiler (Buff)', `${pb.bufflar.length} Kayıt • ${trDirect} doğrudan buff_ui_name TR • ${trTop} TR isimli`, 'emerald', 'shield-plus')}
                 <div class="p-4 space-y-2.5">
                   <div class="flex items-center gap-2.5">
                     ${gRealIcon(b.ikon_yolu, 'shield-plus', neg ? 'red' : 'emerald')}
@@ -1885,7 +1887,7 @@
         }, 'Yatak ara...', [{id:'all',label:'Tümü'},{id:'trosecko',label:'Trosky'},{id:'kutnohorsko',label:'Kuttenberg'},{id:'klaster',label:'Klášter'}]);
       } else if (view === 'items') {
         const d = await loadJSON('data/lazy/items.json');
-        html = renderSimple('Eşya Kataloğu', `${d.esyalar.length} eşya · item.xml (ana tablo)`, d.esyalar, it => `
+        html = renderSimple('Eşya Kataloğu', `${d.esyalar.length} eşya · item.xml · kanonik katalog (item__horse/dlc/unique ve test tabloları dahil değil)`, d.esyalar, it => `
           <article class="rounded-2xl border border-slate-800 bg-[#151a24] p-3 flex items-center justify-between gap-2"><div class="text-xs font-semibold text-slate-100 truncate" title="${esc(it.ad_tr || it.ad_en || it.name)}">${esc(it.ad_tr || it.ad_en || it.name)}</div><span class="text-[10px] text-slate-400">${esc(it.kategori || '')}</span></article>`, 'Eşya ara...');
       } else if (view === 'maps') {
         await ensureMapData();
