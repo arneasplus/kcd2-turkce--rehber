@@ -5,6 +5,14 @@ KCD2_Resimler/
 *.7z
 *.rar
 
+# Kanonik mühürlü tek kaynak dosyaları yalnızca yerel diskte tutulur (GitHub Pages yüklemez)
+/kcd2_*.json
+/kcd2_*.md
+/manifest.json
+/moduller/
+/YOL_HARITASI.md
+/OPENCODE_YUKLEME.md
+
 # İşletim sistemi / editör kalıntıları
 .DS_Store
 Thumbs.db
