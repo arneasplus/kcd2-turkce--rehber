@@ -1331,7 +1331,8 @@
         <div id="details-${esc(k)}" class="${detOpen ? '' : 'hidden '}border-t border-slate-800/80">
 
         <!-- 2. Hızlı Kimlik Izgarası (2x2 Birebir) -->
-        <div class="px-4 py-3 grid grid-cols-2 gap-2 border-b border-slate-600/40 bg-[#121620]">
+        <div class="px-4 py-3 border-b border-slate-600/40 bg-[#121620]">
+          <div class="grid grid-cols-2 gap-2">
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 px-2.5 py-2">
             <div class="flex items-center justify-between gap-1 text-[10px] uppercase tracking-wide text-slate-400">
               <span class="inline-flex items-center gap-1"><i data-lucide="user" class="w-3 h-3 text-amber-400"></i> Veren NPC</span>
@@ -1359,6 +1360,13 @@
             ${isTimed && q.tm_note ? `<div class="text-[10px] text-orange-200/80 mt-0.5 leading-snug" title="${esc(q.tm_note)}">${esc(q.tm_note)}</div>` : ''}
             ${isTimed && zsTimer.length ? `<div class="xml-extra text-[10px] text-orange-300/80 mt-0.5 truncate" title="XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı">XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı</div>` : ''}
           </div>
+          </div>
+          ${(isTimed || isCrit || goRows.length) ? `
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            ${isTimed ? `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-medium bg-orange-950/80 text-orange-300 border border-orange-500/30"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli${q.tm_sure ? ' · '+esc(q.tm_sure) : ''}</span>` : ''}
+            ${isCrit ? `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-medium bg-red-950/80 text-red-200 border border-red-500/30"><i data-lucide="triangle-alert" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</span>` : ''}
+            ${goRows.length ? `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-medium bg-rose-950/80 text-rose-200 border border-rose-500/30"><i data-lucide="skull" class="w-2.5 h-2.5 text-rose-400 shrink-0"></i> Oyun Sonu</span>` : ''}
+          </div>` : ''}
         </div>
 
         <!-- 2.5 Görevde Geçen Sistemler (XML) -->
