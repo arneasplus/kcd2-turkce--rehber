@@ -1361,13 +1361,12 @@
             ${isTimed && zsTimer.length ? `<div class="xml-extra text-[10px] text-orange-300/80 mt-0.5 truncate" title="XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı">XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı</div>` : ''}
           </div>
           ${goRows.length ? `
-          <button type="button" data-card-chip="${esc(k)}" data-chip-tip="go" class="text-left rounded-xl bg-rose-950/35 border border-rose-700/50 px-2.5 py-2 w-full cursor-pointer hover:bg-rose-950/50 transition ${state.cardChip[k] === 'go' ? 'ring-1 ring-inset ring-rose-400/60' : ''}" aria-pressed="${state.cardChip[k] === 'go'}" title="Kritik oyun sonu koşulunu göster">
-            <span class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-rose-300">
+          <div class="rounded-xl bg-rose-950/35 border border-rose-700/50 px-2.5 py-2">
+            <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-rose-300">
               <i data-lucide="skull" class="w-3 h-3 text-rose-400"></i> Oyun Sonu
-            </span>
-            <span class="rom-extra block text-xs font-medium text-rose-100 mt-0.5 leading-snug" title="${esc((goRows[0] && goRows[0].tr) || '')}">«${esc((goRows[0] && goRows[0].tr) || 'Kritik oyun sonu riski')}»</span>
-            <span class="rom-extra rom-kosul block text-[10px] text-rose-200/90 mt-1 leading-snug" data-kosul="go"><strong class="text-rose-100">Kritik Oyun Sonu Koşulu</strong> · ${(!isTimed && !isCrit) ? 'Bu görev atlanamaz, görevi yapmak zorundasın. Oyun sonu; kayıt yükleyip yeniden denemen gerekir.' : 'Bu görevde başarısızlık oyun sonuna yol açabilir. Oyun sonu; kayıt yükleyip yeniden denemen gerekir.'}</span>
-          </button>` : ''}
+            </div>
+            <div class="rom-extra text-xs font-medium text-rose-100 mt-0.5 leading-snug truncate" title="${esc((goRows[0] && goRows[0].tr) || '')}">«${esc((goRows[0] && goRows[0].tr) || 'Kritik oyun sonu riski')}»</div>
+          </div>` : ''}
           </div>
         </div>
 
