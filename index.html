@@ -1187,8 +1187,8 @@
       // Her koşul kendi CSS renginde, çip tıklamasıyla seçilir; tetikleyen mesaj «Oyun Sonu» altında ayrı durur
       const missableMetin = (q.risk_etiket && q.risk_etiket !== 'Süresiz') ? q.risk_etiket : '';
       const missableNeden = (q.nk && q.nk !== 'Resmi bir kaçırılma/iptal kanıtı bulunmadı.') ? q.nk : '';
-      const gateAdlar = (q.kapisi || []).map(c => (QMAP[c] && (QMAP[c].ad_tr || QMAP[c].ad_en)) || '').filter(Boolean);
-      const ezerAdlar = (q.ezer_list || []).map(c => (QMAP[c] && (QMAP[c].ad_tr || QMAP[c].ad_en)) || '').filter(Boolean);
+      const gateAdlar = (q.kapisi || []).map(c => (QUEST_BY_KEY.get(c) && (QUEST_BY_KEY.get(c).ad_tr || QUEST_BY_KEY.get(c).ad_en)) || '').filter(Boolean);
+      const ezerAdlar = (q.ezer_list || []).map(c => (QUEST_BY_KEY.get(c) && (QUEST_BY_KEY.get(c).ad_tr || QUEST_BY_KEY.get(c).ad_en)) || '').filter(Boolean);
       const missableDetay = [
         missableNeden,
         gateAdlar.length ? 'Erişim kapısı: ' + gateAdlar.join(', ') : '',
