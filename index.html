@@ -1185,15 +1185,27 @@
         goHkTekil.push({ ad: goPrimary.name, id: goPrimary.id, tip: goPrimary.tip_ad, src: 'Tables/rpg/game_over.xml', tr: goPrimary.tr });
       }
       // Her koşul kendi CSS renginde, çip tıklamasıyla seçilir; tetikleyen mesaj «Oyun Sonu» altında ayrı durur
+      const missableMetin = (q.risk_etiket && q.risk_etiket !== 'Süresiz') ? q.risk_etiket : '';
+      const missableNeden = (q.nk && q.nk !== 'Resmi bir kaçırılma/iptal kanıtı bulunmadı.') ? q.nk : '';
+      const gateAdlar = (q.kapisi || []).map(c => (QMAP[c] && (QMAP[c].ad_tr || QMAP[c].ad_en)) || '').filter(Boolean);
+      const ezerAdlar = (q.ezer_list || []).map(c => (QMAP[c] && (QMAP[c].ad_tr || QMAP[c].ad_en)) || '').filter(Boolean);
+      const missableDetay = [
+        missableNeden,
+        gateAdlar.length ? 'Erişim kapısı: ' + gateAdlar.join(', ') : '',
+        ezerAdlar.length ? 'İlerleyince ezebilecek görev: ' + ezerAdlar.join(', ') : ''
+      ].filter(Boolean).join(' ');
+      const goKosulCumle = (!isTimed && !isCrit)
+        ? 'Bu görev atlanamaz, görevi yapmak zorundasın. Oyun sonu; kayıt yükleyip yeniden denemen gerekir.'
+        : 'Bu görevde başarısızlık oyun sonuna yol açabilir. Oyun sonu; kayıt yükleyip yeniden denemen gerekir.';
       const kosulMetin = {
-        go: `<strong class="text-rose-100">Kritik Oyun Sonu Koşulu</strong> · Bu görev atlanamaz, görevi yapmak zorundasın. Oyun sonu; kayıt yükleyip yeniden denemen gerekir.`,
-        timed: `<strong class="text-orange-100">Görev Süresi Koşulu</strong> · Bu görev süreli; süre dolunca ilgili görev iptal edilebilir. Oyun sonu; kayıt yükleyip yeniden denemen gerekir.`,
-        crit: `<strong class="text-red-100">Görev Kaçırılabilir Koşulu</strong> · Bu görev kaçırılabilir; başlamadan başka bir görev tarafından ezilebilir. Oyun sonu; kayıt yükleyip yeniden denemen gerekir.`
+        go: `<strong class="text-rose-100">Kritik Oyun Sonu Koşulu</strong> · ${goKosulCumle}`,
+        timed: `<strong class="text-orange-100">Görev Süresi Koşulu</strong> · Bu görev süreli; süre dolunca ilgili görev iptal edilebilir.${q.tm_note ? `<div class="mt-1 text-[10px] text-orange-200/80">Süre mantığı: ${esc(q.tm_note)}</div>` : ''}`,
+        crit: `<strong class="text-red-100">Görev Kaçırılabilir Koşulu</strong> · Bu görev kaçırılabilir; başlamadan başka bir görev tarafından ezilebilir.${missableMetin ? `<div class="mt-1 text-[10px] text-red-200/80">${esc(missableMetin)}</div>` : ''}${missableDetay ? `<div class="mt-0.5 text-[10px] text-red-200/75">${esc(missableDetay)}</div>` : ''}`
       };
       const kosulAktif = [];
       if (isTimed) kosulAktif.push('timed');
       if (isCrit) kosulAktif.push('crit');
-      if (!isTimed && !isCrit && goPrimary) kosulAktif.push('go');
+      if (goPrimary) kosulAktif.push('go');
       const chipStil = {
         go: 'bg-rose-950/80 text-rose-200 hover:bg-rose-900/60',
         timed: 'bg-orange-950/80 text-orange-300 hover:bg-orange-900/60',
@@ -1344,6 +1356,7 @@
               <i data-lucide="hourglass" class="w-3 h-3 ${isTimed ? 'text-orange-400' : ''}"></i> Süre Riski
             </div>
             <div class="text-xs font-medium ${isTimed ? 'text-orange-200' : 'text-slate-200'} mt-0.5 leading-snug truncate" title="${esc(isTimed ? (q.tm_sure || 'Süre dolunca kapanır') : 'Süresiz')}">${esc(isTimed ? (q.tm_sure || 'Süre dolunca kapanır') : 'Süresiz')}</div>
+            ${isTimed && q.tm_note ? `<div class="text-[10px] text-orange-200/80 mt-0.5 leading-snug" title="${esc(q.tm_note)}">${esc(q.tm_note)}</div>` : ''}
             ${isTimed && zsTimer.length ? `<div class="xml-extra text-[10px] text-orange-300/80 mt-0.5 truncate" title="XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı">XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı</div>` : ''}
           </div>
         </div>
