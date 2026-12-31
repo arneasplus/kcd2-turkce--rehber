@@ -1249,9 +1249,9 @@
           <div class="flex flex-nowrap items-stretch overflow-x-auto quest-rail-pad-tight border-t border-slate-700/80 divide-x divide-slate-700/60 bg-[#121620]/50">
             ${q.bolge ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-slate-800/80 text-slate-200 shrink-0">${REGION_ICON[q.harita_id] ? `${withWebP(REGION_ICON[q.harita_id], `<img src="${esc(REGION_ICON[q.harita_id])}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-3.5 w-3.5 object-contain rounded-sm shrink-0" />`)}` : '<i data-lucide="map" class="w-2.5 h-2.5 text-slate-300 shrink-0"></i>'} ${esc(q.bolge)}</span>` : ''}
             ${q.mekan ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-emerald-950/60 text-emerald-200 shrink-0"><i data-lucide="castle" class="w-2.5 h-2.5 text-emerald-400 shrink-0"></i> ${esc(q.mekan)}</span>` : ''}
-            ${goRows.length ? `<button type="button" data-card-chip="${esc(k)}" data-chip-tip="go" title="Kritik Oyun Sonu Koşulu · oyun sonunu tetikleyen mesajı göster" aria-pressed="${state.cardChip[k] === 'go'}" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium shrink-0 transition cursor-pointer ${chipStil.go} ${state.cardChip[k] === 'go' ? 'ring-1 ring-inset ring-white/60' : ''}"><i data-lucide="skull" class="w-2.5 h-2.5 text-rose-400 shrink-0"></i> Oyun Sonu</button>` : ''}
-            ${isTimed ? `<button type="button" data-card-chip="${esc(k)}" data-chip-tip="timed" title="Görev Süresi Koşulu · kendi renginde göster" aria-pressed="${state.cardChip[k] === 'timed'}" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium shrink-0 transition cursor-pointer ${chipStil.timed} ${state.cardChip[k] === 'timed' ? 'ring-1 ring-inset ring-white/60' : ''}"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli${q.tm_sure ? ' · '+esc(q.tm_sure) : ''}</button>` : ''}
-            ${isCrit ? `<button type="button" data-card-chip="${esc(k)}" data-chip-tip="crit" title="Görev Kaçırılabilir Koşulu · kendi renginde göster" aria-pressed="${state.cardChip[k] === 'crit'}" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium shrink-0 transition cursor-pointer ${chipStil.crit} ${state.cardChip[k] === 'crit' ? 'ring-1 ring-inset ring-white/60' : ''}"><i data-lucide="triangle-alert" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</button>` : ''}
+            ${isTimed ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-orange-950/80 text-orange-300 shrink-0"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli${q.tm_sure ? ' · '+esc(q.tm_sure) : ''}</span>` : ''}
+            ${isCrit ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-red-950/80 text-red-200 shrink-0"><i data-lucide="triangle-alert" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</span>` : ''}
+            ${goRows.length ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-rose-950/80 text-rose-200 shrink-0"><i data-lucide="skull" class="w-2.5 h-2.5 text-rose-400 shrink-0"></i> Oyun Sonu</span>` : ''}
           </div>` : ''}
 
           <!-- Görev adı (pin ve açılır ok üst meta satırının sağ ucunda) -->
@@ -1362,11 +1362,10 @@
         </div>
 
         <!-- 2.5 Görevde Geçen Sistemler (XML) -->
-        ${(zr.beceri_sinavi || zr.itibar_etkisi || zr.suc_aranma_riski || zr.romantizm_spoiler || goHkTekil.length) ? `
+        ${(zr.beceri_sinavi || zr.itibar_etkisi || zr.suc_aranma_riski || zr.romantizm_spoiler) ? `
         <div class="px-4 py-2 border-b border-slate-800/80 bg-[#121620]/60">
           <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-1.5 inline-flex items-center gap-1"><i data-lucide="file-code-2" class="w-3 h-3 text-slate-400"></i> Görevde Geçen Sistemler (XML)</div>
           <div class="flex flex-wrap gap-1">
-            ${goHkTekil.map(g => `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-amber-950/50 text-amber-200 border border-amber-800/60" title="${esc([g.ad, g.id ? 'GameOver id ' + g.id : '', g.tip, g.src, g.tr].filter(Boolean).join(' · '))}"><i data-lucide="skull" class="w-2.5 h-2.5 text-amber-400 shrink-0"></i> Oyun Sonu XML ${g.id ? '· id ' + esc(g.id) : ''}<span class="text-amber-200/60 font-normal"> · ${esc(g.ad)}</span></span>`).join('')}
             ${zr.beceri_sinavi ? `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-slate-900 text-slate-300 border border-slate-700/90" title="${esc(zs.beceri_sinavi || '')} eşleşme · görev XML'inde tespit edildi"><i data-lucide="message-square" class="w-2.5 h-2.5 text-amber-400 shrink-0"></i> Beceri Sınavı <span class="text-slate-500 font-normal">· beceri / zorluk kontrolü</span></span>` : ''}
             ${zr.itibar_etkisi ? `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-sky-950/60 text-sky-300 border border-sky-700/50" title="${esc(zs.itibar_etkisi || '')} eşleşme · görev XML'inde tespit edildi"><i data-lucide="scale" class="w-2.5 h-2.5 shrink-0"></i> İtibar Etkisi <span class="text-sky-300/60 font-normal">· itibar / onur değişimi</span></span>` : ''}
             ${zr.suc_aranma_riski ? `<span class="xml-extra inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium bg-rose-950/50 text-rose-200 border border-rose-700/60" title="${esc(zs.suc_aranma_riski ?? zs.suc_aranma ?? '')} eşleşme · görev XML'inde tespit edildi"><i data-lucide="shield-alert" class="w-2.5 h-2.5 text-rose-400 shrink-0"></i> Suç / Aranma <span class="text-rose-200/60 font-normal">· suç, izinsiz girme, aranma</span></span>` : ''}
@@ -1401,23 +1400,7 @@
         </div>` : ''}
 
 
-        ${kosulAktif.map(t => `
-        <!-- 4.5 Koşul açıklaması: ilgili çipin kendi CSS renginde (spoiler anahtarına bağlı) -->
-        <div class="rom-extra rom-kosul px-4 py-2.5 border-b ${t === 'go' ? 'border-rose-900/40 bg-rose-950/15 text-rose-200' : t === 'timed' ? 'border-orange-900/40 bg-orange-950/15 text-orange-200' : 'border-red-900/40 bg-red-950/15 text-red-200'}" data-kosul="${t}">
-          <div class="text-xs leading-relaxed flex items-start gap-2">
-            <i data-lucide="${chipIkon[t]}" class="w-3.5 h-3.5 shrink-0 mt-0.5 ${t === 'go' ? 'text-rose-400' : t === 'timed' ? 'text-orange-400' : 'text-red-400'}"></i>
-            <span>${kosulMetin[t]}</span>
-          </div>
-        </div>`).join('')}
 
-        ${goRows.length ? `
-        <!-- 4.6 Oyun Sonu: oyun sonunu tetikleyen kısım, yalnız spoiler açılınca -->
-        <div class="rom-extra rom-oyun-sonu px-4 py-2.5 border-b border-rose-900/40 bg-rose-950/15">
-          <div class="text-[10px] font-semibold uppercase tracking-wide text-rose-300/80 mb-1 inline-flex items-center gap-1"><i data-lucide="skull" class="w-3 h-3 text-rose-400"></i> Oyun Sonu</div>
-          <div class="space-y-1 text-xs text-rose-100 leading-relaxed">
-            ${goRows.map(r => `<div>«${esc(r.tr)}»</div>`).join('')}
-          </div>
-        </div>` : ''}
 
         <!-- 5. Görev Günlük (kart çizgilerine birleşik, aşağı açılır) -->
         <details id="journal-section-${esc(k)}" data-lazy-drawer="1" class="border-t border-slate-800/80">
