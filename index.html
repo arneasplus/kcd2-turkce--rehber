@@ -1295,14 +1295,23 @@
             </div>
             <div class="text-xs font-medium text-slate-200 mt-0.5 leading-snug truncate" title="${esc(q.gate || 'Açık')}">${esc(q.gate || 'Açık')}</div>
           </div>
-          <div class="rounded-xl ${isTimed ? 'bg-orange-950/35 border border-orange-700/50' : 'bg-slate-900/70 border border-slate-800'} px-2.5 py-2">
-            <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide ${isTimed ? 'text-orange-300' : 'text-slate-400'}">
-              <i data-lucide="hourglass" class="w-3 h-3 ${isTimed ? 'text-orange-400' : ''}"></i> Süre Riski
+          ${isTimed ? `
+          <div class="rounded-xl bg-orange-950/35 border border-orange-700/50 px-2.5 py-2">
+            <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-orange-300">
+              <i data-lucide="hourglass" class="w-3 h-3 text-orange-400"></i> Süre Riski
             </div>
-            <div class="text-xs font-medium ${isTimed ? 'text-orange-200' : 'text-slate-200'} mt-0.5 leading-snug truncate" title="${esc(isTimed ? (q.tm_sure || 'Süre dolunca kapanır') : 'Süresiz')}">${esc(isTimed ? (q.tm_sure || 'Süre dolunca kapanır') : 'Süresiz')}</div>
-            ${isTimed && q.tm_note ? `<div class="text-[10px] text-orange-200/80 mt-0.5 leading-snug" title="${esc(q.tm_note)}">${esc(q.tm_note)}</div>` : ''}
-            ${isTimed && zsTimer.length ? `<div class="xml-extra text-[10px] text-orange-300/80 mt-0.5 truncate" title="XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı">XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı</div>` : ''}
-          </div>
+            <div class="text-xs font-medium text-orange-200 mt-0.5 leading-snug truncate" title="${esc(q.tm_sure || 'Süre dolunca kapanır')}">${esc(q.tm_sure || 'Süre dolunca kapanır')}</div>
+            ${q.tm_note ? `<div class="text-[10px] text-orange-200/80 mt-0.5 leading-snug" title="${esc(q.tm_note)}">${esc(q.tm_note)}</div>` : ''}
+            ${zsTimer.length ? `<div class="xml-extra text-[10px] text-orange-300/80 mt-0.5 truncate" title="XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı">XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı</div>` : ''}
+          </div>` : ''}
+          ${isCrit ? `
+          <div class="rounded-xl bg-red-950/35 border border-red-700/50 px-2.5 py-2">
+            <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-red-300">
+              <i data-lucide="triangle-alert" class="w-3 h-3 text-red-400"></i> Kaçırılabilir
+            </div>
+            <div class="text-xs font-medium text-red-100 mt-0.5 leading-snug truncate" title="${esc((q.risk_etiket && q.risk_etiket !== 'Süresiz') ? q.risk_etiket : 'Kaçırılabilir / kritik')}">${esc((q.risk_etiket && q.risk_etiket !== 'Süresiz') ? q.risk_etiket : 'Kaçırılabilir / kritik')}</div>
+            ${q.nk && q.nk !== 'Resmi bir kaçırılma/iptal kanıtı bulunmadı.' ? `<div class="text-[10px] text-red-200/80 mt-0.5 leading-snug" title="${esc(q.nk)}">${esc(q.nk)}</div>` : ''}
+          </div>` : ''}
           ${goRows.length ? `
           <div class="rounded-xl bg-rose-950/35 border border-rose-700/50 px-2.5 py-2">
             <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-rose-300">
