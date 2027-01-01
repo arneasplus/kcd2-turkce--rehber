@@ -1222,9 +1222,9 @@
             ${goRows.length ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-rose-950/80 text-rose-100 shrink-0"><i data-lucide="skull" class="w-2.5 h-2.5 text-rose-300 shrink-0"></i> Oyun Sonu</span>` : ''}
           </div>` : ''}
 
-          <!-- Görev adı: kalkan + isim aynı satırda ortalanmış; açıklama altta 0-0 şerit -->
+          <!-- Görev adı: kalkan + isim aynı satırda sol/üst hizalı; açıklama altta 0-0 şerit -->
           <div class="quest-rail-pad pt-3 pb-2">
-            <div class="flex items-center gap-2.5 cursor-pointer" data-open-details="${esc(k)}" title="Görev kartının alt kısımlarını aç / kapat">
+            <div class="flex items-start gap-2.5 cursor-pointer" data-open-details="${esc(k)}" title="Görev kartının alt kısımlarını aç / kapat">
               ${withWebP(questShield(q), `<img src="${esc(questShield(q))}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-9 w-9 shrink-0 object-contain" />`)}
               <div class="min-w-0 flex-1">
                 <h1 class="text-base font-bold text-slate-50 leading-snug truncate" title="${esc(q.ad_tr || q.ad_en)}">${esc(q.ad_tr || q.ad_en)}</h1>
