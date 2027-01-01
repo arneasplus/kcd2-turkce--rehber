@@ -1197,18 +1197,6 @@
             <span class="text-slate-600">•</span>
             <span class="inline-flex items-center gap-1 text-slate-300"><i data-lucide="compass" class="w-3 h-3 text-amber-400"></i> ${esc(q.tur || 'Görev')}</span>
             ${q.zorluk ? `<span class="text-slate-600">•</span><span class="inline-flex items-center gap-1 text-slate-300"><i data-lucide="gauge" class="w-3 h-3 text-sky-400"></i> Zorluk ${esc(q.zorluk)}</span>` : ''}
-
-            <span class="ml-auto flex items-center gap-1 shrink-0 pl-2 border-l border-slate-700/70">
-              <button type="button" data-open-qpin="${esc(k)}" title="Görev pinlerini aç / kapat${qp && qp.toplam_entity_pin ? ` (${qp.toplam_entity_pin})` : ''}" aria-label="Görev pinleri"
-                class="h-5 w-5 rounded-md ${qpOpen ? 'bg-rose-500/30 border border-rose-400/60 text-rose-100' : 'bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300'} flex items-center justify-center transition">
-                <i data-lucide="map-pin" class="w-3 h-3"></i>
-              </button>
-              <span data-open-details="${esc(k)}" role="button" tabindex="0" title="Görev kartının alt kısımlarını aç / kapat" aria-label="Görev kartının alt kısımlarını aç / kapat"
-                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
-                class="h-5 w-5 rounded-md hover:bg-slate-700/60 text-slate-400 hover:text-slate-200 flex items-center justify-center transition cursor-pointer">
-                <i data-lucide="chevron-right" class="chev w-3.5 h-3.5 shrink-0 transition-transform ${detOpen ? 'rotate-90' : ''}"></i>
-              </span>
-            </span>
           </div>
 
           <!-- Konum + Risk: kart çizgilerine 0-0 hizalı, bitişik dikdörtgenler -->
@@ -1222,9 +1210,9 @@
             ${goRows.length ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-rose-950/80 text-rose-100 shrink-0"><i data-lucide="skull" class="w-2.5 h-2.5 text-rose-300 shrink-0"></i> Oyun Sonu</span>` : ''}
           </div>` : ''}
 
-          <!-- Görev adı (pin ve açılır ok üst meta satırının sağ ucunda) -->
-          <div class="quest-rail-pad pt-3 pb-2">
-            <div class="flex items-center gap-2.5 cursor-pointer" data-open-details="${esc(k)}" title="Görev kartının alt kısımlarını aç / kapat">
+          <!-- Görev adı (pin ve açılır ok ad satırının sağ ucunda, üst hizalı) -->
+          <div class="quest-rail-pad pt-3 pb-2 flex items-start gap-2">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer" data-open-details="${esc(k)}" title="Görev kartının alt kısımlarını aç / kapat">
               ${withWebP(questShield(q), `<img src="${esc(questShield(q))}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-9 w-9 shrink-0 object-contain" />`)}
               <div class="min-w-0 flex-1">
                 <h1 class="text-base font-bold text-slate-50 leading-snug truncate" title="${esc(q.ad_tr || q.ad_en)}">${esc(q.ad_tr || q.ad_en)}</h1>
@@ -1232,7 +1220,18 @@
               ${q.qdesc_tr ? `<p class="text-[10px] text-amber-200/80 leading-snug mt-0.5">${esc(q.qdesc_tr)}</p>` : ''}
               </div>
             </div>
-
+            <span class="flex items-start gap-1 shrink-0 pt-0.5">
+              <button type="button" data-open-qpin="${esc(k)}" title="Görev pinlerini aç / kapat${qp && qp.toplam_entity_pin ? ` (${qp.toplam_entity_pin})` : ''}" aria-label="Görev pinleri"
+                class="h-5 w-5 rounded-md ${qpOpen ? 'bg-rose-500/30 border border-rose-400/60 text-rose-100' : 'bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300'} flex items-center justify-center transition">
+                <i data-lucide="map-pin" class="w-3 h-3"></i>
+              </button>
+              <span data-open-details="${esc(k)}" role="button" tabindex="0" title="Görev kartının alt kısımlarını aç / kapat" aria-label="Görev kartının alt kısımlarını aç / kapat"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"
+                class="h-5 w-5 rounded-md hover:bg-slate-700/60 text-slate-400 hover:text-slate-200 flex items-center justify-center transition cursor-pointer">
+                <i data-lucide="chevron-right" class="chev w-3.5 h-3.5 shrink-0 transition-transform ${detOpen ? 'rotate-90' : ''}"></i>
+              </span>
+            </span>
+          </div>
           </div>
 
           <!-- Ham XML zinciri: görev adının altında, Bitir (kırmızı) üst satır / Bağlı (yeşil) alt satır, 0-0 -->
