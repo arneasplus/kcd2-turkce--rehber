@@ -1118,6 +1118,9 @@
   QUEST_BY_KEY = new Map(slice.map(q => [qKey(q), q]));
     window.__LOC_ITEMS = [];
 
+    // Kapıyı açan 3 ana görev: 214 kartta tekrar etmek yerine yalnızca bu kartlarda rozet
+    const GATE_OPENERS = { M03: 'Trosky / Açık Dünya', M31: 'Kuttenberg (DLC1–2)', M46: 'Manastır / DLC3' };
+
     const cards = slice.map(q => {
       const k = qKey(q);
       const detOpen = !!state.openDetails[k];
@@ -1214,6 +1217,7 @@
             ${q.bolge ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-slate-800/80 text-slate-200 shrink-0">${REGION_ICON[q.harita_id] ? `${withWebP(REGION_ICON[q.harita_id], `<img src="${esc(REGION_ICON[q.harita_id])}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-2.5 w-2.5 object-contain shrink-0" />`)}` : '<i data-lucide="map" class="w-2.5 h-2.5 text-slate-300 shrink-0"></i>'} ${esc(q.bolge)}</span>` : ''}
             ${q.mekan ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-emerald-950/80 text-emerald-200 shrink-0"><i data-lucide="castle" class="w-2.5 h-2.5 text-emerald-400 shrink-0"></i> ${esc(q.mekan)}</span>` : ''}
             ${isTimed ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-orange-950/80 text-orange-300 shrink-0"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli</span>` : ''}
+            ${GATE_OPENERS[q.kod] ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-sky-950/80 text-sky-300 shrink-0" title="Bölge Açılışı"><i data-lucide="lock-open" class="w-2.5 h-2.5 text-sky-400 shrink-0"></i> Bölge Açılışı</span>` : ''}
             ${isCrit ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-red-950/80 text-red-200 shrink-0"><i data-lucide="triangle-alert" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</span>` : ''}
             ${goRows.length ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-rose-950/80 text-rose-100 shrink-0"><i data-lucide="skull" class="w-2.5 h-2.5 text-rose-300 shrink-0"></i> Oyun Sonu</span>` : ''}
           </div>` : ''}
@@ -1309,12 +1313,6 @@
             </div>
             <div class="text-xs font-medium text-slate-100 mt-0.5 leading-snug truncate" title="${esc(q.mekan || q.bolge || '—')}">${esc(q.mekan || q.bolge || '—')}</div>
           </div>
-          <div class="rounded-xl bg-slate-900/45 border border-slate-800/50 px-2.5 py-2">
-            <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-400">
-              <i data-lucide="lock-open" class="w-3 h-3 text-sky-400"></i> Erişim Kapısı
-            </div>
-            <div class="text-xs font-medium text-slate-100 mt-0.5 leading-snug truncate" title="${esc(q.gate || 'Açık')}">${esc(q.gate || 'Açık')}</div>
-          </div>
           ${isTimed ? `
           <div class="rounded-xl bg-orange-950/45 border border-orange-700/50 px-2.5 py-2">
             <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-orange-300">
@@ -1340,6 +1338,7 @@
             <div class="text-xs font-medium text-rose-100 mt-0.5 leading-snug truncate" title="${esc((goRows[0] && goRows[0].tr) || '')}">«${esc((goRows[0] && goRows[0].tr) || 'Kritik oyun sonu riski')}»</div>
           </div>` : ''}
           </div>
+          ${GATE_OPENERS[q.kod] ? `<div class="px-4 py-1.5 border-t border-sky-900/40 bg-[#121620] text-[11px] text-sky-200 inline-flex items-center gap-1.5"><i data-lucide="lock-open" class="w-3 h-3 text-sky-400 shrink-0"></i> Açtığı bölge: <span class="font-medium">${esc(GATE_OPENERS[q.kod])}</span></div>` : ''}
         </div>
 
         <!-- 2.5 Görevde Geçen Sistemler (XML) -->
