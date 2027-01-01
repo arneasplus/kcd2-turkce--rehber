@@ -1,5 +1,5 @@
 /* KCD2 Türkçe Kontrol Rehberi — çevrimdışı önbellek */
-const VER = '3.2.52';
+const VER = '3.2.53';
 const CORE = `kcd2-core-${VER}`;
 const DATA = `kcd2-data-${VER}`;
 const ASSETS = `kcd2-assets-${VER}`;

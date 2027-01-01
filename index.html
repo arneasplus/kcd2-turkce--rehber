@@ -1161,7 +1161,8 @@
         });
       }
       const subXmlCount = enr ? (enr.ga ?? enr.grup_alt_xml_sayisi ?? 0) : 0;
-      const prevCodes = [...new Set([...(q.ezilen_by || []), ...(q.kapisi || []), ...(q.prev || []).map(p => typeof p === 'string' ? p : p.k)])].filter(Boolean);
+      const cancelCodes = [...new Set([...(q.ezilen_by || []), ...(q.kapisi || [])])].filter(Boolean);
+      const prereqCodes = [...new Set((q.prev || []).map(p => typeof p === 'string' ? p : p.k))].filter(c => c && !cancelCodes.includes(c));
       const nextCodes = q.next || [];
       const li = list.indexOf(q);
       const prevInList = li > 0 ? list[li - 1] : null;
@@ -1238,14 +1239,21 @@
           </div>` : ''}
 
           <!-- Ham XML zinciri: görev adının altında, Bitir (kırmızı) üst satır / Bağlı (yeşil) alt satır, 0-0 -->
-          ${(prevCodes.length || (q.ezer_list || []).length || nextCodes.length) ? `
+          ${(cancelCodes.length || prereqCodes.length || (q.ezer_list || []).length || nextCodes.length) ? `
           <div class="text-[10px] quest-rail-pad-tight">
-            ${prevCodes.length ? `
+            ${cancelCodes.length ? `
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-rose-950/45">
-              <span class="inline-flex items-center justify-end gap-1 w-[62px] px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="circle-arrow-left" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
-              ${prevCodes.map(c => CODE_NAME[c]
-                ? `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)} · ${esc(CODE_NAME[c])}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`
+              <span class="inline-flex items-center justify-end gap-1 w-[62px] px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="circle-arrow-left" class="w-2.5 h-2.5 shrink-0"></i> Önce bitir</span>
+              ${cancelCodes.map(c => CODE_NAME[c]
+                ? `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)} · ${esc(CODE_NAME[c])} · bu görev seni iptal eder" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`
                 : `<span class="inline-flex items-center px-2 py-1 shrink-0 text-rose-200/60" title="${esc(c)} · kartsız kayıt">${esc(c)}</span>`).join('')}
+            </div>` : ''}
+            ${prereqCodes.length ? `
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-slate-900/70">
+              <span class="inline-flex items-center justify-end gap-1 w-[62px] px-2 py-1 shrink-0 font-semibold text-sky-100 bg-slate-800/90"><i data-lucide="arrow-up-left" class="w-2.5 h-2.5 shrink-0"></i> Ön koşul</span>
+              ${prereqCodes.map(c => CODE_NAME[c]
+                ? `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)} · ${esc(CODE_NAME[c])} · önce bu açılır/biter (iptal değil)" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-sky-200 hover:bg-slate-800/70 transition">${esc(c)}</button>`
+                : `<span class="inline-flex items-center px-2 py-1 shrink-0 text-slate-400" title="${esc(c)} · kartsız kayıt">${esc(c)}</span>`).join('')}
             </div>` : ''}
             ${(q.ezer_list || []).length ? `
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-orange-950/45">
