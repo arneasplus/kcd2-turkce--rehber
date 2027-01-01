@@ -1161,7 +1161,7 @@
         });
       }
       const subXmlCount = enr ? (enr.ga ?? enr.grup_alt_xml_sayisi ?? 0) : 0;
-      const prevCodes = [...new Set([...(q.ezilen_by || []), ...(q.kapisi || []), ...(q.prev || []).map(p => typeof p === 'string' ? p : p.k)])].filter(Boolean).filter(c => !(q.ezer_list || []).includes(c)).slice(0, 4);
+      const prevCodes = [...new Set([...(q.ezilen_by || []), ...(q.kapisi || []), ...(q.prev || []).map(p => typeof p === 'string' ? p : p.k)])].filter(Boolean).slice(0, 4);
       const nextCodes = q.next || [];
       const li = list.indexOf(q);
       const prevInList = li > 0 ? list[li - 1] : null;
