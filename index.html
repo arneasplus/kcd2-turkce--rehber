@@ -1314,11 +1314,11 @@
             <div class="text-xs font-medium text-slate-100 mt-0.5 leading-snug truncate" title="${esc(q.mekan || q.bolge || '—')}">${esc(q.mekan || q.bolge || '—')}</div>
           </div>
           ${GATE_OPENERS[q.kod] ? `
-          <div class="rounded-xl bg-sky-950/45 border border-sky-800/50 px-2.5 py-2">
-            <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-sky-300">
+          <div class="rounded-xl bg-slate-900/45 border border-slate-800/50 px-2.5 py-2">
+            <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-400">
               <i data-lucide="lock-open" class="w-3 h-3 text-sky-400"></i> Açtığı Bölge
             </div>
-            <div class="text-xs font-medium text-sky-100 mt-0.5 leading-snug" title="${esc(GATE_OPENERS[q.kod])}">${esc(GATE_OPENERS[q.kod])}</div>
+            <div class="text-xs font-medium text-slate-100 mt-0.5 leading-snug" title="${esc(GATE_OPENERS[q.kod])}">${esc(GATE_OPENERS[q.kod])}</div>
           </div>` : ''}
           ${isTimed ? `
           <div class="rounded-xl bg-orange-950/45 border border-orange-700/50 px-2.5 py-2">
