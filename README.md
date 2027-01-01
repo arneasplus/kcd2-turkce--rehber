@@ -30,4 +30,4 @@ Eski sürüm dokümanları, mühürlü tek kaynak JSON'ları ve `moduller/` klas
 
 Tarayıcıda eski görünüm kalırsa sayfayı **Ctrl+F5** ile yenileyin veya Site Ayarları → Service Worker / site verisini temizleyin.
 - Görev kartındaki **Erişim Kapısı** kutusu kaldırıldı: `gate` kanıtı yalnızca `data/quests.json` içinde kalır, karta ham metin/kod basılmaz. Yerine kapıyı açan **3 ana görevde** (M03 Laboratores → Trosky/Açık Dünya, M31 Kılıç ve Tüy Kalem → Kuttenberg/DLC1–2, M46 İtalyan İşi → Manastır/DLC3) üst çipte **„Bölge Açılışı"** rozeti ve detayda tek satırlık **„Açtığı bölge"** bilgisi gösterilir; „önce bitir" zinciri tekrar edilmez.
-- Kullanıcıya görünen başlıklardan (`<title>`, üst alt başlık) ve `sw.js` yorum satırından `v3.0.2` sürüm etiketi kaldırıldı.
+- Kullanıcıya görünen başlıklardan (`<title>`, üst alt başlık) ve `sw.js` yorum satırından eski `v3.*` sürüm etiketleri kaldırıldı; başlık artık yalnızca **KCD2 Türkçe Kontrol Rehberi**.
