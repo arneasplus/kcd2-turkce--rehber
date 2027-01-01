@@ -1101,7 +1101,7 @@
       const k = qKey(q);
       if (state.hideDone && state.done[k]) return false;
       const isTimed = !!q.tm || (/süre|time/i.test(q.risk_etiket || '') && !/süresiz/i.test(q.risk_etiket || ''));
-      const isCrit = !!q.missable || (q.ezer_list || []).length > 0 || (q.ezilen_by || []).length > 0 || (q.kapisi || []).length > 0;
+      const isCrit = !!q.missable;
       if (state.filter === 'timed' && !isTimed) return false;
       if (state.filter === 'crit' && !isCrit) return false;
       if (state.filter === 'main' && q.tur !== 'Ana görev') return false;
@@ -1132,7 +1132,7 @@
       const zsTimer = (enr && (enr.zs || enr.zamanlayici_saat_ornekleri)) || [];
       const log = LOG_MAP ? (LOG_MAP[q.id] || null) : null;
       const isTimed = !!q.tm || !!zr.zamanlayici || (/süre|time/i.test(q.risk_etiket || '') && !/süresiz/i.test(q.risk_etiket || ''));
-      const isCrit = !!q.missable || (q.ezer_list || []).length > 0 || (q.ezilen_by || []).length > 0 || (q.kapisi || []).length > 0;
+      const isCrit = !!q.missable;
       const borderCls = done ? 'border-l-emerald-500' : (isCrit ? 'border-l-red-500' : (isTimed ? 'border-l-orange-500' : (q.tur === 'Ana görev' ? 'border-l-amber-500' : 'border-l-sky-500')));
       const logTotal = log ? LOG_GROUPS.reduce((acc, g) => acc + ((log[g.key] || []).length), 0) + ((log.baslangic_ve_guncelleme || []).length) : 0;
       const { byTitle: stepLogs, extra: extraStepLogs } = splitStepLogs(q.st || [], log && log.baslangic_ve_guncelleme);
