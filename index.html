@@ -1222,17 +1222,20 @@
             ${goRows.length ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-rose-950/80 text-rose-100 shrink-0"><i data-lucide="skull" class="w-2.5 h-2.5 text-rose-300 shrink-0"></i> Oyun Sonu</span>` : ''}
           </div>` : ''}
 
-          <!-- Görev adı (pin ve açılır ok üst meta satırının sağ ucunda; kalkan ad satırı üstüne hizalı) -->
+          <!-- Görev adı: kalkan + isim aynı satırda ortalanmış; açıklama altta 0-0 şerit -->
           <div class="quest-rail-pad pt-3 pb-2">
-            <div class="flex items-start gap-2.5 cursor-pointer" data-open-details="${esc(k)}" title="Görev kartının alt kısımlarını aç / kapat">
+            <div class="flex items-center gap-2.5 cursor-pointer" data-open-details="${esc(k)}" title="Görev kartının alt kısımlarını aç / kapat">
               ${withWebP(questShield(q), `<img src="${esc(questShield(q))}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-9 w-9 shrink-0 object-contain" />`)}
               <div class="min-w-0 flex-1">
                 <h1 class="text-base font-bold text-slate-50 leading-snug truncate" title="${esc(q.ad_tr || q.ad_en)}">${esc(q.ad_tr || q.ad_en)}</h1>
                 <p class="text-[11px] text-slate-400 leading-snug mt-0.5 truncate" title="${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}">${esc(q.ad_en || '')}${q.ana_xml ? ` · ${esc(q.ana_xml.replace('.xml',''))}` : ''}</p>
-              ${q.qdesc_tr ? `<p class="text-[10px] text-amber-200/80 leading-snug mt-0.5">${esc(q.qdesc_tr)}</p>` : ''}
               </div>
             </div>
           </div>
+          ${q.qdesc_tr ? `
+          <div class="quest-rail-pad-tight border-t border-slate-800/80 bg-amber-950/20 px-2 py-1.5">
+            <p class="text-[10px] text-amber-200/80 leading-snug">${esc(q.qdesc_tr)}</p>
+          </div>` : ''}
 
           <!-- Ham XML zinciri: görev adının altında, Bitir (kırmızı) üst satır / Bağlı (yeşil) alt satır, 0-0 -->
           ${(prevCodes.length || nextCodes.length) ? `
