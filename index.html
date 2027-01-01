@@ -445,8 +445,8 @@
     const totalAch = CORE.achievements.length;
     const doneAch = CORE.achievements.filter(a => state.done[`ach:${a.id}`]).length;
     const pctAch = totalAch ? Math.round((doneAch / totalAch) * 100) : 0;
-    const timedQ = CORE.quests.filter(q => /süre|time/i.test(q.risk_etiket || '')).length;
-    const critQ = CORE.quests.filter(q => (q.ezen_hedefler || []).length > 0).length;
+    const timedQ = CORE.quests.filter(q => !!q.tm_sure).length;
+    const critQ = CORE.quests.filter(q => !!q.missable).length;
     const nextQ = CORE.quests.find(q => !state.done[qKey(q)]) || CORE.quests[0];
     const done100 = Math.min(100, doneQ);
 
@@ -1100,7 +1100,7 @@
     const list = CORE.quests.filter(q => {
       const k = qKey(q);
       if (state.hideDone && state.done[k]) return false;
-      const isTimed = !!q.tm || (/süre|time/i.test(q.risk_etiket || '') && !/süresiz/i.test(q.risk_etiket || ''));
+      const isTimed = !!q.tm_sure;
       const isCrit = !!q.missable;
       if (state.filter === 'timed' && !isTimed) return false;
       if (state.filter === 'crit' && !isCrit) return false;
@@ -1131,7 +1131,7 @@
       const zs = (enr && (enr.h || enr.ham_sayilar)) || {};
       const zsTimer = (enr && (enr.zs || enr.zamanlayici_saat_ornekleri)) || [];
       const log = LOG_MAP ? (LOG_MAP[q.id] || null) : null;
-      const isTimed = !!q.tm || !!zr.zamanlayici || (/süre|time/i.test(q.risk_etiket || '') && !/süresiz/i.test(q.risk_etiket || ''));
+      const isTimed = !!q.tm_sure;
       const isCrit = !!q.missable;
       const borderCls = done ? 'border-l-emerald-500' : (isCrit ? 'border-l-red-500' : (isTimed ? 'border-l-orange-500' : (q.tur === 'Ana görev' ? 'border-l-amber-500' : 'border-l-sky-500')));
       const logTotal = log ? LOG_GROUPS.reduce((acc, g) => acc + ((log[g.key] || []).length), 0) + ((log.baslangic_ve_guncelleme || []).length) : 0;
@@ -1161,7 +1161,7 @@
         });
       }
       const subXmlCount = enr ? (enr.ga ?? enr.grup_alt_xml_sayisi ?? 0) : 0;
-      const prevCodes = [...new Set([...(q.ezilen_by || []), ...(q.kapisi || []), ...(q.prev || []).map(p => typeof p === 'string' ? p : p.k)])].filter(Boolean).slice(0, 4);
+      const prevCodes = [...new Set([...(q.ezilen_by || []), ...(q.kapisi || []), ...(q.prev || []).map(p => typeof p === 'string' ? p : p.k)])].filter(Boolean);
       const nextCodes = q.next || [];
       const li = list.indexOf(q);
       const prevInList = li > 0 ? list[li - 1] : null;
@@ -1238,12 +1238,19 @@
           </div>` : ''}
 
           <!-- Ham XML zinciri: görev adının altında, Bitir (kırmızı) üst satır / Bağlı (yeşil) alt satır, 0-0 -->
-          ${(prevCodes.length || nextCodes.length) ? `
+          ${(prevCodes.length || (q.ezer_list || []).length || nextCodes.length) ? `
           <div class="text-[10px] quest-rail-pad-tight">
             ${prevCodes.length ? `
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-rose-950/45">
               <span class="inline-flex items-center justify-end gap-1 w-[62px] px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="circle-arrow-left" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
-              ${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}
+              ${prevCodes.map(c => CODE_NAME[c]
+                ? `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)} · ${esc(CODE_NAME[c])}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`
+                : `<span class="inline-flex items-center px-2 py-1 shrink-0 text-rose-200/60" title="${esc(c)} · kartsız kayıt">${esc(c)}</span>`).join('')}
+            </div>` : ''}
+            ${(q.ezer_list || []).length ? `
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-orange-950/45">
+              <span class="inline-flex items-center justify-end gap-1 w-[62px] px-2 py-1 shrink-0 font-semibold text-orange-100 bg-orange-950/85"><i data-lucide="circle-arrow-right" class="w-2.5 h-2.5 shrink-0"></i> Ezdiği</span>
+              ${q.ezer_list.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-orange-200 hover:bg-orange-900/50 transition">${esc(c)}</button>`).join('')}
             </div>` : ''}
             ${nextCodes.length ? `
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-emerald-950/45">

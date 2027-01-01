@@ -1,5 +1,5 @@
 /* KCD2 Türkçe Kontrol Rehberi — çevrimdışı önbellek */
-const VER = '3.2.50';
+const VER = '3.2.52';
 const CORE = `kcd2-core-${VER}`;
 const DATA = `kcd2-data-${VER}`;
 const ASSETS = `kcd2-assets-${VER}`;
@@ -170,7 +170,18 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // JSON: eski-önbellekle hemen yanıt, arka planda yenile (stale-while-revalidate)
+  // Görev verisi: ağ öncelikli (yeni sürüm ilk açılışta eski önbelleği göstermesin)
+  if (path === 'data/quests.json') {
+    e.respondWith(
+      fetch(req).then(r => {
+        if (r.ok) caches.open(DATA).then(c => c.put(cacheKey, r.clone()));
+        return r;
+      }).catch(() => caches.match(cacheKey))
+    );
+    return;
+  }
+
+  // Diğer JSON: eski-önbellekle hemen yanıt, arka planda yenile (stale-while-revalidate)
   if (path.startsWith('data/')) {
     e.respondWith(
       caches.match(cacheKey).then(hit => {
