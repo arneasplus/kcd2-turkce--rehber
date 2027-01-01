@@ -1213,7 +1213,7 @@
           <div class="flex flex-nowrap items-stretch overflow-x-auto quest-rail-pad-tight border-t border-slate-700/80 divide-x divide-slate-700/60 bg-[#121620]/50">
             ${q.bolge ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-slate-800/80 text-slate-200 shrink-0">${REGION_ICON[q.harita_id] ? `${withWebP(REGION_ICON[q.harita_id], `<img src="${esc(REGION_ICON[q.harita_id])}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" class="h-2.5 w-2.5 object-contain shrink-0" />`)}` : '<i data-lucide="map" class="w-2.5 h-2.5 text-slate-300 shrink-0"></i>'} ${esc(q.bolge)}</span>` : ''}
             ${q.mekan ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-emerald-950/80 text-emerald-200 shrink-0"><i data-lucide="castle" class="w-2.5 h-2.5 text-emerald-400 shrink-0"></i> ${esc(q.mekan)}</span>` : ''}
-            ${isTimed ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-orange-950/80 text-orange-300 shrink-0"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli${q.tm_sure ? ' · '+esc(q.tm_sure) : ''}</span>` : ''}
+            ${isTimed ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-orange-950/80 text-orange-300 shrink-0"><i data-lucide="clock" class="w-2.5 h-2.5 text-orange-400 shrink-0"></i> Süreli</span>` : ''}
             ${isCrit ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-red-950/80 text-red-200 shrink-0"><i data-lucide="triangle-alert" class="w-2.5 h-2.5 text-red-400 shrink-0"></i> Kaçırılabilir / Kritik</span>` : ''}
             ${goRows.length ? `<span class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium bg-rose-950/80 text-rose-100 shrink-0"><i data-lucide="skull" class="w-2.5 h-2.5 text-rose-300 shrink-0"></i> Oyun Sonu</span>` : ''}
           </div>` : ''}
@@ -1320,7 +1320,7 @@
             <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-orange-300">
               <i data-lucide="hourglass" class="w-3 h-3 text-orange-400"></i> Süre Riski
             </div>
-            <div class="text-xs font-medium text-orange-200 mt-0.5 leading-snug truncate" title="${esc(q.tm_sure || 'Süre dolunca kapanır')}">${esc(q.tm_sure || 'Süre dolunca kapanır')}</div>
+            <div class="text-xs font-medium text-orange-200 mt-0.5 leading-snug" title="${esc(q.tm_sure || 'Süre dolunca kapanır')}">${esc(q.tm_sure || 'Süre dolunca kapanır')}</div>
             ${q.tm_note ? `<div class="text-[10px] text-orange-200/80 mt-0.5 leading-snug" title="${esc(q.tm_note)}">${esc(q.tm_note)}</div>` : ''}
             ${zsTimer.length ? `<div class="xml-extra text-[10px] text-orange-300/80 mt-0.5 truncate" title="XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı">XML: ${esc(zsTimer.slice(0,3).join(', '))}s · oyun içi saat sayacı</div>` : ''}
           </div>` : ''}
