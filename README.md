@@ -7,7 +7,7 @@ Canlı site: **https://arneasplus.github.io/kcd2-turkce--rehber/**
 | Yol | Açıklama |
 |---|---|
 | `index.html` | Tek sayfalık rehber (13 bölüm), gömülü yerel Lucide ikon seti, tam çözünürlüklü harita ve pin katmanları, filtresiz global arama |
-| `sw.js` | Service Worker `3.2.33` — `index.html` network-first, `data/*.json` stale-while-revalidate, `icons/` ve `maps/` cache-first |
+| `sw.js` | Service Worker `3.2.34` — `index.html` network-first, `data/*.json` stale-while-revalidate, `icons/` ve `maps/` cache-first |
 | `data/` | `*.json` (7 çekirdek) + `lazy/*.json` (tembel yüklenen 17 json) — görevler, günlükler, harita/pin/meta, POI, hazine, yatak, eşya/perk/buff, tarif ve i18n |
 | `maps/` | 4 tam çözünürlüklü `.webp` harita + 4 `thumb_*.webp` önizleme |
 | `icons/` | Resmî oyun `icon_id` ↔ orijinal PNG eşleşmelerinden üretilmiş `.webp` ikonlar ve başarım logoları |

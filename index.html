@@ -1106,6 +1106,8 @@
       if (state.filter === 'crit' && !isCrit) return false;
       if (state.filter === 'main' && q.tur !== 'Ana görev') return false;
       if (state.filter === 'side' && q.tur !== 'Yan görev') return false;
+      if (state.filter === 'altyapi' && q.tur !== 'Dinamik Simgeler / Altyapı') return false;
+      if (state.filter === 'poi_tip' && q.tur !== 'POI tüyocusu') return false;
       if (state.region !== 'all' && !norm(q.bolge).includes(state.region)) return false;
       if (qs && !norm(`${qKey(q)} ${q.sira} ${q.kod} ${q.ad_tr} ${q.ad_en} ${(q.npcler_tr||[]).join(' ')} ${q.bolge} ${q.mekan} ${q.ana_xml}`).includes(qs)) return false;
       return true;
@@ -1436,7 +1438,8 @@
     }).join('');
 
     return toolbar('Görev ara (kod, ad, NPC, bölge, XML)...', [
-      { id:'all', label:'Tümü' }, { id:'main', label:'Ana' }, { id:'side', label:'Yan' }, { id:'timed', label:'Süreli' }, { id:'crit', label:'Kritik' }
+      { id:'all', label:'Tümü' }, { id:'main', label:'Ana' }, { id:'side', label:'Yan' }, { id:'timed', label:'Süreli' }, { id:'crit', label:'Kritik' },
+      { id:'altyapi', label:'Dinamik Simgeler / Altyapı' }, { id:'poi_tip', label:'Keşif Noktaları (POI)' }
     ], [
       { id:'all', label:'Tümü' }, { id:'trosky', label:'Trosky' }, { id:'kuttenberg', label:'Kuttenberg' }, { id:'prolog', label:'Prolog' }
     ]) + `<div class="space-y-3">${cards || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Eşleşen görev yok.</div>'}</div>` + pager(total, totalPages);
