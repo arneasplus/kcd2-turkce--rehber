@@ -1332,9 +1332,9 @@
             <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-teal-300">
               <i data-lucide="map-pin" class="w-3 h-3 text-teal-400"></i> POI tüyocusu
             </div>
-            <div class="text-xs font-medium text-teal-200 mt-0.5 leading-snug" title="${esc((q.poi_tuyocu || []).map(e => `${e.s}${e.x ? ' · ' + e.x : ''}`).join('\n'))}">${esc((q.poi_tuyocu || []).filter(e => e.s.startsWith('QuestTipster')).slice(0,3).map(e => e.s.replace('QuestTipster · ','')).join(', ') || (q.poi_tuyocu || [])[0].s)}</div>
-            <div class="space-y-0.5 mt-1">
-              ${(q.poi_tuyocu || []).slice(0, 4).map(e => `<div class="text-[10px] text-teal-200/90 leading-snug truncate" title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}">${esc(e.s)}</div>`).join('')}
+            <div class="space-y-0.5 mt-0.5">
+              ${(q.poi_tuyocu || []).slice(0, 4).map((e, idx) => `<div class="${idx === 0 ? 'text-xs font-medium text-teal-200' : 'text-[10px] text-teal-200/90'} leading-snug truncate" title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}">${esc(e.s)}</div>`).join('')}
+              ${(q.poi_tuyocu || []).length > 4 ? `<div class="text-[10px] text-teal-300" title="${esc((q.poi_tuyocu || []).slice(4).map(e => `${e.s} · ${e.x}`).join('\n'))}">+${(q.poi_tuyocu || []).length - 4} tüyocu daha (üzerine gelin)</div>` : ''}
             </div>
           </div>` : ''}
           ${(q.bilgi_ipucu || []).length ? `
@@ -1343,7 +1343,7 @@
               <i data-lucide="lightbulb" class="w-3 h-3 text-violet-300"></i> Bilgi / İpucu
             </div>
             <div class="space-y-0.5 mt-0.5">
-              ${(q.bilgi_ipucu || []).slice(0, 4).map(e => `<div class="text-[11px] font-medium text-indigo-200 leading-snug truncate" title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}">${esc(e.s)}</div>`).join('')}
+              ${(q.bilgi_ipucu || []).slice(0, 4).map((e, idx) => `<div class="${idx === 0 ? 'text-xs font-medium text-indigo-200' : 'text-[11px] text-indigo-200'} leading-snug truncate" title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}">${esc(e.s)}</div>`).join('')}
             </div>
           </div>` : ''}
           ${GATE_OPENERS[q.kod] ? `
