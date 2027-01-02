@@ -225,6 +225,64 @@
     if (!xyz || !xyz.length) return '—';
     return xyz.map(v => typeof v === 'number' ? v.toFixed(1) : v).join(', ');
   }
+  // Orijinal harita katmanlarından doğrulanmış koordinatlı yerler için okunabilir Türkçe pin adları
+  const POI_TR = {
+    hroby: 'Doğadaki Mezarlar (Hraby u Zdaru)',
+    poi_neoznaceneHroby: 'İşaretlenmemiş Mezarlar',
+    vostatkovyHroby: 'Vostatka Mezarları',
+    poi_pohanskePohrebiste: 'Pagan Mezarlığı',
+    nedostavenaChalupa: 'Yarım Kalmış Kulübe (Varel)',
+    divozenka: 'Semín Divoženka\'sının Kulübesi',
+    poi_divozenka: 'Semín Divoženka\'sının Kulübesi',
+    hykal: 'Hejkal Yeri (Nebákov Göleti)',
+    hejkal: 'Hejkal Yeri (Nebákov Göleti)',
+    poi_Hejkal: 'Hejkal Yeri (Nebákov Göleti)',
+    lomPodTroskami: 'Trosky Altı Taş Ocağı',
+    prevracenyVuz: 'Devrilmiş Araba (Kerchak Göleti)',
+    vodnik: 'Su Ruhunun Kulübesi',
+    poi_zlodejZeli: 'Lahana Hırsızı',
+    zavrazdenyPasacek: 'Öldürülmüş Çoban',
+    poi_malyTaborLapkuVeSkalach: 'Kayalardaki Küçük Haydut Kampı',
+    poi_kumanskaDruzina: 'Kuman Müfrezesi Kampı',
+    seminskyRybnicek: 'Semín Balık Göleti',
+    vyhlidkaUSemina: 'Semín Seyir Terası',
+    poi_jezirkoUZelejova: 'Želejov Gölcüğü',
+    jezirkoUZelejova: 'Želejov Gölcüğü',
+    poi_opustenaZemnicePoDrevorubcich: 'Oduncuların Terk Edilmiş Toprak Kulübesi',
+    poi_pytlackyTabor: 'Kaçak Avcı Kampı',
+    upytlacenyJelen: 'Kaçak Avlanan Geyik',
+    strelnice: 'Atış Poligonu',
+    poi_matka_a_dite_hrobDitete: 'Çocuğun Mezarı',
+    poi_matka_a_dite_hrobMatky: 'Annenin Mezarı',
+    poi_burnedFarm: 'Yanmış Çiftlik (Danmark)',
+    POI_burnedCamp: 'Yanmış Kamp',
+    poi_ruins: 'Harabeler (Eski Kutná Hora)',
+    poi_tajnaModlitebnaValdenskych: 'Valdensler\'in Gizli İbadethanesi',
+    modlitebna: 'Valdensler\'in Gizli İbadethanesi',
+    matkaADite: 'Anne ve Çocuk Mezarı',
+    tachovskyVodopad: 'Tachov Şelalesi',
+    svatojanskyOhen: 'Aziz Yuhanna Ateşi',
+    tunelVeSkalach: 'Kayalardaki Tünel',
+  };
+  const poiLabel = id => POI_TR[id] || id;
+  // Tüyo metninde adı geçen koordinatlı yerler (orijinal harita katmanı + world_xyz)
+  const TIP_PIN = {
+    POI15: { level:'trosecko', poi_id:'hroby' },
+    POI14: { level:'trosecko', poi_id:'divozenka' },
+    POI16: { level:'trosecko', poi_id:'hykal' },
+    POI17: { level:'trosecko', poi_id:'lomPodTroskami' },
+    POI19: { level:'trosecko', poi_id:'prevracenyVuz' },
+    POI21: { level:'trosecko', poi_id:'vodnik' },
+    POI22: { level:'trosecko', poi_id:'poi_zlodejZeli' },
+    POI07: { level:'kutnohorsko', poi_id:'zavrazdenyPasacek' },
+  };
+  function focusTipPin(code) {
+    const t = TIP_PIN[code];
+    if (!t || !CORE.poi) return;
+    const p = CORE.poi.find(x => x.level === t.level && x.poi_id === t.poi_id);
+    if (!p) return;
+    focusOnMap(t.level, 'poi', { norm_xy: p.norm_xy, world_xyz: p.world_xyz, name: poiLabel(p.poi_id), kind: 'POI', extra: `${p.varlik_sayisi} varlık`, query: p.poi_id, region: p.level });
+  }
   function focusOnMap(mapId, layerKey, pinObj) {
     if (!mapId) return;
     mapState.mapId = mapId;
@@ -1332,9 +1390,10 @@
             <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-teal-300">
               <i data-lucide="map-pin" class="w-3 h-3 text-teal-400"></i> POI tüyocusu
             </div>
-            <div class="space-y-0.5 mt-0.5">
-              ${(q.poi_tuyocu || []).slice(0, 4).map((e, idx) => `<div class="${idx === 0 ? 'text-xs font-medium text-teal-200' : 'text-[10px] text-teal-200/90'} leading-snug truncate" title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}">${esc(e.s)}</div>`).join('')}
-              ${(q.poi_tuyocu || []).length > 4 ? `<div class="text-[10px] text-teal-300" title="${esc((q.poi_tuyocu || []).slice(4).map(e => `${e.s} · ${e.x}`).join('\n'))}">+${(q.poi_tuyocu || []).length - 4} tüyocu daha (üzerine gelin)</div>` : ''}
+            <div class="space-y-1 mt-0.5">
+              ${(q.poi_tuyocu || []).slice(0, 4).map((e, idx) => `<div class="${idx === 0 ? 'text-xs font-medium text-teal-200' : 'text-[10px] text-teal-200/90'} leading-snug break-words cursor-help" data-tip-theme="teal" data-tip="${esc(e.s)}">${esc(e.s)}</div>`).join('')}
+              ${(q.poi_tuyocu || []).length > 4 ? `<div class="text-[10px] text-teal-300 cursor-help" data-tip-theme="teal" data-tip="${esc((q.poi_tuyocu || []).slice(4).map(e => e.s).join('\n'))}">+${(q.poi_tuyocu || []).length - 4} tüyocu daha (üzerine gelin)</div>` : ''}
+              ${TIP_PIN[q.kod] ? `<button type="button" data-tip-pin="${esc(q.kod)}" data-tip-theme="teal" data-tip="Tüyo metnindeki yerin orijinal harita koordinatına git" class="mt-1 inline-flex items-center gap-1 text-[10px] text-teal-300 hover:text-teal-200 transition"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada pin</button>` : ''}
             </div>
           </div>` : ''}
           ${(q.bilgi_ipucu || []).length ? `
@@ -1342,8 +1401,9 @@
             <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-violet-300">
               <i data-lucide="lightbulb" class="w-3 h-3 text-violet-300"></i> Bilgi / İpucu
             </div>
-            <div class="space-y-0.5 mt-0.5">
-              ${(q.bilgi_ipucu || []).slice(0, 4).map((e, idx) => `<div class="${idx === 0 ? 'text-xs font-medium text-indigo-200' : 'text-[11px] text-indigo-200'} leading-snug truncate" title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}">${esc(e.s)}</div>`).join('')}
+            <div class="space-y-1 mt-0.5">
+              ${(q.bilgi_ipucu || []).slice(0, 4).map((e, idx) => `<div class="${idx === 0 ? 'text-xs font-medium text-indigo-200' : 'text-[11px] text-indigo-200'} leading-snug break-words cursor-help" data-tip-theme="violet" data-tip="${esc(e.s)}">${esc(e.s)}</div>`).join('')}
+              ${TIP_PIN[q.kod] ? `<button type="button" data-tip-pin="${esc(q.kod)}" data-tip-theme="violet" data-tip="Tüyo metnindeki yerin orijinal harita koordinatına git" class="mt-1 inline-flex items-center gap-1 text-[10px] text-violet-300 hover:text-violet-200 transition"><i data-lucide="map-pin" class="w-3 h-3"></i> Haritada pin</button>` : ''}
             </div>
           </div>` : ''}
           ${GATE_OPENERS[q.kod] ? `
@@ -1753,7 +1813,7 @@
         } else {
         const poiRegions = ['trosecko','kutnohorsko','klaster'].map(r => `${MAP_LABEL[r]} (${CORE.poi.filter(p => p.level === r).length})`).join(' · ');
         html = poiTabs() + renderSimple('İlginç Yerler (POI)', `${CORE.poi.length} tam koordinatlı ham XML POI`, CORE.poi, p => {
-          const idx = window.__LOC_ITEMS.push({ mapId: p.level, layerKey: 'poi', pin: { norm_xy: p.norm_xy, world_xyz: p.world_xyz, name: p.poi_id, kind: 'POI', extra: `${p.varlik_sayisi} alt varlık`, ik: POI_PIN, ikCls: 'h-4 w-4', cls: 'w-2.5 h-2.5 bg-teal-400', jump: 'poi', region: p.level, query: p.poi_id } }) - 1;
+          const idx = window.__LOC_ITEMS.push({ mapId: p.level, layerKey: 'poi', pin: { norm_xy: p.norm_xy, world_xyz: p.world_xyz, name: poiLabel(p.poi_id), kind: 'POI', extra: `${p.varlik_sayisi} alt varlık`, ik: POI_PIN, ikCls: 'h-4 w-4', cls: 'w-2.5 h-2.5 bg-teal-400', jump: 'poi', region: p.level, query: p.poi_id } }) - 1;
           const done = !!state.done[`poi:${p.level}:${p.poi_id}`];
           return `<article class="gcard rounded-2xl border border-slate-800 border-l-4 ${done ? 'border-l-emerald-500' : 'border-l-emerald-400'} bg-[#151a24] shadow-lg overflow-hidden">
             ${gHead('İlginç Yerler (POI)', `${CORE.poi.length} ayrı kayıt • Birleştirmesiz`, 'emerald', 'pin')}
@@ -1764,7 +1824,7 @@
                   <div class="flex items-start gap-2">
                     ${withWebP(p.ikon || POI_PIN, `<img src="${esc(p.ikon || POI_PIN)}" alt="" loading="lazy" decoding="async" class="w-6 h-6 object-contain shrink-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" />`)}
                     <div class="min-w-0">
-                      <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(p.poi_id)}</h2>
+                      <h2 class="text-sm font-bold text-slate-50 leading-snug">${esc(poiLabel(p.poi_id))}</h2>
                       <p class="text-[11px] text-slate-400">${esc(poiRegions)}</p>
                     </div>
                   </div>
@@ -2109,7 +2169,7 @@
           });
         }
         if (mapState.layers.poi) {
-          CORE.poi.filter(p => p.level === mid && p.norm_xy).forEach(p => activePins.push({ norm_xy: p.norm_xy, world_xyz: p.world_xyz, name: p.poi_id, kind: 'POI', extra: `${p.varlik_sayisi} varlık`, cls: 'w-2.5 h-2.5 bg-teal-400', jump: 'poi', query: p.poi_id, region: p.level }));
+          CORE.poi.filter(p => p.level === mid && p.norm_xy).forEach(p => activePins.push({ norm_xy: p.norm_xy, world_xyz: p.world_xyz, name: poiLabel(p.poi_id), kind: 'POI', extra: `${p.varlik_sayisi} varlık`, cls: 'w-2.5 h-2.5 bg-teal-400', jump: 'poi', query: p.poi_id, region: p.level }));
         }
         if (mapState.layers.treasures) {
           CORE.treasureChests.filter(c => c.harita === mid && c.xy).forEach(c => activePins.push({ norm_xy: c.xy, world_xyz: c.w, name: c.ad, kind: 'Hazine Sandığı', extra: c.layer, cls: 'w-3 h-3 bg-yellow-400 ring-1 ring-amber-200/70', jump: 'treasure_chests', query: c.ad, region: c.harita }));
@@ -2354,6 +2414,8 @@
           document.querySelectorAll('.map-pin-tip').forEach(t => t.remove());
           const slot = document.getElementById('map-info-slot');
           if (slot) { slot.innerHTML = renderMapInfo(null, mapState.mapId); if (window.lucide) lucide.createIcons(); }
+        } else if (e.target && e.target.closest && e.target.closest('[data-tip-pin]')) {
+          focusTipPin(e.target.closest('[data-tip-pin]').dataset.tipPin);
         } else if (e.target && e.target.closest && e.target.closest('#btn-popover-jump')) {
           const sel = mapState.selected;
           if (sel && sel.jump) nav(sel.jump, { search: sel.query || '', region: sel.region || 'all' });
@@ -2685,46 +2747,89 @@
     const tip = document.createElement('div');
     tip.id = 'longpress-tip';
     tip.setAttribute('role', 'tooltip');
-    Object.assign(tip.style, {
+    // Her kartın kendi CSS rengiyle eşleşen tooltip temaları
+    const THEMES = {
+      teal:   { bg: 'rgba(4,47,46,.97)',    border: 'rgba(20,184,166,.55)', accent: '#14b8a6', color: '#ccfbf1' },
+      violet: { bg: 'rgba(46,16,101,.97)',  border: 'rgba(139,92,246,.55)', accent: '#8b5cf6', color: '#ede9fe' },
+      base:   { bg: '#121620',              border: 'rgba(245,158,11,.5)',  accent: 'rgba(245,158,11,.95)', color: '#e2e8f0' }
+    };
+    const BASE = {
       position: 'fixed', display: 'none', zIndex: '99999', pointerEvents: 'none',
-      maxWidth: 'min(60vw, 180px)', padding: '4px 6px', userSelect: 'none',
-      background: '#121620', color: '#e2e8f0', border: '1px solid rgba(245,158,11,.5)',
-      borderLeft: '3px solid rgba(245,158,11,.95)', borderRadius: '6px',
-      boxShadow: '0 8px 24px rgba(0,0,0,.55)', fontSize: '10px', lineHeight: '1.25',
-      whiteSpace: 'normal', wordBreak: 'break-word'
-    });
+      userSelect: 'none', whiteSpace: 'pre-wrap', wordBreak: 'break-word',
+      boxShadow: '0 10px 30px rgba(0,0,0,.6)'
+    };
+    const setTheme = (el) => {
+      const name = el && el.dataset && el.dataset.tipTheme;
+      const th = THEMES[name] || THEMES.base;
+      const themed = !!THEMES[name];
+      Object.assign(tip.style, BASE, {
+        background: th.bg, border: '1px solid ' + th.border,
+        borderLeft: '3px solid ' + th.accent, color: th.color,
+        borderRadius: themed ? '8px' : '6px',
+        padding: themed ? '8px 10px' : '4px 6px',
+        maxWidth: themed ? 'min(78vw, 340px)' : 'min(60vw, 180px)',
+        fontSize: themed ? '11px' : '10px',
+        lineHeight: themed ? '1.45' : '1.25'
+      });
+    };
+    setTheme(null);
     if (document.body && document.body.appendChild) document.body.appendChild(tip);
-    let holdTimer = null, active = false;
+    let holdTimer = null, active = false, hoverEl = null;
     let sx = 0, sy = 0, lastStart = 0;
     const hide = () => {
       if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
-      active = false; tip.style.display = 'none';
+      active = false; hoverEl = null; tip.style.display = 'none';
     };
-    const show = (text, x, y) => {
-      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
-      tip.textContent = text;
-      tip.style.display = 'block';
-      active = true;
+    const position = (x, y) => {
       const vw = window.innerWidth || 390, vh = window.innerHeight || 800;
-      const w = tip.offsetWidth > 0 ? tip.offsetWidth : Math.min(170, vw * 0.55);
+      const w = tip.offsetWidth > 0 ? tip.offsetWidth : Math.min(180, vw * 0.55);
       const h = tip.offsetHeight > 0 ? tip.offsetHeight : 28;
-      const left = Math.max(8, Math.min(x + 8, vw - w - 8));
-      let top = y - h - 8;
-      if (top < 8) top = Math.min(y + 18, vh - h - 8);
+      const left = Math.max(8, Math.min(x + 12, vw - w - 8));
+      let top = y - h - 10;
+      if (top < 8) top = Math.min(y + 20, vh - h - 8);
       tip.style.left = left + 'px';
       tip.style.top = top + 'px';
     };
+    const show = (text, x, y, el) => {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      setTheme(el);
+      tip.textContent = text;
+      tip.style.display = 'block';
+      active = true; hoverEl = el || null;
+      position(x, y);
+    };
+    const tipEl = (target) => target && target.closest && target.closest('[data-tip], [title]');
+    const dataTipEl = (target) => target && target.closest && target.closest('[data-tip]');
+    document.addEventListener('pointerover', e => {
+      if (e.pointerType === 'touch') return;
+      const el = dataTipEl(e.target);
+      if (el && el.dataset.tip) show(el.dataset.tip, e.clientX || 0, e.clientY || 0, el);
+    });
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      const el = dataTipEl(e.target);
+      if (active && hoverEl && el === hoverEl) { position(e.clientX || 0, e.clientY || 0); return; }
+      if (el && el.dataset.tip) show(el.dataset.tip, e.clientX || 0, e.clientY || 0, el);
+      else if (active && hoverEl && !el) hide();
+    }, true);
+    document.addEventListener('pointerout', e => {
+      if (e.pointerType === 'touch' || !active || !hoverEl) return;
+      const to = e.relatedTarget;
+      if (to && (hoverEl.contains(to) || dataTipEl(to) === hoverEl)) return;
+      hide();
+    });
+    window.addEventListener('scroll', hide, true);
     const startHold = (e) => {
       const now = Date.now();
       if (now - lastStart < 120) return;
       lastStart = now;
       hide();
       if (e.pointerType === 'mouse') return;
-      const el = e.target && e.target.closest && e.target.closest('[data-tip], [title]');
+      const el = tipEl(e.target);
       const text = el ? ((el.dataset && el.dataset.tip) || el.getAttribute('title')) : '';
       if (!text) return;
       sx = e.clientX || 0; sy = e.clientY || 0;
-      holdTimer = setTimeout(() => show(text, sx, sy), 320);
+      holdTimer = setTimeout(() => show(text, sx, sy, el), 320);
     };
     document.addEventListener('pointerdown', startHold, true);
     document.addEventListener('touchstart', e => {
@@ -2741,11 +2846,11 @@
     ['pointercancel', 'touchcancel'].forEach(ev =>
       document.addEventListener(ev, hide, true));
     document.addEventListener('contextmenu', e => {
-      const el = e.target && e.target.closest && e.target.closest('[data-tip], [title]');
+      const el = tipEl(e.target);
       if (el || active || holdTimer) {
         e.preventDefault();
         const text = el ? ((el.dataset && el.dataset.tip) || el.getAttribute('title')) : '';
-        if (text) show(text, e.clientX || sx, e.clientY || sy);
+        if (text) show(text, e.clientX || sx, e.clientY || sy, el);
       }
     }, true);
     document.addEventListener('click', () => { if (active) hide(); }, true);
