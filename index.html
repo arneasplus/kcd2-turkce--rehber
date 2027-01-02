@@ -1239,8 +1239,8 @@
             <p class="text-[10px] text-amber-200/80 leading-snug">${esc(q.qdesc_tr)}</p>
           </div>` : ''}
 
-          <!-- Görev zinciri: Koşullu (açılma şartı, yeşil) / Kapı (erişim kapısı, mavi) / Ezen (kaçırma riski, kırmızı) / Açar (sonraki, yeşil) / POI tüyocusu (orijinal XML ipucu, teal) / Bilgi / İpucu (26 POI bulgusu, indigo) -->
-          ${(prereqCodes.length || gateCodes.length || blockerCodes.length || nextCodes.length || (q.poi_tuyocu || []).length || (q.bilgi_ipucu || []).length) ? `
+          <!-- Görev zinciri: Koşullu (açılma şartı, yeşil) / Kapı (erişim kapısı, mavi) / Ezen (kaçırma riski, kırmızı) / Açar (sonraki, yeşil); POI tüyocusu ve Bilgi/İpucu kart alanlarında (Veren NPC / Süre Riski hizasında) -->
+          ${(prereqCodes.length || gateCodes.length || blockerCodes.length || nextCodes.length) ? `
           <div class="text-[10px] quest-rail-pad-tight">
             ${prereqCodes.length ? `
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-emerald-950/35">
@@ -1261,16 +1261,6 @@
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-emerald-950/45">
               <span class="inline-flex items-center justify-end gap-1 w-[72px] px-2 py-1 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Açar</span>
               ${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(nx.k || '')}</button>`).join('')}
-            </div>` : ''}
-            ${(q.poi_tuyocu || []).length ? `
-            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-teal-950/70">
-              <span class="inline-flex items-center justify-end gap-1 w-[72px] px-2 py-1 shrink-0 font-semibold text-teal-200 bg-teal-950"><i data-lucide="map-pin" class="w-2.5 h-2.5 shrink-0"></i> POI tüyocusu</span>
-              ${(q.poi_tuyocu || []).slice(0, 6).map(e => `<span title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-teal-200 cursor-help">${esc(e.s)}</span>`).join('')}
-            </div>` : ''}
-            ${(q.bilgi_ipucu || []).length ? `
-            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-violet-950/70">
-              <span class="inline-flex items-center justify-end gap-1 w-[72px] px-2 py-1 shrink-0 font-semibold text-indigo-100 bg-violet-950"><i data-lucide="lightbulb" class="w-2.5 h-2.5 shrink-0"></i> Bilgi / İpucu</span>
-              ${(q.bilgi_ipucu || []).slice(0, 6).map(e => `<span title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-indigo-200 cursor-help">${esc(e.s)}</span>`).join('')}
             </div>` : ''}
           </div>` : ''}
 
@@ -1337,6 +1327,25 @@
             </div>
             <div class="text-xs font-medium text-slate-100 mt-0.5 leading-snug truncate" title="${esc(q.mekan || q.bolge || '—')}">${esc(q.mekan || q.bolge || '—')}</div>
           </div>
+          ${(q.poi_tuyocu || []).length ? `
+          <div class="rounded-xl bg-teal-950/70 border border-teal-500/40 px-2.5 py-2">
+            <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-teal-300">
+              <i data-lucide="map-pin" class="w-3 h-3 text-teal-400"></i> POI tüyocusu
+            </div>
+            <div class="text-xs font-medium text-teal-200 mt-0.5 leading-snug" title="${esc((q.poi_tuyocu || []).map(e => `${e.s}${e.x ? ' · ' + e.x : ''}`).join('\n'))}">${esc((q.poi_tuyocu || []).filter(e => e.s.startsWith('QuestTipster')).slice(0,3).map(e => e.s.replace('QuestTipster · ','')).join(', ') || (q.poi_tuyocu || [])[0].s)}</div>
+            <div class="space-y-0.5 mt-1">
+              ${(q.poi_tuyocu || []).slice(0, 4).map(e => `<div class="text-[10px] text-teal-200/90 leading-snug truncate" title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}">${esc(e.s)}</div>`).join('')}
+            </div>
+          </div>` : ''}
+          ${(q.bilgi_ipucu || []).length ? `
+          <div class="rounded-xl bg-violet-950/70 border border-violet-500/35 px-2.5 py-2">
+            <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-violet-300">
+              <i data-lucide="lightbulb" class="w-3 h-3 text-violet-300"></i> Bilgi / İpucu
+            </div>
+            <div class="space-y-0.5 mt-0.5">
+              ${(q.bilgi_ipucu || []).slice(0, 4).map(e => `<div class="text-[11px] font-medium text-indigo-200 leading-snug truncate" title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}">${esc(e.s)}</div>`).join('')}
+            </div>
+          </div>` : ''}
           ${GATE_OPENERS[q.kod] ? `
           <div class="rounded-xl bg-slate-900/45 border border-slate-800/50 px-2.5 py-2">
             <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-400">
