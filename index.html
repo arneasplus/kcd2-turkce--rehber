@@ -1106,8 +1106,8 @@
       if (state.filter === 'crit' && !isCrit) return false;
       if (state.filter === 'main' && q.tur !== 'Ana görev') return false;
       if (state.filter === 'side' && q.tur !== 'Yan görev') return false;
-      if (state.filter === 'altyapi' && q.tur !== 'Dinamik Simgeler / Altyapı') return false;
-      if (state.filter === 'poi_tip' && q.tur !== 'POI tüyocusu') return false;
+      if (state.filter === 'tipster' && !(q.poi_tuyocu || []).length) return false;
+      if (state.filter === 'bilgi' && !(q.bilgi_ipucu || []).length) return false;
       if (state.region !== 'all' && !norm(q.bolge).includes(state.region)) return false;
       if (qs && !norm(`${qKey(q)} ${q.sira} ${q.kod} ${q.ad_tr} ${q.ad_en} ${(q.npcler_tr||[]).join(' ')} ${q.bolge} ${q.mekan} ${q.ana_xml}`).includes(qs)) return false;
       return true;
@@ -1161,7 +1161,9 @@
         });
       }
       const subXmlCount = enr ? (enr.ga ?? enr.grup_alt_xml_sayisi ?? 0) : 0;
-      const prevCodes = [...new Set([...(q.ezilen_by || []), ...(q.kapisi || []), ...(q.prev || []).map(p => typeof p === 'string' ? p : p.k)])].filter(Boolean).slice(0, 4);
+      const prereqCodes = [...new Set((q.prev || []).map(p => typeof p === 'string' ? p : p.k))].filter(Boolean).slice(0, 6);
+      const gateCodes = [...new Set((q.kapisi || []).filter(Boolean))].slice(0, 6);
+      const blockerCodes = [...new Set((q.ezilen_by || []).filter(Boolean))].slice(0, 6);
       const nextCodes = q.next || [];
       const li = list.indexOf(q);
       const prevInList = li > 0 ? list[li - 1] : null;
@@ -1237,18 +1239,38 @@
             <p class="text-[10px] text-amber-200/80 leading-snug">${esc(q.qdesc_tr)}</p>
           </div>` : ''}
 
-          <!-- Ham XML zinciri: görev adının altında, Bitir (kırmızı) üst satır / Bağlı (yeşil) alt satır, 0-0 -->
-          ${(prevCodes.length || nextCodes.length) ? `
+          <!-- Görev zinciri: Koşullu (açılma şartı, yeşil) / Kapı (erişim kapısı, mavi) / Ezen (kaçırma riski, kırmızı) / Açar (sonraki, yeşil) / POI tüyocusu (orijinal XML ipucu, teal) / Bilgi / İpucu (26 POI bulgusu, indigo) -->
+          ${(prereqCodes.length || gateCodes.length || blockerCodes.length || nextCodes.length || (q.poi_tuyocu || []).length || (q.bilgi_ipucu || []).length) ? `
           <div class="text-[10px] quest-rail-pad-tight">
-            ${prevCodes.length ? `
+            ${prereqCodes.length ? `
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-emerald-950/35">
+              <span class="inline-flex items-center justify-end gap-1 w-[72px] px-2 py-1 shrink-0 font-semibold text-emerald-100 bg-emerald-950/75"><i data-lucide="lock-open" class="w-2.5 h-2.5 shrink-0"></i> Koşullu</span>
+              ${prereqCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(c)}</button>`).join('')}
+            </div>` : ''}
+            ${gateCodes.length ? `
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-sky-950/35">
+              <span class="inline-flex items-center justify-end gap-1 w-[72px] px-2 py-1 shrink-0 font-semibold text-sky-100 bg-sky-950/75"><i data-lucide="door-open" class="w-2.5 h-2.5 shrink-0"></i> Kapı</span>
+              ${gateCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''} (erişim kapısı; XML teyitli)" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-sky-200 hover:bg-sky-900/50 transition">${esc(c)}</button>`).join('')}
+            </div>` : ''}
+            ${blockerCodes.length ? `
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-rose-950/45">
-              <span class="inline-flex items-center justify-end gap-1 w-[62px] px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="circle-arrow-left" class="w-2.5 h-2.5 shrink-0"></i> Bitir</span>
-              ${prevCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}
+              <span class="inline-flex items-center justify-end gap-1 w-[72px] px-2 py-1 shrink-0 font-semibold text-rose-100 bg-rose-950/85"><i data-lucide="shield-alert" class="w-2.5 h-2.5 shrink-0"></i> Ezen</span>
+              ${blockerCodes.map(c => `<button type="button" data-jump-quest="${esc(c)}" title="${esc(c)}${CODE_NAME[c] ? ' · ' + esc(CODE_NAME[c]) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-rose-200 hover:bg-rose-900/50 transition">${esc(c)}</button>`).join('')}
             </div>` : ''}
             ${nextCodes.length ? `
             <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-emerald-950/45">
-              <span class="inline-flex items-center justify-end gap-1 w-[62px] px-2 py-1 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Bağlı</span>
+              <span class="inline-flex items-center justify-end gap-1 w-[72px] px-2 py-1 shrink-0 font-semibold text-emerald-100 bg-emerald-950/85"><i data-lucide="link-2" class="w-2.5 h-2.5 shrink-0"></i> Açar</span>
               ${nextCodes.map(nx => `<button type="button" data-jump-quest="${esc(nx.k || '')}" title="${esc(nx.k || '')}${nx.n ? ' · ' + esc(nx.n) : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-emerald-200 hover:bg-emerald-900/50 transition">${esc(nx.k || '')}</button>`).join('')}
+            </div>` : ''}
+            ${(q.poi_tuyocu || []).length ? `
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-teal-950/70">
+              <span class="inline-flex items-center justify-end gap-1 w-[72px] px-2 py-1 shrink-0 font-semibold text-teal-200 bg-teal-950"><i data-lucide="map-pin" class="w-2.5 h-2.5 shrink-0"></i> POI tüyocusu</span>
+              ${(q.poi_tuyocu || []).slice(0, 6).map(e => `<span title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-teal-200 cursor-help">${esc(e.s)}</span>`).join('')}
+            </div>` : ''}
+            ${(q.bilgi_ipucu || []).length ? `
+            <div class="flex flex-nowrap items-stretch overflow-x-auto border-t border-slate-800/80 divide-x divide-slate-700/60 bg-violet-950/70">
+              <span class="inline-flex items-center justify-end gap-1 w-[72px] px-2 py-1 shrink-0 font-semibold text-indigo-100 bg-violet-950"><i data-lucide="lightbulb" class="w-2.5 h-2.5 shrink-0"></i> Bilgi / İpucu</span>
+              ${(q.bilgi_ipucu || []).slice(0, 6).map(e => `<span title="${esc(e.s)}${e.x ? ' · ' + esc(e.x) + ' (orijinal XML)' : ''}" class="inline-flex items-center px-2 py-1 shrink-0 font-medium text-indigo-200 cursor-help">${esc(e.s)}</span>`).join('')}
             </div>` : ''}
           </div>` : ''}
 
@@ -1446,7 +1468,7 @@
 
     return toolbar('Görev ara (kod, ad, NPC, bölge, XML)...', [
       { id:'all', label:'Tümü' }, { id:'main', label:'Ana' }, { id:'side', label:'Yan' }, { id:'timed', label:'Süreli' }, { id:'crit', label:'Kritik' },
-      { id:'altyapi', label:'Dinamik Simgeler / Altyapı' }, { id:'poi_tip', label:'Keşif Noktaları (POI)' }
+      { id:'tipster', label:'POI tüyocusu' }, { id:'bilgi', label:'Bilgi / İpucu' }
     ], [
       { id:'all', label:'Tümü' }, { id:'trosky', label:'Trosky' }, { id:'kuttenberg', label:'Kuttenberg' }, { id:'prolog', label:'Prolog' }
     ]) + `<div class="space-y-3">${cards || '<div class="rounded-2xl border border-slate-800 bg-[#151a24] p-6 text-center text-xs text-slate-400">Eşleşen görev yok.</div>'}</div>` + pager(total, totalPages);
@@ -2735,7 +2757,7 @@
       ]);
       ACH_LOGO = {};
       (a.eslesmeler || []).forEach(e => { if (e.ui_name_key && e.logo) ACH_LOGO[e.ui_name_key] = e.logo; });
-      CORE = { quests: q.gorevler || [], kurallar: q.xml_kanitli_kurallar || [], achievements: a.basarimlar || [], recipes: r, poi: p.ilginc_yerler || [], treasures: t.hazine_noktalari || [], treasureMaps: tm.haritalar || [], treasureChests: tc.sandiklar || [], mapsMeta: null, pins: null };
+      CORE = { quests: q.gorevler || [], poiKartlari: q.poi_kartlari || [], kurallar: q.xml_kanitli_kurallar || [], achievements: a.basarimlar || [], recipes: r, poi: p.ilginc_yerler || [], treasures: t.hazine_noktalari || [], treasureMaps: tm.haritalar || [], treasureChests: tc.sandiklar || [], mapsMeta: null, pins: null };
       render();
     } catch (e) {
       document.getElementById('preview-wrapper').innerHTML = `<div class="rounded-2xl border border-rose-800 bg-rose-950/40 p-5 text-xs text-rose-200">Başlatma hatası: ${esc(e.message)}</div>`;
